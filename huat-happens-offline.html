@@ -273,6 +273,10 @@ const DIST = {1:['Raffles Place, Marina','CCR',.93,1964],2:['Tanjong Pagar, Chin
 const NL_FLOOR = {OCR:2100, RCR:2600, CCR:3000};
 const TOWN_D = {'Punggol':19,'Sengkang':19,'Hougang':19,'Serangoon':19,'Woodlands':25,'Yishun':27,'Sembawang':27,'Jurong West':22,'Jurong East':22,'Choa Chu Kang':23,'Bukit Panjang':23,'Bukit Batok':23,'Tengah':24,'Tampines':18,'Pasir Ris':18,'Bedok':16,'Ang Mo Kio':20,'Bishan':20,'Toa Payoh':12,'Kallang':12,'Clementi':5,'Queenstown':3,'Bukit Merah':3,'Geylang':14};
 const distOf = town => TOWN_D[town] || 19;
+/* Approximate yearly price indices (2009 Q1 = 100): HDB resale price index and URA private home price index. Used to grow what you paid into today's value. */
+const HDB_IDX={1990:32,1993:45,1995:62,1996:76,1997:78,1998:66,1999:68,2000:72,2001:70,2002:69,2003:70,2004:72,2005:73,2006:75,2007:83,2008:96,2009:103,2010:120,2011:135,2012:145,2013:148,2014:142,2015:136,2016:135,2017:133,2018:131.5,2019:131,2020:134,2021:148,2022:166,2023:177,2024:189,2025:200,2026:205,2027:208};
+const PVT_IDX={1990:60,1993:85,1995:115,1996:120,1997:110,1998:85,1999:92,2000:97,2001:90,2002:87,2003:85,2004:87,2005:88,2006:92,2007:115,2008:125,2009:110,2010:135,2011:146,2012:151,2013:154,2014:150,2015:143,2016:139,2017:138,2018:148,2019:152,2020:154,2021:166,2022:183,2023:195,2024:201,2025:208,2026:215,2027:221};
+function idxAt(T,y){ const ks=Object.keys(T).map(Number); if(y<=ks[0]) return T[ks[0]]; if(y>=ks[ks.length-1]) return T[ks[ks.length-1]]; for(let i=1;i<ks.length;i++) if(y<=ks[i]){ const a=ks[i-1], b=ks[i]; return T[a]+(T[b]-T[a])*(y-a)/(b-a); } }
 const dName = d => `D${d} ${DIST[d][0]}`;
 const EC_TOWNS = ['Tengah','Sengkang','Woodlands','Bukit Batok','Tampines','Pasir Ris','Punggol'];
 const LANDED_D = [19,15,26,28,10,16,20,23];
@@ -532,16 +536,9 @@ function elig(L, st, owners){
   if(k==='HDB'){
     if(single) add(P[0].age>=35,'Singles must be 35 or older');
     if(ownHDB.length) add(false, 'A household can own only one HDB flat at a time. Sell your current flat first, or use Sell+Buy.');
-    // Since Sep 2022: private owners must sell, then wait 15 months, before buying a resale flat. Seniors 55+ moving to a 4-room or smaller are exempt.
-    const senior = owners.every(i=>P[i].age>=55) && ['2-room Flexi','3-room','4-room'].includes(L.flat);
-    const since = st.t-st.lastPrivSaleT;
-    if(ownPriv.length){
-      if(senior) add(true, 'Senior exemption (55+, 4-room or smaller): you must sell your private property within 6 months, with no HDB loan and no CPF grants', true);
-      else add(false, 'You own private property, so you can\'t buy a resale HDB. Sell it first, then wait 15 months (seniors 55+ buying a 4-room or smaller are exempt).');
-    } else if(since<5){
-      if(senior) add(true, 'Senior exemption: no 15-month wait, but no HDB loan and no CPF grants', true);
-      else add(false, `You sold private property ${since<=0?'this quarter':yrsTxt(since)+' ago'}. You must wait 15 months before buying a resale HDB (from ${qName(st.lastPrivSaleT+5)}).`);
-    } else if(since<10) add(true, 'You sold private property in the last 30 months, so no HDB loan and no CPF grants', true);
+    // The 15-month wait-out was removed on 28 Jul 2026. Private owners can buy a resale flat straight away, without an HDB loan, and must sell the private home within 6 months.
+    if(ownPriv.length) add(true, 'You own private property, so you must sell it within 6 months of completion, with no HDB loan and no CPF grants', true);
+    else if(st.t-st.lastPrivSaleT<10) add(true, 'You sold private property in the last 30 months, so no HDB loan and no CPF grants', true);
   }
   if(k==='EC'){
     add(!single, 'New ECs need a couple or family');
@@ -796,6 +793,12 @@ function buildExisting(sp, s, u){
     Object.assign(p,{kind:'LANDED', flat:T.name, landed:sp.landed, town, dist:d, tenure:sp.tenure, label:`${T.name} in ${town}`, mkt:'pvt', valBase:T.price*(sp.tenure===99?.8:1), builtT:-(sp.builtKnown?Math.max(0,CFG.startYear-sp.built):yrs+15)*4, rent0:T.rent, ssd:sp.year>=2026?'new':'old'});
     total=.75*sp.price; rate=.024; ten=Math.max(5,Math.min(30,65-age0)); type='BANK';
   }
+  // Value today = what you paid, grown with the price index since you bought, less lease decay. Kept within a sane range of typical prices for that home.
+  { const tbl=p.valBase, hdb=p.kind==='HDB', T=hdb?HDB_IDX:PVT_IDX, g=idxAt(T,CFG.startYear)/idxAt(T,sp.year);
+    const aNow=ageAt(p,0), aThen=Math.max(0,aNow-yrs), lr=(p.tenure&&p.tenure!==99)?1:leaseF(aNow,p.kind)/leaseF(aThen,p.kind);
+    const paidV=sp.price*g*lr, bto=hdb&&sp.route==='BTO';
+    const v = bto ? Math.max(tbl,paidV) : clamp(paidV,tbl*.7,tbl*1.6);
+    p.valBase=v; p.est={g,lr,paidV,tbl,mode: bto&&tbl>paidV+1?'bto' : v>paidV+1?'low' : v<paidV-1?'high' : 'paid'}; }
   const el=Math.min(ten*12,yrs*12), m=pmt(rate,ten*12,total), bal=el>=ten*12?0:balAfter(total,rate,ten*12,el);
   p.loan = bal>1 ? {type, total:bal, drawn:bal, bal, n:ten*12-el, startT:-99, buc:false} : null;
   const used=(sp.price-total)*.7+m*el*.85, cpfOwners=owners.filter(i=>s.people[i].cit!=='FR');
@@ -1143,7 +1146,7 @@ const TUT=[
     <li>A household can own <b>only one HDB flat</b> at a time. Sell first, or use Sell+Buy.</li>
     <li>During the <b>MOP</b> (5 years, or 10 for Plus and Prime), nobody in the household, owners or occupiers, can buy private property.</li>
     <li>After the MOP you can keep your flat and buy private, for example in the name of the spouse listed as occupier (0% ABSD if they're a citizen who owns nothing).</li>
-    <li>If you own private property, you <b>can't buy a resale HDB</b>. Sell it, then wait 15 months. Seniors 55+ moving to a 4-room or smaller are exempt.</li>
+    <li>Private owners can buy a <b>resale HDB</b> straight away, with no HDB loan or grants, and must sell the private home within 6 months. A <b>BTO</b> needs a 30-month wait after selling private property.</li>
     <li>Selling private property within 4 years costs <b>SSD</b>.</li>
   </ul><p class="small">The full rules are under the Rules button.</p>`}
 ];
@@ -1243,7 +1246,21 @@ function propBlock(i){
       ${slider(k+'.year','Year bought',1990,2026,1,'year')}
       ${builtBlk}
       ${slider(k+'.price','Price paid',1500000,20000000,100000,'money')}`;
-  return h+'</div>';
+  return h+`<p class="small" id="est-${i}">${estLine(i)}</p></div>`;
+}
+function previewProp(sp,u){
+  try{ const s={people:[{age:u.me.age,cit:u.me.cit}], props:[], nextId:1, subs:0, hdbLoans:0, firstSub:null};
+    if(u.partner) s.people.push({age:u.pt.age,cit:u.pt.cit});
+    buildExisting(sp,s,u); return s.props[0]; }catch(e){ return null; }
+}
+function estLine(i){
+  const u=UI.setup, sp=u.props[i], p=previewProp(sp,u); if(!p||!p.est) return '';
+  const e=p.est, idxN=p.kind==='HDB'?'HDB resale prices':'private home prices', ch=(e.g-1)*100;
+  let why=`You paid ${moneyFull(sp.price)} in ${sp.year}. ${idxN[0].toUpperCase()+idxN.slice(1)} are ${ch>=0?'up':'down'} about ${Math.abs(ch).toFixed(0)}% since then${e.lr<.995?`, and the shorter lease takes off about ${((1-e.lr)*100).toFixed(0)}%`:''}.`;
+  if(e.mode==='bto') why=`BTO flats are valued at today's resale prices for a similar flat, not the subsidised price you paid (${moneyFull(sp.price)}).`;
+  else if(e.mode==='high') why+=` That comes to ${moneyFull(e.paidV)}, well above typical prices for this kind of home, so the game caps it. Check the town type, flat size or district.`;
+  else if(e.mode==='low') why+=` That comes to ${moneyFull(e.paidV)}, well below typical prices for this kind of home, so the game raises it.`;
+  return `Estimated value in ${CFG.startYear}: <b>${moneyFull(p.valBase)}</b>. ${esc(why)}`;
 }
 function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
 function setupHTML(){
@@ -1470,7 +1487,8 @@ function helpHTML(){
   <div class="card stack"><h3>ABSD and whose name</h3><p>ABSD is counted per person. Citizens pay 20% on a 2nd home and 30% on a 3rd. PRs pay 5%, 30% and 35%. Foreigners pay 60%. Buying in the name of a spouse who owns nothing can mean zero ABSD, but only their income and CPF count for the loan. Decoupling moves a joint home into one name. A married couple with a citizen who sells their first home within 6 months gets the ABSD refunded.</p></div>
   <div class="card stack"><h3>Loans</h3><p>HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></div>
   <div class="card stack"><h3>CPF</h3><p>Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></div>
-  <div class="card stack"><h3>HDB ownership</h3><p>A household can own only one HDB flat at a time. To move to another flat, sell first (Sell+Buy does both in the same quarter). During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If you own private property you can't buy a resale HDB: sell it, then wait 15 months. Seniors 55+ moving to a 4-room or smaller are exempt from the wait. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></div>
+  <div class="card stack"><h3>How a home you already own is valued</h3><p>The game starts from what you paid, grows it with the HDB resale or private home price index from the year you bought, then takes off a little for the shorter lease. A BTO is valued at resale prices, not the subsidised price. If the price you enter is far from typical for that kind of home, the value is kept within a sensible range. After that, values move each quarter with the market and the news.</p></div>
+  <div class="card stack"><h3>HDB ownership</h3><p>A household can own only one HDB flat at a time. To move to another flat, sell first (Sell+Buy does both in the same quarter). During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. Private owners can buy a resale HDB straight away (no wait since July 2026), but without an HDB loan or grants, and must sell the private home within 6 months. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></div>
   <div class="card stack"><h3>Selling and moving</h3><p>When you sell the home you live in, you get a 3-month extension of stay. Buy your next home in the same quarter and you move straight in, with no rent in between.</p></div>
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
 }
@@ -1983,7 +2001,7 @@ document.addEventListener('change', e=>{
 document.addEventListener('input', e=>{
   const t=e.target;
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
-  if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); }
+  if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
