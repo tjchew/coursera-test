@@ -220,6 +220,20 @@ details.flow[open] summary::after{content:'−'}
 .cta .numline .btn{font-family:var(--f-body)}
 .share img{width:100%;border:2px solid var(--ink);border-radius:12px;display:block}
 canvas.chart{width:100%;height:auto;display:block}
+/* Tutorial */
+.tut-dim{position:fixed;inset:0;z-index:44;background:rgba(23,32,47,.55)}
+.tut-card{position:fixed;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:480px;max-height:48vh;overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.tut-card > *{flex-shrink:0}
+.tut-card.bot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.tut-card.top{top:calc(12px + env(safe-area-inset-top,0px))}
+.tut-card.mid{top:50%;transform:translate(-50%,-50%);max-height:84vh}
+.tut-card .big-t{font-family:var(--f-pix);font-size:12px;letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase}
+.tut-card h2{font-size:21px}
+.tut-card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tut-hl{position:relative;z-index:45;outline:3px solid var(--sun);outline-offset:3px;border-radius:12px}
+.hud.tut-hl,#tut-props.tut-hl{background:var(--paper);box-shadow:0 0 0 8px var(--paper)}
+.dock.tut-hl{position:fixed;z-index:45;outline:none;border-top-color:var(--sun)}
+.tut-btn{outline:3px solid var(--focus);outline-offset:2px;background:var(--sun)!important}
 @media (prefers-reduced-motion: reduce){ .glow{animation:none} .btn{transition:none} }
 </style>
 
@@ -517,9 +531,17 @@ function elig(L, st, owners){
   }
   if(k==='HDB'){
     if(single) add(P[0].age>=35,'Singles must be 35 or older');
-    if(ownPriv.length) add(true, 'You own private property, so you must sell it within 6 months, with no HDB loan and no CPF grants', true);
-    else if(st.t-st.lastPrivSaleT<10) add(true, 'You sold private property in the last 30 months, so no HDB loan and no CPF grants', true);
-    if(ownHDB.length) add(true, 'You must sell your current flat within 6 months', true);
+    if(ownHDB.length) add(false, 'A household can own only one HDB flat at a time. Sell your current flat first, or use Sell+Buy.');
+    // Since Sep 2022: private owners must sell, then wait 15 months, before buying a resale flat. Seniors 55+ moving to a 4-room or smaller are exempt.
+    const senior = owners.every(i=>P[i].age>=55) && ['2-room Flexi','3-room','4-room'].includes(L.flat);
+    const since = st.t-st.lastPrivSaleT;
+    if(ownPriv.length){
+      if(senior) add(true, 'Senior exemption (55+, 4-room or smaller): you must sell your private property within 6 months, with no HDB loan and no CPF grants', true);
+      else add(false, 'You own private property, so you can\'t buy a resale HDB. Sell it first, then wait 15 months (seniors 55+ buying a 4-room or smaller are exempt).');
+    } else if(since<5){
+      if(senior) add(true, 'Senior exemption: no 15-month wait, but no HDB loan and no CPF grants', true);
+      else add(false, `You sold private property ${since<=0?'this quarter':yrsTxt(since)+' ago'}. You must wait 15 months before buying a resale HDB (from ${qName(st.lastPrivSaleT+5)}).`);
+    } else if(since<10) add(true, 'You sold private property in the last 30 months, so no HDB loan and no CPF grants', true);
   }
   if(k==='EC'){
     add(!single, 'New ECs need a couple or family');
@@ -689,7 +711,10 @@ function btoListing(a, st=S){
 function genListing(u, st=S){
   const k=u.kind;
   const rfOf = d => Math.pow((st.mk.rf&&st.mk.rf[d])||1, 1);
-  if(k==='HDB'){ const T=RESALE[u.town], Ls=LEASE[u.lease], flat=(u.flat in T.p)?u.flat:'4-room', town=u.hTown&&T.eg.includes(u.hTown)?u.hTown:pick(T.eg), la=Math.max(5,Ls.age+Math.floor(rnd(-2,3))), d=distOf(town);
+  if(k==='HDB'){ const T=RESALE[u.town], Ls=LEASE[u.lease], flat=(u.flat in T.p)?u.flat:'4-room', town=u.hTown&&T.eg.includes(u.hTown)?u.hTown:pick(T.eg), d=distOf(town);
+    let la=Math.max(5,Ls.age+Math.floor(rnd(-2,3)));
+    // Executive flats were only built from the mid-1980s to the mid-1990s, so every one is 30+ years old
+    if(flat==='Executive'){ const e=Math.max(0,yearOf(st.t)-CFG.startYear); la=clamp(la,30+e,43+e); }
     return {kind:k, flat, town, dist:d, tenure:99, price:r1k(T.p[flat]*Ls.mult*st.mk.hdb*Math.pow(rfOf(d),.6)*rnd(.95,1.05)), mkt:'hdb', leaseAge:la, rent:HDB_RENT[flat], label:`${flat} resale flat in ${town}`, sub:`${T.name} · ${la} yrs old · ${99-la} yrs of lease left`}; }
   if(k==='EC'){ const sq=EC_BEDS[u.ecBeds], town=pick(EC_TOWNS), d=distOf(town), psf=EC_PSF*st.mk.pvt*rfOf(d)*rnd(.96,1.04);
     const y=yearOf(st.t), nr = y>=2029 || (y===2028 && Math.random()<.5);
@@ -750,7 +775,8 @@ function buildExisting(sp, s, u){
   const p={id:s.nextId++, owners, cu:[0,0], ca:[0,0], price:sp.price, buyT, readyT:buyT, valT:0, idxBase:1, rfBase:1, rented:false, claw:0, ssd:null, mopT:null, tenure:99};
   let total, rate, ten, type;
   if(sp.type==='HDB'){
-    const T=RESALE[sp.tier], town=T.eg.includes(sp.town)?sp.town:T.eg[0], flatAge=sp.route==='BTO'?yrs:(sp.builtKnown?Math.max(0,CFG.startYear-sp.built):yrs+15), base=T.p[sp.flat]||T.p['4-room'];
+    let T=RESALE[sp.tier], town=T.eg.includes(sp.town)?sp.town:T.eg[0], flatAge=sp.route==='BTO'?yrs:(sp.builtKnown?Math.max(0,CFG.startYear-sp.built):yrs+15), base=T.p[sp.flat]||T.p['4-room'];
+    if(sp.flat==='Executive') flatAge=clamp(flatAge, CFG.startYear-1997, CFG.startYear-1984);
     Object.assign(p,{kind:'HDB', flat:sp.flat, tier:sp.tier, town, dist:distOf(town), label:`${sp.flat} HDB in ${town}`, mkt:'hdb', valBase:base*(flatAge<=12?1.05:flatAge<=30?.93:.75), builtT:-flatAge*4, rent0:HDB_RENT[sp.flat]||3300, mopT:buyT+20});
     total=.8*sp.price; rate=.026; ten=25; type='HDB'; s.hdbLoans=1;
     if(sp.route!=='nogrant'){ s.subs++; s.firstSub=s.firstSub||sp.flat; }
@@ -1097,7 +1123,49 @@ function render(){
   else if(UI.screen==='end') app.innerHTML=endHTML();
   renderLayer();
   postRender();
+  applyTut();
 }
+
+/* ---------- Tutorial ---------- */
+const TUT=[
+  {t:'Welcome to Huat Happens?', b:()=>`<p>Each turn is one quarter (3 months). You start in Q1 ${CFG.startYear} and play until age ${S.endAge}.</p><p>Every quarter, read the news, then decide: ballot, buy, sell, hold, rent out, or just wait.</p><p class="small">This tour takes about a minute. You can skip it any time and reopen it from the Tutorial button at the bottom of the page.</p>`},
+  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>The date and your age are at the top. The bar shows how far through the game you are.</p><p><b>Cash</b>, <b>CPF OA</b> and <b>net worth</b> update every quarter. Net worth is cash + CPF + the equity in your homes, and it decides your final score.</p>`},
+  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This shows where you live right now. It changes when you move, and buildings age over the years.</p><p>A crane means one of your homes is still being built.</p>`},
+  {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, but the game never tells you the effect. You decide what it means.</p><p>The bottom line shows what HDB prices, private prices and loan rates did last quarter.</p>`},
+  {sel:'#tut-props', t:'Your properties', b:()=>`<p>Each home shows its value, loan, equity and the CPF you've used.</p><p>Badges warn you about <b>MOP</b>, <b>SSD</b> and deadlines. Use the buttons to move in, rent it out, sell or decouple.</p>`},
+  {sel:'details.flow', t:'Monthly money', b:()=>`<p>Tap <b>Monthly money</b> to see salary, CPF, living costs, mortgage and rent.</p><p>If it says <b>losing</b>, your cash shrinks every month. Fix that before it becomes a forced sale.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a BTO every quarter, or an SBF each February. Choose Standard, Plus or Prime and see your odds before you apply.</p><p>Tick <b>Keep applying</b> to re-apply automatically until you get a queue number.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="buy"]', t:'Buy', b:()=>`<p>Buy a resale HDB, new EC, new launch, resale condo or landed home.</p><p>As a couple, choose <b>whose name</b> it goes in. That decides the ABSD and whose income counts for the loan. A red ✕ tells you exactly why you can't buy yet.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="sell"], .dock [data-s="swap"]', t:'Sell, or Sell + Buy', b:()=>`<p><b>Sell</b> cashes out a home: the loan is paid off and the CPF you used goes back to your OA.</p><p><b>Sell+Buy</b> does both in the same quarter, so you move straight across with no rent in between.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Choose where you stay: your own home, with your parents, or renting.</p><p>A home you own but don't live in can be rented out once its MOP is over.</p>`},
+  {sel:'.dock', btn:'.dock [data-a="next"], .dock [data-s="skip"]', t:'Move time forward', b:()=>`<p><b>Next quarter</b> moves the game 3 months on.</p><p><b>Skip ahead</b> jumps to your keys, the end of MOP or SSD, or a few years ahead. It stops early if something needs you.</p>`},
+  {t:'Rules to remember', b:()=>`<ul>
+    <li>A household can own <b>only one HDB flat</b> at a time. Sell first, or use Sell+Buy.</li>
+    <li>During the <b>MOP</b> (5 years, or 10 for Plus and Prime), nobody in the household, owners or occupiers, can buy private property.</li>
+    <li>After the MOP you can keep your flat and buy private, for example in the name of the spouse listed as occupier (0% ABSD if they're a citizen who owns nothing).</li>
+    <li>If you own private property, you <b>can't buy a resale HDB</b>. Sell it, then wait 15 months. Seniors 55+ moving to a 4-room or smaller are exempt.</li>
+    <li>Selling private property within 4 years costs <b>SSD</b>.</li>
+  </ul><p class="small">The full rules are under the Rules button.</p>`}
+];
+function tutHTML(){
+  const i=UI.tut, st=TUT[i], n=TUT.length, last=i===n-1, pos=!st.sel?'mid':st.sel==='.dock'?'top':'bot';
+  return `<div class="tut-dim"></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="Tutorial">
+    <div class="row" style="justify-content:space-between"><span class="big-t">Tutorial · ${i+1} of ${n}</span>${last?'':'<button class="btn sm" data-a="tut-skip">Skip tutorial</button>'}</div>
+    <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
+    <div class="steps">${TUT.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+    <div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Start playing':'Next'}</button></div>
+  </div>`;
+}
+function applyTut(){
+  document.querySelectorAll('.tut-hl,.tut-btn').forEach(e=>e.classList.remove('tut-hl','tut-btn'));
+  if(UI.tut==null || UI.screen!=='game') return;
+  const st=TUT[UI.tut]; if(!st || !st.sel) return;
+  const el=document.querySelector(st.sel); if(!el) return;
+  el.classList.add('tut-hl');
+  if(st.btn) document.querySelectorAll(st.btn).forEach(b=>b.classList.add('tut-btn'));
+  if(st.sel!=='.dock'){ const y=el.getBoundingClientRect().top+window.scrollY-16; window.scrollTo({top:Math.max(0,y), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+}
+function tutGo(i){ UI.tut = (i<0||i>=TUT.length) ? null : i; renderLayer(); applyTut(); if(UI.tut==null) window.scrollTo(0,0); }
 function postRender(){
   const cv=document.getElementById('scene');
   if(cv){ if(UI.screen==='title') drawTitleScene(cv); else drawScene(cv, sceneCfg()); }
@@ -1147,14 +1215,15 @@ function propBlock(i){
   const frOwner = o => u.partner && (sp.type==='HDB'||sp.type==='EC') && keyOwners(o).some(j=>(j===0?u.me:u.pt).cit==='FR');
   const sel=(key,opts,val,label)=>`<label class="field" for="sel-${key.replace(/\./g,'-')}"><span>${label}</span><select class="sel" id="sel-${key.replace(/\./g,'-')}" data-k="${key}">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
   const distOpts=Object.keys(DIST).map(d=>[d,`D${d} · ${DIST[d][0]} (${DIST[d][1]})`]);
-  const builtBlk = `<span class="qlabel">When was it built (TOP year)?</span><div class="opts">${chip(k+'.builtKnown',false,'Not sure',!sp.builtKnown)}${chip(k+'.builtKnown',true,'I know the year',sp.builtKnown)}</div>${sp.builtKnown?slider(k+'.built','Year built',1970,2026,1,'year'):'<p class="small">We\'ll estimate its age from when you bought it. Knowing the real year makes the value and lease more accurate.</p>'}`;
+  const builtBlk = `<span class="qlabel">When was it built (TOP year)?</span><div class="opts">${chip(k+'.builtKnown',false,'Not sure',!sp.builtKnown)}${chip(k+'.builtKnown',true,'I know the year',sp.builtKnown)}</div>${sp.builtKnown?(sp.type==='HDB'&&sp.flat==='Executive'?slider(k+'.built','Year built',1984,1997,1,'year'):slider(k+'.built','Year built',1970,2026,1,'year')):'<p class="small">We\'ll estimate its age from when you bought it. Knowing the real year makes the value and lease more accurate.</p>'}`;
   let h=`<div class="person"><h3>Property ${i+1}</h3>`;
   if(u.partner) h+=`<span class="qlabel">Whose name is it in?</span><div class="opts">${[['me','Mine'],['pt','My spouse\'s'],['both','Both of us']].map(([o,l])=>chip(k+'.owner',o,l,sp.owner===o,frOwner(o))).join('')}</div>`;
   h+=`<span class="qlabel">What kind of home?</span><div class="opts">${[['HDB','HDB flat'],['EC','EC'],['CONDO','Condo'],['LANDED','Landed']].map(([t,l])=>chip(k+'.type',t,l,sp.type===t, otherPublic&&(t==='HDB'||t==='EC'))).join('')}</div>`;
   if(sp.type==='HDB') h+=`<div class="opts">${['3-room','4-room','5-room','Executive'].map(f=>chip(k+'.flat',f,f,sp.flat===f)).join('')}</div>
       <div class="opts">${Object.entries(RESALE).map(([t,v])=>chip(k+'.tier',t,v.name,sp.tier===t)).join('')}</div>
       ${sel(k+'.town',RESALE[sp.tier].eg.map(x=>[x,x]),RESALE[sp.tier].eg.includes(sp.town)?sp.town:RESALE[sp.tier].eg[0],'Town')}
-      <div class="opts">${[['BTO','Bought as BTO'],['grant','Resale, with a CPF grant'],['nogrant','Resale, no grant']].map(([r,l])=>chip(k+'.route',r,l,sp.route===r)).join('')}</div>
+      <div class="opts">${[['BTO','Bought as BTO'],['grant','Resale, with a CPF grant'],['nogrant','Resale, no grant']].map(([r,l])=>chip(k+'.route',r,l,sp.route===r,sp.flat==='Executive'&&r==='BTO')).join('')}</div>
+      ${sp.flat==='Executive'?'<p class="small">Executive flats were built from the mid-1980s to the mid-1990s, so yours was bought resale.</p>':''}
       ${slider(k+'.year','Year you got the keys',1995,2026,1,'year')}
       ${sp.route!=='BTO'?builtBlk:''}
       ${slider(k+'.price','Price paid',100000,1300000,10000,'money')}`;
@@ -1276,12 +1345,12 @@ function gameHTML(){
       <div class="events">${evs.slice(0,14).map(e=>`<div class="ev ${e.tone} ${e.big?'big':''}"><span class="dot"></span><div>${skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}</div></div>`).join('')}</div></section>`:''}
     ${s.app?`<div class="ev big"><span class="dot"></span><div><b>Applied:</b> ${s.app.kind} ${exName(s.app.t)}, ${HDB_TIERS[s.app.tier].name} ${s.app.flat} (${oddsTxt(s.app.odds)}). Results next quarter.${s.auto?' Auto-applying until you get a queue number.':''}</div></div>`:''}
     ${s.queue?`<div class="ev big"><span class="dot"></span><div><b>Queue number #${s.queue.qn}</b> for ${s.queue.a.kind} ${exName(s.queue.a.t)}. Booking appointment around ${qName(s.queue.apptT)}. You can't apply elsewhere until then.</div></div>`:''}
-    <section class="stack"><div class="sec-h"><h3>Your properties</h3><span class="tiny">${couple(s)?`You own ${countOf(s,0)} · Partner owns ${countOf(s,1)} · `:''}${subsLabel(s)}</span></div>
+    <section class="stack" id="tut-props"><div class="sec-h"><h3>Your properties</h3><span class="tiny">${couple(s)?`You own ${countOf(s,0)} · Partner owns ${countOf(s,1)} · `:''}${subsLabel(s)}</span></div>
       ${s.props.length?s.props.map(propCard).join(''):`<div class="empty"><b>No property yet.</b><br>Apply for a BTO (every quarter) or buy resale.</div>`}
     </section>
     ${flowHTML()}
     <section class="stack"><h3>Timeline</h3><div class="feed">${s.feed.slice(0,60).map(e=>`<div><span class="q">${qName(e.t)}</span><span class="${e.tone}">${esc(e.x)}</span></div>`).join('')}</div></section>
-    <div class="row" style="justify-content:space-between"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="quit">New game</button></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="tut-open">Tutorial</button></div><button class="btn sm" data-a="quit">New game</button></div>
   </div>
   ${dockHTML()}`;
 }
@@ -1370,7 +1439,8 @@ function dockHTML(){
 function renderLayer(){
   const prevScroll = layer.querySelector('.sheet,.modal')?.scrollTop || 0;
   let h='';
-  if(UI.screen==='game' && S && S.prompts.length) h=modalHTML(S.prompts[0]);
+  if(UI.screen==='game' && S && UI.tut!=null) h=tutHTML();
+  else if(UI.screen==='game' && S && S.prompts.length) h=modalHTML(S.prompts[0]);
   else if(UI.sheet) h=sheetHTML();
   layer.innerHTML=h;
   const el=layer.querySelector('.sheet,.modal'); if(el && UI.keepScroll) el.scrollTop=prevScroll;
@@ -1400,6 +1470,7 @@ function helpHTML(){
   <div class="card stack"><h3>ABSD and whose name</h3><p>ABSD is counted per person. Citizens pay 20% on a 2nd home and 30% on a 3rd. PRs pay 5%, 30% and 35%. Foreigners pay 60%. Buying in the name of a spouse who owns nothing can mean zero ABSD, but only their income and CPF count for the loan. Decoupling moves a joint home into one name. A married couple with a citizen who sells their first home within 6 months gets the ABSD refunded.</p></div>
   <div class="card stack"><h3>Loans</h3><p>HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></div>
   <div class="card stack"><h3>CPF</h3><p>Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></div>
+  <div class="card stack"><h3>HDB ownership</h3><p>A household can own only one HDB flat at a time. To move to another flat, sell first (Sell+Buy does both in the same quarter). During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If you own private property you can't buy a resale HDB: sell it, then wait 15 months. Seniors 55+ moving to a 4-room or smaller are exempt from the wait. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></div>
   <div class="card stack"><h3>Selling and moving</h3><p>When you sell the home you live in, you get a 3-month extension of stay. Buy your next home in the same quarter and you move straight in, with no rent in between.</p></div>
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
 }
@@ -1455,6 +1526,7 @@ function buyView(swap){
     <span class="qlabel">2. Buy</span>`;
   }
   const couple2=couple(s);
+  if(u.flat==='Executive' && u.lease==='young'){ u.lease='mid'; u.listing=null; }
   if(!u.listing || u.listing.kind!==u.kind) u.listing=genListing(u,s);
   const L=u.listing;
   let owners=keyOwners(u.owners); if(!couple2) owners=[0];
@@ -1466,7 +1538,8 @@ function buyView(swap){
   if(u.kind==='HDB') opts=`<div class="opts">${Object.entries(RESALE).map(([k,v])=>chip2('u-town',k,v.name,u.town===k)).join('')}</div>
     ${sel2('hTown',[['','Any town'],...RESALE[u.town].eg.map(x=>[x,`${x} (D${distOf(x)})`])],u.hTown||'','Town')}
     <div class="opts">${['3-room','4-room','5-room','Executive'].map(f=>chip2('u-flat',f,f,u.flat===f)).join('')}</div>
-    <div class="opts">${Object.entries(LEASE).map(([k,v])=>chip2('u-lease',k,v.name,u.lease===k)).join('')}</div>
+    <div class="opts">${Object.entries(LEASE).map(([k,v])=>chip2('u-lease',k,u.flat==='Executive'&&k==='mid'?'Middle (30+ yrs old)':v.name,u.lease===k,u.flat==='Executive'&&k==='young')).join('')}</div>
+    ${u.flat==='Executive'?'<p class="small">HDB stopped building Executive flats in the mid-1990s, so every one on the market is at least 30 years old.</p>':''}
     <span class="qlabel">Near your parents? (Proximity Housing Grant)</span>
     <div class="opts">${[['none','No'],['near','Within 4km'],['with','Living with them']].map(([k,l])=>chip2('u-phg',k,l,u.phg===k)).join('')}</div>`;
   if(u.kind==='EC') opts=`<div class="opts">${Object.keys(EC_BEDS).map(b=>chip2('u-ecBeds',b,b,u.ecBeds===b)).join('')}</div>`;
@@ -1476,7 +1549,7 @@ function buyView(swap){
   if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
     ${sel2('lDist',LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`]),u.lDist,'District')}`;
   const ownerChips = couple2 ? `<span class="qlabel">Buy in whose name?</span><div class="opts">${[['both','Both names'],['me','My name'],['pt','Partner\'s name']].map(([k,l])=>{ const ow=keyOwners(k); const ab=isHDBk(u.kind)||u.kind==='EC'?null:absdCalc(s,ow); const dis=(isHDBk(u.kind)||u.kind==='EC')&&ow.some(i=>s.people[i].cit==='FR'); return chip2('u-owners',k,`${l}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k,dis); }).join('')}</div>
-    <p class="small">You own ${countOf(s,0)}, your partner owns ${countOf(s,1)}. Buying in one name only uses that person's income and CPF for the loan.</p>` : '';
+    <p class="small">You own ${countOf(s,0)}, your partner owns ${countOf(s,1)}. Buying in one name only uses that person's income and CPF for the loan.${isHDBk(u.kind)?' If the flat is in one name, the other spouse is listed as an essential occupier. Neither of you can buy private property during the MOP. After the MOP, an occupier who owns nothing can buy a private home as their first property (0% ABSD for a citizen).':''}</p>` : '';
   const buc=(L.kind==='NL'||L.kind==='EC'), noHome=!s.props.some(p=>s.t>=p.readyT);
   const cashLeft=s.cash-q.upCash, cpfLeft=oaOf(s,q.owners)-q.upCPF, ownInc=Math.max(1,q.inc), mPct=q.monthly/ownInc;
   const budget=`<div class="card stack"><span class="lbl">Can you afford it?</span>
@@ -1839,14 +1912,18 @@ document.addEventListener('click', e=>{
     case 'start-setup': UI.setup=defaultSetup(); UI.screen='setup'; break;
     case 'resume': { const d=load(); if(d){ S=d.S; UI.screen=S.over?'end':'game'; UI.quarterEv=[]; UI.skipped=0; } break; }
     case 'set': { const k=b.dataset.k, u=UI.setup; setPath(u,k,JSON.parse(v));
-      const m=k.match(/^props\.(\d)\.(type|flat|route|tier|beds|landed|ecBeds|tenure)$/); if(m){ const sp=u.props[+m[1]]; if(m[2]==='tier') sp.town=RESALE[sp.tier].eg[0]; if(m[2]==='type' && sp.type==='EC' && !EC_TOWNS.includes(sp.town)) sp.town='Sengkang'; if(m[2]==='type' && sp.type==='LANDED') sp.tenure='FH'; sp.price=defPrice(sp); }
+      const m=k.match(/^props\.(\d)\.(type|flat|route|tier|beds|landed|ecBeds|tenure)$/); if(m){ const sp=u.props[+m[1]]; if(m[2]==='tier') sp.town=RESALE[sp.tier].eg[0]; if(m[2]==='type' && sp.type==='EC' && !EC_TOWNS.includes(sp.town)) sp.town='Sengkang'; if(m[2]==='type' && sp.type==='LANDED') sp.tenure='FH'; if(sp.type==='HDB' && sp.flat==='Executive'){ if(sp.route==='BTO') sp.route='grant'; sp.built=clamp(sp.built,1984,1997); } sp.price=defPrice(sp); }
       if(k==='nProps'){ if(u.nProps>0 && u.live==='parents') u.live='own0'; if(u.nProps===0 && u.live.startsWith('own')) u.live='parents'; if(u.nProps<2 && u.live==='own1') u.live='own0'; }
       if(k==='nProps' && u.nProps===2){ const p0=u.props[0], p1=u.props[1]; if((p0.type==='HDB'||p0.type==='EC') && (p1.type==='HDB'||p1.type==='EC')){ p1.type='CONDO'; p1.price=defPrice(p1); } }
       if(k==='partner' && !u.partner) u.props.forEach(sp=>sp.owner='me');
       UI.keepPos=true; break; }
     case 'setup-next': UI.setup.step=Math.min(5,UI.setup.step+1); window.scrollTo(0,0); break;
     case 'setup-back': if(UI.setup.step===0) UI.screen='title'; else UI.setup.step--; window.scrollTo(0,0); break;
-    case 'begin': S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; save(); window.scrollTo(0,0); break;
+    case 'begin': S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
+    case 'tut-open': UI.sheet=null; window.scrollTo(0,0); tutGo(0); return;
+    case 'tut-next': tutGo(UI.tut+1); return;
+    case 'tut-back': tutGo(Math.max(0,UI.tut-1)); return;
+    case 'tut-skip': tutGo(-1); return;
     case 'next': advance(S.t+1); return;
     case 'skipto': advance(Number(v)); return;
     case 'sheet': openSheet(b.dataset.s); renderLayer(); return;
@@ -1908,7 +1985,7 @@ document.addEventListener('input', e=>{
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); }
 });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
 /* =========================================================
