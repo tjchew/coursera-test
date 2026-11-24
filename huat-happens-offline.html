@@ -384,12 +384,12 @@ const NEWS = [
   {c:'Market', s:0,            t:()=>`Rents flatten as a wave of new condos completes`, d:'Thousands of new condo units have been completed this year, giving tenants more choice.'},
   {c:'Banks',  s:0,  r:.0005, once:1, t:()=>`Banks launch new home loans pegged to 3-month SORA`, d:'The new packages track the 3-month SORA plus a fixed spread, replacing older board-rate loans.'},
   {c:'Jobs',   s:0,            t:()=>`Firms keep hiring, but pay rises slow down`, d:'Hiring is steady, but companies are budgeting smaller salary increases for next year.'},
-  /* Older flats: VERS and SERS */
+  /* Older flats: VERS (SERS has no new projects) */
   {c:'Policy', s:1,  vers:.05, once:1, minY:2033, set:'vers', t:()=>`VERS details revealed: owners of 70-year-old flats will vote on early redevelopment`, d:'Under the Voluntary Early Redevelopment Scheme, the government may buy back an older estate around its 70th year if most owners vote yes. Payouts depend on the lease left, and no replacement flat is promised.'},
   {c:'Policy', s:1,  vers:.03, need:'vers', t:()=>`First VERS estate votes yes: ${pick(['Ang Mo Kio','Toa Payoh','Queenstown','Bedok','Clementi'])} owners to be paid out early`, d:'The flats are about 70 years old. Owners are paid for the lease that is left and use the money to buy or rent their next home.'},
   {c:'Policy', s:-1, vers:-.03, need:'vers', t:()=>`VERS vote fails at an older estate as owners reject the payout`, d:'Owners said the offer was too low compared with what they paid. The estate stays as it is for now.'},
-  {c:'Policy', s:1,  vers:.02, hdb:.002, t:()=>`SERS: HDB picks more older blocks for en bloc redevelopment`, d:'Owners under the Selective En bloc Redevelopment Scheme get market-value compensation and a new flat with a fresh 99-year lease nearby.'},
-  {c:'Policy', s:-1, vers:-.02, hdb:-.003, t:()=>`Minister: most older flats will go back to the state when the lease ends`, d:'Not every older estate will get VERS or SERS. Buyers of short-lease flats should not count on it.'},
+  {c:'Policy', s:0,  vers:.01, need:'vers', t:()=>`HDB starts VERS briefings for owners of flats past their 60th year`, d:'Owners are being told how a vote would work and how payouts are worked out. No estate has been picked yet.'},
+  {c:'Policy', s:-1, vers:-.02, hdb:-.003, t:()=>`Minister: most older flats will go back to the state when the lease ends`, d:'Not every older estate will get VERS. Buyers of short-lease flats should not count on it.'},
   /* Rents and property tax */
   {c:'Market', s:1,  rent:.05, t:()=>`Rents jump as foreign workers return and fewer condos complete`, d:'Tenants face higher renewals and landlords say viewings are full again.'},
   {c:'Market', s:-1, rent:-.04, t:()=>`Rents fall as landlords compete for tenants`, d:'With many new condos completing, landlords are cutting asking rents to fill units.'},
