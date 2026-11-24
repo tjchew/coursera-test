@@ -1270,6 +1270,21 @@ const CH_INIT={
   lovescam:s=>({c:Math.max(2000,Math.min(Math.round(s.cash*.25/100)*100,P$(s,40000))), name:pick(['"Daniel", an engineer on an oil rig','"Sophia", a doctor working overseas','"Kevin", a soldier on a peacekeeping mission'])}),
   retire:()=>({}), forcedret:()=>({}), dating:()=>({}), propose:s=>({c:P$(s,rnd(25000,40000))})
 };
+/* Money panel for retirement decisions: cash, passive income, expenses, and life after the salary stops */
+function retireInfo(s,i){
+  const P=s.people[i], f=monthlyFlow(s), salary=P.emp?P.income-(P.cit!=='FR'?Math.min(P.income,CFG.owCeil)*empRate(P.age):0):0;
+  const passive=f.rentIn+f.fam+f.cpfLife, otherPay=f.take-f.cpfLife-salary, spend=f.living+f.rent+f.hold+Math.max(0,f.mort-f.oaPays);
+  const after=f.net-salary, lifeEst=P.age<65 && P.ra>0 ? P.ra*.0058 : 0;
+  return `<div class="card"><div class="rows" style="margin-top:0">
+    <div><span>Cash now</span><b class="${s.cash<0?'neg':''}">${moneyFull(s.cash)}</b></div>
+    <div class="plus"><span>Passive income (rent, family, CPF LIFE)</span><b>+${moneyFull(passive)}/mo</b></div>
+    ${otherPay>1?`<div class="plus"><span>${s.people.length>1?(i===0?'Partner\'s':'Your'):'Other'} take-home pay</span><b>+${moneyFull(otherPay)}/mo</b></div>`:''}
+    <div class="plus"><span>${i===0?'Your':'Partner\'s'} take-home pay (stops)</span><b>+${moneyFull(salary)}/mo</b></div>
+    <div class="minus"><span>Current expenses</span><b>−${moneyFull(spend)}/mo</b></div>
+    <div class="tot"><span>Monthly money after retiring</span><b class="${after<0?'neg':''}">${after>=0?'+':'−'}${moneyFull(Math.abs(after))}/mo</b></div>
+    ${lifeEst?`<div class="plus"><span>From 65: CPF LIFE payout (estimate)</span><b>+${moneyFull(lifeEst)}/mo</b></div>`:''}
+  </div>${after<0?`<p class="small" style="margin-top:8px">${s.cash<=0?'You have no cash to cover the gap.':(()=>{ const y=Math.floor(s.cash/-after/12), to65=Math.max(0,Math.ceil(65-P.age)); return lifeEst && y>=to65 ? `Your cash covers the gap until CPF LIFE starts at 65, with about <b>${moneyFull(s.cash+after*12*to65)}</b> left.` : `Your cash would last about <b>${y} year${y===1?'':'s'}</b>.`; })()}</p>`:''}</div>`;
+}
 const whoTxt=(s,i)=>s.people[i].who==='You'?'You':'Your partner';
 const ppl=(s,i)=>s.people[i].who==='You'?'you':'your partner';
 const CHOICES={
@@ -1368,13 +1383,12 @@ const CHOICES={
       {l:'Get married', odds:moneyFull(p.c), sub:'Wedding, banquet and a new life as a couple. Two incomes, and HDB couple schemes open up.', h:10, c:3, fx:s=>{ s.cash-=p.c; delete s.extras.dating; s.dating=null; addPartner(s); log(s,'life','good','You got married!',true); note(s,'Love life','You\'re married!',`Your partner earns ${moneyFull(s.people[1].income)} a month and has ${moneyFull(s.people[1].oa)} in CPF. You can now apply for couple flats and BTOs.`); }},
       {l:'Keep dating', odds:'$0', sub:'No rush.', h:0, fx:s=>{ s.dating.t=s.t; log(s,'life','neutral','You\'re taking it slow.'); }},
       {l:'Break up', odds:'$0', sub:'It\'s not working out.', h:-3, c:-3, fx:s=>{ delete s.extras.dating; s.dating=null; log(s,'life','bad','You broke up.',true); }} ]},
-  retire:{kicker:'Retirement', title:(s,p)=>`${whoTxt(s,p.who)} could retire`, body:(s,p)=>{ const P=s.people[p.who], take=P.income-(P.cit!=='FR'?Math.min(P.income,CFG.owCeil)*empRate(P.age):0), after=monthlyFlow(s).net-take;
-      return `${whoTxt(s,p.who)} ${p.who===0?'are':'is'} ${Math.floor(P.age)}, with ${moneyFull(P.ra||0)} in the CPF Retirement Account, which pays out monthly from 65. If ${ppl(s,p.who)} retire${p.who===0?'':'s'}, your monthly money goes to about ${after>=0?'+':'−'}${moneyFull(Math.abs(after))} a month. ${after<0?`Your ${moneyFull(Math.max(0,s.cash))} in cash would last about ${Math.max(0,Math.floor(s.cash/-after/12))} years.`:''}`; },
+  retire:{kicker:'Retirement', title:(s,p)=>`${whoTxt(s,p.who)} could retire`, body:(s,p)=>`${whoTxt(s,p.who)} ${p.who===0?'are':'is'} ${Math.floor(s.people[p.who].age)}. Here's where your money stands.`, info:(s,p)=>retireInfo(s,p.who),
     opts:(s,p)=>{ const P=s.people[p.who]; return [
       {l:'Retire now', odds:'No more salary', sub:'Time for family, travel and kopi. The lift lasts, and harmony keeps growing.', h:8, c:8, cl:'retired', fx:s=>{ P.emp=false; P.retired=true; log(s,'life','good',`${whoTxt(s,p.who)} retired.`,true); }},
       {l:'Go part-time', odds:'Half pay', sub:'Ease into it, with more time at home.', h:3, c:4, cl:'retired', fx:s=>{ P.income=r50(P.income*.5); P.partTime=true; log(s,'life','neutral',`${whoTxt(s,p.who)} went part-time.`,true); }},
       {l:'Keep working', odds:'Full pay', sub:'Not ready yet.', h:0, fx:s=>log(s,'life','neutral',`${whoTxt(s,p.who)} will keep working.`) } ]; }},
-  forcedret:{kicker:'Career', title:(s,p)=>`${whoTxt(s,p.who)} ${p.who===0?'were':'was'} let go`, body:(s,p)=>`At ${Math.floor(s.people[p.who].age)}, the company is "restructuring" and ${ppl(s,p.who)} ${p.who===0?'are':'is'} offered early retirement.`,
+  forcedret:{kicker:'Career', info:(s,p)=>retireInfo(s,p.who), title:(s,p)=>`${whoTxt(s,p.who)} ${p.who===0?'were':'was'} let go`, body:(s,p)=>`At ${Math.floor(s.people[p.who].age)}, the company is "restructuring" and ${ppl(s,p.who)} ${p.who===0?'are':'is'} offered early retirement.`,
     opts:(s,p)=>{ const P=s.people[p.who]; return [
       {l:'Retire for good', odds:'No more salary', sub:'Maybe it\'s time.', h:4, c:5, cl:'retired', fx:s=>{ P.emp=false; P.retired=true; log(s,'life','neutral',`${whoTxt(s,p.who)} retired early.`,true); }},
       {l:'Find a part-time job', odds:'About 40% pay', sub:'Something lighter, closer to home.', h:0, fx:s=>{ P.income=r50(P.income*.4); P.partTime=true; log(s,'life','neutral',`${whoTxt(s,p.who)} found part-time work.`,true); }},
@@ -2359,7 +2373,7 @@ function modalHTML(pr){
       ${livingList(s).map(([k,v])=>tile('p-next',k,v.name,`${moneyFull(rentCost(k))}/mo`,v.note)).join('')}
     </div>`); }
   if(pr.type==='choice'){ const C=CHOICES[pr.id]; if(!C) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`); const o=C.opts(s,pr);
-    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p>${famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span><span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony 0</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort 0</b>'}</span></button>`).join('')}</div>`); }
+    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p>${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span><span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony 0</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort 0</b>'}</span></button>`).join('')}</div>`); }
   if(pr.type==='inherit'){ const L=pr.L, V=L.price, n=pr.sib, share=V/(n+1);
     return wrap(`<span class="big-t">Family</span><h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
