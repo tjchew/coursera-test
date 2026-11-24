@@ -268,7 +268,9 @@ const CFG = {
   hdbDrift: .0068, pvtDrift: .0082,   // long-run trend per quarter (~2.7% and ~3.3% a year)
   comm: .0218,            // 2% seller commission + 9% GST
   legalSell: 2500, legalBuy: 3000,
-  key: 'sellorhold.v2'
+  key: 'sellorhold.v2',
+  /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
+  hall: []
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -375,7 +377,34 @@ const NEWS = [
   {c:'Market', s:0,            t:()=>`Buyers wait and see as prices hold steady`, d:'Transaction volumes dipped slightly. Agents say buyers are waiting for more news before they commit.'},
   {c:'Market', s:0,            t:()=>`Rents flatten as a wave of new condos completes`, d:'Thousands of new condo units have been completed this year, giving tenants more choice.'},
   {c:'Banks',  s:0,  r:.0005, once:1, t:()=>`Banks launch new home loans pegged to 3-month SORA`, d:'The new packages track the 3-month SORA plus a fixed spread, replacing older board-rate loans.'},
-  {c:'Jobs',   s:0,            t:()=>`Firms keep hiring, but pay rises slow down`, d:'Hiring is steady, but companies are budgeting smaller salary increases for next year.'}
+  {c:'Jobs',   s:0,            t:()=>`Firms keep hiring, but pay rises slow down`, d:'Hiring is steady, but companies are budgeting smaller salary increases for next year.'},
+  /* Older flats: VERS and SERS */
+  {c:'Policy', s:1,  vers:.05, once:1, t:()=>`VERS details revealed: owners of 70-year-old flats will vote on early redevelopment`, d:'Under the Voluntary Early Redevelopment Scheme, the government may buy back an older estate around its 70th year if most owners vote yes. Payouts will depend on the lease left.'},
+  {c:'Policy', s:1,  vers:.03, t:()=>`First VERS estate votes yes: ${pick(['Ang Mo Kio','Toa Payoh','Queenstown','Bedok','Clementi'])} owners to be offered new flats`, d:'More than three-quarters of owners voted in favour. They will be paid for their remaining lease and get priority for new flats nearby.'},
+  {c:'Policy', s:-1, vers:-.03, t:()=>`VERS vote fails at an older estate as owners reject the payout`, d:'Owners said the offer was too low compared with what they paid. The estate stays as it is for now.'},
+  {c:'Policy', s:1,  vers:.02, hdb:.002, t:()=>`SERS: HDB picks more older blocks for en bloc redevelopment`, d:'Owners under the Selective En bloc Redevelopment Scheme get market-value compensation and a new flat with a fresh 99-year lease nearby.'},
+  {c:'Policy', s:-1, vers:-.02, hdb:-.003, t:()=>`Minister: most older flats will go back to the state when the lease ends`, d:'Not every older estate will get VERS or SERS. Buyers of short-lease flats should not count on it.'},
+  /* Rents and property tax */
+  {c:'Market', s:1,  rent:.05, t:()=>`Rents jump as foreign workers return and fewer condos complete`, d:'Tenants face higher renewals and landlords say viewings are full again.'},
+  {c:'Market', s:-1, rent:-.04, t:()=>`Rents fall as landlords compete for tenants`, d:'With many new condos completing, landlords are cutting asking rents to fill units.'},
+  {c:'Policy', s:-1, ptax:.15, t:()=>`Property tax goes up for homes that aren't owner-occupied`, d:'Owners of investment homes will pay higher property tax from next year. Homes you live in are not affected.'},
+  {c:'Policy', s:-1, ptax:.2, once:1, t:()=>`Government studies a tax on empty homes, as Hong Kong and Vancouver have done`, d:'Homes left empty for most of the year could face an extra tax, to push owners to rent them out or sell.'},
+  {c:'Policy', s:0,  rent:-.03, once:1, t:()=>`Tenant groups call for caps on rent increases, as Berlin tried`, d:'Critics say rent caps shrink the supply of rental homes over time. The government says it is studying the idea.'},
+  /* What happened elsewhere */
+  {c:'Global', s:-1, pvt:-.006, t:()=>`Hong Kong home prices fall for another year as buyers stay away`, d:'High rates and people leaving have pushed Hong Kong prices well below their peak. Analysts warn other Asian cities are not immune.'},
+  {c:'Global', s:-2, pvt:-.008, j:.2, t:()=>`Big Chinese developer defaults, rattling Asian property markets`, d:'Investors are pulling out of regional property stocks. Singapore developers say their exposure is small.'},
+  {c:'Global', s:-1, pvt:-.004, t:()=>`Canada extends its ban on foreign home buyers`, d:'Other countries are watching to see whether keeping out foreign buyers cools prices.'},
+  {c:'Global', s:1,  pvt:.004, t:()=>`Wealthy families move to Singapore as tensions rise elsewhere`, d:'Wealth managers report more enquiries from families looking for a stable base in Asia.'},
+  {c:'Global', s:2,  r:-.002, j:-.2, t:()=>`Central banks around the world cut rates together`, d:'A joint move to support growth pushes borrowing costs down across Asia.'},
+  {c:'Global', s:-3, j:.6, r:-.004, pvt:-.01, hdb:-.004, rent:-.05, once:1, t:()=>`New pandemic: borders close and the economy slows sharply`, d:'Offices shut and travel stops. The central bank signals lower rates for longer. Landlords with foreign tenants are hit first.'},
+  {c:'Global', s:-1, r:.002, t:()=>`Japan ends cheap money for good, and global rates edge up`, d:'The last big economy with near-zero rates is raising them. Borrowing costs everywhere feel the pull.'},
+  /* Jobs and growth */
+  {c:'Jobs',   s:2,  j:-.3, pvt:.003, t:()=>`AI boom: global tech firms expand their Singapore hubs`, d:'Thousands of jobs in AI and data centres are being added, many of them well paid.'},
+  {c:'Jobs',   s:-1, j:.3, t:()=>`AI tools replace back-office jobs at banks and insurers`, d:'Firms say they will retrain some staff, but many roles are going.'},
+  {c:'Policy', s:1,  rg:{17:.02,16:.01}, once:1, t:()=>`Changi Terminal 5 opens, bringing thousands of jobs to the east`, d:'The new terminal and the business park around it add jobs and transport links in Changi, Loyang and Tampines.'},
+  {c:'Policy', s:1,  rg:{13:.015,19:.01,20:.01}, once:1, t:()=>`Cross Island Line opens, linking east and west`, d:'New stations bring the city closer for estates along the line.'},
+  {c:'Policy', s:-1, rg:{15:-.012,16:-.01,17:-.01}, once:1, t:()=>`Sea walls planned along the East Coast as sea levels rise`, d:'Low-lying areas need protection over the coming decades. Some buyers are asking about flood risk for the first time.'},
+  {c:'Policy', s:0,  t:()=>`More seniors right-size to smaller flats with the Silver Housing Bonus`, d:'Selling a bigger flat and moving to a 3-room or smaller can unlock cash for retirement, with a bonus paid into CPF.'}
 ];
 const ICON = {
   Market:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13l4-5 3 3 6-8"/><path d="M10 3h4v4"/></svg>',
@@ -449,9 +478,11 @@ function absdCalc(st, owners, excl=[]){
   if(!couple(st) && !joint && st.people[0].cit==='SC' && st.people[0].age>=55 && cnt[0]===1 && rate>0 && hh.length===1){ canPledge=true; senior=true; }
   return {rate, cnt, canPledge, senior, pledgeId: canPledge?hh[0].id:null};
 }
+/* Enhanced CPF Housing Grant, HDB's published tables. Families: bands of $500 from $1,500 to $9,000. Singles: bands of $250 from $750 to $4,500. */
+const EHG_FAM=[120,110,105,95,90,80,70,65,55,50,40,30,25,20,10,5], EHG_SGL=[60,55,52.5,47.5,45,40,35,32.5,27.5,25,20,15,12.5,10,5,2.5];
 function ehg(inc, single){
-  if(single){ if(inc>4500) return 0; return r1k(clamp(60000-(Math.max(0,inc-750)/3750)*55000,5000,60000)); }
-  if(inc>9000) return 0; return r1k(clamp(120000-(Math.max(0,inc-1500)/7500)*110000,10000,120000));
+  const T=single?EHG_SGL:EHG_FAM, base=single?750:1500, step=single?250:500, cap=single?4500:9000;
+  if(inc>cap) return 0; const i=inc<=base?0:Math.ceil((inc-base)/step); return T[Math.min(i,T.length-1)]*1000;
 }
 function subsLabel(st){ return st.subs>=2 ? 'Both housing subsidies used' : st.subs===1 ? 'Second-timer' : 'First-timer'; }
 function leaseF(age, kind){ const sl = isHDBk(kind)?.0095:.006; return Math.max(.3, 1-Math.max(0,age-25)*sl); }
@@ -462,7 +493,8 @@ function value(p, st=S){
   const rf = p.dist&&st.mk.rf ? Math.pow((st.mk.rf[p.dist]||1)/(p.rfBase||1), isHDBk(p.kind)?.6:1) : 1;
   const lf = leaseFor(p,st.t)/leaseFor(p,p.valT);
   const dr = p.drift ? Math.min(p.drift.cap, p.drift.r*yrs) : 0;
-  return p.valBase*idx*rf*lf*(1+dr);
+  const ag=isHDBk(p.kind)?ageAt(p,st.t):0, vf = ag>=45 ? 1+(st.mk.vers||0)*Math.min(1,(ag-45)/20) : 1;
+  return p.valBase*idx*rf*lf*(1+dr)*vf;
 }
 function leaseText(p, st=S){
   const age=Math.floor(ageAt(p,st.t));
@@ -479,9 +511,10 @@ function netWorth(st=S){ return st.cash + oaAll(st) + raAll(st) + sum(st.props.m
 const loanRate = (p, st=S) => p.loan.type==='HDB' ? CFG.hdbRate : st.mk.rate + CFG.spread;
 function stressPmt(p){ const L=p.loan; if(!L) return 0; const out=loanOut(p); if(out<1) return 0; return pmt(L.type==='HDB'?CFG.hdbStress:CFG.bankStress, Math.max(12,L.n), out); }
 function curPmt(p, st=S){ const L=p.loan; if(!L||st.t<L.startT||L.bal<1) return 0; return pmt(loanRate(p,st), Math.max(1,L.n), L.bal); }
-function rentOf(p, st=S){ return (p.rent0||0)*Math.pow(st.mk[p.mkt]/p.idxBase,.8); }
+function rentOf(p, st=S){ return (p.rent0||0)*Math.pow(st.mk[p.mkt]/p.idxBase,.8)*(st.mk.rentF||1); }
 function rentCost(type, st=S){ if(!LIVING[type]) return 0; const extra = type==='parents' ? st.kids*300 : 0; return (LIVING[type].cost+extra)*Math.pow(st.mk.hdb,.8); }
-function livingCost(st, take, infl){ return (st.people.length*1400+st.kids*1000+(st.par&&st.par.alive&&st.par.withYou?400:0))*infl + .42*take; }
+function kidCost(st){ return sum((st.kidAges||Array(st.kids).fill(5)).map(a=>a<7?900:a<19?1100:a<23?1300:250)); }
+function livingCost(st, take, infl){ return (st.people.length*1400+kidCost(st)+(st.par&&st.par.alive&&st.par.withYou?400:0))*infl + .42*take; }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
 const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
 const bedsOf = p => BEDROOMS[p.flat]||3;
@@ -490,7 +523,8 @@ const debtLimit = st => Math.max(30000, 12*gross(st));
 function livingList(st){ return Object.entries(LIVING).filter(([k])=>k!=='parents' || !st.par || st.par.alive); }
 function comfort(st=S){
   const withYou = !!(st.par && st.par.alive && st.par.withYou && (st.living==='own'||st.living==='ext'));
-  const need = 1 + Math.ceil(st.kids/2) + (withYou?1:0);
+  const ka=st.kidAges||Array(st.kids).fill(5), young=ka.filter(a=>a<18).length, grown=ka.length-young;
+  const need = 1 + Math.ceil(young/2) + grown + (withYou?1:0);
   const home=st.props.find(p=>p.id===st.homeId);
   let have, extra=0, where;
   if(st.living==='own' && home){ have=bedsOf(home); if(home.flat==='5-room'||home.flat==='Executive'||home.kind==='LANDED') extra=8; where=home.kind==='HDB'||isHDBk(home.kind)?`your ${home.flat}`:'your home'; }
@@ -505,7 +539,7 @@ function comfort(st=S){
 }
 const comfortCol = n => n>=85?'var(--good)':n>=60?'#d99a00':'var(--bad)';
 const scoreCol = n => n>=75?'#2fb36f':n>=50?'#ffcd3c':'#e5533d';
-function holdCost(p, st=S){ const infl=Math.pow(1.02,st.t/4); const b = isHDBk(p.kind)?110 : p.kind==='LANDED'?800 : 430; return b*infl; }
+function holdCost(p, st=S){ const infl=Math.pow(1.02,st.t/4); const b = isHDBk(p.kind)?110 : p.kind==='LANDED'?800 : 430; return b*infl*(st.homeId===p.id?1:1+(st.mk.ptax||0)); }
 function ssdRate(p, st=S){
   if(!p.ssd) return 0; const y=(st.t-p.buyT)/4;
   if(p.ssd==='old'){ if(y<1) return .12; if(y<2) return .08; if(y<3) return .04; return 0; }
@@ -784,7 +818,7 @@ function newGame(u){
   s.people.push({who:'You', age:u.me.age, income:u.me.income, cit:u.me.cit, oa:u.me.cit==='FR'?0:u.me.oa, ra:0, emp:true, out:0});
   if(u.partner) s.people.push({who:'Partner', age:u.pt.age, income:u.pt.income, cit:u.pt.cit, oa:u.pt.cit==='FR'?0:u.pt.oa, ra:0, emp:true, out:0});
   s.startAge=u.me.age;
-  s.par={age:Math.round(u.me.age+rnd(26,32)), alive:true, withYou:false, askT:0};
+  s.par={age:Math.round(u.me.age+rnd(26,32)), alive:true, withYou:false, askT:0}; s.kidAges=[]; s.born=0;
   for(let i=0;i<u.nProps;i++) buildExisting(u.props[i], s, u);
   s.subs=Math.min(2, s.subs+u.pastSubs); if(s.subs>0 && !s.firstSub) s.firstSub='4-room';
   if(u.live==='own0' && s.props[0]){ s.living='own'; s.homeId=s.props[0].id; }
@@ -870,6 +904,9 @@ function rollNews(s){
   m.rate=clamp(m.rate+(n.r||0)+(.021-m.rate)*.05+randn()*.0006,.012,.048);
   m.job=clamp(.6*m.job+(n.j||0)+(m.mood<-.4?.15:0),0,1.5);
   m.bto=clamp(m.bto*.5+(n.b||0),-.4,.5);
+  m.vers=clamp((m.vers||0)*.99+(n.vers||0),-.05,.2);
+  m.rentF=clamp(1+((m.rentF||1)-1)*.95+(n.rent||0),.8,1.3);
+  m.ptax=clamp((m.ptax||0)*.98+(n.ptax||0),0,.6);
   const h0=m.hdb, p0=m.pvt;
   m.hdb*=1+CFG.hdbDrift+m.mood*.011+(n.hdb||0)+randn()*.005;
   m.pvt*=1+CFG.pvtDrift+m.mood*.015+(n.pvt||0)+randn()*.008;
@@ -882,6 +919,7 @@ function rollNews(s){
 function tick(){
   const s=S; s._ev=[]; s.t++;
   if(!s.par) s.par={age:s.people[0].age+28, alive:true, withYou:false, askT:0};
+  if(!s.kidAges){ s.kidAges=Array(s.kids).fill(5); s.born=s.kids; }
   s.people.forEach(p=>p.age+=.25);
   s.news=rollNews(s);
   log(s,'news','neutral', s.news.text);
@@ -946,9 +984,46 @@ function lifeEvents(s){
       else if(!pa.withYou && s.living==='own' && pa.age>=72 && s.t>=(pa.askT||0) && Math.random()<.25 && !s.prompts.some(x=>x.type==='parents')) s.prompts.push({type:'parents'});
     }
   }
-  if(couple(s) && s.kids<3 && sum(s.people.map(p=>p.age))/2<41 && Math.random()<.03){ s.kids++; log(s,'life','good',`Baby on the way! Family costs go up by about $1,000 a month.`,true); }
+  if(couple(s) && (s.born||0)<3 && sum(s.people.map(p=>p.age))/2<41 && Math.random()<.03){ s.kidAges.push(0); s.born=(s.born||0)+1; s.kids=s.kidAges.length; log(s,'life','good',`Baby on the way! Family costs go up by about $900 a month.`,true); }
+  kidEvents(s,q);
+  if(q===1) otherEvents(s);
 }
 
+const ORD=['first','second','third'];
+function kidEvents(s,q){
+  s.kidAges=s.kidAges.map(a=>a+.25);
+  s.kidAges.forEach((a,k)=>{
+    const who=s.kidAges.length>1?`Your ${ORD[k]||'youngest'} child`:'Your child';
+    if(a>=7 && a-.25<7) log(s,'life','neutral',`${who} started Primary 1.`);
+    if(a>=19 && a-.25<19){ const abroad=Math.random()<.15;
+      if(abroad){ const c=r1k(rnd(60000,120000)); s.cash-=c; log(s,'life','bad',`${who} is going to university overseas. Fees and living costs: ${moneyFull(c)}.`,true); note(s,'Family',`${who} is studying overseas`,`You paid ${moneyFull(c)} for fees and living costs. Big family costs like this are why a cash buffer matters before you stretch for a bigger home.`); }
+      else log(s,'life','good',`${who} got into a local university.`,true); }
+  });
+  if(q!==3) return;
+  // Grown-up children marry or move out, one at a time
+  const k=s.kidAges.findIndex(a=>a>=25);
+  if(k<0) return;
+  const a=s.kidAges[k], who=s.kidAges.length>1?`Your ${ORD[k]||'eldest'} child`:'Your child';
+  if(Math.random()<(a<35?.18:.3)){
+    const wed=Math.random()<.75;
+    s.kidAges.splice(k,1); s.kids=s.kidAges.length; s.kidsOut=(s.kidsOut||0)+1;
+    if(wed){ log(s,'life','good',`${who} got married and moved out.`,true); s.prompts.push({type:'kidwed', who}); }
+    else { log(s,'life','neutral',`${who} moved out to rent near work.`,true); note(s,'Family',`${who} moved out`,'One less person at home. Your home may now feel roomier than you need: right-sizing could free up cash.'); }
+  }
+}
+function otherEvents(s){
+  const emp=s.people.filter(p=>p.emp);
+  s.people.forEach(p=>{ if(Math.random()<.02){ const c=r1k(rnd(3000,25000)); s.cash-=c; log(s,'life','bad',`${p.who==='You'?'You were':'Your partner was'} in hospital. ${moneyFull(c)} not covered by MediShield and insurance.`,true); } });
+  if(s.par && s.par.alive && s.par.age>=70 && Math.random()<.06){ const c=r1k(rnd(5000,20000)); s.cash-=c; log(s,'life','bad',`Your parents needed medical care. You paid ${moneyFull(c)}.`,true); }
+  if(emp.length && Math.random()<.03){ const c=r1k(rnd(5000,30000)); s.cash+=c; log(s,'life','good',`A side project paid off: ${moneyFull(c)} extra this year.`,true); }
+  const home=s.props.find(p=>p.id===s.homeId);
+  if(home && s.t>=home.readyT && ageAt(home,s.t)>=30 && Math.random()<.05){ const c=r1k(rnd(10000,40000)); s.cash-=c; log(s,'life','bad',`${home.label} needed major repairs: pipes, wiring and windows. ${moneyFull(c)}.`,true); }
+  if(home && isHDBk(home.kind) && ageAt(home,s.t)>=30 && ageAt(home,s.t)<45 && !home.hip && Math.random()<.15){ home.hip=true; const c=r1k(rnd(3000,8000)); s.cash-=c; home.valBase*=1.02; log(s,'life','good',`Your block was picked for the Home Improvement Programme. You paid ${moneyFull(c)} and the flat's value rose about 2%.`,true); }
+  s.props.filter(p=>p.rented && s.homeId!==p.id).forEach(p=>{
+    if(Math.random()<.08){ const c=rentOf(p,s)*2; s.cash-=c*.9; log(s,'life','bad',`The tenant at ${p.label} left early. Two months empty: about ${moneyFull(c)} of rent lost.`,true); }
+    else if(Math.random()<.03){ const c=r1k(rnd(3000,8000)); s.cash-=c; log(s,'life','bad',`Tenant damage at ${p.label}: ${moneyFull(c)} of repairs after the deposit.`,true); }
+  });
+}
 function inheritProp(s){
   const r=Math.random(); let L;
   if(r<.6) L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
@@ -1220,6 +1295,10 @@ function hiHTML(cur){
   const inTop=L.some(e=>e.id===cur);
   return `<div class="card stack"><h3>High scores</h3><p class="small">Your 10 best games on this device.${cur&&!inTop?' This game didn\'t make the top 10.':''}</p><div class="hi">${L.map((e,i)=>`<div class="${e.id===cur?'me':''}"><span class="pix">${i+1}</span><span class="sc" style="background:${scoreCol(e.score)}">${e.score}</span><span><b>${esc(e.title)}</b>${e.nick?` · ${esc(e.nick)}`:''}<br><span class="tiny">${money(e.nw)} at ${e.age} · ${e.d}</span></span></div>`).join('')}</div></div>`;
 }
+function hallHTML(){
+  const L=[...CFG.hall].sort((a,b)=>b.score-a.score||b.nw-a.nw).slice(0,10);
+  return `<div class="card stack"><h3>Hall of Fame</h3>${L.length?`<p class="small">The best scores players have sent ${esc(CFG.agent.split(' ')[0])}.</p><div class="hi">${L.map((e,i)=>`<div><span class="pix">${i+1}</span><span class="sc" style="background:${scoreCol(e.score)}">${e.score}</span><span><b>${esc(e.name)}</b> · ${esc(e.title)}<br><span class="tiny">${money(e.nw)}${e.date?' · '+esc(e.date):''}</span></span></div>`).join('')}</div>`:`<p class="small">No scores yet. Finish a game and send your score to ${esc(CFG.agent.split(' ')[0])} on WhatsApp to be the first name here.</p>`}</div>`;
+}
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,2400); }
 
@@ -1301,6 +1380,7 @@ function titleHTML(){
       ${saved && !saved.S.over ? `<button class="btn block" data-a="resume">Continue my game (${qName(saved.S.t)}, age ${Math.floor(saved.S.people[0].age)})</button>`:''}
       <button class="btn block" data-a="sheet" data-s="help">How the rules work</button>
     </div>
+    ${hallHTML()}
     ${hiHTML()}
     <div class="byline"><span>Made by ${esc(CFG.agent)} · ${esc(CFG.agency)}</span><span>A game, not financial advice</span></div>
   </div>`;
@@ -1438,7 +1518,7 @@ function sceneCfg(){
   else if(s.living==='parents') c={type:'parents', age:38+s.t/4, label:'Your parents\' flat', sub:`${moneyFull(rentCost('parents'))}/mo allowance`};
   else if(s.living==='condo') c={type:'condo', tone:1, age:12, label:'Rented condo', sub:`${moneyFull(rentCost('condo'))}/mo rent`};
   else c={type:'hdb', tone:3, age:22, label:s.living==='room'?'Rented room':'Rented HDB flat', sub:`${moneyFull(rentCost(s.living))}/mo rent`};
-  c.crane=crane; c.t=s.t; c.fam={adults:s.people.length, kids:s.kids, elders:eldersHome(s)?2:0}; return c;
+  c.crane=crane; c.t=s.t; c.fam={adults:s.people.length, kidAges:(s.kidAges||[]).slice(), elders:eldersHome(s)?2:0}; return c;
 }
 function gameHTML(){
   const s=S, me=s.people[0], nw=netWorth(s), sc=sceneCfg();
@@ -1820,6 +1900,7 @@ function modalHTML(pr){
       ${tile('p-next','buy','Buy my next home now','Stay 3 months','Buy a resale home and you move straight in when it completes. A new launch or EC takes years to build, so you would rent after the 3 months.')}
       ${livingList(s).map(([k,v])=>tile('p-next',k,v.name,`${moneyFull(rentCost(k))}/mo`,v.note)).join('')}
     </div>`); }
+  if(pr.type==='kidwed') return wrap(`<span class="big-t">Family</span><h2>${esc(pr.who)} is getting married!</h2><p>They're applying for their own BTO and asked if you can help with the wedding and the downpayment.</p><p class="small">Cash you have: ${moneyFull(s.cash)}. Helping your kids is common, but it shouldn't leave you short for your own retirement.</p><div class="tiles">${tile('p-wed','30000','Give $30,000','Generous','Covers most of their downpayment and the wedding.')}${tile('p-wed','10000','Give $10,000','A good start','Helps with the wedding banquet.')}${tile('p-wed','0','Wish them well','$0','They\'ll manage with their own CPF and grants.')}</div>`);
   if(pr.type==='parents') return wrap(`<span class="big-t">Family</span><h2>Your parents want to move in</h2><p>Your parents are ${Math.floor(s.par.age)} and would like to live with you. You'll need an extra bedroom, and costs go up about $400 a month. Your comfort score will show if it gets cramped.</p><p class="small">Saying no is fine. They'll ask again in a few years.</p><div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Move them in</button></div>`);
   if(pr.type==='crisis'){ const sel=s.props.filter(p=>s.t>=p.readyT);
     return wrap(`<span class="big-t">Cash crunch</span><h2>You're ${moneyFull(-s.cash)} in debt</h2><p>Your cash ran out and the debt grows at 7% a year. The bank wants a plan.</p><p class="small">The bank's limit is <b>${moneyFull(debtLimit(s))}</b> (about 12 months of your income). Past it, the bank forces a sale at 10% below market. With nothing left to sell, you're bankrupt and the game ends.</p>
@@ -1853,7 +1934,7 @@ function endHTML(){
     <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would tell you</h3>${sm.tips.map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${esc(t)}</p></div>`).join('')}</div>
     <div class="card cta stack">
       <h3 style="color:#fff">Want ${esc(CFG.agent.split(' ')[0])} to run your real numbers?</h3>
-      <p class="small">Tap below to open WhatsApp with your score and player details already typed. Just press send.</p>
+      <p class="small">Tap below to open WhatsApp with your score and player details already typed. Just press send. Top scores go up on the Hall of Fame${s.nick?` as "${esc(s.nick)}"`:''}.</p>
       <span class="lbl" style="color:#c4cde0">Is your player close to your real life?</span>
       <div class="opts">${['Pretty close','Roughly','Just playing'].map(v=>`<button class="opt" data-a="real" data-v="${v}" aria-pressed="${UI.real===v}">${v}</button>`).join('')}</div>
       <a class="btn green block" href="${waLink()}" target="_blank" rel="noopener">Message ${esc(CFG.agent.split(' ')[0])} on WhatsApp</a>
@@ -1862,6 +1943,7 @@ function endHTML(){
     <div class="card stack share"><h3>Share your result</h3><p class="small">Press and hold the image to save it, then post it with your score in the comments.</p>
       <img id="shareimg" alt="Your ${esc(CFG.name)} score card" hidden>
       <button class="btn" data-a="copy-result">Copy my result</button></div>
+    ${hallHTML()}
     ${hiHTML(s.recorded)}
     <button class="btn primary block" data-a="again">Play again</button>
     <p class="tiny">A game, not financial advice. Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules.</p>
@@ -1876,6 +1958,7 @@ Score: ${sm.score}/100 (${sm.title})
 My player: ${who}, household income about ${moneyFull(pf.inc)}/mo, CPF OA about ${money(pf.oa)}, cash about ${money(pf.cash)}.
 Property now: ${pf.homeTxt}.
 Close to my real life: ${UI.real||'not sure'}
+Hall of Fame name: ${s.nick||'(add a name)'} · net worth ${money(sm.nw)}
 Can you run my real numbers?`;
   return `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
 }
@@ -1983,7 +2066,7 @@ function drawScene(cv,cfg){
   weather(c, BOX, cfg.age||0);
   if(cfg.crane && t!=='bung') drawCrane(c,168);
   if(cfg.truck) drawTruck(c);
-  if(cfg.fam) drawFolks(c,cfg.fam,cfg.truck?38:6);
+  if(cfg.fam){ const f=cfg.fam, w=f.elders*8+f.adults*6+(f.kidAges||[]).reduce((t,a)=>t+(a>=16?6:4),0); drawFolks(c,f,W-w-4); }
 }
 /* Household: adults, grandparents (grey hair, walking stick) and kids, standing out front */
 function person(c,x,kind,i){
@@ -1998,7 +2081,7 @@ function drawFolks(c,f,x0){
   let x=x0, i=0;
   for(let k=0;k<f.elders;k++) x+=person(c,x,'elder',k);
   for(let k=0;k<f.adults;k++) x+=person(c,x,'adult',k);
-  for(let k=0;k<f.kids;k++) x+=person(c,x,'kid',k+i);
+  (f.kidAges||[]).forEach((a,k)=>{ x+=person(c,x,a>=16?'adult':'kid',k+2); });
 }
 function drawTitleScene(cv){
   const c=cv.getContext('2d'), W=cv.width; c.imageSmoothingEnabled=false;
@@ -2129,6 +2212,7 @@ document.addEventListener('click', e=>{
       else if(v.startsWith('own:')){ const p=S.props.find(x=>x.id===Number(v.slice(4))); if(p) moveIn(S,p); }
       else { S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; parentsOut(S); log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); }
       save(); break; }
+    case 'p-wed': { S.prompts.shift(); const g=Number(v); if(g>0){ S.cash-=g; log(S,'life','neutral',`You gave ${moneyFull(g)} to help with the wedding and their first home.`,true); } else log(S,'life','neutral','You wished them well. They\'re starting on their own.'); save(); break; }
     case 'p-par': S.prompts.shift(); if(v==='yes'){ S.par.withYou=true; log(S,'life','neutral','Your parents moved in with you.',true); } else S.par.askT=S.t+12; save(); break;
     case 'p-sell': S.prompts.shift(); openSheet('sell'); UI.sellConfirm=id; save(); break;
     case 'p-live': S.prompts.shift(); parentsOut(S); S.living=v; S.homeId=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); save(); break;
