@@ -728,7 +728,7 @@ function elig(L, st, owners){
     if(single) add(P[0].age>=35,'Singles must be 35 or older');
     if(ownHDB.length) add(false, 'A household can own only one HDB flat at a time. Sell your current flat first. After the sale you can stay on for 3 months while you buy the next one.');
     // The 15-month wait-out was removed on 28 Jul 2026. Private owners can buy a resale flat straight away, without an HDB loan, and must sell the private home within 6 months.
-    if(ownPriv.length) add(false, `${couple(st)?'Someone in your household owns':'You own'} private property (${ownPriv.map(p=>p.label).join(', ')}). Sell it first, then you can buy an HDB flat straight away.`);
+    if(ownPriv.length) add(true, `${couple(st)?'Your household owns':'You own'} private property (${ownPriv.map(p=>p.label).join(', ')}). You can buy this flat without an HDB loan or grants, but must sell the private home within 6 months of completion.`, true);
     else if(st.t-st.lastPrivSaleT<10) add(true, 'You sold private property in the last 30 months, so no HDB loan and no CPF grants', true);
   }
   if(k==='EC'){
@@ -1215,6 +1215,7 @@ function elderEvents(s){
   if(s.cash<0) harm(s,-4);
   if(s.people.length===2 && s.people.every(p=>p.emp) && s.kidList.some(k=>k.a<7) && !s.extras.helper) harm(s,-2);
   if(s.par && s.par.alive && s.par.withYou) harm(s,1);
+  if(retiredHH(s)) harm(s,2);
   if(s.people[0].age<60 || !s.kidsGone.length) return;
   if(s.harm>=70 && !s.kidAllow && Math.random()<.35){
     s.kidAllow=r50(rnd(300,600)*s.kidsGone.length);
@@ -1370,12 +1371,12 @@ const CHOICES={
   retire:{kicker:'Retirement', title:(s,p)=>`${whoTxt(s,p.who)} could retire`, body:(s,p)=>{ const P=s.people[p.who], take=P.income-(P.cit!=='FR'?Math.min(P.income,CFG.owCeil)*empRate(P.age):0), after=monthlyFlow(s).net-take;
       return `${whoTxt(s,p.who)} ${p.who===0?'are':'is'} ${Math.floor(P.age)}, with ${moneyFull(P.ra||0)} in the CPF Retirement Account, which pays out monthly from 65. If ${ppl(s,p.who)} retire${p.who===0?'':'s'}, your monthly money goes to about ${after>=0?'+':'−'}${moneyFull(Math.abs(after))} a month. ${after<0?`Your ${moneyFull(Math.max(0,s.cash))} in cash would last about ${Math.max(0,Math.floor(s.cash/-after/12))} years.`:''}`; },
     opts:(s,p)=>{ const P=s.people[p.who]; return [
-      {l:'Retire now', odds:'No more salary', sub:'Time for family, travel and kopi.', h:5, c:5, fx:s=>{ P.emp=false; P.retired=true; log(s,'life','good',`${whoTxt(s,p.who)} retired.`,true); }},
-      {l:'Go part-time', odds:'Half pay', sub:'Ease into it.', h:2, c:2, fx:s=>{ P.income=r50(P.income*.5); P.partTime=true; log(s,'life','neutral',`${whoTxt(s,p.who)} went part-time.`,true); }},
+      {l:'Retire now', odds:'No more salary', sub:'Time for family, travel and kopi. The lift lasts, and harmony keeps growing.', h:8, c:8, cl:'retired', fx:s=>{ P.emp=false; P.retired=true; log(s,'life','good',`${whoTxt(s,p.who)} retired.`,true); }},
+      {l:'Go part-time', odds:'Half pay', sub:'Ease into it, with more time at home.', h:3, c:4, cl:'retired', fx:s=>{ P.income=r50(P.income*.5); P.partTime=true; log(s,'life','neutral',`${whoTxt(s,p.who)} went part-time.`,true); }},
       {l:'Keep working', odds:'Full pay', sub:'Not ready yet.', h:0, fx:s=>log(s,'life','neutral',`${whoTxt(s,p.who)} will keep working.`) } ]; }},
   forcedret:{kicker:'Career', title:(s,p)=>`${whoTxt(s,p.who)} ${p.who===0?'were':'was'} let go`, body:(s,p)=>`At ${Math.floor(s.people[p.who].age)}, the company is "restructuring" and ${ppl(s,p.who)} ${p.who===0?'are':'is'} offered early retirement.`,
     opts:(s,p)=>{ const P=s.people[p.who]; return [
-      {l:'Retire for good', odds:'No more salary', sub:'Maybe it\'s time.', h:3, c:3, fx:s=>{ P.emp=false; P.retired=true; log(s,'life','neutral',`${whoTxt(s,p.who)} retired early.`,true); }},
+      {l:'Retire for good', odds:'No more salary', sub:'Maybe it\'s time.', h:4, c:5, cl:'retired', fx:s=>{ P.emp=false; P.retired=true; log(s,'life','neutral',`${whoTxt(s,p.who)} retired early.`,true); }},
       {l:'Find a part-time job', odds:'About 40% pay', sub:'Something lighter, closer to home.', h:0, fx:s=>{ P.income=r50(P.income*.4); P.partTime=true; log(s,'life','neutral',`${whoTxt(s,p.who)} found part-time work.`,true); }},
       {l:'Keep job hunting', odds:'Months without pay', sub:'Hard at this age, but possible. The new job may pay less.', h:-2, c:-3, fx:s=>{ P.emp=false; P.out=2+Math.floor(Math.random()*5); log(s,'life','bad',`${whoTxt(s,p.who)} ${p.who===0?'are':'is'} job hunting.`,true); }} ]; }}
 };
@@ -1708,7 +1709,7 @@ const TUT=[
   {t:'Rules to remember', b:()=>`<ul>
     <li>One HDB flat per household at a time.</li>
     <li>During the <b>MOP</b> you can't sell, rent out the whole flat, or buy private property.</li>
-    <li>If anyone in your household owns private property, sell it first before buying an HDB flat.</li>
+    <li>Own private property? You can buy a resale HDB (no grants, no HDB loan), but must sell the private home within 6 months.</li>
     <li>Sell private property within 4 years and you pay <b>SSD</b>.</li>
     <li>If your debt passes 12 months of income, the bank sells your home.</li>
   </ul><p class="small">Tap <b>Rules</b> any time for more, including a list of terms.</p>`}
@@ -2113,7 +2114,7 @@ function helpHTML(){
   <details class="flow"><summary><span>Loans</span></summary><p style="margin-top:8px">HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></details>
   <details class="flow"><summary><span>CPF</span></summary><p style="margin-top:8px">Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></details>
   <details class="flow"><summary><span>How a home you already own is valued</span></summary><p style="margin-top:8px">The game starts from what you paid, grows it with the HDB resale or private home price index from the year you bought, then takes off a little for the shorter lease. A BTO is valued at resale prices, not the subsidised price. If the price you enter is far from typical for that kind of home, the value is kept within a sensible range. After that, values move each quarter with the market and the news.</p></details>
-  <details class="flow"><summary><span>HDB ownership</span></summary><p style="margin-top:8px">A household can own only one HDB flat at a time. To move to another flat, sell first: you can stay on for 3 months while you buy the next one. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If anyone in your household (you or your spouse) owns private property, it must be sold before you buy an HDB flat. After selling you can buy a resale flat straight away (no wait since July 2026), without an HDB loan or grants. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></details>
+  <details class="flow"><summary><span>HDB ownership</span></summary><p style="margin-top:8px">A household can own only one HDB flat at a time. To move to another flat, sell first: you can stay on for 3 months while you buy the next one. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If you or your spouse owns private property, you can still buy a resale HDB flat without a grant or HDB loan (no wait since July 2026), but the private home must be sold within 6 months of the flat's completion. If it isn't, it is sold for you at 5% below market. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></details>
   <details class="flow"><summary><span>Selling and moving</span></summary><p style="margin-top:8px">When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></details>
   <details class="flow"><summary><span>Family, comfort and debt</span></summary><p style="margin-top:8px">Comfort compares the bedrooms you have with what your household needs: one for you, one per two kids, and one for parents living with you. In their 70s your parents may ask to move in. When they pass on, you inherit their home with no stamp duty, but it counts for ABSD on your next purchase, and a household can still only keep one HDB flat. Banks lend up to about 12 months of your income. Past that, a home is sold for you, and with nothing left you're bankrupt.</p></details>
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
