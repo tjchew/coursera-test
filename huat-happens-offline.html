@@ -283,7 +283,7 @@ dl.gloss dt{font-weight:800} dl.gloss dd{margin:0;color:var(--ink-2)}
 .tut-dim{position:fixed;inset:0;z-index:44;background:rgba(23,32,47,.55)}
 .tut-card{position:fixed;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:480px;max-height:46vh;overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .tut-card > *{flex-shrink:0}
-.tut-card.bot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.tut-card.bot{bottom:calc(9vh + env(safe-area-inset-bottom,0px));max-height:62vh}
 .tut-card.top{top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 210px)}
 body.tut-on #app{padding-bottom:85vh}
 .tut-card.mid{top:50%;transform:translate(-50%,-50%);max-height:92vh}
@@ -308,7 +308,7 @@ body.tut-on #app{padding-bottom:85vh}
    ========================================================= */
 const CFG = {
   name: 'Huat Happens?',  // game name shown everywhere
-  wa: '6591805759', waShow: '+65 9180 5759', handle: '@ASKTJCHEW', agent: 'TJ Chew', agency: 'ERA Singapore',
+  wa: '6591805759', waShow: '+65 9180 5759', handle: '@ASKTJCHEW', agent: 'TJ Chew',
   gameUrl: '',            // put the public link here once hosted
   startYear: 2027,        // game starts Q1 2027
   sbfQ: 0,                // SBF once a year, with the Feb (Q1) launch
@@ -1661,14 +1661,13 @@ function applyTut(){
   el.classList.add('tut-hl');
   if(st.btn) document.querySelectorAll(st.btn).forEach(b=>b.classList.add('tut-btn'));
   if(st.sel!=='.dock') window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-16), behavior:'auto'});
-  // Point at it, and size the card to fit the space that's left
-  const arrow=document.getElementById('tut-arrow'), card=layer.querySelector('.tut-card'), H=window.innerHeight;
+  // Point at it. The card keeps its full height; the arrow stays clear of it.
+  const arrow=document.getElementById('tut-arrow'), card=layer.querySelector('.tut-card');
   const target = st.btn ? document.querySelector(st.btn) : el, r=target.getBoundingClientRect();
+  if(card) card.style.maxHeight='';
   if(arrow){ arrow.hidden=false; arrow.style.left=Math.round(r.left+r.width/2-17)+'px';
     if(st.sel==='.dock'){ arrow.style.top=Math.round(r.top-40)+'px'; arrow.classList.add('down'); }
-    else { arrow.style.top=Math.round(Math.min(r.bottom,H-120)+4)+'px'; arrow.classList.remove('down'); } }
-  if(card){ if(st.sel==='.dock') card.style.maxHeight=Math.max(220, document.querySelector('.dock').getBoundingClientRect().top-70)+'px';
-    else card.style.maxHeight=Math.max(220, H-Math.min(r.bottom,H-260)-56)+'px'; }
+    else { const cardTop=card?card.getBoundingClientRect().top:window.innerHeight; let y=r.bottom+4; if(y+40>cardTop) y=Math.max(r.top+6, Math.min(r.top+52, cardTop-44)); arrow.style.top=Math.round(y)+'px'; arrow.classList.remove('down'); } }
 }
 function tutGo(i){ UI.tut = (i<0||i>=TUT.length) ? null : i; renderLayer(); applyTut(); if(UI.tut==null) window.scrollTo(0,0); }
 function postRender(){
@@ -1700,7 +1699,7 @@ function titleHTML(){
     </div>
     ${hallHTML()}
     ${hiHTML()}
-    <div class="byline"><span>Made by ${esc(CFG.agent)} · ${esc(CFG.agency)}</span><span>A game, not financial advice</span></div>
+    <div class="byline"><span>Made by ${esc(CFG.agent)} · <a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">${esc(CFG.waShow)}</a> · ${esc(CFG.handle)}</span><span>A game, not financial advice</span></div>
   </div>`;
 }
 
