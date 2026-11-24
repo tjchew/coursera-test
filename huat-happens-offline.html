@@ -1239,6 +1239,9 @@ function pushChoice(s,id,extra={}){
   const init=CH_INIT[id]; s.prompts.push({type:'choice', id, ...extra, ...(init?init(s,extra):{})}); s.chT[id]=s.t;
 }
 const retiredHH = s => s.people.some(p=>p.retired);
+/* Everyone who comes along on a trip: the couple, kids at home, and parents who live with you */
+const heads = s => s.people.length + (s.kidList||[]).length + (s.par&&s.par.alive&&s.par.withYou?2:0);
+const forN = n => n===1 ? 'just you' : `${n} people`;
 function randomChoice(s){
   const P=s.people, C=[], ret=retiredHH(s);
   if(!s.pet) C.push('dog');
@@ -1263,8 +1266,8 @@ const CH_INIT={
   reno:(s,x)=>{ const h=s.props.find(p=>p.id===x.home), k=h?h.kind:'HDB', R=isHDBk(k)?[35,55,8,15]:k==='LANDED'?[150,300,30,60]:[60,100,12,25];
     return {full:P$(s,rnd(R[0],R[1])*1000), patch:P$(s,rnd(R[2],R[3])*1000)}; },
   pflat:s=>({g:P$(s,rnd(60000,160000))}),
-  holiday:s=>({c:P$(s,rnd(12000,18000))}),
-  cruise:s=>({c:P$(s,rnd(28000,40000)*(couple(s)?1:.6))}),
+  holiday:s=>{ const n=heads(s); return {n, eu:P$(s,rnd(4000,5500)*n), jp:P$(s,rnd(1500,2000)*n), st:P$(s,350+150*n)}; },
+  cruise:s=>{ const n=heads(s); return {n, c:P$(s,rnd(14000,20000)*n), sh:P$(s,rnd(1600,2200)*n)}; },
   lend:s=>({c:P$(s,rnd(10000,30000)), rel:pick(retiredHH(s)?['nephew','old friend','neighbour','cousin','grandnephew']:['cousin','uncle','sister-in-law','old schoolmate'])}),
   job:s=>{ const ok=s.people.map((p,i)=>i).filter(i=>s.people[i].emp && s.people[i].age<55); return {who:pick(ok), r:rnd(.15,.25)}; },
   invest:()=>({what:pick(['a crypto coin','a friend\'s bubble tea start-up','a "can\'t lose" property fund in another country','a durian plantation in Malaysia'])}),
@@ -1337,13 +1340,13 @@ const CHOICES={
       {l:'Manage on our own', odds:'$0', sub:'Saves money, adds stress.', h:-3, c:-3, fx:s=>log(s,'life','neutral','You\'re managing on your own.') } ]},
   holiday:{kicker:'Lifestyle', title:s=>retiredHH(s)?'Time for a trip?':'School holidays are coming', body:s=>retiredHH(s)?'Your friends keep sending photos from their travels.':'Everyone at work is posting holiday photos.',
     opts:(s,p)=>[
-      {l:'Two weeks in Europe', odds:moneyFull(p.c), sub:'A trip everyone will remember.', h:6, c:4, fx:s=>{ s.cash-=p.c; log(s,'life','good','A family trip to Europe.',true); }},
-      {l:'A week in Japan', odds:money(P$(s,5000)), sub:'Good food, good memories.', h:4, c:3, fx:s=>{ s.cash-=P$(s,5000); log(s,'life','good','A week in Japan.'); }},
-      {l:'Staycation', odds:money(P$(s,800)), sub:'Hotel pool, room service, back by Monday.', h:1, c:1, fx:s=>{ s.cash-=P$(s,800); log(s,'life','neutral','A staycation.'); }} ]},
+      {l:'Two weeks in Europe', odds:moneyFull(p.eu??p.c), sub:`For ${forN(p.n||1)}. A trip ${p.n>1?'everyone':'you'} will remember.`, h:6, c:4, fx:s=>{ s.cash-=(p.eu??p.c); log(s,'life','good','A family trip to Europe.',true); }},
+      {l:'A week in Japan', odds:moneyFull(p.jp??P$(s,5000)), sub:`For ${forN(p.n||1)}. Good food, good memories.`, h:4, c:3, fx:s=>{ s.cash-=(p.jp??P$(s,5000)); log(s,'life','good','A week in Japan.'); }},
+      {l:'Staycation', odds:moneyFull(p.st??P$(s,800)), sub:`For ${forN(p.n||1)}. Hotel pool, room service, back by Monday.`, h:1, c:1, fx:s=>{ s.cash-=(p.st??P$(s,800)); log(s,'life','neutral','A staycation.'); }} ]},
   cruise:{kicker:'Retirement', title:()=>'A round-the-world cruise?', body:()=>'Your retired friends are booking a 30-day cruise. They want you to come along.',
     opts:(s,p)=>[
-      {l:'30-day world cruise', odds:moneyFull(p.c), sub:'A month of ports, buffets and sunsets.', h:6, c:8, fx:s=>{ s.cash-=p.c; log(s,'life','good','You went on a 30-day world cruise.',true); }},
-      {l:'7-day cruise to Thailand and Vietnam', odds:money(P$(s,4000)), sub:'A shorter taste of the high seas.', h:3, c:3, fx:s=>{ s.cash-=P$(s,4000); log(s,'life','good','You went on a 7-day cruise.'); }},
+      {l:'30-day world cruise', odds:moneyFull(p.c), sub:`For ${forN(p.n||1)}. A month of ports, buffets and sunsets.`, h:6, c:8, fx:s=>{ s.cash-=p.c; log(s,'life','good','You went on a 30-day world cruise.',true); }},
+      {l:'7-day cruise to Thailand and Vietnam', odds:moneyFull(p.sh??P$(s,4000)), sub:`For ${forN(p.n||1)}. A shorter taste of the high seas.`, h:3, c:3, fx:s=>{ s.cash-=(p.sh??P$(s,4000)); log(s,'life','good','You went on a 7-day cruise.'); }},
       {l:'Stay home', odds:'$0', sub:'Kopi at the coffee shop is fine too.', h:0, c:0, fx:s=>log(s,'life','neutral','You skipped the cruise.') } ]},
   lend:{kicker:'Family', title:(s,p)=>`Your ${p.rel} asks to borrow money`, body:(s,p)=>`They need ${moneyFull(p.c)} to clear a debt and promise to pay you back in two years.`,
     opts:(s,p)=>[
@@ -1360,17 +1363,17 @@ const CHOICES={
       {l:'Short course', odds:money(P$(s,3000)), sub:'Pay might or might not increase in the next few years.', h:0, fx:s=>{ s.cash-=P$(s,3000); P.boostUntil=s.t+20; P.boostF=pick([1,1,1.3,1.6,2.2]); log(s,'life','neutral','You finished a short course.'); }},
       {l:'Part-time degree', odds:money(P$(s,25000)), sub:'Three tough years. Pay will probably rise afterwards, by how much is anyone\'s guess.', h:-2, c:-4, fx:s=>{ s.cash-=P$(s,25000); P.degT=s.t+12; P.degR=rnd(.05,.3); log(s,'life','neutral','You started a part-time degree.',true); }},
       {l:'Not now', odds:'$0', sub:'Too busy.', h:0, fx:s=>log(s,'life','neutral','You skipped the course.') } ]; }},
-  invest:{kicker:'Money', title:()=>'A friend has a "sure win" investment', body:(s,p)=>`Your friend says ${p.what} will triple in a year.`,
+  invest:{kicker:'Money', hideFx:true, title:()=>'A friend has a "sure win" investment', body:(s,p)=>`Your friend says ${p.what} will triple in a year.`,
     opts:(s,p)=>{ const go=amt=>s=>{ const r=Math.random(), m=r<.35?0:r<.55?.5:r<.8?1.5:3; s.cash+=amt*(m-1); log(s,'life',m>=1?'good':'bad',`Your money in ${p.what} ${m===0?'is gone':m<1?'halved':m<2?'grew 50%':'tripled'}.`,true); }, big=P$(s,10000), small=P$(s,2000); return [
       {l:`Put in ${moneyFull(big)}`, odds:'High risk', sub:'Could triple, could vanish.', h:0, fx:go(big)},
       {l:`Put in ${moneyFull(small)}`, odds:'Small bet', sub:'Only what you can afford to lose.', h:0, fx:go(small)},
       {l:'Pass', odds:'$0', sub:'If it sounds too good to be true…', h:0, fx:s=>log(s,'life','neutral','You passed on the "sure win".') } ]; }},
-  scam:{kicker:'Phone call', title:()=>'An urgent call', body:(s,p)=>`A caller ${p.how}. They sound official and say you must act now.`,
+  scam:{kicker:'Phone call', hideFx:true, title:()=>'An urgent call', body:(s,p)=>`A caller ${p.how}. They sound official and say you must act now.`,
     opts:(s,p)=>[
       {l:`Do what they say (${moneyFull(p.c)})`, odds:'Risky', sub:'They sound so convincing…', h:-3, c:-4, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`It was a scam. ${moneyFull(p.c)} is gone.`,true); note(s,'Scam','It was a scam',`The "official" took ${moneyFull(p.c)}. Banks and the police will never ask you to move money over the phone. Hang up and call the number on the official website.`); }},
       {l:'Hang up and call the official number', odds:'Safe', sub:'Check it yourself.', h:0, fx:s=>log(s,'life','good','You hung up and checked. It was a scam, and you lost nothing.',true) },
       {l:'Hang up and report it', odds:'Safe', sub:'Help stop them calling others.', h:1, fx:s=>log(s,'life','good','You reported the scam call.') } ]},
-  lovescam:{kicker:'Online', title:()=>'Someone special online…', body:(s,p)=>`You've been chatting for weeks with ${p.name}. They say they love you, and need ${moneyFull(p.c)} to fly to Singapore to meet you.`,
+  lovescam:{kicker:'Online', hideFx:true, title:()=>'Someone special online…', body:(s,p)=>`You've been chatting for weeks with ${p.name}. They say they love you, and need ${moneyFull(p.c)} to fly to Singapore to meet you.`,
     opts:(s,p)=>[
       {l:`Send ${moneyFull(p.c)}`, odds:'Love is blind', sub:'They promise to pay you back.', h:-2, c:-5, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`${p.name.split(',')[0]} vanished with ${moneyFull(p.c)}. It was a love scam.`,true); note(s,'Scam','It was a love scam',`Your online sweetheart disappeared with ${moneyFull(p.c)}. Never send money to someone you haven't met in person.`); }},
       {l:'Ask for a video call first', odds:'Smart', sub:'A real person will say yes.', h:0, fx:s=>log(s,'life','good','They kept making excuses not to video call. You stopped replying.',true) },
@@ -2061,12 +2064,12 @@ function dockHTML(){
   const s=S, blocked=s.prompts.length>0, lk=locks(s);
   const sellable=s.props.some(p=>canSell(p).ok);
   const bL=btoListing({kind:'BTO',tier:'std',flat:couple(s)?'4-room':'2-room Flexi',town:'Tengah'},s);
-  const canBallot=!lk.ballot && elig(bL,s,defOwners('BTO',s)).every(c=>c.ok);
-  const msg = lk.why || (lk.ballot && s.props.length===0 ? lk.ballot : '');
+  const bFail=elig(bL,s,defOwners('BTO',s)).find(c=>!c.ok), canBallot=!lk.ballot && !bFail;
+  const msg = lk.why || (lk.ballot && s.props.length===0 ? lk.ballot : '') || (!lk.ballot && bFail && couple(s) ? `Can't ballot: ${bFail.t}` : '');
   return `<nav class="dock" aria-label="Actions"><div class="dock-in">
     ${msg?`<div class="dock-note">${esc(msg)}</div>`:''}
     <div class="dock-actions">
-      <button class="btn ${canBallot?'glow':''}" data-a="sheet" data-s="ballot" ${lk.ballot?'disabled':''}>Ballot<small>${lk.ballot?'locked':'BTO/SBF'}</small></button>
+      <button class="btn ${canBallot?'glow':''}" data-a="sheet" data-s="ballot" ${lk.ballot?'disabled':''}>Ballot<small>${lk.ballot?'locked':bFail?'not eligible':'BTO/SBF'}</small></button>
       <button class="btn" data-a="sheet" data-s="buy" ${lk.buy?'disabled':''}>Buy<small>${lk.buy?'locked':'resale/new'}</small></button>
       <button class="btn" data-a="sheet" data-s="sell" ${sellable?'':'disabled'}>Sell<small>${sellable?'your homes':s.props.length?'locked':'nothing yet'}</small></button>
       <button class="btn" data-a="sheet" data-s="home">Living<small>where to stay</small></button>
@@ -2210,12 +2213,15 @@ function buyView(){
       <div class="opts">${Object.keys(BEDS).map(b=>chip2('u-beds',b,b,u.beds===b)).join('')}</div>`;
     if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
       ${sel2('lDist',[['any','Any district'],...LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`])],u.lDist,'District')}`;
+    const NAMES={both:'both names',me:'your name',pt:'your partner\'s name'};
     const cards=u.listings.map((L,i)=>{ const q=quote(L,s,opt), fail=q.checks.find(c=>!c.ok);
+      let alt=null; if(!q.ok && couple2) for(const k of ['both','pt','me']){ if(k===u.owners) continue; if(quote(L,s,{...opt,owners:keyOwners(k),pledge:false}).ok){ alt=k; break; } }
+      L.alt=alt;
       const facts = L.kind==='HDB' ? `${L.flat} · ${L.leaseAge} yrs old · ${99-L.leaseAge} yrs lease left` : L.kind==='LANDED' ? `${tenureName(L.tenure)} · ${L.leaseAge} yrs old` : `${L.flat} · ${L.sqft} sqft · ${tenureName(L.tenure)}${L.kind==='CONDO'?` · ${L.leaseAge} yrs old`:' · brand new'}`;
       return `<button class="pg-card" data-a="u-pick" data-v="${i}">
         <div class="pg-ph"><canvas width="192" height="90" data-sc="${listingScene(L,i)}"></canvas><span class="pg-badge">${L.kind==='NL'||L.kind==='EC'?'New':'Resale'}</span></div>
         <div class="pg-info"><b class="pg-price">${moneyFull(L.price)}</b><span class="pg-t">${esc(L.label)}</span><span class="pg-m">${esc(facts)}</span><span class="pg-m">${esc(L.dist?dName(L.dist):L.town)}</span>
-        <span class="pg-ok ${q.ok?'yes':'no'}">${q.ok?'✓ You can buy this':'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
+        <span class="pg-ok ${q.ok||alt?'yes':'no'}">${q.ok?`✓ You can buy this${couple2?` (${NAMES[u.owners]})`:''}`:alt?`✓ You can buy this in ${NAMES[alt]}`:'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
     const inner=`<div class="pg">${chrome}
       <div class="pg-body stack"><div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
       <details class="pg-filters" ${u.fOpen?'open':''}><summary>Filters · ${esc(filterTxt(u))}</summary><div class="stack" style="gap:10px;margin-top:10px">${opts}</div></details>
@@ -2375,7 +2381,7 @@ function modalHTML(pr){
       ${livingList(s).map(([k,v])=>tile('p-next',k,v.name,`${moneyFull(rentCost(k))}/mo`,v.note)).join('')}
     </div>`); }
   if(pr.type==='choice'){ const C=CHOICES[pr.id]; if(!C) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`); const o=C.opts(s,pr);
-    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p>${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span><span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony 0</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort 0</b>'}</span></button>`).join('')}</div>`); }
+    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p>${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`).join('')}</div>`); }
   if(pr.type==='inherit'){ const L=pr.L, V=L.price, n=pr.sib, share=V/(n+1);
     return wrap(`<span class="big-t">Family</span><h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
@@ -2718,7 +2724,7 @@ document.addEventListener('click', e=>{
       u.listing=null; UI.sheet=null; save(); break; }
     case 'u-loan': case 'u-phg': case 'u-owners': UI.buy[a.slice(2)]=v; if(a==='u-owners') UI.buy.pledge=false; UI.keepScroll=true; renderLayer(); return;
     case 'u-reroll': UI.buy.listings=null; UI.buy.sel=null; renderLayer(); return;
-    case 'u-pick': UI.buy.sel=Number(v); UI.buy.confirm=false; renderLayer(); return;
+    case 'u-pick': { const L=UI.buy.listings&&UI.buy.listings[Number(v)]; UI.buy.sel=Number(v); UI.buy.confirm=false; if(L && L.alt){ UI.buy.owners=L.alt; UI.buy.pledge=false; toast(`Switched to buying in ${L.alt==='both'?'both names':L.alt==='me'?'your name':'your partner\'s name'}`); } renderLayer(); return; }
     case 'u-back': UI.buy.sel=null; UI.buy.confirm=false; renderLayer(); return;
     case 'u-noconf': UI.buy.confirm=false; UI.keepScroll=true; renderLayer(); return;
     case 'u-buy': { const u=UI.buy, L=u.listings&&u.listings[u.sel]; if(!L) return; const owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg}); if(!q.ok) return;
