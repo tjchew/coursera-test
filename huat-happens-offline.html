@@ -162,7 +162,7 @@ details.flow[open] summary::after{content:'−'}
 /* Dock */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:2px solid var(--ink);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .dock-in{max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.dock-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.dock-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .dock-actions .btn{min-height:40px;padding:6px 2px;font-size:12.5px;box-shadow:0 2px 0 var(--ink);flex-direction:column;gap:0;line-height:1.1}
 .dock-actions .btn small{font-size:10px;font-weight:500;color:var(--ink-2)}
 .dock-main{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
@@ -203,7 +203,7 @@ details.flow[open] summary::after{content:'−'}
 
 /* End */
 .score{display:flex;gap:16px;align-items:center}
-.dial{flex:none;width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--card) 0)}
+.dial{flex:none;width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:conic-gradient(var(--c,var(--sun)) calc(var(--p)*1%),var(--card) 0)}
 .dial div{width:84px;height:84px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--f-pix);font-size:30px}
 .arche{font-family:var(--f-head);font-size:28px;font-weight:800;line-height:1.05}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -220,6 +220,15 @@ details.flow[open] summary::after{content:'−'}
 .cta .numline .btn{font-family:var(--f-body)}
 .share img{width:100%;border:2px solid var(--ink);border-radius:12px;display:block}
 canvas.chart{width:100%;height:auto;display:block}
+.comfort{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.comfort b{font-size:13px;white-space:nowrap}
+.cbar{height:12px;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.cbar i{display:block;height:100%}
+.hi{display:flex;flex-direction:column;gap:6px}
+.hi > div{display:grid;grid-template-columns:22px 44px 1fr;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--card-2);font-size:14px}
+.hi > div.me{background:var(--sun-2);outline:2px solid var(--ink)}
+.hi .sc{font-family:var(--f-pix);font-size:16px;text-align:center;border:2px solid var(--ink);border-radius:8px;padding:2px 0}
+.stats3 .tiny{display:block;line-height:1.2}
 /* Tutorial */
 .tut-dim{position:fixed;inset:0;z-index:44;background:rgba(23,32,47,.55)}
 .tut-card{position:fixed;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:480px;max-height:48vh;overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
@@ -336,12 +345,12 @@ const NEWS = [
   {c:'Jobs',   s:1,  j:-.3,    t:()=>`Singapore economy grows ${rnd(3,4.6).toFixed(1)}% and firms plan bigger bonuses`, d:'Growth was led by finance, tech and manufacturing. MTI has raised its full-year forecast.'},
   {c:'Jobs',   s:1,  j:-.3,    t:()=>`Unemployment falls to ${rnd(1.7,2).toFixed(1)}%`, d:'MOM reports more job vacancies than job seekers in most sectors.'},
   {c:'Policy', s:1,  pvt:.004, t:()=>`Government trims land sales for the next half-year`, d:'Fewer private housing sites will be released under the Government Land Sales programme over the next six months.'},
-  {c:'Policy', s:1,  hdb:.004, rg:{19:.02,28:.015}, t:()=>`New MRT line approved, with 12 stations through the north-east by 2035`, d:'The line will link Sengkang, Punggol and Seletar to the city. Construction starts next year.'},
-  {c:'Policy', s:1,  pvt:.004, t:()=>`Population to reach 6.9 million by 2030, says new white paper`, d:'The government is planning for more residents and foreign talent over the next decade, with new housing and transport to match.'},
-  {c:'Policy', s:1,  rg:{22:.025,23:.01}, t:()=>`Jurong Lake District to get new offices, a tourism hub and thousands of homes`, d:'The plan turns the area into Singapore\'s second CBD over the next 15 years.'},
-  {c:'Policy', s:1,  rg:{4:.025,3:.01},   t:()=>`Greater Southern Waterfront plan unveiled`, d:'Former port land from Pasir Panjang to Keppel will become new homes, offices and parks.'},
-  {c:'Policy', s:1,  rg:{25:.025,27:.01}, t:()=>`Woodlands Regional Centre to add 100,000 jobs`, d:'The north gets a new business district, the rail link to Johor Bahru and new homes.'},
-  {c:'Policy', s:1,  rg:{19:.015,20:.015,28:.01}, t:()=>`Paya Lebar Air Base to move out, freeing land for homes`, d:'Height limits around the base will be lifted, opening up land in the surrounding estates.'},
+  {c:'Policy', s:1,  hdb:.004, rg:{19:.02,28:.015}, once:1, t:s=>`New MRT line approved, with 12 stations through the north-east by ${yearOf(s.t)+8}`, d:'The line will link Sengkang, Punggol and Seletar to the city. Construction starts next year.'},
+  {c:'Policy', s:1,  pvt:.004, t:s=>`Population to reach ${(6.9+.03*Math.max(0,yearOf(s.t)-2027)).toFixed(1)} million by ${yearOf(s.t)+4}, says new white paper`, d:'The government is planning for more residents and foreign talent over the next decade, with new housing and transport to match.'},
+  {c:'Policy', s:1,  rg:{22:.025,23:.01}, once:1, t:()=>`Jurong Lake District to get new offices, a tourism hub and thousands of homes`, d:'The plan turns the area into Singapore\'s second CBD over the next 15 years.'},
+  {c:'Policy', s:1,  rg:{4:.025,3:.01}, once:1, t:()=>`Greater Southern Waterfront plan unveiled`, d:'Former port land from Pasir Panjang to Keppel will become new homes, offices and parks.'},
+  {c:'Policy', s:1,  rg:{25:.025,27:.01}, once:1, t:()=>`Woodlands Regional Centre to add 100,000 jobs`, d:'The north gets a new business district, the rail link to Johor Bahru and new homes.'},
+  {c:'Policy', s:1,  rg:{19:.015,20:.015,28:.01}, once:1, t:()=>`Paya Lebar Air Base to move out, freeing land for homes`, d:'Height limits around the base will be lifted, opening up land in the surrounding estates.'},
   {c:'Policy', s:-3, pvt:-.02, hdb:-.005, t:()=>`Government announces new property measures, effective tomorrow`, d:'The measures were announced late at night. The government says prices have run ahead of incomes and it wants to keep the market stable.'},
   {c:'Policy', s:-1, pvt:-.005,t:()=>`Government ramps up land sales: up to 9,000 new private homes`, d:'More condo sites will be released, many in the suburbs. New supply should hit the market in three to four years.'},
   {c:'Policy', s:-1, hdb:-.004,b:.3, t:()=>`Government to build 50,000 more BTO flats over the next three years`, d:'The ministry wants to shorten waiting times and keep new flats affordable, including more flats in mature towns.'},
@@ -365,7 +374,7 @@ const NEWS = [
   {c:'Policy', s:0,  b:.15,    t:()=>`HDB adds more shorter-wait BTO projects to the next launch`, d:'Some projects in the next launch will be ready in under three years.'},
   {c:'Market', s:0,            t:()=>`Buyers wait and see as prices hold steady`, d:'Transaction volumes dipped slightly. Agents say buyers are waiting for more news before they commit.'},
   {c:'Market', s:0,            t:()=>`Rents flatten as a wave of new condos completes`, d:'Thousands of new condo units have been completed this year, giving tenants more choice.'},
-  {c:'Banks',  s:0,  r:.0005,  t:()=>`Banks launch new home loans pegged to 3-month SORA`, d:'The new packages track the 3-month SORA plus a fixed spread, replacing older board-rate loans.'},
+  {c:'Banks',  s:0,  r:.0005, once:1, t:()=>`Banks launch new home loans pegged to 3-month SORA`, d:'The new packages track the 3-month SORA plus a fixed spread, replacing older board-rate loans.'},
   {c:'Jobs',   s:0,            t:()=>`Firms keep hiring, but pay rises slow down`, d:'Hiring is steady, but companies are budgeting smaller salary increases for next year.'}
 ];
 const ICON = {
@@ -472,7 +481,30 @@ function stressPmt(p){ const L=p.loan; if(!L) return 0; const out=loanOut(p); if
 function curPmt(p, st=S){ const L=p.loan; if(!L||st.t<L.startT||L.bal<1) return 0; return pmt(loanRate(p,st), Math.max(1,L.n), L.bal); }
 function rentOf(p, st=S){ return (p.rent0||0)*Math.pow(st.mk[p.mkt]/p.idxBase,.8); }
 function rentCost(type, st=S){ if(!LIVING[type]) return 0; const extra = type==='parents' ? st.kids*300 : 0; return (LIVING[type].cost+extra)*Math.pow(st.mk.hdb,.8); }
-function livingCost(st, take, infl){ return (st.people.length*1400+st.kids*1000)*infl + .42*take; }
+function livingCost(st, take, infl){ return (st.people.length*1400+st.kids*1000+(st.par&&st.par.alive&&st.par.withYou?400:0))*infl + .42*take; }
+/* Comfort: bedrooms you have vs bedrooms your household needs */
+const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
+const bedsOf = p => BEDROOMS[p.flat]||3;
+const eldersHome = st => !!(st.par && st.par.alive && (st.par.withYou || st.living==='parents'));
+const debtLimit = st => Math.max(30000, 12*gross(st));
+function livingList(st){ return Object.entries(LIVING).filter(([k])=>k!=='parents' || !st.par || st.par.alive); }
+function comfort(st=S){
+  const withYou = !!(st.par && st.par.alive && st.par.withYou && (st.living==='own'||st.living==='ext'));
+  const need = 1 + Math.ceil(st.kids/2) + (withYou?1:0);
+  const home=st.props.find(p=>p.id===st.homeId);
+  let have, extra=0, where;
+  if(st.living==='own' && home){ have=bedsOf(home); if(home.flat==='5-room'||home.flat==='Executive'||home.kind==='LANDED') extra=8; where=home.kind==='HDB'||isHDBk(home.kind)?`your ${home.flat}`:'your home'; }
+  else if(st.living==='ext'){ have=st.extBeds||2; where='the home you sold'; }
+  else if(st.living==='parents'){ have=1; extra=-10-(couple(st)?10:0)-st.kids*8; where='your parents\' flat'; }
+  else if(st.living==='room'){ have=1; extra=couple(st)||st.kids?-15:-5; where='a rented room'; }
+  else if(st.living==='hdb'){ have=3; where='a rented HDB'; }
+  else { have=2; where='a rented condo'; }
+  const score=Math.round(clamp(100*Math.min(1.1,have/need)+extra,10,100));
+  const ppl=st.people.length+st.kids+(eldersHome(st)?2:0);
+  return {score, label:score>=85?'Comfortable':score>=60?'A bit tight':'Cramped', why:`${ppl} ${ppl===1?'person':'people'} · ${have} bedroom${have>1?'s':''} in ${where}, ${need} needed`};
+}
+const comfortCol = n => n>=85?'var(--good)':n>=60?'#d99a00':'var(--bad)';
+const scoreCol = n => n>=75?'#2fb36f':n>=50?'#ffcd3c':'#e5533d';
 function holdCost(p, st=S){ const infl=Math.pow(1.02,st.t/4); const b = isHDBk(p.kind)?110 : p.kind==='LANDED'?800 : 430; return b*infl; }
 function ssdRate(p, st=S){
   if(!p.ssd) return 0; const y=(st.t-p.buyT)/4;
@@ -535,7 +567,7 @@ function elig(L, st, owners){
   }
   if(k==='HDB'){
     if(single) add(P[0].age>=35,'Singles must be 35 or older');
-    if(ownHDB.length) add(false, 'A household can own only one HDB flat at a time. Sell your current flat first, or use Sell+Buy.');
+    if(ownHDB.length) add(false, 'A household can own only one HDB flat at a time. Sell your current flat first. After the sale you can stay on for 3 months while you buy the next one.');
     // The 15-month wait-out was removed on 28 Jul 2026. Private owners can buy a resale flat straight away, without an HDB loan, and must sell the private home within 6 months.
     if(ownPriv.length) add(true, 'You own private property, so you must sell it within 6 months of completion, with no HDB loan and no CPF grants', true);
     else if(st.t-st.lastPrivSaleT<10) add(true, 'You sold private property in the last 30 months, so no HDB loan and no CPF grants', true);
@@ -752,6 +784,7 @@ function newGame(u){
   s.people.push({who:'You', age:u.me.age, income:u.me.income, cit:u.me.cit, oa:u.me.cit==='FR'?0:u.me.oa, ra:0, emp:true, out:0});
   if(u.partner) s.people.push({who:'Partner', age:u.pt.age, income:u.pt.income, cit:u.pt.cit, oa:u.pt.cit==='FR'?0:u.pt.oa, ra:0, emp:true, out:0});
   s.startAge=u.me.age;
+  s.par={age:Math.round(u.me.age+rnd(26,32)), alive:true, withYou:false, askT:0};
   for(let i=0;i<u.nProps;i++) buildExisting(u.props[i], s, u);
   s.subs=Math.min(2, s.subs+u.pastSubs); if(s.subs>0 && !s.firstSub) s.firstSub='4-room';
   if(u.live==='own0' && s.props[0]){ s.living='own'; s.homeId=s.props[0].id; }
@@ -763,6 +796,7 @@ function newGame(u){
   log(s,'news','neutral', s.news.text);
   s.startNW=netWorth(s); s.hist.push({t:0,nw:s.startNW,age:s.people[0].age});
   s.stats.maxProps=s.props.length;
+  s.firstBuyT = s.props.length ? 0 : null;
   return s;
 }
 function buildExisting(sp, s, u){
@@ -826,9 +860,11 @@ function rollNews(s){
   const lead=Math.sin(m.phase+.8);
   const pB=clamp(.42+.3*lead,.1,.85), pR=clamp(.42-.3*lead,.1,.85), r=Math.random();
   const sgn = r<pB*.85 ? 1 : r>1-pR*.85 ? -1 : 0;
-  let pool=NEWS.map((n,i)=>({n,i})).filter(o=>Math.sign(o.n.s)===sgn && !s.recentNews.includes(o.i));
-  if(!pool.length) pool=NEWS.map((n,i)=>({n,i})).filter(o=>Math.sign(o.n.s)===sgn);
+  const used=s.usedOnce||(s.usedOnce=[]), fresh=o=>!(o.n.once && used.includes(o.i));
+  let pool=NEWS.map((n,i)=>({n,i})).filter(o=>Math.sign(o.n.s)===sgn && fresh(o) && !s.recentNews.includes(o.i));
+  if(!pool.length) pool=NEWS.map((n,i)=>({n,i})).filter(o=>Math.sign(o.n.s)===sgn && fresh(o));
   const {n,i}=pick(pool);
+  if(n.once) used.push(i);
   s.recentNews.push(i); if(s.recentNews.length>14) s.recentNews.shift();
   m.mood=clamp(.6*m.mood+.35*Math.sin(m.phase)+n.s*.09+randn()*.05,-1,1);
   m.rate=clamp(m.rate+(n.r||0)+(.021-m.rate)*.05+randn()*.0006,.012,.048);
@@ -845,6 +881,7 @@ function rollNews(s){
 
 function tick(){
   const s=S; s._ev=[]; s.t++;
+  if(!s.par) s.par={age:s.people[0].age+28, alive:true, withYou:false, askT:0};
   s.people.forEach(p=>p.age+=.25);
   s.news=rollNews(s);
   log(s,'news','neutral', s.news.text);
@@ -854,6 +891,16 @@ function tick(){
   monthLoop(s);
   milestones(s);
   autoApply(s);
+  const cfn=comfort(s); s.comfortSum=(s.comfortSum||0)+cfn.score; s.comfortN=(s.comfortN||0)+1;
+  // Debt limit: banks stop lending at about 12 months of income. Past it, the bank forces a sale; with nothing left to sell, you're bankrupt.
+  const lim=debtLimit(s);
+  if(s.cash < -lim){
+    const sel=s.props.filter(p=>s.t>=p.readyT).sort((a,b)=>equity(b,s)-equity(a,s));
+    if(sel.length){ const p=sel[0]; log(s,'warn','bad',`Debt passed the bank's limit of ${moneyFull(lim)}. The bank forced the sale of ${p.label} at 10% below market.`,true);
+      sellProp(p.id,.10,true);
+      note(s,'The bank stepped in','Forced sale',`Your debt passed ${moneyFull(lim)}, about 12 months of your household income. Banks won't lend past that, so ${p.label} was sold at 10% below market to pay it down.`); }
+    if(s.cash < -lim){ s.over=true; s.bankrupt=true; log(s,'warn','bad',`Bankrupt: ${moneyFull(-s.cash)} owed and nothing left to sell.`,true); }
+  }
   if(s.cash < -Math.max(25000,3*gross(s)) && s.t>=s.crisisCool && !s.prompts.some(p=>p.type==='crisis')){ s.prompts.push({type:'crisis'}); s.crisisCool=s.t+4; }
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
   s.hist.push({t:s.t, nw:netWorth(s), age:s.people[0].age});
@@ -890,8 +937,38 @@ function lifeEvents(s){
       log(s,'life',months>=1||promo?'good':months<.3?'bad':'neutral',`${nm}: ${months<.05?'no bonus this year':months.toFixed(1)+'-month bonus ('+money(b)+')'}. ${promo?'Promotion! ':''}${inc>0.001?'Pay up '+(inc*100).toFixed(1)+'%':'Pay frozen'}, now ${moneyFull(p.income)}/mo.`,promo);
     }
   });
+  const pa=s.par;
+  if(pa && pa.alive){
+    pa.age+=.25;
+    if(q===2){
+      const pd = pa.age<70?.01 : pa.age<80?.035 : pa.age<90?.09 : .22;
+      if(Math.random()<pd) parentsPass(s);
+      else if(!pa.withYou && s.living==='own' && pa.age>=72 && s.t>=(pa.askT||0) && Math.random()<.25 && !s.prompts.some(x=>x.type==='parents')) s.prompts.push({type:'parents'});
+    }
+  }
   if(couple(s) && s.kids<3 && sum(s.people.map(p=>p.age))/2<41 && Math.random()<.03){ s.kids++; log(s,'life','good',`Baby on the way! Family costs go up by about $1,000 a month.`,true); }
 }
+
+function inheritProp(s){
+  const r=Math.random(); let L;
+  if(r<.6) L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
+  else if(r<.9){ L=genListing({kind:'CONDO', dist:String(pick([5,10,11,15,16,19,20,21])), beds:pick(['2-bed','3-bed','3-bed'])},s); L.leaseAge=Math.floor(rnd(20,35)); if(L.tenure===99) L.price=r1k(L.price*leaseF(L.leaseAge,'CONDO')/leaseF(12,'CONDO')); }
+  else L=genListing({kind:'LANDED', landed:pick(['terrace','terrace','semid']), lDist:pick(LANDED_D)},s);
+  const id=s.nextId++;
+  const p={id, kind:L.kind, label:`Inherited ${L.label.replace(/ resale flat| resale condo/,'')}`, town:L.town, flat:L.flat, dist:L.dist, rfBase:(s.mk.rf&&s.mk.rf[L.dist])||1, tenure:L.tenure||99, landed:L.landed, sqft:L.sqft, price:0, owners:[0], cu:[0,0], ca:[0,0], buyT:s.t, readyT:s.t, mkt:L.mkt, idxBase:s.mk[L.mkt], valBase:L.price, valT:s.t, builtT:s.t-(L.leaseAge||0)*4, rent0:L.rent, rented:false, ssd:null, claw:0, mopT:null, loan:null, inherited:true};
+  s.props.push(p); s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
+  return p;
+}
+function parentsPass(s){
+  const pa=s.par; pa.alive=false; const wasWith=pa.withYou; pa.withYou=false;
+  const p=inheritProp(s), otherHDB=isHDBk(p.kind) && s.props.some(x=>x.id!==p.id && isHDBk(x.kind));
+  log(s,'life','bad',`Your parents passed away. You inherited ${p.label.replace('Inherited ','their ')}, worth about ${moneyFull(value(p,s))}.`,true);
+  let extra='';
+  if(s.living==='parents'){ moveIn(s,p); extra=' You were living there, so it is now your home.'; }
+  if(otherHDB){ s.pledges.push({newId:p.id, oldId:p.id, amt:0, deadlineT:s.t+2, forced:true, done:false, anyHDB:true}); extra+=' A household can only own one HDB flat, so you must sell one of your flats within 6 months.'; }
+  note(s,'Family',`Your parents have passed on`,`${wasWith?'They had been living with you. ':''}They left you ${p.label.replace('Inherited ','their ')}, worth about ${moneyFull(value(p,s))}, with no loan. Inheritance has no stamp duty, but it counts as a home you own for ABSD on your next purchase.${extra} You can live in it, rent it out or sell it.`);
+}
+function parentsOut(s){ if(s.par && s.par.withYou){ s.par.withYou=false; log(s,'life','neutral','Your parents moved back to their own place.'); } }
 
 function monthLoop(s){
   const infl=Math.pow(1.02,s.t/4);
@@ -944,6 +1021,7 @@ function milestones(s){
   }
   for(const pl of s.pledges){
     if(pl.done || s.t<=pl.deadlineT) continue;
+    if(pl.anyHDB && s.props.filter(x=>isHDBk(x.kind)).length<=1){ pl.done=true; continue; }
     pl.done=true; const old=s.props.find(x=>x.id===pl.oldId); if(!old) continue;
     if(pl.forced){ log(s,'warn','bad',`Deadline passed: ${old.label} had to be sold at 5% below market.`,true); sellProp(old.id,.05,true); note(s,'Deadline missed','Forced sale',`You had to sell ${old.label} within 6 months. HDB rules made you sell it in a rush, 5% below market.`); }
     else if(pl.amt>0){ log(s,'warn','bad',`ABSD refund missed on ${moneyFull(pl.amt)}.`,true); note(s,'Deadline missed','No ABSD refund',`You didn't sell ${old.label} within 6 months, so the ${moneyFull(pl.amt)} ABSD stays paid.`); }
@@ -989,7 +1067,7 @@ function bookFlat(s,L,q,a){
   p.loan = q.loan>0 ? {type:q.loanType, total:q.loan, drawn:q.loan, bal:q.loan, n:q.tenure*12, startT:p.readyT, buc:false} : null;
   s.stats.bsd+=q.bsd; s.stats.levy+=q.levy; s.stats.buys++;
   s.subs++; s.firstSub=s.firstSub||a.flat; if(q.loanType==='HDB') s.hdbLoans++;
-  s.props.push(p); resetStreak(s);
+  s.props.push(p); resetStreak(s); if(s.firstBuyT==null) s.firstBuyT=s.t;
   log(s,'ballot','good',`Booked ${L.label} for ${moneyFull(L.price)}${q.grant?` (${money(q.grant)} grant)`:''}. Keys in ${yrsTxt(wait)}.`,true);
   return id;
 }
@@ -1021,7 +1099,7 @@ function buyProp(L,q){
   if(q.absdRefund && q.pledgeId) s.pledges.push({newId:id, oldId:q.pledgeId, amt:q.absd, deadlineT:p.readyT+2, forced:L.kind==='EC', done:false, minSale:q.senior?L.price:0});
   else if(q.mustSellIds && q.mustSellIds.length) q.mustSellIds.forEach(oid=>s.pledges.push({newId:id, oldId:oid, amt:0, deadlineT:p.readyT+2, forced:true, done:false}));
   else if(q.mustSell) s.pledges.push({newId:id, oldId:q.mustSell, amt:0, deadlineT:p.readyT+2, forced:true, done:false});
-  s.props.push(p); s.auto=null; resetStreak(s);
+  s.props.push(p); s.auto=null; resetStreak(s); if(s.firstBuyT==null) s.firstBuyT=s.t;
   if(s.living==='ext' && p.readyT>s.extUntil && p.readyT<=s.t+1) s.extUntil=p.readyT;
   log(s,'deal','good',`Bought ${L.label} for ${moneyFull(L.price)} in ${ownersName(s,owners).toLowerCase()}. Paid ${moneyFull(q.upCash)} cash and ${moneyFull(q.upCPF)} CPF${q.absd?`, incl. ${moneyFull(q.absd)} ABSD`:''}.`,true);
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
@@ -1054,12 +1132,11 @@ function sellProp(pid, discount=0, forced=false, exact=false){
   }
   if(s.homeId===pid){
     s.homeId=null;
-    const alt=s.props.find(x=>s.t>=x.readyT);
-    if(alt){ moveIn(s,alt); return sc; }
-    // Extension of stay: live in the sold home until the next one completes (or 3 months)
+    // Extension of stay: live in the sold home for 3 months (or until the next home completes), then ask the player's next move
     const next=s.props.filter(x=>x.readyT>s.t && x.readyT<=s.t+1);
-    s.living='ext'; s.extUntil=next.length?Math.max(...next.map(x=>x.readyT)):s.t+1; s.extScene=sceneOfProp(p);
+    s.living='ext'; s.extUntil=next.length?Math.max(...next.map(x=>x.readyT)):s.t+1; s.extScene=sceneOfProp(p); s.extBeds=bedsOf(p);
     log(s,'deal','neutral',`You agreed a 3-month extension of stay, so you can stay in ${p.label} until ${qName(s.extUntil)}.`);
+    if(!s.prompts.some(x=>x.type==='next')) s.prompts.push({type:'next', label:p.label});
   }
   return sc;
 }
@@ -1080,12 +1157,16 @@ function decouple(pid, keep){
    ========================================================= */
 function summary(s=S){
   const nw=netWorth(s), gain=nw-s.startNW, ratio=gain/Math.max(1,s.stats.income);
-  let score=Math.round(100*(1-Math.exp(-ratio*2.1)));
+  const wealth=clamp(Math.round(100*(1-Math.exp(-ratio*2.1))),0,100);
+  const avgC = s.comfortN ? s.comfortSum/s.comfortN : comfort(s).score;
+  let score=Math.round(.85*wealth+.15*avgC);
   if(s.stats.forced) score-=8;
   score=clamp(score,1,99);
+  if(s.bankrupt) score=Math.min(score,5);
   const landed=s.props.some(p=>p.kind==='LANDED'), nP=s.props.length, everOwned=s.stats.buys>0 || s.profile.homeTxt.startsWith('own ');
   let title, blurb;
-  if(s.stats.forced){ title='The Over-Stretcher'; blurb='Big moves, thin buffer. One bad quarter forced a sale.'; }
+  if(s.bankrupt){ title='Bankrupt'; blurb='The debt outgrew what the bank would lend. Game over.'; }
+  else if(s.stats.forced){ title='The Over-Stretcher'; blurb='Big moves, thin buffer. One bad quarter forced a sale.'; }
   else if(landed){ title='Landed Legend'; blurb='Your own gate and garden. Few players get here.'; }
   else if(nP>=2 && score>=60){ title='Property Tycoon'; blurb='More than one property working for you at the end.'; }
   else if(!everOwned && s.stats.bto+s.stats.sbf>=4){ title='Ballot Warrior'; blurb='You kept trying. The ballot box did not love you back.'; }
@@ -1105,8 +1186,20 @@ function summary(s=S){
   if(s.stats.interest>200000) tips.push(`You paid ${moneyFull(s.stats.interest)} in mortgage interest. Refinancing every 2–3 years and stress-testing at 4% keeps this in check.`);
   if(s.stats.retrench>0) tips.push(`A retrenchment hit your household. Keeping 6 months of mortgage in cash stops a bad quarter becoming a forced sale.`);
   if(!everOwned) tips.push(`You never owned a home. Even one well-timed purchase usually beats renting for decades.`);
+  if(avgC<60) tips.push(`Your home was cramped for much of your life (average comfort ${Math.round(avgC)}/100). The right size of home matters as much as the price, especially with kids or parents living with you.`);
   if(tips.length<3) tips.push(`Every household's numbers are different: CPF, income, MOP dates, whose name it's in and loan tenure all change what you can afford. That's what a proper plan is for.`);
-  return {nw, score, title, blurb, tips:tips.slice(0,3), ratio};
+  return {nw, score, title, blurb, tips:tips.slice(0,3), ratio, wealth, avgC:Math.round(avgC), lessons:lessons(s)};
+}
+function lessons(s){
+  const L=[], yrs=Math.max(1,Math.round(s.t/4)), inc0=Math.max(1,s.profile.inc), inc1=Math.max(1,sum(s.people.map(p=>p.income)));
+  const incG=inc1/inc0-1, hG=s.mk.hdb-1, pG=s.mk.pvt-1, home=1000000, gain=home*pG, save=.2*inc1*12, yrsSave=save>0?gain/save:99;
+  L.push(`<b>Income can't replace property growth.</b> Over ${yrs} years your household pay went ${incG>=0?'up':'down'} ${pct(Math.abs(incG))}, while HDB prices rose ${pct(hG)} and private prices ${pct(pG)}. On a $1M home, that rise is ${moneyFull(gain)}. Saving 20% of your final salary, that would take about ${Math.max(1,Math.round(yrsSave))} year${Math.round(yrsSave)>1?'s':''}. Owning puts the growth on your side.`);
+  L.push(`<b>Leverage works both ways.</b> With 25% down, a 10% rise in price is a 40% return on your cash, and a 10% fall wipes out 40%. Borrow what you can still pay if rates hit 4% or you lose your job for six months.`);
+  const oldHDB=s.props.find(p=>isHDBk(p.kind) && ageAt(p,s.t)>=40);
+  if(oldHDB) L.push(`<b>Leases run down.</b> ${oldHDB.label} is ${Math.floor(ageAt(oldHDB,s.t))} years into its 99-year lease. Older flats get harder to finance and sell, so plan your exit before the lease is short.`);
+  else if(s.firstBuyT==null || s.firstBuyT>=12) L.push(`<b>Time in the market beats timing the market.</b> ${s.firstBuyT==null?'You never bought.':`You waited ${yrsTxt(s.firstBuyT)} for your first home.`} Every year of waiting, prices move further from your savings.`);
+  else L.push(`<b>Your CPF is your downpayment.</b> Using your OA for the mortgage keeps cash free for emergencies and your next move. When you sell, it goes back to your OA with interest, ready for the next home.`);
+  return L;
 }
 
 /* =========================================================
@@ -1115,6 +1208,18 @@ function summary(s=S){
 const app=document.getElementById('app'), layer=document.getElementById('layer');
 function save(){ try{ if(S) localStorage.setItem(CFG.key, JSON.stringify({S, screen:UI.screen})); else localStorage.removeItem(CFG.key); }catch(e){} }
 function load(){ try{ const d=JSON.parse(localStorage.getItem(CFG.key)||'null'); return d&&d.S?d:null; }catch(e){ return null; } }
+const HK=CFG.key+'.hi';
+function loadHi(){ try{ const L=JSON.parse(localStorage.getItem(HK)||'[]'); return Array.isArray(L)?L:[]; }catch(e){ return []; } }
+function recordScore(){
+  const sm=summary(), e={id:Date.now(), score:sm.score, title:sm.title, nick:S.nick||'', nw:Math.round(sm.nw), age:Math.floor(S.people[0].age), d:new Date().toISOString().slice(0,10)};
+  S.recorded=e.id; const L=loadHi(); L.push(e); L.sort((a,b)=>b.score-a.score||b.nw-a.nw);
+  try{ localStorage.setItem(HK,JSON.stringify(L.slice(0,10))); }catch(err){}
+}
+function hiHTML(cur){
+  const L=loadHi(); if(!L.length) return '';
+  const inTop=L.some(e=>e.id===cur);
+  return `<div class="card stack"><h3>High scores</h3><p class="small">Your 10 best games on this device.${cur&&!inTop?' This game didn\'t make the top 10.':''}</p><div class="hi">${L.map((e,i)=>`<div class="${e.id===cur?'me':''}"><span class="pix">${i+1}</span><span class="sc" style="background:${scoreCol(e.score)}">${e.score}</span><span><b>${esc(e.title)}</b>${e.nick?` · ${esc(e.nick)}`:''}<br><span class="tiny">${money(e.nw)} at ${e.age} · ${e.d}</span></span></div>`).join('')}</div></div>`;
+}
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,2400); }
 
@@ -1132,18 +1237,19 @@ function render(){
 /* ---------- Tutorial ---------- */
 const TUT=[
   {t:'Welcome to Huat Happens?', b:()=>`<p>Each turn is one quarter (3 months). You start in Q1 ${CFG.startYear} and play until age ${S.endAge}.</p><p>Every quarter, read the news, then decide: ballot, buy, sell, hold, rent out, or just wait.</p><p class="small">This tour takes about a minute. You can skip it any time and reopen it from the Tutorial button at the bottom of the page.</p>`},
-  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>The date and your age are at the top. The bar shows how far through the game you are.</p><p><b>Cash</b>, <b>CPF OA</b> and <b>net worth</b> update every quarter. Net worth is cash + CPF + the equity in your homes, and it decides your final score.</p>`},
+  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>The date and your age are at the top. The bar shows how far through the game you are.</p><p><b>Cash</b>, <b>CPF OA</b> and <b>net worth</b> update every quarter. Net worth is cash + CPF + the equity in your homes.</p><p><b>Comfort</b> shows whether your home fits your family. Kids and parents living with you need bedrooms. Your score is 85% wealth and 15% comfort.</p>`},
   {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This shows where you live right now. It changes when you move, and buildings age over the years.</p><p>A crane means one of your homes is still being built.</p>`},
   {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, but the game never tells you the effect. You decide what it means.</p><p>The bottom line shows what HDB prices, private prices and loan rates did last quarter.</p>`},
   {sel:'#tut-props', t:'Your properties', b:()=>`<p>Each home shows its value, loan, equity and the CPF you've used.</p><p>Badges warn you about <b>MOP</b>, <b>SSD</b> and deadlines. Use the buttons to move in, rent it out, sell or decouple.</p>`},
   {sel:'details.flow', t:'Monthly money', b:()=>`<p>Tap <b>Monthly money</b> to see salary, CPF, living costs, mortgage and rent.</p><p>If it says <b>losing</b>, your cash shrinks every month. Fix that before it becomes a forced sale.</p>`},
   {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a BTO every quarter, or an SBF each February. Choose Standard, Plus or Prime and see your odds before you apply.</p><p>Tick <b>Keep applying</b> to re-apply automatically until you get a queue number.</p>`},
   {sel:'.dock', btn:'.dock [data-s="buy"]', t:'Buy', b:()=>`<p>Buy a resale HDB, new EC, new launch, resale condo or landed home.</p><p>As a couple, choose <b>whose name</b> it goes in. That decides the ABSD and whose income counts for the loan. A red ✕ tells you exactly why you can't buy yet.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="sell"], .dock [data-s="swap"]', t:'Sell, or Sell + Buy', b:()=>`<p><b>Sell</b> cashes out a home: the loan is paid off and the CPF you used goes back to your OA.</p><p><b>Sell+Buy</b> does both in the same quarter, so you move straight across with no rent in between.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Choose where you stay: your own home, with your parents, or renting.</p><p>A home you own but don't live in can be rented out once its MOP is over.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="sell"]', t:'Sell', b:()=>`<p><b>Sell</b> cashes out a home: the loan is paid off and the CPF you used goes back to your OA.</p><p>If it's the home you live in, you can stay on for 3 months, and the game asks your next move: buy the next home, rent, or move in with family.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Choose where you stay: your own home, with your parents, or renting.</p><p>Each home shows its estimated rent and yield, so you can see which one is worth renting out (HDB only after MOP).</p>`},
   {sel:'.dock', btn:'.dock [data-a="next"], .dock [data-s="skip"]', t:'Move time forward', b:()=>`<p><b>Next quarter</b> moves the game 3 months on.</p><p><b>Skip ahead</b> jumps to your keys, the end of MOP or SSD, or a few years ahead. It stops early if something needs you.</p>`},
   {t:'Rules to remember', b:()=>`<ul>
-    <li>A household can own <b>only one HDB flat</b> at a time. Sell first, or use Sell+Buy.</li>
+    <li>A household can own <b>only one HDB flat</b> at a time. Sell first: you can stay on 3 months while you buy the next one.</li>
+    <li>Your debt can't pass about <b>12 months of income</b>. Past that the bank forces a sale, and with nothing left to sell you're bankrupt.</li>
     <li>During the <b>MOP</b> (5 years, or 10 for Plus and Prime), nobody in the household, owners or occupiers, can buy private property.</li>
     <li>After the MOP you can keep your flat and buy private, for example in the name of the spouse listed as occupier (0% ABSD if they're a citizen who owns nothing).</li>
     <li>Private owners can buy a <b>resale HDB</b> straight away, with no HDB loan or grants, and must sell the private home within 6 months. A <b>BTO</b> needs a 30-month wait after selling private property.</li>
@@ -1195,6 +1301,7 @@ function titleHTML(){
       ${saved && !saved.S.over ? `<button class="btn block" data-a="resume">Continue my game (${qName(saved.S.t)}, age ${Math.floor(saved.S.people[0].age)})</button>`:''}
       <button class="btn block" data-a="sheet" data-s="help">How the rules work</button>
     </div>
+    ${hiHTML()}
     <div class="byline"><span>Made by ${esc(CFG.agent)} · ${esc(CFG.agency)}</span><span>A game, not financial advice</span></div>
   </div>`;
 }
@@ -1331,12 +1438,13 @@ function sceneCfg(){
   else if(s.living==='parents') c={type:'parents', age:38+s.t/4, label:'Your parents\' flat', sub:`${moneyFull(rentCost('parents'))}/mo allowance`};
   else if(s.living==='condo') c={type:'condo', tone:1, age:12, label:'Rented condo', sub:`${moneyFull(rentCost('condo'))}/mo rent`};
   else c={type:'hdb', tone:3, age:22, label:s.living==='room'?'Rented room':'Rented HDB flat', sub:`${moneyFull(rentCost(s.living))}/mo rent`};
-  c.crane=crane; c.t=s.t; return c;
+  c.crane=crane; c.t=s.t; c.fam={adults:s.people.length, kids:s.kids, elders:eldersHome(s)?2:0}; return c;
 }
 function gameHTML(){
   const s=S, me=s.people[0], nw=netWorth(s), sc=sceneCfg();
   const prog=clamp((me.age-s.startAge)/Math.max(1,s.endAge-s.startAge),0,1);
-  const n=s.news, evs=UI.quarterEv.filter(e=>e.k!=='news'), skipped=UI.skipped>1;
+  const n=s.news, evs=UI.quarterEv.filter(e=>e.k!=='news'), skipped=UI.skipped>1, cf=comfort(s);
+  const nGood=evs.filter(e=>e.tone==='good').length, nBad=evs.filter(e=>e.tone==='bad').length;
   return `<header class="hud">
     <div class="hud-row">
       <div><div class="pix date">${qName(s.t)}</div><div class="tiny">BTO launch this quarter (${BTO_MONTH[qOf(s.t)]})${qOf(s.t)===CFG.sbfQ?' + SBF':''}</div></div>
@@ -1345,10 +1453,12 @@ function gameHTML(){
     <div class="lifebar" role="progressbar" aria-label="Game progress" aria-valuenow="${Math.round(prog*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog*100}%"></i></div>
     <div class="lifebar-labels"><span>Age ${s.startAge}</span><span>${yrsTxt((s.endAge-me.age)*4)} to go</span><span>Age ${s.endAge}</span></div>
     <div class="stats3">
-      <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b></div>
+      <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
       <div><span class="lbl">Net worth</span><b class="${nw<0?'neg':''}">${money(nw)}</b></div>
     </div>
+    <div class="comfort"><span class="lbl">Comfort</span><div class="cbar"><i style="width:${cf.score}%;background:${comfortCol(cf.score)}"></i></div><b>${cf.score} · ${cf.label}</b></div>
+    <div class="tiny" style="margin-top:-6px">${esc(cf.why)}</div>
   </header>
   <div class="stack" style="margin-top:12px">
     <div class="scene-wrap"><canvas id="scene" width="192" height="90" aria-label="Your home: ${esc(sc.label)}"></canvas><div class="scene-cap">${esc(sc.label)} <span>· ${esc(sc.sub)}</span></div></div>
@@ -1358,15 +1468,15 @@ function gameHTML(){
       ${n.sum?`<p class="ask">${esc(n.sum)}</p>`:''}
       <div class="recap"><span>Last quarter: HDB resale <b>${signPct(s.mk.dh)}</b></span><span>Private <b>${signPct(s.mk.dp)}</b></span><span>Home loans <b>${R(s)}</b></span></div>
     </section>
-    ${evs.length||skipped?`<section class="stack"><div class="sec-h"><h3>${skipped?`Skipped ${yrsTxt(UI.skipped)}`:'This quarter'}</h3>${skipped?`<span class="tiny">${UI.quarterEv.filter(e=>e.k==='news').length} news stories in your timeline</span>`:''}</div>
-      <div class="events">${evs.slice(0,14).map(e=>`<div class="ev ${e.tone} ${e.big?'big':''}"><span class="dot"></span><div>${skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}</div></div>`).join('')}</div></section>`:''}
+    ${evs.length?`<details class="flow" id="evdet" ${UI.evOpen?'open':''}><summary><span>${skipped?`Skipped ${yrsTxt(UI.skipped)}`:'This quarter'} · ${evs.length} update${evs.length===1?'':'s'}${nGood||nBad?` <span class="small">(${nGood} good, ${nBad} bad)</span>`:''}</span></summary>
+      <div class="events" style="margin-top:8px">${evs.slice(0,14).map(e=>`<div class="ev ${e.tone} ${e.big?'big':''}"><span class="dot"></span><div>${skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}</div></div>`).join('')}</div></details>`:''}
     ${s.app?`<div class="ev big"><span class="dot"></span><div><b>Applied:</b> ${s.app.kind} ${exName(s.app.t)}, ${HDB_TIERS[s.app.tier].name} ${s.app.flat} (${oddsTxt(s.app.odds)}). Results next quarter.${s.auto?' Auto-applying until you get a queue number.':''}</div></div>`:''}
     ${s.queue?`<div class="ev big"><span class="dot"></span><div><b>Queue number #${s.queue.qn}</b> for ${s.queue.a.kind} ${exName(s.queue.a.t)}. Booking appointment around ${qName(s.queue.apptT)}. You can't apply elsewhere until then.</div></div>`:''}
     <section class="stack" id="tut-props"><div class="sec-h"><h3>Your properties</h3><span class="tiny">${couple(s)?`You own ${countOf(s,0)} · Partner owns ${countOf(s,1)} · `:''}${subsLabel(s)}</span></div>
       ${s.props.length?s.props.map(propCard).join(''):`<div class="empty"><b>No property yet.</b><br>Apply for a BTO (every quarter) or buy resale.</div>`}
     </section>
     ${flowHTML()}
-    <section class="stack"><h3>Timeline</h3><div class="feed">${s.feed.slice(0,60).map(e=>`<div><span class="q">${qName(e.t)}</span><span class="${e.tone}">${esc(e.x)}</span></div>`).join('')}</div></section>
+    <details class="flow" id="tldet" ${UI.tlOpen?'open':''}><summary><span>Timeline · everything so far</span></summary><div class="feed" style="margin-top:8px">${s.feed.slice(0,60).map(e=>`<div><span class="q">${qName(e.t)}</span><span class="${e.tone}">${esc(e.x)}</span></div>`).join('')}</div></details>
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="tut-open">Tutorial</button></div><button class="btn sm" data-a="quit">New game</button></div>
   </div>
   ${dockHTML()}`;
@@ -1399,7 +1509,8 @@ function propCard(p){
       <div><span>CPF used + interest</span><b>${moneyFull(cpfIn(p))}</b></div>
       ${m?`<div><span>Mortgage</span><b>${moneyFull(m)}/mo</b></div><div><span>Rate</span><b>${pct(loanRate(p),2)} ${p.loan.type==='HDB'?'HDB':'bank'}</b></div>`:''}
       ${p.atKeys?`<div><span>Due at keys</span><b>${moneyFull(p.atKeys)}</b></div>`:''}
-      <div><span>You paid</span><b>${moneyFull(p.price)}</b></div>
+      ${p.inherited?'<div><span>How you got it</span><b>Inherited</b></div>':`<div><span>You paid</span><b>${moneyFull(p.price)}</b></div>`}
+      ${ready?(p.noRent?'<div><span>Rent out</span><b>Not allowed (Prime)</b></div>':`<div><span>Est. rent${p.mopT!=null&&s.t<p.mopT?' (after MOP)':''}</span><b>${moneyFull(rentOf(p))}/mo</b></div><div><span>Gross rental yield</span><b>${pct(rentOf(p)*12/Math.max(1,v),1)}</b></div>`):''}
     </div>
     <div class="badges">${b.join('')}</div>
     <div class="row">${acts.join('')}${!cs.ok?`<span class="tiny">${esc(cs.why)}</span>`:''}</div>
@@ -1442,7 +1553,6 @@ function dockHTML(){
       <button class="btn ${canBallot?'glow':''}" data-a="sheet" data-s="ballot" ${lk.ballot?'disabled':''}>Ballot<small>${lk.ballot?'locked':'BTO/SBF'}</small></button>
       <button class="btn" data-a="sheet" data-s="buy" ${lk.buy?'disabled':''}>Buy<small>${lk.buy?'locked':'resale/new'}</small></button>
       <button class="btn" data-a="sheet" data-s="sell" ${sellable?'':'disabled'}>Sell<small>${sellable?'your homes':s.props.length?'locked':'nothing yet'}</small></button>
-      <button class="btn" data-a="sheet" data-s="swap" ${sellable&&!lk.buy?'':'disabled'}>Sell+Buy<small>same time</small></button>
       <button class="btn" data-a="sheet" data-s="home">Living<small>where to stay</small></button>
     </div>
     <div class="dock-main">
@@ -1488,8 +1598,9 @@ function helpHTML(){
   <div class="card stack"><h3>Loans</h3><p>HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></div>
   <div class="card stack"><h3>CPF</h3><p>Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></div>
   <div class="card stack"><h3>How a home you already own is valued</h3><p>The game starts from what you paid, grows it with the HDB resale or private home price index from the year you bought, then takes off a little for the shorter lease. A BTO is valued at resale prices, not the subsidised price. If the price you enter is far from typical for that kind of home, the value is kept within a sensible range. After that, values move each quarter with the market and the news.</p></div>
-  <div class="card stack"><h3>HDB ownership</h3><p>A household can own only one HDB flat at a time. To move to another flat, sell first (Sell+Buy does both in the same quarter). During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. Private owners can buy a resale HDB straight away (no wait since July 2026), but without an HDB loan or grants, and must sell the private home within 6 months. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></div>
-  <div class="card stack"><h3>Selling and moving</h3><p>When you sell the home you live in, you get a 3-month extension of stay. Buy your next home in the same quarter and you move straight in, with no rent in between.</p></div>
+  <div class="card stack"><h3>HDB ownership</h3><p>A household can own only one HDB flat at a time. To move to another flat, sell first: you can stay on for 3 months while you buy the next one. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. Private owners can buy a resale HDB straight away (no wait since July 2026), but without an HDB loan or grants, and must sell the private home within 6 months. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></div>
+  <div class="card stack"><h3>Selling and moving</h3><p>When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></div>
+  <div class="card stack"><h3>Family, comfort and debt</h3><p>Comfort compares the bedrooms you have with what your household needs: one for you, one per two kids, and one for parents living with you. In their 70s your parents may ask to move in. When they pass on, you inherit their home with no stamp duty, but it counts for ABSD on your next purchase, and a household can still only keep one HDB flat. Banks lend up to about 12 months of your income. Past that, a home is sold for you, and with nothing left you're bankrupt.</p></div>
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
 }
 function chip2(a,v,label,on,dis){ return `<button type="button" class="opt" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${dis?'disabled':''}>${label}</button>`; }
@@ -1519,6 +1630,7 @@ function ballotSheet(){
       <div class="tot"><span>Monthly mortgage after keys</span><b>${moneyFull(qt.monthly)}</b></div>
     </div>
   </div>
+  ${s.subs===0?`<p class="small">${gross(s)>(single?4500:9000)?`No Enhanced CPF Housing Grant: your household income (${moneyFull(gross(s))}/mo) is above the ${single?'$4,500':'$9,000'} limit.`:`Enhanced CPF Housing Grant at your income of ${moneyFull(gross(s))}/mo: ${moneyFull(ehg(gross(s),single))} (up to ${single?'$60,000':'$120,000'} at lower incomes).`} BTO first-timers get this grant only. The CPF Family Grant ($80,000 for a 4-room or smaller) is for resale flats.</p>`:''}
   ${qt.hdbLoanOK?`<div class="opts">${chip2('b-loan','HDB','HDB loan 2.6%',qt.loanType==='HDB')}${chip2('b-loan','BANK',`Bank loan ${R(s)}`,qt.loanType==='BANK')}</div>`:''}
   ${checksHTML(qt.checks)}
   <label class="toggle"><input type="checkbox" id="b-auto" ${b.auto?'checked':''}><span><b>Keep applying</b> every ${b.kind==='SBF'?'year':'quarter'} until I get a queue number. You'll get a notice if you stop qualifying.</span></label>`;
@@ -1632,14 +1744,14 @@ function sellHTML(){
         <div class="tot"><span>Cash in hand</span><b class="${sc.cash<0?'neg':''}">${moneyFull(sc.cash)}</b></div>
         <div class="plus"><span>Back to CPF OA</span><b>+${moneyFull(sc.refund)}</b></div>
       </div>
-      ${!cs.ok?`<p class="small">${esc(cs.why)}</p>`:conf?`<div class="warnbox">Sell ${esc(p.label)} now?${s.homeId===p.id?' You get a 3-month extension of stay. Buy your next home this quarter and you move straight in.':''}</div><div class="row"><button class="btn" data-a="sell-no" style="flex:1">Keep it</button><button class="btn dark" data-a="sell-yes" data-id="${p.id}" style="flex:1">Yes, sell</button></div>`:`<button class="btn primary" data-a="sell-ask" data-id="${p.id}">Sell this</button>`}
+      ${!cs.ok?`<p class="small">${esc(cs.why)}</p>`:conf?`<div class="warnbox">Sell ${esc(p.label)} now?${s.homeId===p.id?' You can stay on for 3 months. Next, you\'ll choose where to live: buy your next home, rent, or move in with family.':''}</div><div class="row"><button class="btn" data-a="sell-no" style="flex:1">Keep it</button><button class="btn dark" data-a="sell-yes" data-id="${p.id}" style="flex:1">Yes, sell</button></div>`:`<button class="btn primary" data-a="sell-ask" data-id="${p.id}">Sell this</button>`}
     </div>`; }).join('');
 }
 function homeHTML(){
   const s=S, own=s.props.filter(p=>s.t>=p.readyT);
   return `<div class="tiles">
     ${own.map(p=>`<button class="tile" data-a="live-own" data-id="${p.id}" aria-pressed="${s.living==='own'&&s.homeId===p.id}"><span class="t1"><span>Live in ${esc(p.label)}</span><span class="odds">Own home</span></span><span class="small">No rent. Upkeep about ${moneyFull(holdCost(p))}/mo.</span></button>`).join('')}
-    ${Object.entries(LIVING).map(([k,v])=>`<button class="tile" data-a="live" data-v="${k}" aria-pressed="${s.living===k}"><span class="t1"><span>${v.name}</span><span class="odds">${moneyFull(rentCost(k))}/mo</span></span><span class="small">${v.note}</span></button>`).join('')}
+ ${livingList(s).map(([k,v])=>`<button class="tile" data-a="live" data-v="${k}" aria-pressed="${s.living===k}"><span class="t1"><span>${v.name}</span><span class="odds">${moneyFull(rentCost(k))}/mo</span></span><span class="small">${v.note}</span></button>`).join('')}
   </div><p class="small">Moving out of a home you own leaves it empty. You can then rent it out (after MOP for HDB and EC).</p>`;
 }
 function skipTargets(){
@@ -1698,9 +1810,19 @@ function modalHTML(pr){
     <p class="small">This quarter's news: "${esc(s.news.text)}"</p>
     <div class="row"><button class="btn" data-a="p-ok" style="flex:1">Hold for now</button><button class="btn primary" data-a="p-sell" data-id="${p.id}" style="flex:1">Sell it</button></div>`); }
   if(pr.type==='living') return wrap(`<span class="big-t">Moving out</span><h2>Where will you stay?</h2><p>${esc(pr.why||'You no longer have a home to live in.')} Pick a place for now. You can change this any time.</p>
-    <div class="tiles">${Object.entries(LIVING).map(([k,v])=>`<button class="tile" data-a="p-live" data-v="${k}"><span class="t1"><span>${v.name}</span><span class="odds">${moneyFull(rentCost(k))}/mo</span></span><span class="small">${v.note}</span></button>`).join('')}</div>`);
+    <div class="tiles">${livingList(s).map(([k,v])=>`<button class="tile" data-a="p-live" data-v="${k}"><span class="t1"><span>${v.name}</span><span class="odds">${moneyFull(rentCost(k))}/mo</span></span><span class="small">${v.note}</span></button>`).join('')}</div>`);
+  const tile=(a,v,t1,odds,sm)=>`<button class="tile" data-a="${a}" data-v="${v}"><span class="t1"><span>${esc(t1)}</span><span class="odds">${esc(odds)}</span></span><span class="small">${esc(sm)}</span></button>`;
+  if(pr.type==='next'){ const own=s.props.filter(p=>s.t>=p.readyT && s.homeId!==p.id), soon=s.props.filter(p=>p.readyT>s.t && p.readyT<=(s.extUntil||s.t));
+    return wrap(`<span class="big-t">Sold</span><h2>What's your next move?</h2><p>You sold ${esc(pr.label)}. The buyer lets you stay on until ${qName(s.extUntil)}. Where will you live after that?</p>
+    <div class="tiles">
+      ${soon.map(p=>tile('p-next','stay',`Stay on, then move into ${p.label}`,`Ready ${qName(p.readyT)}`,'No rent in between.')).join('')}
+      ${own.map(p=>tile('p-next','own:'+p.id,`Move into ${p.label}`,'Own home','No rent. You already own it.')).join('')}
+      ${tile('p-next','buy','Buy my next home now','Stay 3 months','Buy a resale home and you move straight in when it completes. A new launch or EC takes years to build, so you would rent after the 3 months.')}
+      ${livingList(s).map(([k,v])=>tile('p-next',k,v.name,`${moneyFull(rentCost(k))}/mo`,v.note)).join('')}
+    </div>`); }
+  if(pr.type==='parents') return wrap(`<span class="big-t">Family</span><h2>Your parents want to move in</h2><p>Your parents are ${Math.floor(s.par.age)} and would like to live with you. You'll need an extra bedroom, and costs go up about $400 a month. Your comfort score will show if it gets cramped.</p><p class="small">Saying no is fine. They'll ask again in a few years.</p><div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Move them in</button></div>`);
   if(pr.type==='crisis'){ const sel=s.props.filter(p=>s.t>=p.readyT);
-    return wrap(`<span class="big-t">Cash crunch</span><h2>You're ${moneyFull(-s.cash)} in debt</h2><p>Your cash ran out and the debt grows at 7% a year. The bank wants a plan.</p>
+    return wrap(`<span class="big-t">Cash crunch</span><h2>You're ${moneyFull(-s.cash)} in debt</h2><p>Your cash ran out and the debt grows at 7% a year. The bank wants a plan.</p><p class="small">The bank's limit is <b>${moneyFull(debtLimit(s))}</b> (about 12 months of your income). Past it, the bank forces a sale at 10% below market. With nothing left to sell, you're bankrupt and the game ends.</p>
     ${sel.length?`<div class="tiles">${sel.map(p=>{ const sc=saleCalc(p,s,.93); return `<button class="tile" data-a="p-forced" data-id="${p.id}"><span class="t1"><span>Sell ${esc(p.label)}</span><span class="odds">7% below value</span></span><span class="small">About ${moneyFull(sc.cash)} cash after paying off the loan</span></button>`; }).join('')}</div>`:'<p class="small">Nothing is ready to sell. You carry the debt for now.</p>'}
     <button class="btn" data-a="p-ok">${sel.length?'Ride it out (risky)':'OK'}</button>`); }
   return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`);
@@ -1711,8 +1833,8 @@ function endHTML(){
   const s=S, sm=summary(), me=s.people[0];
   UI.sum=sm;
   return `<div class="stack">
-    <span class="chip" style="align-self:flex-start">Game over · ${qName(s.t)} · age ${Math.floor(me.age)}</span>
-    <div class="card score"><div class="dial" style="--p:${sm.score}"><div>${sm.score}</div></div>
+    <span class="chip" style="align-self:flex-start">${s.bankrupt?'Bankrupt':'Game over'} · ${qName(s.t)} · age ${Math.floor(me.age)}</span>
+    <div class="card score"><div class="dial" style="--p:${sm.score};--c:${scoreCol(sm.score)}"><div>${sm.score}</div></div>
       <div class="stack" style="gap:4px;min-width:0"><span class="lbl">${s.nick?esc(s.nick)+' is a':'You are a'}</span><span class="arche">${sm.title}</span><span class="small">${sm.blurb}</span></div></div>
     <div class="grid2">
       <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span></div>
@@ -1722,8 +1844,12 @@ function endHTML(){
       <div><span class="lbl">Homes owned now</span><b>${s.props.length}</b></div>
       <div><span class="lbl">Homes bought</span><b>${s.stats.buys}</b></div>
       <div><span class="lbl">Ballots tried</span><b>${s.stats.bto+s.stats.sbf}</b></div>
+      <div><span class="lbl">Wealth score</span><b>${sm.wealth}/100</b></div>
+      <div><span class="lbl">Average comfort</span><b>${sm.avgC}/100</b></div>
     </div>
+    <p class="small">Your score is 85% wealth (how much your net worth grew against what you earned) and 15% comfort (how well your home fitted your family).</p>
     <div class="card stack"><h3>Net worth over your life</h3><canvas id="nwchart" class="chart" width="900" height="380" aria-label="Net worth chart"></canvas></div>
+    <div class="card stack"><h3>Property lessons from your game</h3>${sm.lessons.map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
     <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would tell you</h3>${sm.tips.map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${esc(t)}</p></div>`).join('')}</div>
     <div class="card cta stack">
       <h3 style="color:#fff">Want ${esc(CFG.agent.split(' ')[0])} to run your real numbers?</h3>
@@ -1736,6 +1862,7 @@ function endHTML(){
     <div class="card stack share"><h3>Share your result</h3><p class="small">Press and hold the image to save it, then post it with your score in the comments.</p>
       <img id="shareimg" alt="Your ${esc(CFG.name)} score card" hidden>
       <button class="btn" data-a="copy-result">Copy my result</button></div>
+    ${hiHTML(s.recorded)}
     <button class="btn primary block" data-a="again">Play again</button>
     <p class="tiny">A game, not financial advice. Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules.</p>
   </div>`;
@@ -1856,6 +1983,22 @@ function drawScene(cv,cfg){
   weather(c, BOX, cfg.age||0);
   if(cfg.crane && t!=='bung') drawCrane(c,168);
   if(cfg.truck) drawTruck(c);
+  if(cfg.fam) drawFolks(c,cfg.fam,cfg.truck?38:6);
+}
+/* Household: adults, grandparents (grey hair, walking stick) and kids, standing out front */
+function person(c,x,kind,i){
+  const skin=['#f1c7a0','#d9a47a','#e8b890','#c68e62'][i%4];
+  if(kind==='kid'){ const y=65; px(c,x,y,3,3,skin); px(c,x,y-1,3,1,'#3a2a1a'); px(c,x,y+3,3,4,['#e06666','#6fa8dc','#93c47d'][i%3]); px(c,x,y+7,1,2,PAL.ink); px(c,x+2,y+7,1,2,PAL.ink); return 4; }
+  const y=60, elder=kind==='elder', hair=elder?'#e3e3e3':['#2b2018','#5a3a22'][i%2], shirt=elder?['#8e7cc3','#7a9e7e'][i%2]:['#2f6bff','#e06666'][i%2];
+  px(c,x,y,4,4,skin); px(c,x,y-1,4,1,hair); px(c,x-1,y,1,2,hair); px(c,x,y+4,4,6,shirt); px(c,x,y+10,1,4,PAL.ink); px(c,x+3,y+10,1,4,PAL.ink);
+  if(elder){ px(c,x+5,y+6,1,8,'#7a5230'); return 8; }
+  return 6;
+}
+function drawFolks(c,f,x0){
+  let x=x0, i=0;
+  for(let k=0;k<f.elders;k++) x+=person(c,x,'elder',k);
+  for(let k=0;k<f.adults;k++) x+=person(c,x,'adult',k);
+  for(let k=0;k<f.kids;k++) x+=person(c,x,'kid',k+i);
 }
 function drawTitleScene(cv){
   const c=cv.getContext('2d'), W=cv.width; c.imageSmoothingEnabled=false;
@@ -1892,7 +2035,7 @@ async function makeShareImage(){
     c.fillStyle='#17202f'; c.fillRect(0,top,W,6);
     c.fillStyle='#17202f'; c.font='800 72px "Bricolage Grotesque", sans-serif'; c.textAlign='left'; c.fillText(CFG.name,64,top+96);
     c.font='700 30px "DM Sans", sans-serif'; c.fillStyle='#3a4558'; c.fillText((s.nick?s.nick+"'s":'My')+' score',64,top+146);
-    c.fillStyle='#ffcd3c'; c.strokeStyle='#17202f'; c.lineWidth=6; c.beginPath(); c.roundRect(64,top+170,300,176,24); c.fill(); c.stroke();
+    c.fillStyle=scoreCol(sm.score); c.strokeStyle='#17202f'; c.lineWidth=6; c.beginPath(); c.roundRect(64,top+170,300,176,24); c.fill(); c.stroke();
     c.fillStyle='#17202f'; c.font='400 116px "Silkscreen", monospace'; c.textAlign='center'; c.fillText(String(sm.score),214,top+302);
     c.textAlign='left'; c.font='800 56px "Bricolage Grotesque", sans-serif'; const ty=wrapText(c,sm.title,400,top+228,620,60);
     c.font='500 28px "DM Sans", sans-serif'; c.fillStyle='#3a4558'; wrapText(c,sm.blurb,400,ty+50,620,36);
@@ -1919,7 +2062,7 @@ function advance(target){
   let evs=[], n=0;
   do { const ev=tick(); n++; evs.push(...ev); if(S.over || S.prompts.length) break; } while(S.t<target && n<200);
   UI.quarterEv=evs; UI.skipped=n; UI.sheet=null;
-  if(S.over){ UI.screen='end'; UI.sum=null; }
+  if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded) recordScore(); }
   save(); render(); window.scrollTo(0,0);
 }
 document.addEventListener('click', e=>{
@@ -1973,15 +2116,22 @@ document.addEventListener('click', e=>{
     case 'sellopen': openSheet('sell'); UI.sellConfirm=id; renderLayer(); return;
     case 'sell-ask': UI.sellConfirm=id; UI.keepScroll=true; renderLayer(); return;
     case 'sell-no': UI.sellConfirm=null; UI.keepScroll=true; renderLayer(); return;
-    case 'sell-yes': { const wasHome=S.homeId===id; sellProp(id); UI.sellConfirm=null; UI.sheet=null; save(); toast(wasHome&&S.living==='ext'?'Sold. You have a 3-month extension of stay. Buy your next home now to move straight in.':'Sold'); break; }
+    case 'sell-yes': { const wasHome=S.homeId===id; sellProp(id); UI.sellConfirm=null; UI.sheet=null; save(); toast('Sold'); break; }
     case 'decopen': UI.decId=id; openSheet('decouple'); renderLayer(); return;
     case 'dec-do': decouple(UI.decId, Number(v)); UI.sheet=null; save(); toast('Decoupled'); break;
     case 'rent': { const p=S.props.find(x=>x.id===id); if(p && canRent(p).ok){ p.rented=!p.rented; toast(p.rented?`Rented out at ${moneyFull(rentOf(p))}/mo`:'Tenant moved out'); save(); } break; }
     case 'movein': case 'live-own': { const p=S.props.find(x=>x.id===id); if(p && S.t>=p.readyT){ moveIn(S,p); UI.sheet=null; save(); } break; }
-    case 'live': S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); UI.sheet=null; save(); break;
+    case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); UI.sheet=null; save(); break;
     case 'p-ok': S.prompts.shift(); save(); break;
+    case 'p-next': { S.prompts.shift();
+      if(v==='buy') openSheet('buy');
+      else if(v==='stay'){}
+      else if(v.startsWith('own:')){ const p=S.props.find(x=>x.id===Number(v.slice(4))); if(p) moveIn(S,p); }
+      else { S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; parentsOut(S); log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); }
+      save(); break; }
+    case 'p-par': S.prompts.shift(); if(v==='yes'){ S.par.withYou=true; log(S,'life','neutral','Your parents moved in with you.',true); } else S.par.askT=S.t+12; save(); break;
     case 'p-sell': S.prompts.shift(); openSheet('sell'); UI.sellConfirm=id; save(); break;
-    case 'p-live': S.prompts.shift(); S.living=v; S.homeId=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); save(); break;
+    case 'p-live': S.prompts.shift(); parentsOut(S); S.living=v; S.homeId=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); save(); break;
     case 'p-forced': S.prompts.shift(); sellProp(id,.07,true); save(); break;
     case 'real': UI.real=v; break;
     case 'copy-num': copyText(CFG.waShow,'Number copied'); return;
@@ -2003,6 +2153,7 @@ document.addEventListener('input', e=>{
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
+document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; }, true);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
