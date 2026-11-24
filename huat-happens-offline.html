@@ -166,7 +166,7 @@ details.flow[open] summary::after{content:'−'}
 .dock-actions .btn{min-height:40px;padding:6px 2px;font-size:12.5px;box-shadow:0 2px 0 var(--ink);flex-direction:column;gap:0;line-height:1.1}
 .dock-actions .btn small{font-size:10px;font-weight:500;color:var(--ink-2)}
 .dock-main{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
-.dock-note{font-size:12px;color:var(--ink-2);text-align:center;line-height:1.3}
+.dock-note{font-size:12px;color:var(--bad);font-weight:700;text-align:center;line-height:1.3;background:var(--bad-bg);border-radius:8px;padding:4px 8px}
 .glow{background:var(--sun-2)!important;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{background:var(--sun)}}
 
@@ -233,7 +233,52 @@ canvas.chart{width:100%;height:auto;display:block}
 .fam .badge{white-space:normal}
 .frame{background:#f6e7c8;border:6px solid #8a5a2b;outline:2px solid var(--ink);box-shadow:inset 0 0 0 2px #c99a62,0 3px 0 var(--ink);border-radius:3px;line-height:0}
 .frame canvas{width:100%;height:auto;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+button.xs{font:inherit;font-size:11px;font-weight:700;margin-left:4px;border:1.5px solid var(--ink);background:var(--card);border-radius:6px;padding:0 6px;cursor:pointer}
 .tile b.up{color:var(--good)} .tile b.down{color:var(--bad)}
+.why{display:inline-block;color:var(--bad);font-weight:700;font-size:12px;background:var(--bad-bg);border:1.5px solid #f0a99c;border-radius:6px;padding:2px 7px}
+.redbox{background:var(--bad-bg);border:2px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:14px;color:#7a1d12}
+.sumlist{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.sumlist > div{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start;font-size:14px;padding:6px 8px;border-radius:8px;background:var(--card)}
+.sumlist .si{font-weight:800;text-align:center}
+.sumlist .good .si{color:var(--good)} .sumlist .bad .si{color:var(--bad)}
+.sumlist .when{display:block;font-size:11px;color:var(--muted);font-family:var(--f-pix)}
+.rank{display:inline-block;align-self:flex-start;margin-top:6px;background:var(--ink);color:#fff;font-weight:800;border-radius:8px;padding:3px 9px;font-size:14px}
+dl.gloss{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+dl.gloss dt{font-weight:800} dl.gloss dd{margin:0;color:var(--ink-2)}
+.tut-pic{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px}
+.tut-pic canvas{width:60px;height:72px;image-rendering:pixelated;flex:none;border-radius:6px}
+.tut-arrow{position:fixed;z-index:51;pointer-events:none;animation:tbob 1s ease-in-out infinite;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.tut-arrow.down svg{transform:rotate(180deg)}
+@keyframes tbob{50%{transform:translateY(-6px)}}
+.tut-hl{animation:tring 1.4s ease-out infinite}
+@keyframes tring{0%{box-shadow:0 0 0 0 rgba(255,205,60,.9)}100%{box-shadow:0 0 0 14px rgba(255,205,60,0)}}
+/* PropertyGuni: the in-game property site */
+.pg{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;margin:0 -4px}
+.pg-bar{display:flex;align-items:center;gap:8px;background:#e9ecf1;border-bottom:1px solid #c9d0db;padding:7px 10px}
+.pg-dots{display:flex;gap:4px} .pg-dots i{width:9px;height:9px;border-radius:50%;background:#ff5f57} .pg-dots i:nth-child(2){background:#febc2e} .pg-dots i:nth-child(3){background:#28c840}
+.pg-url{flex:1;min-width:0;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;color:#3a4558;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#d8232a;color:#fff;padding:10px 12px}
+.pg-logo{display:flex;align-items:center;gap:6px;font-family:var(--f-head);font-size:19px;font-weight:600} .pg-logo b{font-weight:800}
+.pg-tag{font-size:12px;opacity:.9}
+.pg-body{padding:12px;background:#f5f6f8}
+.pg-body .opt[aria-pressed="true"]{background:#d8232a;border-color:#d8232a}
+.pg-count{font-size:12px;color:#5b6679}
+.pg-filters{background:#fff;border:1px solid #d9dee6;border-radius:10px;padding:10px 12px}
+.pg-filters summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.pg-filters summary::after{content:'Change';color:#d8232a;font-size:13px;flex:none}
+.pg-filters[open] summary::after{content:'Done'}
+.pg-filters summary::-webkit-details-marker{display:none}
+.pg-list{display:flex;flex-direction:column;gap:10px}
+.pg-card{display:grid;grid-template-columns:120px 1fr;gap:10px;text-align:left;background:#fff;border:1px solid #d9dee6;border-radius:10px;padding:8px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);font:inherit;color:inherit}
+.pg-card:hover{border-color:#d8232a}
+.pg-ph{position:relative;border-radius:8px;overflow:hidden;line-height:0;background:#bfe3fa}
+.pg-ph canvas{width:100%;height:auto;image-rendering:pixelated}
+.pg-ph.big{border:1px solid #d9dee6}
+.pg-badge{position:absolute;left:6px;top:6px;background:#d8232a;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;line-height:1.4}
+.pg-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pg-price{font-family:var(--f-head);font-size:19px;font-weight:800;color:#1a1f2b}
+.pg-t{font-weight:700;font-size:14px} .pg-m{font-size:12px;color:#5b6679}
+.pg-ok{font-size:12px;font-weight:700;margin-top:3px} .pg-ok.yes{color:var(--good)} .pg-ok.no{color:var(--bad)}
 /* Tutorial */
 .tut-dim{position:fixed;inset:0;z-index:44;background:rgba(23,32,47,.55)}
 .tut-card{position:fixed;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:480px;max-height:46vh;overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
@@ -276,7 +321,9 @@ const CFG = {
   legalSell: 2500, legalBuy: 3000,
   key: 'sellorhold.v2',
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
-  hall: []
+  hall: [],
+  /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
+  dist: [5,35,48,52,54,57,59,62,63,64,65,66,67,67,69,70,72,74,77,84,98], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -575,11 +622,13 @@ const loanRate = (p, st=S) => p.loan.type==='HDB' ? CFG.hdbRate : st.mk.rate + C
 function stressPmt(p){ const L=p.loan; if(!L) return 0; const out=loanOut(p); if(out<1) return 0; return pmt(L.type==='HDB'?CFG.hdbStress:CFG.bankStress, Math.max(12,L.n), out); }
 function curPmt(p, st=S){ const L=p.loan; if(!L||st.t<L.startT||L.bal<1) return 0; return pmt(loanRate(p,st), Math.max(1,L.n), L.bal); }
 function rentOf(p, st=S){ return (p.rent0||0)*Math.pow(st.mk[p.mkt]/p.idxBase,.8)*(st.mk.rentF||1); }
-function rentCost(type, st=S){ if(!LIVING[type]) return 0; const extra = type==='parents' ? st.kids*300 : 0; return (LIVING[type].cost+extra)*Math.pow(st.mk.hdb,.8); }
+function rentCost(type, st=S){ if(!LIVING[type]) return 0; if(type==='parents') return (LIVING.parents.cost+st.kids*300)*Math.pow(1.02,st.t/4); return LIVING[type].cost*Math.pow(st.mk.hdb,.8)*(st.mk.rentF||1); }
 /* Kids cost more in higher-income homes and less where money is tight. Working kids chip in. */
-function kidCost(st){ const f=clamp(Math.pow(Math.max(1,gross(st))/9000,.5),.6,1.7); return sum((st.kidList||[]).map(k=> k.job ? -k.job : (k.a<7?900:k.a<19?1100:k.a<23?(k.abroad?0:1300):300)*f)); }
+function kidCost(st){ const f=clamp(Math.pow(Math.max(1,gross(st))/9000,.4),.65,1.4); return sum((st.kidList||[]).map(k=> (k.job?300:k.a<7?900:k.a<19?1100:k.a<23?(k.abroad?0:1300):300)*f)); }
+/* Money the family puts in: working kids at home, grown-up kids' allowance, parents chipping in */
+function famIn(st){ return sum((st.kidList||[]).map(k=>k.job||0)) + (st.kidAllow||0) + (st.par&&st.par.alive&&st.par.withYou?(st.par.chip||0):0); }
 const extrasCost = st => sum(Object.values(st.extras||{}));
-function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou; return (st.people.length*1400+kidCost(st)+(pa?400-(st.par.chip||0):0)+extrasCost(st)-(st.kidAllow||0))*infl + .42*take; }
+function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou; return (st.people.length*1000+kidCost(st)+(pa?400:0)+extrasCost(st))*infl + .25*take; }
 function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1); }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
 const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
@@ -977,12 +1026,15 @@ function rollNews(s){
     const rf=s.recentFun||(s.recentFun=[]); let fp=FUN.map((x,j)=>j).filter(j=>!rf.includes(j)); if(!fp.length){ rf.length=0; fp=FUN.map((x,j)=>j); }
     const j=pick(fp); rf.push(j); n=FUN[j]; i=-1;
   } else {
-    let pool=NEWS.map((n,i)=>({n,i})).filter(o=>Math.sign(o.n.s)===sgn && fresh(o) && ready(o) && !s.recentNews.includes(o.i));
-    if(!pool.length) pool=NEWS.map((n,i)=>({n,i})).filter(o=>Math.sign(o.n.s)===sgn && fresh(o) && ready(o));
+    const seen=s.seenNews||(s.seenNews=[]), all=NEWS.map((n,i)=>({n,i})).filter(o=>fresh(o) && ready(o));
+    let pool=all.filter(o=>Math.sign(o.n.s)===sgn && !seen.includes(o.i));
+    if(!pool.length) pool=all.filter(o=>!seen.includes(o.i));
+    if(!pool.length){ pool=[{n:{c:'Market', s:0, t:x=>pick(['Market wrap: a quiet quarter for property','Market wrap: buyers and sellers hold their ground','Market wrap: no big moves this quarter','Market wrap: agents report steady viewings','Market wrap: prices drift as the year rolls on']), d:`Last quarter HDB resale prices moved ${signPct(s.mk.dh)} and private prices ${signPct(s.mk.dp)}. Home loans are at ${R(s)}.`}, i:-1}]; }
     ({n,i}=pick(pool));
-    if(n.once) used.push(i);
+    if(i>=0 && n.once) used.push(i);
     if(n.set) flags[n.set]=true;
-    s.recentNews.push(i); if(s.recentNews.length>14) s.recentNews.shift();
+    if(i>=0) seen.push(i);
+    if(i>=0){ s.recentNews.push(i); if(s.recentNews.length>14) s.recentNews.shift(); }
   }
   m.mood=clamp(.6*m.mood+.35*Math.sin(m.phase)+n.s*.09+randn()*.05,-1,1);
   m.rate=clamp(m.rate+(n.r||0)+(.021-m.rate)*.05+randn()*.0006,.012,.048);
@@ -1057,7 +1109,7 @@ function lifeEvents(s){
       let inc=clamp(.03+s.mk.mood*.015+randn()*.01,0,.07)*ageF*lvl*((p.boostUntil||0)>s.t?1.6:1);
       const promo=Math.random()<(p.age<45?(p.income<4000?.09:.06):p.age<52?.03:0)*(p.age>=45&&p.income<3500?.3:1); if(promo) inc+=.10;
       p.income=r50(p.income*(1+inc));
-      log(s,'life',months>=1||promo?'good':months<.3?'bad':'neutral',`${nm}: ${months<.05?'no bonus this year':months.toFixed(1)+'-month bonus ('+money(b)+')'}. ${promo?'Promotion! ':''}${inc>0.001?'Pay up '+(inc*100).toFixed(1)+'%':'Pay frozen'}, now ${moneyFull(p.income)}/mo.`,promo);
+      log(s,'life',inc>0.001||promo?'good':'bad',`${nm}: ${months<.05?'no bonus this year':months.toFixed(1)+'-month bonus ('+money(b)+')'}. ${promo?'Promotion! ':''}${inc>0.001?'Pay up '+(inc*100).toFixed(1)+'%':'Pay frozen'}, now ${moneyFull(p.income)}/mo.`,promo);
     }
   });
   const pa=s.par;
@@ -1086,6 +1138,7 @@ function migrate(s){
   if(!s) return;
   if(!s.kidList){ s.kidList=(s.kidAges||Array(s.kids||0).fill(5)).map((a,i)=>({n:KID_NAMES[i],a,ord:i+1,job:0})); s.born=s.kidList.length; }
   if(!s.kidsGone) s.kidsGone=[];
+  if(s.extras && s.extras.pet && !s.pet) s.pet={kind:s.extras.pet>200?'dog':'cat', name:'Lucky', age:3, life:14};
   if(s.harm==null) s.harm=70;
   s.extras=s.extras||{}; s.flags=s.flags||{}; s.chT=s.chT||{}; s.iou=s.iou||[];
   if(!s.par) s.par={age:s.people[0].age+28, alive:true, withYou:false, askT:0};
@@ -1130,6 +1183,14 @@ function otherEvents(s){
     if(Math.random()<.08){ const c=rentOf(p,s)*2; s.cash-=c*.9; log(s,'life','bad',`The tenant at ${p.label} left early. Two months empty: about ${moneyFull(c)} of rent lost.`,true); }
     else if(Math.random()<.03){ const c=r1k(rnd(3000,8000)); s.cash-=c; log(s,'life','bad',`Tenant damage at ${p.label}: ${moneyFull(c)} of repairs after the deposit.`,true); }
   });
+  if(s.extras.car && s.carT!=null && s.t>=s.carT) pushChoice(s,'coe');
+  if(s.extras.car && s.carT==null) s.carT=s.t+20;
+  const pet=s.pet;
+  if(pet){ pet.age++;
+    if(pet.age>=pet.life){ s.pet=null; delete s.extras.pet; harm(s,-3); log(s,'life','bad',`${pet.name} the ${pet.kind} passed away, aged ${pet.age}.`,true); note(s,'Family',`Goodbye, ${pet.name}`,`${pet.name} lived a good ${pet.age} years with your family. The house feels quiet.`); }
+    else if(Math.random()<.15){ const major=Math.random()<(pet.age>=9?.45:.25), c=r50(major?rnd(2500,9000):rnd(200,1200)); s.cash-=c;
+      log(s,'life','bad',major?`${pet.name} needed surgery. Vet bill: ${moneyFull(c)}.`:`${pet.name} had a trip to the vet: ${moneyFull(c)}.`,major);
+      if(major) note(s,'Vet bill',`${pet.name} needed surgery`,`The vet bill came to ${moneyFull(c)}. Older pets get more expensive to care for.`); } }
   s.iou=s.iou.filter(o=>{ if(s.t<o.t) return true;
     if(Math.random()<.6){ s.cash+=o.amt; log(s,'life','good',`Your relative paid back the ${moneyFull(o.amt)} you lent them.`,true); harm(s,2); }
     else log(s,'life','bad',`Your relative couldn't repay the ${moneyFull(o.amt)} you lent them.`,true);
@@ -1156,7 +1217,7 @@ function pushChoice(s,id,extra={}){
 }
 function randomChoice(s){
   const P=s.people, C=[];
-  if(!s.extras.pet) C.push('dog');
+  if(!s.pet && !s.extras.pet) C.push('dog');
   if(!s.extras.car && P[0].age<70) C.push('car');
   if((s.kidList.some(k=>k.a<12) || (s.par&&s.par.alive&&s.par.withYou)) && !s.extras.helper && !s.extras.cleaner) C.push('helper');
   C.push('holiday');
@@ -1181,7 +1242,7 @@ const CHOICES={
     opts:(s,p)=>{ const k=kidOf(s,p.kid); return [
       {l:'Local university', odds:'About $8k a year', sub:'Starts work around 23.', h:3, fx:s=>{ if(k){ k.start=23; k.boost=1; } log(s,'life','good',`${p.kid} is going to a local university.`); }},
       {l:'Overseas university', odds:moneyFull(p.c), sub:'Pricey, but a head start, and they\'ll remember it.', h:8, fx:s=>{ s.cash-=p.c; if(k){ k.start=23; k.abroad=true; k.boost=1.2; } log(s,'life','neutral',`${p.kid} is off to university overseas. You paid ${moneyFull(p.c)}.`,true); }},
-      {l:'Poly, then straight to work', odds:'Saves money', sub:'Starts work at 20, on lower pay.', h:0, fx:s=>{ if(k){ k.start=20; k.boost=.85; } log(s,'life','neutral',`${p.kid} chose poly and will start work at 20.`); }} ]; }},
+      {l:'Straight to work', odds:'Saves money', sub:'Starts work at 19, on lower pay.', h:0, fx:s=>{ if(k){ k.start=19; k.boost=.8; } log(s,'life','neutral',`${p.kid} is going straight to work.`); }} ]; }},
   wed:{kicker:'Family', title:(s,p)=>`${p.kid} is getting married!`, body:(s,p)=>`${p.kid} is applying for a BTO with their partner and asked if you can help with the wedding and the downpayment. You have ${moneyFull(s.cash)} in cash.`,
     opts:(s,p)=>{ const k=kidOf(s,p.kid), go=(s,cold)=>{ if(k){ if(cold) k.cold=true; leaveHome(s,k,true); } }; return [
       {l:'Give $30,000', odds:'Generous', sub:'Covers most of their downpayment.', h:12, fx:s=>{ s.cash-=30000; go(s); log(s,'life','good',`${p.kid} got married. You gave $30,000 towards their first home.`,true); }},
@@ -1204,13 +1265,13 @@ const CHOICES={
       {l:'Keep it empty', odds:'$0', sub:'They want somewhere to go back to.', h:0, fx:s=>{ s.par.flat='kept'; log(s,'life','neutral','Your parents are keeping their flat empty for now.'); }} ]},
   dog:{kicker:'Family', title:()=>'The family wants a pet', body:s=>`${s.kidList.length?'The kids have':'You have'} been looking at adoption posts all week.`,
     opts:s=>[
-      {l:'Adopt a dog', odds:'$3,000 + $250/mo', sub:'HDB allows approved small breeds only.', h:6, fx:s=>{ s.cash-=3000; s.extras.pet=250; log(s,'life','good','You adopted a dog. The household is happier.',true); }},
-      {l:'Adopt a cat', odds:'$1,500 + $120/mo', sub:'Quieter, and cheaper to keep.', h:4, fx:s=>{ s.cash-=1500; s.extras.pet=120; log(s,'life','good','You adopted a cat.',true); }},
+      {l:'Adopt a dog', odds:'$3,000 + $250/mo', sub:'HDB allows approved small breeds only.', h:6, fx:s=>{ s.cash-=3000; s.extras.pet=250; s.pet={kind:'dog', name:pick(['Lucky','Mochi','Kopi','Bao','Milo','Coco']), age:Math.floor(rnd(1,4)), life:Math.floor(rnd(12,16))}; log(s,'life','good','You adopted a dog. The household is happier.',true); }},
+      {l:'Adopt a cat', odds:'$1,500 + $120/mo', sub:'Quieter, and cheaper to keep.', h:4, fx:s=>{ s.cash-=1500; s.extras.pet=120; s.pet={kind:'cat', name:pick(['Tofu','Oreo','Kaya','Muffin','Sushi','Peanut']), age:Math.floor(rnd(1,4)), life:Math.floor(rnd(13,19))}; log(s,'life','good','You adopted a cat.',true); }},
       {l:'No pets', odds:'$0', sub:'Keep things simple.', h:s.kidList.length?-3:0, fx:s=>log(s,'life','neutral','No pets for now.') } ]},
   car:{kicker:'Lifestyle', title:()=>'Time to get a car?', body:()=>'COE prices are high, but taking the MRT with the whole family is getting tiring.',
     opts:s=>[
-      {l:'New car', odds:'$45,000 + $1,900/mo', sub:'Downpayment, then loan, insurance, parking and petrol.', h:4, fx:s=>{ s.cash-=45000; s.extras.car=1900; log(s,'life','neutral','You bought a new car.',true); }},
-      {l:'Second-hand car', odds:'$15,000 + $1,200/mo', sub:'Shorter COE left, lower costs.', h:3, fx:s=>{ s.cash-=15000; s.extras.car=1200; log(s,'life','neutral','You bought a second-hand car.',true); }},
+      {l:'New car', odds:'$45,000 + $1,900/mo', sub:'Downpayment, then loan, insurance, parking and petrol.', h:4, fx:s=>{ s.cash-=45000; s.extras.car=1900; s.carT=s.t+40; log(s,'life','neutral','You bought a new car.',true); }},
+      {l:'Second-hand car', odds:'$15,000 + $1,200/mo', sub:'Shorter COE left, lower costs.', h:3, fx:s=>{ s.cash-=15000; s.extras.car=1200; s.carT=s.t+20; log(s,'life','neutral','You bought a second-hand car.',true); }},
       {l:'Stick with MRT and Grab', odds:'$0', sub:'Keep the money working for you.', h:0, fx:s=>log(s,'life','neutral','You skipped the car.') } ]},
   helper:{kicker:'Family', title:()=>'You\'re stretched thin at home', body:s=>`Between work, ${s.kidList.some(k=>k.a<12)?'young kids':'caring for your parents'} and housework, nobody is getting enough sleep.`,
     opts:s=>[
@@ -1237,6 +1298,11 @@ const CHOICES={
       {l:'Short course', odds:'$3,000', sub:'Faster pay rises for the next 5 years.', h:0, fx:s=>{ s.cash-=3000; P.boostUntil=s.t+20; log(s,'life','good','You finished a short course. Pay rises should come faster.'); }},
       {l:'Part-time degree', odds:'$25,000', sub:'Three tough years, then about 20% more pay.', h:-2, fx:s=>{ s.cash-=25000; P.degT=s.t+12; log(s,'life','neutral','You started a part-time degree.',true); }},
       {l:'Not now', odds:'$0', sub:'Too busy.', h:0, fx:s=>log(s,'life','neutral','You skipped the course.') } ]; }},
+  coe:{kicker:'Lifestyle', title:()=>'Your car\'s COE is running out', body:()=>'You can renew the COE, buy another car, or go car-free.',
+    opts:s=>[
+      {l:'Renew the COE', odds:'$30,000', sub:'Keep the same car for 5 or 10 more years. Running costs stay.', h:0, fx:s=>{ s.cash-=30000; s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
+      {l:'Buy another car', odds:'$45,000', sub:'A newer car, same monthly costs.', h:2, fx:s=>{ s.cash-=45000; s.extras.car=1900; s.carT=s.t+40; log(s,'life','neutral','You bought another car.',true); }},
+      {l:'Go car-free', odds:'Save $1,000+/mo', sub:'Scrap the car and take the MRT and Grab.', h:-1, fx:s=>{ delete s.extras.car; s.carT=null; log(s,'life','good','You scrapped the car. Your monthly costs dropped.',true); }} ]},
   invest:{kicker:'Money', title:()=>'A friend has a "sure win" investment', body:(s,p)=>`Your friend says ${p.what} will triple in a year.`,
     opts:(s,p)=>{ const go=amt=>s=>{ const r=Math.random(), m=r<.35?0:r<.55?.5:r<.8?1.5:3; s.cash+=amt*(m-1); log(s,'life',m>=1?'good':'bad',`Your ${moneyFull(amt)} in ${p.what} ${m===0?'is gone':m<1?'halved':m<2?'grew 50%':'tripled'}.`,true); }; return [
       {l:'Put in $10,000', odds:'High risk', sub:'Could triple, could vanish.', h:0, fx:go(10000)},
@@ -1272,6 +1338,10 @@ function parentsPass(s){
   }
   s.prompts.push({type:'inherit', L:inheritListing(s), sib, wasWith});
 }
+function mopEmptyCheck(s){
+  const p=s.props.find(p=>s.t>=p.readyT && p.mopT!=null && s.t<p.mopT && s.homeId!==p.id && !p.rented);
+  if(p && !s.prompts.some(x=>x.mopId===p.id)) s.prompts.push({type:'note', mopId:p.id, kicker:'MOP rule', title:`You can't rent out ${p.label}`, body:`It's in its MOP until ${qName(p.mopT)}, so you can't rent out the whole flat, and HDB expects you to live in it. It will sit empty while you keep paying the mortgage.`});
+}
 function parentsOut(s){ if(s.par && s.par.withYou){ s.par.withYou=false; log(s,'life','neutral','Your parents moved back to their own place.'); } }
 
 function monthLoop(s){
@@ -1281,7 +1351,7 @@ function monthLoop(s){
     for(const p of s.people){ if(!p.emp) continue; const w=Math.min(p.income,CFG.owCeil), cpf=p.cit!=='FR'; g+=p.income; take+=p.income-(cpf?w*empRate(p.age):0); if(cpf) p.oa+=w*oaRate(p.age); }
     s.people.forEach(p=>{ if(p.oa>0) p.oa*=1+.025/12; });
     s.stats.income+=g;
-    let cf=take-livingCost(s,take,infl);
+    let cf=take-livingCost(s,take,infl)+famIn(s);
     if(LIVING[s.living]){ const r=rentCost(s.living,s); cf-=r; s.stats.rent+=r; if(s.living==='parents') s.stats.parentsQ+=1/3; else s.stats.rentQ+=1/3; }
     for(const p of s.props){
       if(s.t>=p.readyT){ cf-=holdCost(p,s); if(p.rented && s.homeId!==p.id){ const r=rentOf(p,s); cf+=r*.9; s.stats.rentIn+=r; }
@@ -1323,6 +1393,12 @@ function milestones(s){
   if(s.living==='ext' && s.extUntil!=null && s.t>=s.extUntil){
     s.extUntil=null; s.extScene=null; s.living=couple(s)?'hdb':'room';
     if(!s.prompts.some(x=>x.type==='living')) s.prompts.push({type:'living', why:'Your 3-month extension of stay has ended.'});
+  }
+  for(const pl of s.pledges){
+    if(pl.done || !pl.forced) continue;
+    const old=s.props.find(x=>x.id===pl.oldId), nw=s.props.find(x=>x.id===pl.newId); if(!old || pl.anyHDB) continue;
+    if(nw && nw.id!==old.id && s.t===nw.readyT) note(s,'Reminder',`Sell ${old.label} by ${qName(pl.deadlineT)}`,`${nw.label} is ready, so you now have 6 months to sell ${old.label}. If it isn't sold by ${qName(pl.deadlineT)}, it will be sold for you at 5% below market.`);
+    else if(s.t===pl.deadlineT-1) note(s,'Last reminder',`Sell ${old.label} this quarter`,`The deadline is ${qName(pl.deadlineT)}. Sell it now at market price, or it will be sold for you at 5% below market.`);
   }
   for(const pl of s.pledges){
     if(pl.done || s.t<=pl.deadlineT) continue;
@@ -1462,7 +1538,7 @@ function decouple(pid, keep){
    ========================================================= */
 function summary(s=S){
   const nw=netWorth(s), gain=nw-s.startNW, ratio=gain/Math.max(1,s.stats.income);
-  const wealth=clamp(Math.round(100*(1-Math.exp(-ratio*2.1))),0,100);
+  const wealth=clamp(Math.round(100*(1-Math.exp(-ratio*1.2))),0,100);
   const avgC = s.comfortN ? s.comfortSum/s.comfortN : comfort(s).score;
   const hm=Math.round(s.harm??70);
   let score=Math.round(.8*wealth+.1*avgC+.1*hm);
@@ -1547,33 +1623,31 @@ function render(){
 
 /* ---------- Tutorial ---------- */
 const TUT=[
-  {t:'Welcome to Huat Happens?', b:()=>`<p>Each turn is one quarter (3 months). You start in Q1 ${CFG.startYear} and play until age ${S.endAge}.</p><p>Every quarter, read the news, then decide: ballot, buy, sell, hold, rent out, or just wait.</p><p class="small">This tour takes about a minute. You can skip it any time and reopen it from the Tutorial button at the bottom of the page.</p>`},
-  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>The date and your age are at the top. The bar shows how far through the game you are.</p><p><b>Cash</b>, <b>CPF OA</b> and <b>net worth</b> update every quarter. Net worth is cash + CPF + the equity in your homes.</p><p><b>Comfort</b> shows whether your home fits your family. Kids and parents living with you need bedrooms. Your score is 80% wealth, 10% comfort and 10% family harmony.</p>`},
-  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This shows where you live right now. It changes when you move, and buildings age over the years.</p><p>A crane means one of your homes is still being built.</p>`},
-  {sel:'#tut-fam', t:'Your household', b:()=>`<p>Everyone who lives with you, with their ages. Kids grow up, start work, marry and move out. Parents may move in.</p><p>Life throws up choices: university, a car, a helper, a holiday. Each one moves your cash and your <b>family harmony</b>. Harmony counts later in life.</p>`},
-  {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, but the game never tells you the effect. You decide what it means.</p><p>The bottom line shows what HDB prices, private prices and loan rates did last quarter.</p>`},
-  {sel:'#tut-props', t:'Your properties', b:()=>`<p>Each home shows its value, loan, equity and the CPF you've used.</p><p>Badges warn you about <b>MOP</b>, <b>SSD</b> and deadlines. Use the buttons to move in, rent it out, sell or decouple.</p>`},
-  {sel:'details.flow', t:'Monthly money', b:()=>`<p>Tap <b>Monthly money</b> to see salary, CPF, living costs, mortgage and rent.</p><p>If it says <b>losing</b>, your cash shrinks every month. Fix that before it becomes a forced sale.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a BTO every quarter, or an SBF each February. Choose Standard, Plus or Prime and see your odds before you apply.</p><p>Tick <b>Keep applying</b> to re-apply automatically until you get a queue number.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="buy"]', t:'Buy', b:()=>`<p>Buy a resale HDB, new EC, new launch, resale condo or landed home.</p><p>As a couple, choose <b>whose name</b> it goes in. That decides the ABSD and whose income counts for the loan. A red ✕ tells you exactly why you can't buy yet.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="sell"]', t:'Sell', b:()=>`<p><b>Sell</b> cashes out a home: the loan is paid off and the CPF you used goes back to your OA.</p><p>If it's the home you live in, you can stay on for 3 months, and the game asks your next move: buy the next home, rent, or move in with family.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Choose where you stay: your own home, with your parents, or renting.</p><p>Each home shows its estimated rent and yield, so you can see which one is worth renting out (HDB only after MOP).</p>`},
-  {sel:'.dock', btn:'.dock [data-a="next"], .dock [data-s="skip"]', t:'Move time forward', b:()=>`<p><b>Next quarter</b> moves the game 3 months on.</p><p><b>Skip ahead</b> jumps to your keys, the end of MOP or SSD, or a few years ahead. It stops early if something needs you.</p>`},
+  {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Read the news, then decide: buy, sell, hold, rent or wait.</p><p class="small">Skip any time. The Tutorial button at the bottom brings it back.</p>`},
+  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>Your date, age, cash, CPF and net worth.</p><p><b>Comfort</b> shows if your home fits your family.</p>`},
+  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This is your home right now.</p><div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built.</span></div>`},
+  {sel:'#tut-fam', t:'Your household', b:()=>`<p>Who lives with you, and their ages.</p><p>Life brings choices, like a car or a holiday. Each one changes your cash and your <b>family harmony</b>.</p>`},
+  {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p>`},
+  {sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> tags warn you about MOP, SSD and deadlines.</p>`},
+  {sel:'details.flow.money', t:'Monthly money', b:()=>`<p>Tap to see money coming in and going out.</p><p><b>Losing</b> means your cash shrinks every month.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a new HDB flat (BTO). You can see your odds before you apply.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="buy"]', t:'Buy', b:()=>`<p>Browse homes on PropertyGuni. Tap one to see the full cost.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="sell"]', t:'Sell', b:()=>`<p>Sell a home. If you live there, you can stay 3 more months, then pick where to go next.</p>`},
+  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Live in a home you own, with your parents, or rent.</p>`},
+  {sel:'.dock', btn:'.dock [data-a="next"], .dock [data-s="skip"]', t:'Move time forward', b:()=>`<p><b>Next quarter</b> moves 3 months ahead.</p><p><b>Skip ahead</b> jumps to your keys, the end of MOP, or a few years on.</p>`},
   {t:'Rules to remember', b:()=>`<ul>
-    <li>A household can own <b>only one HDB flat</b> at a time. Sell first: you can stay on 3 months while you buy the next one.</li>
-    <li>Your debt can't pass about <b>12 months of income</b>. Past that the bank forces a sale, and with nothing left to sell you're bankrupt.</li>
-    <li>During the <b>MOP</b> (5 years, or 10 for Plus and Prime), nobody in the household, owners or occupiers, can buy private property.</li>
-    <li>After the MOP you can keep your flat and buy private, for example in the name of the spouse listed as occupier (0% ABSD if they're a citizen who owns nothing).</li>
-    <li>Private owners can buy a <b>resale HDB</b> straight away, with no HDB loan or grants, and must sell the private home within 6 months. A <b>BTO</b> needs a 30-month wait after selling private property.</li>
-    <li>Selling private property within 4 years costs <b>SSD</b>.</li>
-  </ul><p class="small">The full rules are under the Rules button.</p>`}
+    <li>One HDB flat per household at a time.</li>
+    <li>During the <b>MOP</b> you can't sell, rent out the whole flat, or buy private property.</li>
+    <li>Own private property? You can buy a resale HDB, but must sell the private home within 6 months.</li>
+    <li>Sell private property within 4 years and you pay <b>SSD</b>.</li>
+    <li>If your debt passes 12 months of income, the bank sells your home.</li>
+  </ul><p class="small">Tap <b>Rules</b> any time for more, including a list of terms.</p>`}
 ];
 function tutHTML(){
   const i=UI.tut, st=TUT[i], n=TUT.length, last=i===n-1, pos=!st.sel?'mid':st.sel==='.dock'?'top':'bot';
-  return `<div class="tut-dim"></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="Tutorial">
-    <div class="row" style="justify-content:space-between"><span class="big-t">Tutorial · ${i+1} of ${n}</span>${last?'':'<button class="btn sm" data-a="tut-skip">Skip tutorial</button>'}</div>
+  return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="Tutorial">
+    <div class="row" style="justify-content:space-between"><span class="big-t">Tutorial</span>${last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
     <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
-    <div class="steps">${TUT.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
     <div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Start playing':'Next'}</button></div>
   </div>`;
 }
@@ -1581,11 +1655,20 @@ function applyTut(){
   document.body.classList.toggle('tut-on', UI.tut!=null && UI.screen==='game');
   document.querySelectorAll('.tut-hl,.tut-btn').forEach(e=>e.classList.remove('tut-hl','tut-btn'));
   if(UI.tut==null || UI.screen!=='game') return;
+  const cc=document.getElementById('tutcrane'); if(cc){ const c=cc.getContext('2d'); c.imageSmoothingEnabled=false; px(c,0,0,60,70,'#c8ebff'); px(c,0,70,60,2,PAL.grass); drawCrane(c,30); }
   const st=TUT[UI.tut]; if(!st || !st.sel) return;
   const el=document.querySelector(st.sel); if(!el) return;
   el.classList.add('tut-hl');
   if(st.btn) document.querySelectorAll(st.btn).forEach(b=>b.classList.add('tut-btn'));
-  if(st.sel!=='.dock'){ const y=el.getBoundingClientRect().top+window.scrollY-16; window.scrollTo({top:Math.max(0,y), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+  if(st.sel!=='.dock') window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-16), behavior:'auto'});
+  // Point at it, and size the card to fit the space that's left
+  const arrow=document.getElementById('tut-arrow'), card=layer.querySelector('.tut-card'), H=window.innerHeight;
+  const target = st.btn ? document.querySelector(st.btn) : el, r=target.getBoundingClientRect();
+  if(arrow){ arrow.hidden=false; arrow.style.left=Math.round(r.left+r.width/2-17)+'px';
+    if(st.sel==='.dock'){ arrow.style.top=Math.round(r.top-40)+'px'; arrow.classList.add('down'); }
+    else { arrow.style.top=Math.round(Math.min(r.bottom,H-120)+4)+'px'; arrow.classList.remove('down'); } }
+  if(card){ if(st.sel==='.dock') card.style.maxHeight=Math.max(220, document.querySelector('.dock').getBoundingClientRect().top-70)+'px';
+    else card.style.maxHeight=Math.max(220, H-Math.min(r.bottom,H-260)-56)+'px'; }
 }
 function tutGo(i){ UI.tut = (i<0||i>=TUT.length) ? null : i; renderLayer(); applyTut(); if(UI.tut==null) window.scrollTo(0,0); }
 function postRender(){
@@ -1791,28 +1874,32 @@ function gameHTML(){
       <div class="events" style="margin-top:8px">${evs.slice(0,14).map(e=>`<div class="ev ${e.tone} ${e.big?'big':''}"><span class="dot"></span><div>${skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}</div></div>`).join('')}</div></details>`:''}
     ${s.app?`<div class="ev big"><span class="dot"></span><div><b>Applied:</b> ${s.app.kind} ${exName(s.app.t)}, ${HDB_TIERS[s.app.tier].name} ${s.app.flat} (${oddsTxt(s.app.odds)}). Results next quarter.${s.auto?' Auto-applying until you get a queue number.':''}</div></div>`:''}
     ${s.queue?`<div class="ev big"><span class="dot"></span><div><b>Queue number #${s.queue.qn}</b> for ${s.queue.a.kind} ${exName(s.queue.a.t)}. Booking appointment around ${qName(s.queue.apptT)}. You can't apply elsewhere until then.</div></div>`:''}
-    <section class="stack" id="tut-props"><div class="sec-h"><h3>Your properties</h3><span class="tiny">${couple(s)?`You own ${countOf(s,0)} · Partner owns ${countOf(s,1)} · `:''}${subsLabel(s)}</span></div>
+    <details class="flow props" id="tut-props" ${UI.propClosed?'':'open'}><summary><span>Your properties · ${s.props.length}</span></summary><div class="stack" style="margin-top:10px"><span class="tiny">${couple(s)?`You own ${countOf(s,0)} · Partner owns ${countOf(s,1)} · `:''}${subsLabel(s)}</span>
       ${s.props.length?s.props.map(propCard).join(''):`<div class="empty"><b>No property yet.</b><br>Apply for a BTO (every quarter) or buy resale.</div>`}
-    </section>
+    </div></details>
     ${flowHTML()}
     <details class="flow" id="tldet" ${UI.tlOpen?'open':''}><summary><span>Timeline · everything so far</span></summary><div class="feed" style="margin-top:8px">${s.feed.slice(0,60).map(e=>`<div><span class="q">${qName(e.t)}</span><span class="${e.tone}">${esc(e.x)}</span></div>`).join('')}</div></details>
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="tut-open">Tutorial</button></div><button class="btn sm" data-a="quit">New game</button></div>
   </div>
   ${dockHTML()}`;
 }
+function famWallet(s){ return `<div class="wallet"><span>Cash <b class="${s.cash<0?'neg':''}">${moneyFull(s.cash)}</b></span><span>Harmony <b>${Math.round(s.harm)} · ${harmLabel(s.harm)}</b></span></div>`; }
 function famHTML(s){
   const pa=s.par, P=s.people;
   const chips=[`You · ${Math.floor(P[0].age)}`, ...(couple(s)?[`Partner · ${Math.floor(P[1].age)}`]:[]), ...s.kidList.map(k=>`${k.n} · ${Math.floor(k.a)}${k.job?' · working':''}`)];
   const parTxt = !pa ? '' : pa.alive ? `Mum & Dad · ${Math.floor(pa.age)}${pa.withYou?' · live with you':s.living==='parents'?' · you live with them':''}` : 'Mum & Dad · passed on';
   const canInvite = pa && pa.alive && !pa.withYou && s.living==='own';
-  const ex=s.extras||{}, extras=[ex.pet?(ex.pet>200?'Dog':'Cat'):'', ex.car?'Car':'', ex.helper?'Helper':'', ex.cleaner?'Cleaner':''].filter(Boolean);
+  const ex=s.extras||{}, extras=[s.pet?`${s.pet.name} the ${s.pet.kind} · ${s.pet.age}`:''].filter(Boolean);
+  const drops=[['car','Car','Sell'],['helper','Helper','End'],['cleaner','Cleaner','End']].filter(([k])=>ex[k]).map(([k,l,v])=>`<span class="badge">${l} · ${moneyFull(ex[k])}/mo <button class="xs" data-a="drop-x" data-v="${k}">${v}</button></span>`).join('');
   return `<section class="card fam stack" id="tut-fam">
     <div class="fam-top"><div class="frame"><canvas id="portrait" width="64" height="30" aria-label="Family portrait"></canvas></div>
       <div class="stack" style="gap:6px;min-width:0"><span class="lbl">Your household</span>
-        <div class="badges">${chips.map(c=>`<span class="badge">${esc(c)}</span>`).join('')}${parTxt?`<span class="badge">${esc(parTxt)}</span>`:''}${extras.map(c=>`<span class="badge">${c}</span>`).join('')}</div>
+        <div class="badges">${chips.map(c=>`<span class="badge">${esc(c)}</span>`).join('')}${parTxt?`<span class="badge">${esc(parTxt)}</span>`:''}${extras.map(c=>`<span class="badge">${esc(c)}</span>`).join('')}${drops}</div>
         ${s.kidsGone.length?`<span class="tiny">Moved out: ${s.kidsGone.map(k=>esc(k.n)+(k.married?' (married)':'')).join(', ')}</span>`:''}</div></div>
     <div class="comfort"><span class="lbl">Harmony</span><div class="cbar"><i style="width:${s.harm}%;background:${harmCol(s.harm)}"></i></div><b>${Math.round(s.harm)} · ${harmLabel(s.harm)}</b></div>
     ${canInvite?`<button class="btn sm" data-a="invite-par" style="align-self:flex-start">Invite your parents to live with you</button>`:''}
+    ${pa&&pa.alive&&pa.withYou&&pa.flat!=='sold'?`<button class="btn sm" data-a="par-out" style="align-self:flex-start">Parents move back to their flat</button>`:''}
+    ${famIn(s)>0?`<span class="tiny">Family chips in ${moneyFull(famIn(s))}/mo</span>`:''}
   </section>`;
 }
 function propCard(p){
@@ -1849,7 +1936,7 @@ function propCard(p){
       ${ready?(p.noRent?'<div><span>Rent out</span><b>Not allowed (Prime)</b></div>':`<div><span>Est. rent${p.mopT!=null&&s.t<p.mopT?' (after MOP)':''}</span><b>${moneyFull(rentOf(p))}/mo</b></div><div><span>Gross rental yield</span><b>${pct(rentOf(p)*12/Math.max(1,v),1)}</b></div>`):''}
     </div>
     <div class="badges">${b.join('')}</div>
-    <div class="row">${acts.join('')}${!cs.ok?`<span class="tiny">${esc(cs.why)}</span>`:''}</div>
+    <div class="row">${acts.join('')}${!cs.ok?`<span class="why">${esc(cs.why)}</span>`:''}</div>
   </div>`;
 }
 function monthlyFlow(st=S){
@@ -1859,11 +1946,12 @@ function monthlyFlow(st=S){
   let mort=0,hold=0,rentIn=0;
   st.props.forEach(p=>{ if(st.t>=p.readyT){ hold+=holdCost(p,st); if(p.rented&&st.homeId!==p.id) rentIn+=rentOf(p,st)*.9; if(p.rooms&&st.homeId===p.id&&st.living==='own') rentIn+=roomRent(p,st)*p.rooms*.95; } mort+=curPmt(p,st); });
   const oaPays=Math.min(mort, oaIn+Math.max(0,oaAll(st))/3);
-  return {g,take,oaIn,living,rent,mort,hold,rentIn,oaPays,net:take-living-rent-hold+rentIn-(mort-oaPays)};
+  const fam=famIn(st);
+  return {g,take,oaIn,living,rent,mort,hold,rentIn,fam,oaPays,net:take-living-rent-hold+rentIn+fam-(mort-oaPays)};
 }
 function flowHTML(){
   const s=S, f=monthlyFlow();
-  return `<details class="flow"><summary><span>Monthly money · ${f.net>=0?'saving':'losing'} ${moneyFull(Math.abs(f.net))}/mo</span></summary>
+  return `<details class="flow money"><summary><span>Monthly money · ${f.net>=0?'saving':'losing'} ${moneyFull(Math.abs(f.net))}/mo</span></summary>
   <div class="rows">
     ${s.people.map(p=>`<div><span>${p.who==='You'?'Your':'Partner\'s'} salary (${CIT[p.cit]})${p.emp?'':' · between jobs'}</span><b>${moneyFull(p.emp?p.income:0)}</b></div>`).join('')}
     <div class="plus"><span>Take-home pay (after CPF)</span><b>${moneyFull(f.take)}</b></div>
@@ -1874,6 +1962,9 @@ function flowHTML(){
     ${f.mort?`<div class="minus"><span>Mortgage (CPF pays ${moneyFull(f.oaPays)})</span><b>−${moneyFull(f.mort-f.oaPays)}</b></div>`:''}
     ${f.hold?`<div class="minus"><span>Upkeep, S&amp;CC, tax</span><b>−${moneyFull(f.hold)}</b></div>`:''}
     ${f.rentIn?`<div class="plus"><span>Rent you collect</span><b>+${moneyFull(f.rentIn)}</b></div>`:''}
+    ${s.kidAllow?`<div class="plus"><span>Allowance from your grown-up kids</span><b>+${moneyFull(s.kidAllow)}</b></div>`:''}
+    ${(s.kidList||[]).filter(k=>k.job).map(k=>`<div class="plus"><span>${esc(k.n)} chips in</span><b>+${moneyFull(k.job)}</b></div>`).join('')}
+    ${s.par&&s.par.alive&&s.par.withYou&&s.par.chip?`<div class="plus"><span>Your parents chip in</span><b>+${moneyFull(s.par.chip)}</b></div>`:''}
     <div class="tot"><span>Cash saved per month</span><b class="${f.net<0?'neg':''}">${moneyFull(f.net)}</b></div>
   </div></details>`;
 }
@@ -1903,11 +1994,23 @@ function renderLayer(){
   const prevScroll = layer.querySelector('.sheet,.modal')?.scrollTop || 0;
   let h='';
   if(UI.screen==='game' && S && UI.tut!=null) h=tutHTML();
+  else if(UI.screen==='game' && S && UI.sumEv) h=sumHTML(UI.sumEv);
   else if(UI.screen==='game' && S && S.prompts.length) h=modalHTML(S.prompts[0]);
   else if(UI.sheet) h=sheetHTML();
   layer.innerHTML=h;
+  layer.querySelectorAll('canvas[data-sc]').forEach(cv=>{ try{ drawScene(cv, JSON.parse(cv.dataset.sc)); }catch(e){} });
   const el=layer.querySelector('.sheet,.modal'); if(el && UI.keepScroll) el.scrollTop=prevScroll;
   UI.keepScroll=false;
+}
+function sumHTML(se){
+  const ic=e=> se.skipped ? (e.tone==='good'?'😊':e.tone==='bad'?'⚠️':'•') : (e.tone==='good'?'✓':e.tone==='bad'?'✕':'•');
+  const list=se.evs.slice(0,14), more=se.evs.length-list.length;
+  return `<div class="overlay center"><div class="modal" role="dialog" aria-modal="true" aria-label="What happened">
+    <span class="big-t">${se.skipped?`${qName(se.from)} to ${qName(se.to)}`:qName(se.to)}</span><h2>What happened</h2>
+    <div class="sumlist">${list.map(e=>`<div class="${e.tone}"><span class="si">${ic(e)}</span><span>${se.skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}</span></div>`).join('')}</div>
+    ${more>0?`<p class="small">And ${more} more in your timeline.</p>`:''}
+    ${walletHTML()}
+    <button class="btn primary" data-a="sum-ok">Continue</button></div></div>`;
 }
 function walletHTML(s=S, pre=''){ return `<div class="wallet">${pre?`<span><b>${pre}</b></span>`:''}<span>Cash <b>${moneyFull(s.cash)}</b></span>${s.people.map(p=>p.cit==='FR'?'':`<span>${p.who==='You'?'Your':'Partner\'s'} CPF OA <b>${moneyFull(p.oa)}</b></span>`).join('')}</div>`; }
 function sheetWrap(title, inner, foot){ return `<div class="overlay" data-a="close-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-h"><h2>${title}</h2><button class="x" data-a="close" aria-label="Close">×</button></div>${inner}${foot?`<div class="sheet-foot">${foot}</div>`:'<div class="sheet-pad"></div>'}</div></div>`; }
@@ -1926,17 +2029,19 @@ function sheetHTML(){
   return '';
 }
 function helpHTML(){
+  const G=[['ABSD','Additional Buyer\'s Stamp Duty. An extra tax when you own more than one home, or are not a citizen.'],['BSD','Buyer\'s Stamp Duty. The normal tax on every home you buy.'],['BTO','Build-To-Order. A new HDB flat, built after you book it. Usually 3 to 5 years.'],['SBF','Sale of Balance Flats. Leftover HDB flats, ready sooner, fewer to go round.'],['EC','Executive Condo. A condo for HDB-eligible families, with HDB-style rules for the first years.'],['MOP','Minimum Occupation Period. Years you must live in an HDB or EC before you can sell or rent it out.'],['SSD','Seller\'s Stamp Duty. A tax if you sell private property within 4 years of buying.'],['Decouple','One spouse buys the other\'s 50% share of a home. The other then owns no property, so they can buy another home without ABSD.'],['Occupier','Someone listed in an HDB flat who does not own it, usually the spouse.'],['CPF OA','Your CPF Ordinary Account. It can pay for your home and mortgage.'],['EHG','Enhanced CPF Housing Grant. Money from the government for first-time HDB buyers, based on income.'],['TDSR','Total Debt Servicing Ratio. All your loans together can\'t take more than 55% of your income.'],['MSR','Mortgage Servicing Ratio. An HDB or EC loan can\'t take more than 30% of your income.'],['LTV','Loan-to-Value. The most a bank or HDB will lend, as a share of the price.'],['Extension of stay','After selling, you can stay in your old home for up to 3 months while you move.'],['Clawback','Part of the sale price you pay back to HDB when you sell a Plus or Prime flat.'],['Resale levy','A fee second-timers pay when they buy another subsidised flat.'],['VERS','Voluntary Early Redevelopment Scheme. Owners of very old flats may vote to sell them back to the government early.'],['En bloc','When owners sell a whole estate together to a developer.']];
   return `<div class="stack">
-  <div class="card stack"><h3>Time</h3><p>Each turn is 3 months. HDB runs a BTO launch every quarter (Feb, May, Aug, Nov) and an SBF exercise once a year (Feb). Results come out within 2 months. If you get a queue number inside the flat supply, you can't apply in other launches until your booking appointment.</p></div>
-  <div class="card stack"><h3>BTO, SBF and subsidies</h3><p>Standard flats have the best odds and a 5-year MOP. Plus and Prime flats are near MRT or in the city, with lower odds, a 10-year MOP and a subsidy clawback when you sell. HDB sets the clawback per launch: about 6–8% for Plus, and 9% up to 14% for Prime. Each household gets two subsidised purchases: BTO, SBF, new EC or a resale flat with grants. Second-timers get lower odds and pay a resale levy.</p></div>
-  <div class="card stack"><h3>MOP and SSD</h3><p>During MOP you can't sell your flat, ballot, or buy another home. Sell private property within 4 years and you pay Seller's Stamp Duty: 16%, 12%, 8% then 4%.</p></div>
-  <div class="card stack"><h3>ABSD and whose name</h3><p>ABSD is counted per person. Citizens pay 20% on a 2nd home and 30% on a 3rd. PRs pay 5%, 30% and 35%. Foreigners pay 60%. Buying in the name of a spouse who owns nothing can mean zero ABSD, but only their income and CPF count for the loan. Decoupling moves a joint home into one name. A married couple with a citizen who sells their first home within 6 months gets the ABSD refunded.</p></div>
-  <div class="card stack"><h3>Loans</h3><p>HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></div>
-  <div class="card stack"><h3>CPF</h3><p>Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></div>
-  <div class="card stack"><h3>How a home you already own is valued</h3><p>The game starts from what you paid, grows it with the HDB resale or private home price index from the year you bought, then takes off a little for the shorter lease. A BTO is valued at resale prices, not the subsidised price. If the price you enter is far from typical for that kind of home, the value is kept within a sensible range. After that, values move each quarter with the market and the news.</p></div>
-  <div class="card stack"><h3>HDB ownership</h3><p>A household can own only one HDB flat at a time. To move to another flat, sell first: you can stay on for 3 months while you buy the next one. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. Private owners can buy a resale HDB straight away (no wait since July 2026), but without an HDB loan or grants, and must sell the private home within 6 months. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></div>
-  <div class="card stack"><h3>Selling and moving</h3><p>When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></div>
-  <div class="card stack"><h3>Family, comfort and debt</h3><p>Comfort compares the bedrooms you have with what your household needs: one for you, one per two kids, and one for parents living with you. In their 70s your parents may ask to move in. When they pass on, you inherit their home with no stamp duty, but it counts for ABSD on your next purchase, and a household can still only keep one HDB flat. Banks lend up to about 12 months of your income. Past that, a home is sold for you, and with nothing left you're bankrupt.</p></div>
+  <details class="flow"><summary><span>Words you'll see</span></summary><dl class="gloss">${G.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></details>
+  <details class="flow"><summary><span>Time</span></summary><p style="margin-top:8px">Each turn is 3 months. HDB runs a BTO launch every quarter (Feb, May, Aug, Nov) and an SBF exercise once a year (Feb). Results come out within 2 months. If you get a queue number inside the flat supply, you can't apply in other launches until your booking appointment.</p></details>
+  <details class="flow"><summary><span>BTO, SBF and subsidies</span></summary><p style="margin-top:8px">Standard flats have the best odds and a 5-year MOP. Plus and Prime flats are near MRT or in the city, with lower odds, a 10-year MOP and a subsidy clawback when you sell. HDB sets the clawback per launch: about 6–8% for Plus, and 9% up to 14% for Prime. Each household gets two subsidised purchases: BTO, SBF, new EC or a resale flat with grants. Second-timers get lower odds and pay a resale levy.</p></details>
+  <details class="flow"><summary><span>MOP and SSD</span></summary><p style="margin-top:8px">During MOP you can't sell your flat, ballot, or buy another home. Sell private property within 4 years and you pay Seller's Stamp Duty: 16%, 12%, 8% then 4%.</p></details>
+  <details class="flow"><summary><span>ABSD and whose name</span></summary><p style="margin-top:8px">ABSD is counted per person. Citizens pay 20% on a 2nd home and 30% on a 3rd. PRs pay 5%, 30% and 35%. Foreigners pay 60%. Buying in the name of a spouse who owns nothing can mean zero ABSD, but only their income and CPF count for the loan. Decoupling moves a joint home into one name. A married couple with a citizen who sells their first home within 6 months gets the ABSD refunded.</p></details>
+  <details class="flow"><summary><span>Loans</span></summary><p style="margin-top:8px">HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></details>
+  <details class="flow"><summary><span>CPF</span></summary><p style="margin-top:8px">Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></details>
+  <details class="flow"><summary><span>How a home you already own is valued</span></summary><p style="margin-top:8px">The game starts from what you paid, grows it with the HDB resale or private home price index from the year you bought, then takes off a little for the shorter lease. A BTO is valued at resale prices, not the subsidised price. If the price you enter is far from typical for that kind of home, the value is kept within a sensible range. After that, values move each quarter with the market and the news.</p></details>
+  <details class="flow"><summary><span>HDB ownership</span></summary><p style="margin-top:8px">A household can own only one HDB flat at a time. To move to another flat, sell first: you can stay on for 3 months while you buy the next one. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. Private owners can buy a resale HDB straight away (no wait since July 2026), but without an HDB loan or grants, and must sell the private home within 6 months. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></details>
+  <details class="flow"><summary><span>Selling and moving</span></summary><p style="margin-top:8px">When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></details>
+  <details class="flow"><summary><span>Family, comfort and debt</span></summary><p style="margin-top:8px">Comfort compares the bedrooms you have with what your household needs: one for you, one per two kids, and one for parents living with you. In their 70s your parents may ask to move in. When they pass on, you inherit their home with no stamp duty, but it counts for ABSD on your next purchase, and a household can still only keep one HDB flat. Banks lend up to about 12 months of your income. Past that, a home is sold for you, and with nothing left you're bankrupt.</p></details>
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
 }
 function chip2(a,v,label,on,dis){ return `<button type="button" class="opt" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${dis?'disabled':''}>${label}</button>`; }
@@ -1972,97 +2077,107 @@ function ballotSheet(){
   <label class="toggle"><input type="checkbox" id="b-auto" ${b.auto?'checked':''}><span><b>Keep applying</b> every ${b.kind==='SBF'?'year':'quarter'} until I get a queue number. You'll get a notice if you stop qualifying.</span></label>`;
   return sheetWrap('Ballot for a new flat', inner, `${walletHTML()}<button class="btn primary block" data-a="b-apply" ${qt.ok?'':'disabled'}>Apply for ${b.kind} ${exName(s.t)}</button>`);
 }
-function buySheet(){ return buyView(false); }
+function buySheet(){ return buyView(); }
 function swapSheet(){ return buyView(true); }
-function buyView(swap){
-  const u=UI.buy, sellable=S.props.filter(p=>canSell(p,S).ok);
-  let s=S, saleBox='';
-  if(swap){
-    if(!sellable.some(p=>p.id===UI.swapId)) UI.swapId=sellable[0]?.id;
-    const sp=S.props.find(p=>p.id===UI.swapId);
-    if(!sp) return sheetWrap('Sell + buy', '<div class="empty">You have nothing you can sell right now.</div>');
-    const sc=saleCalc(sp,S); s=afterSale(S,sp.id);
-    saleBox=`<span class="qlabel">1. Sell</span><div class="opts">${sellable.map(p=>chip2('swap-pick',p.id,esc(p.label),p.id===UI.swapId)).join('')}</div>
-    <div class="card"><div class="rows" style="margin-top:0">
-      <div><span>Expected sale price</span><b>${moneyFull(sc.price)}</b></div>
-      <div class="minus"><span>Loan, SSD, clawback, agent and legal</span><b>−${moneyFull(sc.loan+sc.ssd+sc.claw+sc.comm+sc.legal)}</b></div>
-      <div class="plus"><span>Cash in hand</span><b>${moneyFull(sc.cash)}</b></div>
-      <div class="plus"><span>Back to CPF OA</span><b>${moneyFull(sc.refund)}</b></div>
-    </div>${S.homeId===sp.id?'<p class="small" style="margin-top:8px">You live here. Buy a resale home in the same step and you move straight across with a 3-month extension of stay. No rent in between.</p>':''}</div>
-    <span class="qlabel">2. Buy</span>`;
-  }
-  const couple2=couple(s);
-  if(u.flat==='Executive' && u.lease==='young'){ u.lease='mid'; u.listing=null; }
-  if(!u.listing || u.listing.kind!==u.kind) u.listing=genListing(u,s);
-  const L=u.listing;
+const PG_PATH={HDB:'hdb-resale',EC:'new-ec',NL:'new-launch',CONDO:'condo-resale',LANDED:'landed'};
+function listingScene(L,i){ const t=L.kind==='HDB'?'hdb':L.kind==='EC'?'ec':L.kind==='NL'?'nl':L.kind==='CONDO'?'condo':(L.landed||'terrace'); return esc(JSON.stringify({type:t,tone:i+(L.dist||0),age:L.leaseAge||0,t:i*3+1})); }
+function filterTxt(u){
+  if(u.kind==='HDB') return `${RESALE[u.town].name}${u.hTown?' · '+u.hTown:''} · ${u.flat} · ${LEASE[u.lease].name.split(' (')[0]}`;
+  if(u.kind==='EC') return u.ecBeds;
+  if(u.kind==='LANDED') return `${LANDED[u.landed].name} · D${u.lDist}`;
+  return `${REGIONS[u.region].name} · D${u.dist} · ${u.beds}`;
+}
+function buyView(){
+  const u=UI.buy, s=S, couple2=couple(s);
+  if(u.flat==='Executive' && u.lease==='young') u.lease='mid';
+  if(!u.listings || u.listings[0].kind!==u.kind){ u.listings=[0,1,2].map(()=>genListing(u,s)); u.sel=null; u.confirm=false; }
   let owners=keyOwners(u.owners); if(!couple2) owners=[0];
   const opt={loan:u.loan,pledge:u.pledge,owners,phg:u.phg};
-  const q=quote(L,s,opt);
-  const mb=maxBudget({...L},s,opt);
   const sel2=(k,opts,val,label)=>`<label class="field" for="bsel-${k}"><span>${label}</span><select class="sel" id="bsel-${k}" data-k="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
-  let opts='';
-  if(u.kind==='HDB') opts=`<div class="opts">${Object.entries(RESALE).map(([k,v])=>chip2('u-town',k,v.name,u.town===k)).join('')}</div>
-    ${sel2('hTown',[['','Any town'],...RESALE[u.town].eg.map(x=>[x,`${x} (D${distOf(x)})`])],u.hTown||'','Town')}
-    <div class="opts">${['3-room','4-room','5-room','Executive'].map(f=>chip2('u-flat',f,f,u.flat===f)).join('')}</div>
-    <div class="opts">${Object.entries(LEASE).map(([k,v])=>chip2('u-lease',k,u.flat==='Executive'&&k==='mid'?'Middle (30+ yrs old)':v.name,u.lease===k,u.flat==='Executive'&&k==='young')).join('')}</div>
-    ${u.flat==='Executive'?'<p class="small">HDB stopped building Executive flats in the mid-1990s, so every one on the market is at least 30 years old.</p>':''}
-    <span class="qlabel">Near your parents? (Proximity Housing Grant)</span>
-    <div class="opts">${[['none','No'],['near','Within 4km'],['with','Living with them']].map(([k,l])=>chip2('u-phg',k,l,u.phg===k)).join('')}</div>`;
-  if(u.kind==='EC') opts=`<div class="opts">${Object.keys(EC_BEDS).map(b=>chip2('u-ecBeds',b,b,u.ecBeds===b)).join('')}</div>`;
-  if(u.kind==='NL'||u.kind==='CONDO') opts=`<div class="opts">${Object.entries(REGIONS).map(([k,v])=>chip2('u-region',k,`${v.name} · ${v.long}`,u.region===k)).join('')}</div>
-    ${sel2('dist',Object.keys(DIST).filter(d=>DIST[d][1]===u.region.toUpperCase()).map(d=>[d,`D${d} · ${DIST[d][0]}`]),u.dist,'District')}
-    <div class="opts">${Object.keys(BEDS).map(b=>chip2('u-beds',b,b,u.beds===b)).join('')}</div>`;
-  if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
-    ${sel2('lDist',LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`]),u.lDist,'District')}`;
-  const ownerChips = couple2 ? `<span class="qlabel">Buy in whose name?</span><div class="opts">${[['both','Both names'],['me','My name'],['pt','Partner\'s name']].map(([k,l])=>{ const ow=keyOwners(k); const ab=isHDBk(u.kind)||u.kind==='EC'?null:absdCalc(s,ow); const dis=(isHDBk(u.kind)||u.kind==='EC')&&ow.some(i=>s.people[i].cit==='FR'); return chip2('u-owners',k,`${l}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k,dis); }).join('')}</div>
-    <p class="small">You own ${countOf(s,0)}, your partner owns ${countOf(s,1)}. Buying in one name only uses that person's income and CPF for the loan.${isHDBk(u.kind)?' If the flat is in one name, the other spouse is listed as an essential occupier. Neither of you can buy private property during the MOP. After the MOP, an occupier who owns nothing can buy a private home as their first property (0% ABSD for a citizen).':''}</p>` : '';
+  const url=`propertyguni.sg/${PG_PATH[u.kind]}${u.sel!=null?'/listing-'+(4200+u.sel*37+s.t):''}`;
+  const chrome=`<div class="pg-bar"><span class="pg-dots"><i></i><i></i><i></i></span><div class="pg-url"><span aria-hidden="true">🔒</span> ${url}</div></div>
+    <div class="pg-head"><span class="pg-logo"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1 1 7h2v7h4v-4h2v4h4V7h2z"/></svg><span>Property<b>Guni</b></span></span><span class="pg-tag">Find your next home</span></div>`;
+  if(u.sel==null){
+    let opts='';
+    if(u.kind==='HDB') opts=`<div class="opts">${Object.entries(RESALE).map(([k,v])=>chip2('u-town',k,v.name,u.town===k)).join('')}</div>
+      ${sel2('hTown',[['','Any town'],...RESALE[u.town].eg.map(x=>[x,`${x} (D${distOf(x)})`])],u.hTown||'','Town')}
+      <div class="opts">${['3-room','4-room','5-room','Executive'].map(f=>chip2('u-flat',f,f,u.flat===f)).join('')}</div>
+      <div class="opts">${Object.entries(LEASE).map(([k,v])=>chip2('u-lease',k,u.flat==='Executive'&&k==='mid'?'Middle (30+ yrs old)':v.name,u.lease===k,u.flat==='Executive'&&k==='young')).join('')}</div>`;
+    if(u.kind==='EC') opts=`<div class="opts">${Object.keys(EC_BEDS).map(b=>chip2('u-ecBeds',b,b,u.ecBeds===b)).join('')}</div>`;
+    if(u.kind==='NL'||u.kind==='CONDO') opts=`<div class="opts">${Object.entries(REGIONS).map(([k,v])=>chip2('u-region',k,`${v.name} · ${v.long}`,u.region===k)).join('')}</div>
+      ${sel2('dist',Object.keys(DIST).filter(d=>DIST[d][1]===u.region.toUpperCase()).map(d=>[d,`D${d} · ${DIST[d][0]}`]),u.dist,'District')}
+      <div class="opts">${Object.keys(BEDS).map(b=>chip2('u-beds',b,b,u.beds===b)).join('')}</div>`;
+    if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
+      ${sel2('lDist',LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`]),u.lDist,'District')}`;
+    const cards=u.listings.map((L,i)=>{ const q=quote(L,s,opt), fail=q.checks.find(c=>!c.ok);
+      const facts = L.kind==='HDB' ? `${L.flat} · ${L.leaseAge} yrs old · ${99-L.leaseAge} yrs lease left` : L.kind==='LANDED' ? `${tenureName(L.tenure)} · ${L.leaseAge} yrs old` : `${L.flat} · ${L.sqft} sqft · ${tenureName(L.tenure)}${L.kind==='CONDO'?` · ${L.leaseAge} yrs old`:' · brand new'}`;
+      return `<button class="pg-card" data-a="u-pick" data-v="${i}">
+        <div class="pg-ph"><canvas width="96" height="45" data-sc="${listingScene(L,i)}"></canvas><span class="pg-badge">${L.kind==='NL'||L.kind==='EC'?'New':'Resale'}</span></div>
+        <div class="pg-info"><b class="pg-price">${moneyFull(L.price)}</b><span class="pg-t">${esc(L.label)}</span><span class="pg-m">${esc(facts)}</span><span class="pg-m">${esc(L.dist?dName(L.dist):L.town)}</span>
+        <span class="pg-ok ${q.ok?'yes':'no'}">${q.ok?'✓ You can buy this':'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
+    const inner=`<div class="pg">${chrome}
+      <div class="pg-body stack"><div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
+      <details class="pg-filters" ${u.fOpen?'open':''}><summary>Filters · ${esc(filterTxt(u))}</summary><div class="stack" style="gap:10px;margin-top:10px">${opts}</div></details>
+      <span class="pg-count">${Math.floor(rnd(40,400))} homes match · showing 3</span>
+      <div class="pg-list">${cards}</div></div></div>`;
+    return sheetWrap('Buy a home', inner, `${walletHTML()}<button class="btn" data-a="u-reroll">Refresh listings</button>`);
+  }
+  // Listing detail: the full numbers
+  const L=u.listings[u.sel], q=quote(L,s,opt), mb=maxBudget({...L},s,opt);
+  const ownerChips = couple2 ? `<span class="qlabel">Buy in whose name?</span><div class="opts">${[['both','Both names'],['me','My name'],['pt','Partner\'s name']].map(([k,l])=>{ const ow=keyOwners(k); const ab=isHDBk(L.kind)||L.kind==='EC'?null:absdCalc(s,ow); const dis=(isHDBk(L.kind)||L.kind==='EC')&&ow.some(i=>s.people[i].cit==='FR'); return chip2('u-owners',k,`${l}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k,dis); }).join('')}</div>
+    <p class="small">Buying in one name uses only that person's income and CPF.${isHDBk(L.kind)?' The other spouse is listed as an occupier. After the MOP, an occupier who owns nothing can buy private with 0% ABSD (citizens).':''}</p>` : '';
   const buc=(L.kind==='NL'||L.kind==='EC'), noHome=!s.props.some(p=>s.t>=p.readyT);
-  const cashLeft=s.cash-q.upCash, cpfLeft=oaOf(s,q.owners)-q.upCPF, ownInc=Math.max(1,q.inc), mPct=q.monthly/ownInc;
-  const budget=`<div class="card stack"><span class="lbl">Can you afford it?</span>
-    <div class="rows" style="margin-top:0">
-      <div><span>Cash you have${swap?' (after the sale)':''}</span><b>${moneyFull(s.cash)}</b></div>
-      <div class="minus"><span>Cash needed now</span><b>−${moneyFull(q.upCash)}</b></div>
-      <div class="tot"><span>Cash left after buying</span><b class="${cashLeft<0?'neg':''}">${moneyFull(cashLeft)}</b></div>
-      <div><span>CPF OA of ${q.owners.length===2?'both buyers':q.owners[0]===0?'you':'your spouse'}${swap?' (after the sale)':''}</span><b>${moneyFull(oaOf(s,q.owners))}</b></div>
-      <div class="minus"><span>CPF used now</span><b>−${moneyFull(q.upCPF)}</b></div>
-      <div class="tot"><span>CPF left after buying</span><b>${moneyFull(cpfLeft)}</b></div>
-      <div><span>Monthly mortgage</span><b>${moneyFull(q.monthly)} · ${pct(mPct)} of income</b></div>
+  const cashLeft=s.cash-q.upCash, cpfLeft=oaOf(s,q.owners)-q.upCPF, mPct=q.monthly/Math.max(1,q.inc);
+  const sellList=(q.mustSellIds||[]).concat(q.mustSell&&!(q.mustSellIds||[]).includes(q.mustSell)?[q.mustSell]:[]).map(id=>s.props.find(p=>p.id===id)).filter(Boolean);
+  const pledgeTxt = q.senior ? `<b>I'll sell my current home within 6 months</b> of ${buc?'TOP':'completion'}. Under the senior single concession, the ${moneyFull(q.absd)} ABSD is refunded if this home costs less than my current home sells for.` : `<b>We'll sell our current home within 6 months</b> of ${buc?'TOP':'completion'}, so the ${moneyFull(q.absd)} ABSD is refunded. You still pay it upfront.`;
+  const inner=`<div class="pg">${chrome}<div class="pg-body stack">
+    <button class="btn sm" data-a="u-back" style="align-self:flex-start">← Back to results</button>
+    <div class="pg-ph big"><canvas width="192" height="90" data-sc="${listingScene(L,u.sel)}"></canvas></div>
+    <div class="card listing">
+      <span class="lbl">${KIND[L.kind]}</span>
+      <b style="font-family:var(--f-head);font-size:18px">${esc(L.label)}</b>
+      <span class="small">${esc(L.sub)}</span>
+      <span class="price pg-price">${moneyFull(L.price)}</span>
+      <div class="rows">
+        ${q.subGrant?`<div class="plus"><span>CPF housing grants (${L.kind==='EC'?'EC grant':'EHG + Family Grant'})</span><b>−${moneyFull(q.subGrant)}</b></div>`:''}
+        ${q.phg?`<div class="plus"><span>Proximity Housing Grant</span><b>−${moneyFull(q.phg)}</b></div>`:''}
+        <div><span>${q.loanType==='HDB'?'HDB loan':'Bank loan'} (${pct(q.ltv)} max, ${q.tenure} yrs)</span><b>${moneyFull(q.loan)}</b></div>
+        <div><span>Downpayment</span><b>${moneyFull(Math.max(0,q.down-q.grant))}</b></div>
+        <div class="minus"><span>Buyer's stamp duty</span><b>${moneyFull(q.bsd)}</b></div>
+        ${q.absd?`<div class="minus"><span>ABSD ${pct(q.absdRate)}${q.absdRefund?' (refundable)':''}</span><b>${moneyFull(q.absd)}</b></div>`:''}
+        ${q.levy?`<div class="minus"><span>Resale levy (second-timer)</span><b>${moneyFull(q.levy)}</b></div>`:''}
+        <div class="minus"><span>Legal${q.agent?' + agent fee':''}</span><b>${moneyFull(q.legal+q.agent)}</b></div>
+        <div class="tot"><span>Pay now: cash / CPF</span><b>${moneyFull(q.upCash)} / ${moneyFull(q.upCPF)}</b></div>
+        <div><span>Monthly mortgage at ${pct(q.rate,2)}</span><b>${moneyFull(q.monthly)}${buc?' (rises as it\'s built)':''}</b></div>
+        <div><span>Stress test at ${pct(q.stressR)}</span><b>${moneyFull(q.stressPmt)} vs ${moneyFull(q.cap)} limit</b></div>
+      </div>
     </div>
-    ${cashLeft<0?`<div class="warnbox">You're <b>${moneyFull(-cashLeft)}</b> short in cash. Try a cheaper home, ${swap?'pick a different home to sell, ':'sell first, '}or save up for a few more quarters.</div>`:cashLeft<6*q.monthly?`<div class="warnbox">That leaves less than 6 months of mortgage in cash. One bad quarter could hurt.</div>`:''}
-    <span class="small">Most you can pay for this type right now: <b>${mb?moneyFull(mb):'not enough cash yet'}</b></span>
-  </div>`;
-  const pledgeTxt = q.senior ? `<b>I'll sell my current home within 6 months</b> of ${buc?'TOP':'completion'}. Under the senior single concession, the ${moneyFull(q.absd)} ABSD is refunded if this home costs less than my current home sells for. You still pay it upfront.` : `<b>We'll sell our current home within 6 months</b> of ${buc?'TOP':'completion'}, so the ${moneyFull(q.absd)} ABSD is refunded. You still pay it upfront.`;
-  const inner=`${saleBox}<div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
-  ${opts}${ownerChips}
-  <div class="card listing">
-    <span class="lbl">${KIND[L.kind]}</span>
-    <b style="font-family:var(--f-head);font-size:18px">${esc(L.label)}</b>
-    <span class="small">${esc(L.sub)}</span>
-    <span class="price">${moneyFull(L.price)}</span>
-    <div class="rows">
-      ${q.subGrant?`<div class="plus"><span>CPF housing grants (${L.kind==='EC'?'EC grant':'EHG + Family Grant'})</span><b>−${moneyFull(q.subGrant)}</b></div>`:''}
-      ${q.phg?`<div class="plus"><span>Proximity Housing Grant</span><b>−${moneyFull(q.phg)}</b></div>`:''}
-      <div><span>${q.loanType==='HDB'?'HDB loan':'Bank loan'} (${pct(q.ltv)} max, ${q.tenure} yrs)</span><b>${moneyFull(q.loan)}</b></div>
-      <div><span>Downpayment</span><b>${moneyFull(Math.max(0,q.down-q.grant))}</b></div>
-      <div class="minus"><span>Buyer's stamp duty</span><b>${moneyFull(q.bsd)}</b></div>
-      ${q.absd?`<div class="minus"><span>ABSD ${pct(q.absdRate)}${q.absdRefund?' (refundable)':''}</span><b>${moneyFull(q.absd)}</b></div>`:''}
-      ${q.levy?`<div class="minus"><span>Resale levy (second-timer)</span><b>${moneyFull(q.levy)}</b></div>`:''}
-      <div class="minus"><span>Legal${q.agent?' + agent fee':''}</span><b>${moneyFull(q.legal+q.agent)}</b></div>
-      <div class="tot"><span>Pay now: cash / CPF</span><b>${moneyFull(q.upCash)} / ${moneyFull(q.upCPF)}</b></div>
-      <div><span>Monthly mortgage at ${pct(q.rate,2)}</span><b>${moneyFull(q.monthly)}${buc?' (rises as it\'s built)':''}</b></div>
-      <div><span>Stress test at ${pct(q.stressR)}</span><b>${moneyFull(q.stressPmt)} vs ${moneyFull(q.cap)} limit</b></div>
+    ${L.kind==='HDB'?`<span class="qlabel">Near your parents? (Proximity Housing Grant)</span><div class="opts">${[['none','No'],['near','Within 4km'],['with','Living with them']].map(([k,l])=>chip2('u-phg',k,l,u.phg===k)).join('')}</div>`:''}
+    ${ownerChips}
+    ${q.hdbLoanOK?`<div class="opts">${chip2('u-loan','HDB','HDB loan 2.6%',q.loanType==='HDB')}${chip2('u-loan','BANK',`Bank loan ${R(s)}`,q.loanType==='BANK')}</div>`:''}
+    ${sellList.length?`<div class="redbox"><b>You must sell ${sellList.map(p=>esc(p.label)).join(' and ')}</b> within 6 months of getting the keys to this home. If you don't, it will be sold for you at 5% below market.</div>`:''}
+    <div class="card stack"><span class="lbl">Can you afford it?</span>
+      <div class="rows" style="margin-top:0">
+        <div><span>Cash you have</span><b>${moneyFull(s.cash)}</b></div>
+        <div class="minus"><span>Cash needed now</span><b>−${moneyFull(q.upCash)}</b></div>
+        <div class="tot"><span>Cash left after buying</span><b class="${cashLeft<0?'neg':''}">${moneyFull(cashLeft)}</b></div>
+        <div><span>CPF OA used now</span><b>−${moneyFull(q.upCPF)} (${moneyFull(cpfLeft)} left)</b></div>
+        <div><span>Monthly mortgage</span><b>${moneyFull(q.monthly)} · ${pct(mPct)} of income</b></div>
+      </div>
+      ${cashLeft<0?`<div class="redbox">You're <b>${moneyFull(-cashLeft)}</b> short in cash.</div>`:cashLeft<6*q.monthly?`<div class="warnbox">That leaves less than 6 months of mortgage in cash.</div>`:''}
+      <span class="small">Most you can pay for this type now: <b>${mb?moneyFull(mb):'not enough cash yet'}</b></span>
     </div>
-  </div>
-  ${q.hdbLoanOK?`<div class="opts">${chip2('u-loan','HDB','HDB loan 2.6%',q.loanType==='HDB')}${chip2('u-loan','BANK',`Bank loan ${R(s)}`,q.loanType==='BANK')}</div>`:''}
-  ${budget}
-  ${q.canPledge?`<label class="toggle"><input type="checkbox" id="u-pledge" ${u.pledge?'checked':''}><span>${pledgeTxt}</span></label>`:''}
-  ${q.seniorNote?`<p class="small">${esc(q.seniorNote)}</p>`:''}
-  ${q.secondLoan?`<p class="small">The buyer still has a home loan, so this is a 2nd housing loan: 45% max and 25% minimum cash. Selling first, or buying in the other spouse's name, unlocks 75%.</p>`:''}
-  ${!swap&&s.living==='ext'?`<p class="small">You're on an extension of stay until ${qName(s.extUntil)}. ${buc?'This one takes years to build, so you\'ll need somewhere to stay after that.':'A resale completes next quarter, so you move straight in.'}</p>`:''}
-  ${buc&&(noHome||swap)&&s.living!=='ext'?`<p class="small">Keys in about ${L.kind==='EC'?'3':'3–4'} years. Until then you'll need to rent or stay with family.</p>`:''}
-  ${checksHTML(q.checks)}`;
-  if(swap) return sheetWrap('Sell + buy', inner, `${walletHTML(s,'After the sale:')}<div class="row"><button class="btn" data-a="u-reroll" style="flex:1">Another listing</button><button class="btn primary" data-a="swap-do" style="flex:1.3" ${q.ok?'':'disabled'}>Sell &amp; buy</button></div>`);
-  return sheetWrap('Buy a home', inner, `${walletHTML()}<div class="row"><button class="btn" data-a="u-reroll" style="flex:1">Another listing</button><button class="btn primary" data-a="u-buy" style="flex:1.3" ${q.ok?'':'disabled'}>Buy for ${money(L.price)}</button></div>`);
+    ${q.canPledge?`<label class="toggle"><input type="checkbox" id="u-pledge" ${u.pledge?'checked':''}><span>${pledgeTxt}</span></label>`:''}
+    ${q.seniorNote?`<p class="small">${esc(q.seniorNote)}</p>`:''}
+    ${q.secondLoan?`<p class="small">You still have a home loan, so this one is capped at 45% with 25% in cash.</p>`:''}
+    ${s.living==='ext'?`<p class="small">You're staying on in your sold home until ${qName(s.extUntil)}. ${buc?'This one takes years to build, so you\'ll need somewhere to stay after that.':'A resale completes next quarter, so you move straight in.'}</p>`:''}
+    ${buc&&noHome&&s.living!=='ext'?`<p class="small">Keys in about ${L.kind==='EC'?'3':'3–4'} years. Until then you'll need to rent or stay with family.</p>`:''}
+    ${checksHTML(q.checks)}
+  </div></div>`;
+  const foot = u.confirm && sellList.length
+    ? `<div class="redbox">Buy ${esc(L.label)}, and sell ${sellList.map(p=>esc(p.label)).join(' and ')} within 6 months of getting the keys?</div><div class="row"><button class="btn" data-a="u-noconf" style="flex:1">Cancel</button><button class="btn primary" data-a="u-buy" style="flex:1.3">Yes, buy it</button></div>`
+    : `${walletHTML()}<button class="btn primary" data-a="u-buy" ${q.ok?'':'disabled'}>Buy for ${money(L.price)}</button>`;
+  return sheetWrap('Buy a home', inner, foot);
 }
 function sellHTML(){
   const s=S;
@@ -2080,7 +2195,7 @@ function sellHTML(){
         <div class="tot"><span>Cash in hand</span><b class="${sc.cash<0?'neg':''}">${moneyFull(sc.cash)}</b></div>
         <div class="plus"><span>Back to CPF OA</span><b>+${moneyFull(sc.refund)}</b></div>
       </div>
-      ${!cs.ok?`<p class="small">${esc(cs.why)}</p>`:conf?`<div class="warnbox">Sell ${esc(p.label)} now?${s.homeId===p.id?' You can stay on for 3 months. Next, you\'ll choose where to live: buy your next home, rent, or move in with family.':''}</div><div class="row"><button class="btn" data-a="sell-no" style="flex:1">Keep it</button><button class="btn dark" data-a="sell-yes" data-id="${p.id}" style="flex:1">Yes, sell</button></div>`:`<button class="btn primary" data-a="sell-ask" data-id="${p.id}">Sell this</button>`}
+      ${!cs.ok?`<p class="why">${esc(cs.why)}</p>`:conf?`<div class="warnbox">Sell ${esc(p.label)} now?${s.homeId===p.id?' You can stay on for 3 months. Next, you\'ll choose where to live: buy your next home, rent, or move in with family.':''}</div><div class="row"><button class="btn" data-a="sell-no" style="flex:1">Keep it</button><button class="btn dark" data-a="sell-yes" data-id="${p.id}" style="flex:1">Yes, sell</button></div>`:`<button class="btn primary" data-a="sell-ask" data-id="${p.id}">Sell this</button>`}
     </div>`; }).join('');
 }
 function homeHTML(){
@@ -2157,18 +2272,20 @@ function modalHTML(pr){
       ${livingList(s).map(([k,v])=>tile('p-next',k,v.name,`${moneyFull(rentCost(k))}/mo`,v.note)).join('')}
     </div>`); }
   if(pr.type==='choice'){ const C=CHOICES[pr.id]; if(!C) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`); const o=C.opts(s,pr);
-    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p><div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}${x.h?` <b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:''}</span></button>`).join('')}</div>`); }
+    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p>${famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}${x.h?` <b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:''}</span></button>`).join('')}</div>`); }
   if(pr.type==='inherit'){ const L=pr.L, V=L.price, n=pr.sib, share=V/(n+1);
-    return wrap(`<span class="big-t">Family</span><h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. You have ${moneyFull(s.cash)} in cash.</p>
+    return wrap(`<span class="big-t">Family</span><h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
       ${tile('p-inh','keep',n?'Buy out my siblings and keep it':'Keep it',n?`Pay ${moneyFull(V-share)}`:'Free','Live in it, rent it out or sell it later.')}
       ${tile('p-inh','sell','Sell it and split the money',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
       ${n?tile('p-inh','sib','Let a sibling keep it',`${moneyFull(share)} to you`,'They pay you your share. Good for family harmony.'):''}
     </div>`); }
   if(pr.type==='kidwed') return wrap(`<span class="big-t">Family</span><h2>${esc(pr.who)} is getting married!</h2><p>They're applying for their own BTO and asked if you can help with the wedding and the downpayment.</p><p class="small">Cash you have: ${moneyFull(s.cash)}. Helping your kids is common, but it shouldn't leave you short for your own retirement.</p><div class="tiles">${tile('p-wed','30000','Give $30,000','Generous','Covers most of their downpayment and the wedding.')}${tile('p-wed','10000','Give $10,000','A good start','Helps with the wedding banquet.')}${tile('p-wed','0','Wish them well','$0','They\'ll manage with their own CPF and grants.')}</div>`);
+  if(pr.type==='parents' && pr.invited) return wrap(`<span class="big-t">Family</span><h2>Invite your parents to live with you?</h2><p>They're ${Math.floor(s.par.age)}. You'll need a spare bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p>${famWallet(s)}<div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Yes, invite them</button></div>`);
   if(pr.type==='parents') return wrap(`<span class="big-t">Family</span><h2>Your parents want to move in</h2><p>Your parents are ${Math.floor(s.par.age)} and would like to live with you. You'll need an extra bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p><p class="small">Saying no is fine, though it may hurt family harmony a little. You can invite them later from the household card.</p><div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Move them in</button></div>`);
   if(pr.type==='crisis'){ const sel=s.props.filter(p=>s.t>=p.readyT);
     return wrap(`<span class="big-t">Cash crunch</span><h2>You're ${moneyFull(-s.cash)} in debt</h2><p>Your cash ran out and the debt grows at 7% a year. The bank wants a plan.</p><p class="small">The bank's limit is <b>${moneyFull(debtLimit(s))}</b> (about 12 months of your income). Past it, the bank forces a sale at 10% below market. With nothing left to sell, you're bankrupt and the game ends.</p>
+    ${extrasCost(s)>0?`<div class="tiles"><button class="tile" data-a="p-cut"><span class="t1"><span>Cut costs: sell the car, end the helper and cleaner</span><span class="odds">Save ${moneyFull(sum(['car','helper','cleaner'].map(k=>s.extras[k]||0)))}/mo</span></span><span class="small">Keep your home and trim the lifestyle.</span></button></div>`:''}
     ${sel.length?`<div class="tiles">${sel.map(p=>{ const sc=saleCalc(p,s,.93); return `<button class="tile" data-a="p-forced" data-id="${p.id}"><span class="t1"><span>Sell ${esc(p.label)}</span><span class="odds">7% below value</span></span><span class="small">About ${moneyFull(sc.cash)} cash after paying off the loan</span></button>`; }).join('')}</div>`:'<p class="small">Nothing is ready to sell. You carry the debt for now.</p>'}
     <button class="btn" data-a="p-ok">${sel.length?'Ride it out (risky)':'OK'}</button>`); }
   return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`);
@@ -2181,7 +2298,16 @@ function endHTML(){
   return `<div class="stack">
     <span class="chip" style="align-self:flex-start">${s.bankrupt?'Bankrupt':'Game over'} · ${qName(s.t)} · age ${Math.floor(me.age)}</span>
     <div class="card score"><div class="dial" style="--p:${sm.score};--c:${scoreCol(sm.score)}"><div>${sm.score}</div></div>
-      <div class="stack" style="gap:4px;min-width:0"><span class="lbl">${s.nick?esc(s.nick)+' is a':'You are a'}</span><span class="arche">${sm.title}</span><span class="small">${sm.blurb}</span></div></div>
+      <div class="stack" style="gap:4px;min-width:0"><span class="lbl">${s.nick?esc(s.nick)+' is a':'You are a'}</span><span class="arche">${sm.title}</span><span class="small">${sm.blurb}</span>${rankHTML(sm.score)}</div></div>
+    <div class="card stack"><span class="lbl">How your score adds up</span>
+      <div class="rows" style="margin-top:0">
+        <div><span>Wealth: net worth grew ${sm.ratio>=0?sm.ratio.toFixed(1)+'×':'less than'} what you earned (${sm.wealth}/100)</span><b>${Math.round(.8*sm.wealth)} / 80</b></div>
+        <div><span>Comfort: how well your home fitted (${sm.avgC}/100)</span><b>${Math.round(.1*sm.avgC)} / 10</b></div>
+        <div><span>Family harmony (${sm.hm}/100)</span><b>${Math.round(.1*sm.hm)} / 10</b></div>
+        ${s.stats.forced?`<div class="minus"><span>Forced sale penalty</span><b>−8</b></div>`:''}
+        <div class="tot"><span>Score</span><b>${sm.score}</b></div>
+      </div>
+      <p class="small">Wealth is measured against your own income, so a high earner and a low earner both have to grow their money to score well. Growing it 1× scores 70, 2× scores 91, and it levels off after that.</p></div>
     <div class="grid2">
       <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span></div>
       <div><span class="lbl">Property equity</span><b>${moneyFull(sum(s.props.map(p=>equity(p,s))))}</b></div>
@@ -2190,14 +2316,11 @@ function endHTML(){
       <div><span class="lbl">Homes owned now</span><b>${s.props.length}</b></div>
       <div><span class="lbl">Homes bought</span><b>${s.stats.buys}</b></div>
       <div><span class="lbl">Ballots tried</span><b>${s.stats.bto+s.stats.sbf}</b></div>
-      <div><span class="lbl">Wealth score</span><b>${sm.wealth}/100</b></div>
-      <div><span class="lbl">Average comfort</span><b>${sm.avgC}/100</b></div>
-      <div><span class="lbl">Family harmony</span><b>${sm.hm}/100</b></div>
+      <div><span class="lbl">Total earned</span><b>${money(s.stats.income)}</b></div>
       <div><span class="lbl">Kids raised</span><b>${(s.kidList||[]).length+(s.kidsGone||[]).length}</b></div>
     </div>
-    <p class="small">Your score is 80% wealth (how much your net worth grew against what you earned), 10% comfort (how well your home fitted your family) and 10% family harmony. It's measured against your own income, so starting older or younger doesn't decide it.</p>
     <div class="card stack"><h3>Net worth over your life</h3><canvas id="nwchart" class="chart" width="900" height="380" aria-label="Net worth chart"></canvas></div>
-    <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would say</h3>${[...sm.lessons, ...sm.tips.map(esc)].slice(0,6).map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
+    <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would say</h3>${[sm.lessons[0], ...sm.tips.slice(0,2).map(esc), ...sm.lessons.slice(1)].slice(0,3).map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
     <div class="card cta stack">
       <h3 style="color:#fff">Want ${esc(CFG.agent.split(' ')[0])} to run your real numbers?</h3>
       <p class="small">Tap below to open WhatsApp with your score and player details already typed. Just press send. Top scores go up on the Hall of Fame${s.nick?` as "${esc(s.nick)}"`:''}.</p>
@@ -2208,12 +2331,26 @@ function endHTML(){
     </div>
     <div class="card stack share"><h3>Share your result</h3><p class="small">Press and hold the image to save it, then post it with your score in the comments.</p>
       <img id="shareimg" alt="Your ${esc(CFG.name)} score card" hidden>
-      <button class="btn" data-a="copy-result">Copy my result</button></div>
+      <div class="row"><button class="btn primary" data-a="share-img" style="flex:1">Save or share image</button><button class="btn" data-a="copy-result" style="flex:1">Copy my result</button></div></div>
     ${hallHTML()}
     ${hiHTML(s.recorded)}
     <button class="btn primary block" data-a="again">Play again</button>
     <p class="tiny">A game, not financial advice. Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules.</p>
   </div>`;
+}
+/* Rank against simulated players (CFG.dist: score at each 5th percentile) */
+function rankHTML(score){
+  const D=CFG.dist; if(!D||!D.length) return '';
+  let below=0; for(let i=0;i<D.length;i++) if(score>D[i]) below=i*5;
+  const top=Math.max(1,100-below);
+  return `<span class="rank">${below>=50?`Top ${top}% of players`:below>0?`Better than ${below}% of players`:'Keep practising!'}</span><span class="tiny">Compared with ${CFG.distN} simulated games</span>`;
+}
+async function shareImage(){
+  const img=document.getElementById('shareimg'); if(!img || !img.src){ toast('Image still loading. Try again in a moment.'); return; }
+  const blob=await (await fetch(img.src)).blob(), name='huat-happens-score.png';
+  try{ const file=new File([blob],name,{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text:resultText()}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  try{ const dl=window.claude && await window.claude.use('downloads'); if(dl){ await dl.save({filename:name, data:blob}); return; } }catch(e){ if(e && e.code==='declined') return; }
+  try{ const a=document.createElement('a'); a.href=img.src; a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast('Image saved'); }catch(e){ toast('Press and hold the image to save it.'); }
 }
 function resultText(){ const s=S, sm=UI.sum||summary(); return `I scored ${sm.score}/100 on ${CFG.name} "${sm.title}". Net worth at ${Math.floor(s.people[0].age)}: ${money(sm.nw)} after ${s.stats.buys} home${s.stats.buys===1?'':'s'} bought.${CFG.gameUrl?' Play: '+CFG.gameUrl:''} ${CFG.handle}`; }
 function waLink(){
@@ -2346,8 +2483,8 @@ function person(c,x,kind,i){
 function drawPortrait(cv,s){
   const c=cv.getContext('2d'), W=cv.width, H=cv.height; c.imageSmoothingEnabled=false; c.clearRect(0,0,W,H);
   px(c,0,0,W,H,'#f6e7c8'); for(let x=0;x<W;x+=8) px(c,x,0,4,H-8,'#f0dcb6'); px(c,0,H-8,W,8,'#c99a62'); px(c,0,H-8,W,1,'#8a5a2b');
-  const f={elders:eldersHome(s)?2:0, adults:s.people.length, kidAges:s.kidList.map(k=>k.a)};
-  const w=f.elders*8+f.adults*6+f.kidAges.reduce((t,a)=>t+(a>=16?6:4),0);
+  const f={elders:eldersHome(s)?2:0, adults:s.people.length, kidAges:s.kidList.map(k=>k.a), pet:s.pet&&s.pet.kind};
+  const w=f.elders*8+f.adults*6+f.kidAges.reduce((t,a)=>t+(a>=16?6:4),0)+(f.pet?8:0);
   c.save(); c.translate(0,-46); drawFolks(c,f,Math.max(1,Math.round((W-w)/2))); c.restore();
 }
 function drawFolks(c,f,x0){
@@ -2355,6 +2492,8 @@ function drawFolks(c,f,x0){
   for(let k=0;k<f.elders;k++) x+=person(c,x,'elder',k);
   for(let k=0;k<f.adults;k++) x+=person(c,x,'adult',k);
   (f.kidAges||[]).forEach((a,k)=>{ x+=person(c,x,a>=16?'adult':'kid',k+2); });
+  if(f.pet==='dog'){ const y=68, b='#a8743f'; px(c,x+1,y,5,3,b); px(c,x+4,y-2,3,3,b); px(c,x+6,y-1,1,1,PAL.ink); px(c,x,y-1,1,2,b); px(c,x+1,y+3,1,3,b); px(c,x+5,y+3,1,3,b); px(c,x+4,y-2,1,2,'#6b4423'); }
+  else if(f.pet==='cat'){ const y=69, b='#8d8f99'; px(c,x+1,y,5,3,b); px(c,x+4,y-3,3,3,b); px(c,x+4,y-4,1,1,b); px(c,x+6,y-4,1,1,b); px(c,x,y-3,1,4,b); px(c,x+1,y+3,1,2,b); px(c,x+5,y+3,1,2,b); }
 }
 function drawTitleScene(cv){
   const c=cv.getContext('2d'), W=cv.width; c.imageSmoothingEnabled=false;
@@ -2411,13 +2550,14 @@ function openSheet(t){
   UI.sheet=t; UI.sellConfirm=null;
   if(t==='ballot' && !UI.ballot) UI.ballot={kind:'BTO', tier:'std', flat:couple(S)?'4-room':'2-room Flexi', loan:'HDB', auto:true};
   if((t==='buy'||t==='swap') && !UI.buy) UI.buy={kind:'HDB', town:'nm', hTown:'', flat:'4-room', lease:'young', region:'ocr', dist:'19', lDist:'19', beds:'3-bed', ecBeds:'3-bed', landed:'terrace', loan:'HDB', pledge:false, phg:'none', owners:'both', listing:null};
-  if(t==='buy'||t==='swap'){ UI.buy.listing=null; }
+  if(t==='buy'||t==='swap'){ UI.buy.listings=null; UI.buy.sel=null; }
 }
 function advance(target){
   if(!S || S.over || S.prompts.length) return;
   let evs=[], n=0;
   do { const ev=tick(); n++; evs.push(...ev); if(S.over || S.prompts.length) break; } while(S.t<target && n<200);
   UI.quarterEv=evs; UI.skipped=n; UI.sheet=null;
+  const shown=evs.filter(e=>e.k!=='news'); UI.sumEv = shown.length && !S.over ? {evs:shown, skipped:n>1, from:S.t-n+1, to:S.t} : null;
   if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded) recordScore(); }
   save(); render(); window.scrollTo(0,0);
 }
@@ -2457,19 +2597,24 @@ document.addEventListener('click', e=>{
       S.auto=bb.auto?{kind:bb.kind,tier:bb.tier,flat:bb.flat,loan:bb.loan}:null;
       log(S,'ballot','neutral',`Applied for ${bb.kind} ${exName(S.t)}: ${HDB_TIERS[bb.tier].name} ${bb.flat} in ${town} (${oddsTxt(S.app.odds)}).`);
       UI.sheet=null; save(); toast(`Applied! Results next quarter (${oddsTxt(S.app.odds)})`); break; }
-    case 'u-kind': UI.buy.kind=v; UI.buy.listing=null; UI.buy.pledge=false; UI.keepScroll=true; renderLayer(); return;
+    case 'u-kind': UI.buy.kind=v; UI.buy.listings=null; UI.buy.sel=null; UI.buy.pledge=false; UI.keepScroll=true; renderLayer(); return;
     case 'u-town': case 'u-flat': case 'u-lease': case 'u-region': case 'u-beds': case 'u-ecBeds': case 'u-landed':
       UI.buy[a.slice(2)]=v; if(a==='u-region') UI.buy.dist=Object.keys(DIST).find(d=>DIST[d][1]===v.toUpperCase()); if(a==='u-town') UI.buy.hTown='';
-      UI.buy.listing=null; UI.keepScroll=true; renderLayer(); return;
-    case 'swap-pick': UI.swapId=Number(v); UI.buy.listing=null; UI.keepScroll=true; renderLayer(); return;
+      UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return;
+    case 'swap-pick': UI.swapId=Number(v); UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return;
     case 'swap-do': { const u=UI.buy, L=u.listing, owners=couple(S)?keyOwners(u.owners):[0], sp=S.props.find(p=>p.id===UI.swapId); if(!sp) return;
       sellProp(sp.id,0,false,true);
       const q=quote(L,S,{loan:u.loan,pledge:false,owners,phg:u.phg});
       if(q.ok){ buyProp(L,q); toast(`Sold ${sp.label} and bought ${L.label}`); } else toast('Sold, but the purchase no longer works. Check the Buy screen.');
       u.listing=null; UI.sheet=null; save(); break; }
     case 'u-loan': case 'u-phg': case 'u-owners': UI.buy[a.slice(2)]=v; if(a==='u-owners') UI.buy.pledge=false; UI.keepScroll=true; renderLayer(); return;
-    case 'u-reroll': UI.buy.listing=null; UI.keepScroll=true; renderLayer(); return;
-    case 'u-buy': { const u=UI.buy, L=u.listing, owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg}); if(!q.ok) return; buyProp(L,q); u.listing=null; u.pledge=false; UI.sheet=null; save(); toast('Bought! '+L.label); break; }
+    case 'u-reroll': UI.buy.listings=null; UI.buy.sel=null; renderLayer(); return;
+    case 'u-pick': UI.buy.sel=Number(v); UI.buy.confirm=false; renderLayer(); return;
+    case 'u-back': UI.buy.sel=null; UI.buy.confirm=false; renderLayer(); return;
+    case 'u-noconf': UI.buy.confirm=false; UI.keepScroll=true; renderLayer(); return;
+    case 'u-buy': { const u=UI.buy, L=u.listings&&u.listings[u.sel]; if(!L) return; const owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg}); if(!q.ok) return;
+      if(((q.mustSellIds||[]).length || q.mustSell) && !u.confirm){ u.confirm=true; renderLayer(); return; }
+      buyProp(L,q); u.listings=null; u.sel=null; u.confirm=false; u.pledge=false; UI.sheet=null; save(); toast('Bought! '+L.label); break; }
     case 'sellopen': openSheet('sell'); UI.sellConfirm=id; renderLayer(); return;
     case 'sell-ask': UI.sellConfirm=id; UI.keepScroll=true; renderLayer(); return;
     case 'sell-no': UI.sellConfirm=null; UI.keepScroll=true; renderLayer(); return;
@@ -2478,7 +2623,9 @@ document.addEventListener('click', e=>{
     case 'dec-do': decouple(UI.decId, Number(v)); UI.sheet=null; save(); toast('Decoupled'); break;
     case 'room-add': { const p=S.props.find(x=>x.id===id); if(p && spareRooms(S,p)>0){ p.rooms=(p.rooms||0)+1; log(S,'deal','good',`You rented out a room in ${p.label} for ${moneyFull(roomRent(p))}/mo.`); toast(`Room rented out at ${moneyFull(roomRent(p))}/mo`); save(); } break; }
     case 'room-rem': { const p=S.props.find(x=>x.id===id); if(p && p.rooms){ p.rooms--; log(S,'deal','neutral','Your room tenant moved out.'); toast('Room tenant moved out'); save(); } break; }
-    case 'invite-par': if(S.par && S.par.alive && !S.par.withYou){ S.par.withYou=true; harm(S,5); log(S,'life','good','You invited your parents to live with you.',true); pushChoice(S,'pflat'); save(); } break;
+    case 'invite-par': if(S.par && S.par.alive && !S.par.withYou){ S.prompts.push({type:'parents', invited:true}); } break;
+    case 'drop-x': { const k=v; if(S.extras[k]){ delete S.extras[k]; if(k==='car'){ const c=r1k(rnd(5000,20000)); S.cash+=c; S.carT=null; log(S,'life','neutral',`You sold the car for ${moneyFull(c)}.`,true); toast(`Car sold for ${moneyFull(c)}`); } else { harm(S,-1); log(S,'life','neutral',`You ended the ${k}'s contract.`); toast('Monthly costs cut'); } save(); } break; }
+    case 'par-out': if(S.par && S.par.withYou){ parentsOut(S); harm(S,-6); save(); } break;
     case 'p-ch': { const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)]; if(o){ o.fx(S,pr); if(o.h) harm(S,o.h); } save(); break; }
     case 'p-inh': { const pr=S.prompts.shift(), V=pr.L.price, share=V/(pr.sib+1);
       if(v==='keep'){ if(pr.sib) S.cash-=V-share; const p=inheritProp(S,pr.L); log(S,'life','neutral',pr.sib?`You bought out your siblings for ${moneyFull(V-share)} and kept ${p.label.replace('Inherited ','your parents\' ')}.`:`You kept ${p.label.replace('Inherited ','your parents\' ')}.`,true); if(pr.sib) harm(S,3); }
@@ -2487,21 +2634,24 @@ document.addEventListener('click', e=>{
       save(); break; }
     case 'rent': { const p=S.props.find(x=>x.id===id); if(p && canRent(p).ok){ p.rented=!p.rented; p.rooms=0; toast(p.rented?`Rented out at ${moneyFull(rentOf(p))}/mo`:'Tenant moved out'); save(); } break; }
     case 'movein': case 'live-own': { const p=S.props.find(x=>x.id===id); if(p && S.t>=p.readyT){ moveIn(S,p); UI.sheet=null; save(); } break; }
-    case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); UI.sheet=null; save(); break;
+    case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); UI.sheet=null; save(); break;
     case 'p-ok': S.prompts.shift(); save(); break;
+    case 'sum-ok': UI.sumEv=null; renderLayer(); return;
     case 'p-next': { S.prompts.shift();
       if(v==='buy') openSheet('buy');
       else if(v==='stay'){}
       else if(v.startsWith('own:')){ const p=S.props.find(x=>x.id===Number(v.slice(4))); if(p) moveIn(S,p); }
-      else { S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; parentsOut(S); log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); }
+      else { S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; parentsOut(S); log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); }
       save(); break; }
     case 'p-wed': { S.prompts.shift(); const g=Number(v); if(g>0){ S.cash-=g; log(S,'life','neutral',`You gave ${moneyFull(g)} to help with the wedding and their first home.`,true); } else log(S,'life','neutral','You wished them well. They\'re starting on their own.'); save(); break; }
-    case 'p-par': S.prompts.shift(); if(v==='yes'){ S.par.withYou=true; harm(S,5); log(S,'life','good','Your parents moved in with you.',true); pushChoice(S,'pflat'); } else { S.par.askT=S.t+12; harm(S,-4); } save(); break;
+    case 'p-par': { const pr=S.prompts.shift(); if(v==='no' && pr.invited){ save(); break; } if(v==='yes'){ S.par.withYou=true; harm(S,5); log(S,'life','good','Your parents moved in with you.',true); pushChoice(S,'pflat'); } else { S.par.askT=S.t+12; harm(S,-4); } save(); break; }
     case 'p-sell': S.prompts.shift(); openSheet('sell'); UI.sellConfirm=id; save(); break;
-    case 'p-live': S.prompts.shift(); parentsOut(S); S.living=v; S.homeId=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); save(); break;
+    case 'p-live': S.prompts.shift(); parentsOut(S); S.living=v; S.homeId=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); save(); break;
+    case 'p-cut': { S.prompts.shift(); let c=0; if(S.extras.car){ c=r1k(rnd(5000,20000)); S.cash+=c; S.carT=null; } ['car','helper','cleaner'].forEach(k=>delete S.extras[k]); harm(S,-2); log(S,'life','neutral',`You cut costs${c?` and sold the car for ${moneyFull(c)}`:''}.`,true); save(); break; }
     case 'p-forced': S.prompts.shift(); sellProp(id,.07,true); save(); break;
     case 'real': UI.real=v; break;
     case 'copy-num': copyText(CFG.waShow,'Number copied'); return;
+    case 'share-img': shareImage(); return;
     case 'copy-result': copyText(resultText(),'Result copied. Paste it in the comments!'); return;
     case 'again': S=null; save(); UI.setup=defaultSetup(); UI.screen='setup'; break;
     default: return;
@@ -2511,7 +2661,7 @@ document.addEventListener('click', e=>{
 document.addEventListener('change', e=>{
   const t=e.target;
   if(t.tagName==='SELECT' && t.dataset.k && UI.screen==='setup'){ const k=t.dataset.k, v=/^\d+$/.test(t.value)?Number(t.value):t.value; setPath(UI.setup,k,v); const m=k.match(/^props\.(\d)\.dist$/); if(m){ const sp=UI.setup.props[+m[1]]; sp.price=defPrice(sp); } const y=window.scrollY; render(); window.scrollTo(0,y); return; }
-  if(t.tagName==='SELECT' && t.dataset.k && UI.buy){ UI.buy[t.dataset.k]=t.value; UI.buy.listing=null; UI.keepScroll=true; renderLayer(); return; }
+  if(t.tagName==='SELECT' && t.dataset.k && UI.buy){ UI.buy[t.dataset.k]=t.value; UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return; }
   if(t.id==='b-auto'){ UI.ballot.auto=t.checked; return; }
   if(t.id==='u-pledge'){ UI.buy.pledge=t.checked; UI.keepScroll=true; renderLayer(); return; }
 });
@@ -2520,7 +2670,7 @@ document.addEventListener('input', e=>{
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
-document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; }, true);
+document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
