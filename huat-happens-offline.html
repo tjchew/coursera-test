@@ -326,7 +326,7 @@ const CFG = {
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
   hall: [],
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [3,5,38,44,48,50,52,55,56,58,59,61,62,64,65,67,69,72,77,84,96], distN: 400
+  dist: [5,5,35,42,47,50,52,54,56,58,60,61,62,64,65,66,69,71,77,86,99], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -497,6 +497,23 @@ const FUN=[
 ].map(([t,d])=>({c:'Kopi talk', s:0, t:()=>t, d}));
 /* More market stories */
 NEWS.push(
+  {c:'Policy', s:1, rg:{19:.03}, once:1, t:()=>`Punggol Digital District fully open: tech firms move in`, d:'Thousands of jobs are arriving in the north-east. Agents expect demand for homes nearby to rise over the next year.'},
+  {c:'Policy', s:1, rg:{24:.03,23:.01}, once:1, t:()=>`Tengah's forest town is nearly complete, with a new mall and MRT`, d:'Early residents complained of few amenities. That is about to change.'},
+  {c:'Policy', s:1, rg:{9:.02,10:.01}, once:1, t:()=>`Orchard Road revamp: more homes, parks and car-free weekends`, d:'The government wants Orchard to be lived in, not just shopped in.'},
+  {c:'Policy', s:1, rg:{21:.02,10:.015}, once:1, t:()=>`Rail Corridor gets new parks and cycling links in Bukit Timah`, d:'Green space and new access points are coming to the west and the old railway line.'},
+  {c:'Policy', s:1, rg:{15:.02,16:.02}, once:1, t:()=>`Thomson-East Coast Line extension to Changi approved`, d:'Katong, Marine Parade and Bedok get more direct links to the city and the airport.'},
+  {c:'Policy', s:1, rg:{22:.025,23:.015}, once:1, t:()=>`Jurong Region Line opens its final stations`, d:'The west gets a new rail loop linking Jurong, Tengah and Choa Chu Kang.'},
+  {c:'Policy', s:1, rg:{14:.02}, once:1, t:()=>`Paya Lebar becomes the east's new office hub`, d:'More firms are moving out of the CBD to Paya Lebar and Geylang.'},
+  {c:'Policy', s:1, rg:{18:.02}, once:1, t:()=>`Pasir Ris to get a new beachfront town centre`, d:'Plans include a mall, a sports hub and new homes near the sea.'},
+  {c:'Policy', s:1, rg:{12:.02,14:.01}, once:1, t:()=>`Kallang sports and lifestyle district gets the green light`, d:'New stadiums, waterfront homes and parks are planned around the Kallang Basin.'},
+  {c:'Policy', s:1, rg:{11:.02}, once:1, t:()=>`Novena health city to double in size`, d:'More hospitals, clinics and research centres mean more jobs and tenants nearby.'},
+  {c:'Policy', s:1, rg:{5:.02,3:.01}, once:1, t:()=>`New tech and research hub planned near Clementi and Dover`, d:'The area around the universities is set to grow into a major innovation district.'},
+  {c:'Policy', s:1, rg:{27:.02,25:.01}, once:1, t:()=>`Sembawang and Yishun to get a new industrial and jobs hub`, d:'Jobs closer to home could make the north more attractive to families.'},
+  {c:'Market', s:-1, rg:{16:-.02,15:-.01}, t:()=>`Bayshore floods the east with thousands of new homes`, d:'Many new condos complete at once around Bayshore. Expect more competition for buyers and tenants.'},
+  {c:'Market', s:-1, rg:{1:-.02,2:-.01}, t:()=>`Marina South adds thousands of city homes`, d:'A wave of new launches in the city centre could weigh on prices there.'},
+  {c:'Market', s:-1, rg:{19:-.015}, t:()=>`Too many new launches in Sengkang and Punggol, say agents`, d:'Developers are cutting prices to move units in the north-east.'},
+  {c:'Market', s:1, rg:{20:.015,12:.01}, t:()=>`Bishan and Toa Payoh resale flats hit record prices`, d:'Central HDB towns with good schools keep drawing bidders.'},
+  {c:'Market', s:-1, rg:{28:-.015}, t:()=>`Seletar Aerospace Park expansion stalls`, d:'Some firms have put plans on hold, cooling demand for homes nearby.'},
   {c:'Banks',  s:1,  r:-.0015, t:()=>`Fixed-rate home loan war: banks cut 2-year packages`, d:'Banks are competing hard for refinancing customers as the year closes.'},
   {c:'Banks',  s:-1, r:.001, pvt:-.003, t:()=>`Mortgage arrears tick up as rates stay high`, d:'More borrowers are falling behind. Banks say most are still coping.'},
   {c:'Market', s:1,  hdb:.004, t:()=>`Record HDB resale volume as upgraders cash out`, d:'Many sellers are moving on to condos. Buyers face stiffer competition for MOP flats.'},
@@ -624,7 +641,7 @@ function netWorth(st=S){ return st.cash + oaAll(st) + raAll(st) + sum(st.props.m
 const loanRate = (p, st=S) => p.loan.type==='HDB' ? CFG.hdbRate : st.mk.rate + CFG.spread;
 function stressPmt(p){ const L=p.loan; if(!L) return 0; const out=loanOut(p); if(out<1) return 0; return pmt(L.type==='HDB'?CFG.hdbStress:CFG.bankStress, Math.max(12,L.n), out); }
 function curPmt(p, st=S){ const L=p.loan; if(!L||st.t<L.startT||L.bal<1) return 0; return pmt(loanRate(p,st), Math.max(1,L.n), L.bal); }
-function rentOf(p, st=S){ return (p.rent0||0)*Math.pow(st.mk[p.mkt]/p.idxBase,.8)*(st.mk.rentF||1); }
+function rentOf(p, st=S){ return (p.rent0||0)*Math.pow(st.mk[p.mkt]/p.idxBase,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
 function rentCost(type, st=S){ if(!LIVING[type]) return 0; if(type==='parents') return (LIVING.parents.cost+st.kids*300)*Math.pow(1.02,st.t/4); return LIVING[type].cost*Math.pow(st.mk.hdb,.8)*(st.mk.rentF||1); }
 /* Kids cost more in higher-income homes and less where money is tight. Working kids chip in. */
 function kidCost(st){ const f=clamp(Math.pow(Math.max(1,gross(st))/9000,.4),.65,1.4); return sum((st.kidList||[]).map(k=> (k.job?300:k.a<7?900:k.a<19?1100:k.a<23?(k.abroad?0:1300):300)*f)); }
@@ -651,6 +668,7 @@ function comfort(st=S){
   const need = needBeds(st) + rooms;
   let have, extra=0, where;
   if(st.extras&&st.extras.helper) extra-=4;
+  if(st.living==='own' && home){ extra+=(home.style?home.style.c:0)+sum(Object.values(home.upg||{}).map(u=>u.c||0)); }
   if(st.living==='own' && home){ have=bedsOf(home); if(home.flat==='5-room'||home.flat==='Executive'||home.kind==='LANDED') extra=8; if(home.reno) extra+=6; extra-=6*rooms; where=isHDBk(home.kind)?`your ${home.flat}`:'your home'; }
   else if(st.living==='ext'){ have=st.extBeds||2; where='the home you sold'; }
   else if(st.living==='parents'){ have=1; extra=-10-(couple(st)?10:0)-(st.kidList||[]).length*8; where='your parents\' flat'; }
@@ -1050,11 +1068,15 @@ function rollNews(s){
   m.rentF=clamp(1+((m.rentF||1)-1)*.95+(n.rent||0),.8,1.3);
   m.ptax=clamp((m.ptax||0)*.98+(n.ptax||0),0,.6);
   const h0=m.hdb, p0=m.pvt;
-  m.hdb*=1+CFG.hdbDrift+m.mood*.011+(n.hdb||0)+randn()*.005;
-  m.pvt*=1+CFG.pvtDrift+m.mood*.015+(n.pvt||0)+randn()*.008;
+  // Price effects from this story land over the next three quarters: 40%, 35%, 25%
+  const pend=m.pend||(m.pend=[]); if(n.hdb||n.pvt||n.rg) [.4,.35,.25].forEach((w,k)=>pend.push({at:s.t+1+k, w, hdb:n.hdb||0, pvt:n.pvt||0, rg:n.rg||null}));
+  const due=pend.filter(e=>e.at<=s.t); m.pend=pend.filter(e=>e.at>s.t);
+  const dH=sum(due.map(e=>e.w*e.hdb)), dP=sum(due.map(e=>e.w*e.pvt)), dR={}; due.forEach(e=>{ if(e.rg) for(const d in e.rg) dR[d]=(dR[d]||0)+e.w*e.rg[d]; });
+  m.hdb*=1+CFG.hdbDrift+m.mood*.011+dH+randn()*.005;
+  m.pvt*=1+CFG.pvtDrift+m.mood*.015+dP+randn()*.008;
   m.dh=m.hdb/h0-1; m.dp=m.pvt/p0-1;
   if(!m.rf) m.rf={};
-  for(const d in DIST) m.rf[d]=(m.rf[d]||1)*(1+.6*(DIST[d][2]-2.9)/400+randn()*.004+((n.rg&&n.rg[d])||0));
+  for(const d in DIST) m.rf[d]=(m.rf[d]||1)*(1+.6*(DIST[d][2]-2.9)/400+randn()*.004+(dR[d]||0));
   return {c:n.c, text:n.t(s), sum:n.d||''};
 }
 
@@ -1138,8 +1160,9 @@ function lifeEvents(s){
   }
   kidEvents(s,q);
   if(q===1) otherEvents(s);
-  if(q===2 && Math.random()<.5) randomChoice(s);
-  if(q===0 && retiredHH(s) && Math.random()<.5) randomChoice(s);
+  // Something to decide every 2-3 quarters
+  if(s.nextEv==null) s.nextEv=s.t+2;
+  if(s.t>=s.nextEv && !s.prompts.some(x=>x.type==='choice')){ if(randomChoice(s)) s.nextEv=s.t+(Math.random()<.5?2:3); }
   if(q===1 && s.dating && !couple(s) && s.t-s.dating.t>=8 && Math.random()<.5) pushChoice(s,'propose');
   if(q===0) elderEvents(s);
 }
@@ -1233,7 +1256,7 @@ function elderEvents(s){
 const INF = s => Math.pow(1.025, s.t/4);
 const P$ = (s,x) => Math.round(x*INF(s)/100)*100;
 /* How long before the same kind of choice can come up again (quarters) */
-const COOL={holiday:8, cruise:12, dog:40, car:40, helper:24, lend:12, job:16, course:24, invest:20, scam:20, lovescam:20, dating:16};
+const COOL={holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, gadget:10, fitness:16, charity:8};
 function pushChoice(s,id,extra={}){
   if(s.prompts.some(x=>x.type==='choice' && x.id===id && x.kid===extra.kid && x.who===extra.who)) return;
   const init=CH_INIT[id]; s.prompts.push({type:'choice', id, ...extra, ...(init?init(s,extra):{})}); s.chT[id]=s.t;
@@ -1253,8 +1276,9 @@ function randomChoice(s){
   if(s.cash>P$(s,15000)) C.push('invest');
   if(s.cash>P$(s,10000)){ C.push('scam'); if(ret) C.push('scam'); }
   if(!couple(s)){ if(s.cash>P$(s,10000)){ C.push('lovescam'); if(ret) C.push('lovescam'); } if(!s.dating && P[0].age<50) C.push('dating','dating'); }
+  C.push('angbao','gadget','fitness','charity');
   const ok=C.filter(id=>s.t-(s.chT[id]??-99) >= (id==='holiday'&&ret?4:(COOL[id]||16)));
-  if(ok.length) pushChoice(s,pick(ok));
+  if(ok.length){ pushChoice(s,pick(ok)); return true; } return false;
 }
 function addPartner(s){
   const me=s.people[0];
@@ -1266,6 +1290,8 @@ const CH_INIT={
   reno:(s,x)=>{ const h=s.props.find(p=>p.id===x.home), k=h?h.kind:'HDB', R=isHDBk(k)?[35,55,8,15]:k==='LANDED'?[150,300,30,60]:[60,100,12,25];
     return {full:P$(s,rnd(R[0],R[1])*1000), patch:P$(s,rnd(R[2],R[3])*1000)}; },
   pflat:s=>({g:P$(s,rnd(60000,160000))}),
+  renostyle:(s,x)=>{ const h=s.props.find(p=>p.id===x.home), k=h?h.kind:'HDB', dev=k==='NL'||k==='EC', f=isHDBk(k)?1:k==='LANDED'?4.5:1.6;
+    return dev ? {c1:P$(s,8000), c2:P$(s,25000)} : {c1:P$(s,20000*f), c2:P$(s,45000*f), c3:P$(s,85000*f)}; },
   holiday:s=>{ const n=heads(s); return {n, eu:P$(s,rnd(4000,5500)*n), jp:P$(s,rnd(1500,2000)*n), st:P$(s,350+150*n)}; },
   cruise:s=>{ const n=heads(s); return {n, c:P$(s,rnd(14000,20000)*n), sh:P$(s,rnd(1600,2200)*n)}; },
   lend:s=>({c:P$(s,rnd(10000,30000)), rel:pick(retiredHH(s)?['nephew','old friend','neighbour','cousin','grandnephew']:['cousin','uncle','sister-in-law','old schoolmate'])}),
@@ -1318,12 +1344,12 @@ const CHOICES={
       {l:'Rent it out', odds:`+${money(P$(s,500))}/mo`, sub:'They keep the rent, cover their own costs and chip in each month.', h:2, fx:s=>{ s.par.flat='rented'; s.par.chip=P$(s,500); log(s,'life','good','Your parents rented out their flat and now chip in each month.'); }},
       {l:'Sell it', odds:`${moneyFull(p.g)} gift`, sub:'They keep most of it for retirement and give you a share. Less to inherit later.', h:2, fx:s=>{ s.par.flat='sold'; s.par.chip=P$(s,200); s.cash+=p.g; log(s,'life','good','Your parents sold their flat and gave you a share.',true); }},
       {l:'Keep it empty', odds:'$0', sub:'They want somewhere to go back to.', h:0, fx:s=>{ s.par.flat='kept'; log(s,'life','neutral','Your parents are keeping their flat empty for now.'); }} ]},
-  dog:{kicker:'Family', title:()=>'The family wants a pet', body:s=>`${s.kidList.length?'The kids have':'You have'} been looking at adoption posts all week.`,
+  dog:{kicker:'Lifestyle', title:s=>couple(s)||s.kidList.length?'The family wants a pet':'Time for a furry friend?', body:s=>s.kidList.length?'The kids have been looking at adoption posts all week.':couple(s)?'You have both been looking at adoption posts all week.':'Coming home to an empty flat is getting lonely. A pet would be good company.',
     opts:s=>[
       {l:'Adopt a dog', odds:`${money(P$(s,3000))} + ${money(P$(s,250))}/mo`, sub:'Lots of love, less space and more mess. HDB allows approved small breeds only.', h:7, c:-3, cl:'pet', fx:s=>{ s.cash-=P$(s,3000); s.extras.pet=250; s.pet={kind:'dog', name:pick(['Lucky','Mochi','Kopi','Bao','Milo','Coco']), age:Math.floor(rnd(1,4)), life:Math.floor(rnd(12,16))}; log(s,'life','good',`You adopted ${s.pet.name} the dog.`,true); }},
       {l:'Adopt a cat', odds:`${money(P$(s,1500))} + ${money(P$(s,120))}/mo`, sub:'Quieter and cheaper. Still some fur on the sofa.', h:4, c:-2, cl:'pet', fx:s=>{ s.cash-=P$(s,1500); s.extras.pet=120; s.pet={kind:'cat', name:pick(['Tofu','Oreo','Kaya','Muffin','Sushi','Peanut']), age:Math.floor(rnd(1,4)), life:Math.floor(rnd(13,19))}; log(s,'life','good',`You adopted ${s.pet.name} the cat.`,true); }},
       {l:'No pets', odds:'$0', sub:'Keep things simple.', h:s.kidList.length?-3:0, fx:s=>log(s,'life','neutral','No pets for now.') } ]},
-  car:{kicker:'Lifestyle', title:()=>'Time to get a car?', body:()=>'COE prices are high, but taking the MRT everywhere is getting tiring.',
+  car:{kicker:'Lifestyle', title:()=>'Time to get a car?', body:s=>s.kidList.length?'COE prices are high, but ferrying the kids around on the MRT is getting tiring.':couple(s)?'COE prices are high, but taking the MRT everywhere is getting tiring for both of you.':'COE prices are high, but a car would make weekends and late nights easier.',
     opts:s=>[
       {l:'New car', odds:`${money(P$(s,45000))} + ${money(P$(s,1900))}/mo`, sub:'Downpayment, then loan, insurance, parking and petrol. Very convenient.', h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,45000); s.extras.car=1900; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
       {l:'Second-hand car', odds:`${money(P$(s,15000))} + ${money(P$(s,1200))}/mo`, sub:'Shorter COE left, lower costs.', h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,15000); s.extras.car=1200; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
@@ -1338,7 +1364,7 @@ const CHOICES={
       {l:'Hire a live-in helper', odds:`${money(P$(s,1300))}/mo`, sub:'Salary, levy and food. Less housework, a little less space.', h:6, c:5, cl:'helper', fx:s=>{ s.extras.helper=1300; log(s,'life','neutral','You hired a live-in helper.',true); }},
       {l:'Part-time cleaner', odds:`${money(P$(s,400))}/mo`, sub:'Helps with the heavy chores.', h:2, c:3, cl:'cleaner', fx:s=>{ s.extras.cleaner=400; log(s,'life','neutral','You hired a part-time cleaner.'); }},
       {l:'Manage on our own', odds:'$0', sub:'Saves money, adds stress.', h:-3, c:-3, fx:s=>log(s,'life','neutral','You\'re managing on your own.') } ]},
-  holiday:{kicker:'Lifestyle', title:s=>retiredHH(s)?'Time for a trip?':'School holidays are coming', body:s=>retiredHH(s)?'Your friends keep sending photos from their travels.':'Everyone at work is posting holiday photos.',
+  holiday:{kicker:'Lifestyle', title:s=>retiredHH(s)?'Time for a trip?':s.kidList.length?'School holidays are coming':'Your leave is piling up', body:s=>retiredHH(s)?'Your friends keep sending photos from their travels.':'Everyone at work is posting holiday photos.',
     opts:(s,p)=>[
       {l:'Two weeks in Europe', odds:moneyFull(p.eu??p.c), sub:`For ${forN(p.n||1)}. A trip ${p.n>1?'everyone':'you'} will remember.`, h:6, c:4, fx:s=>{ s.cash-=(p.eu??p.c); log(s,'life','good','A family trip to Europe.',true); }},
       {l:'A week in Japan', odds:moneyFull(p.jp??P$(s,5000)), sub:`For ${forN(p.n||1)}. Good food, good memories.`, h:4, c:3, fx:s=>{ s.cash-=(p.jp??P$(s,5000)); log(s,'life','good','A week in Japan.'); }},
@@ -1363,6 +1389,37 @@ const CHOICES={
       {l:'Short course', odds:money(P$(s,3000)), sub:'Pay might or might not increase in the next few years.', h:0, fx:s=>{ s.cash-=P$(s,3000); P.boostUntil=s.t+20; P.boostF=pick([1,1,1.3,1.6,2.2]); log(s,'life','neutral','You finished a short course.'); }},
       {l:'Part-time degree', odds:money(P$(s,25000)), sub:'Three tough years. Pay will probably rise afterwards, by how much is anyone\'s guess.', h:-2, c:-4, fx:s=>{ s.cash-=P$(s,25000); P.degT=s.t+12; P.degR=rnd(.05,.3); log(s,'life','neutral','You started a part-time degree.',true); }},
       {l:'Not now', odds:'$0', sub:'Too busy.', h:0, fx:s=>log(s,'life','neutral','You skipped the course.') } ]; }},
+  angbao:{kicker:'Friends', title:()=>'A wedding invitation', body:s=>`${pick(['A colleague','An old schoolmate','Your cousin','A good friend'])} is getting married at a hotel banquet.`,
+    opts:s=>{ const n=couple(s)?2:1, hi=P$(s,200*n), mid=P$(s,130*n); return [
+      {l:'Go and give a generous ang bao', odds:moneyFull(hi), sub:'A good night out with old friends.', h:2, c:1, fx:s=>{ s.cash-=hi; log(s,'life','good','You went to the wedding dinner.'); }},
+      {l:'Go and give a standard ang bao', odds:moneyFull(mid), sub:'Enough to cover your seat.', h:1, fx:s=>{ s.cash-=mid; log(s,'life','neutral','You went to the wedding dinner.'); }},
+      {l:'Send your regrets', odds:'$0', sub:'Too busy this time.', h:-1, fx:s=>log(s,'life','neutral','You skipped the wedding dinner.') } ]; }},
+  gadget:{kicker:'Lifestyle', title:()=>'Your phone just died', body:()=>'The screen is cracked and it won\'t charge.',
+    opts:s=>[
+      {l:'Latest flagship phone', odds:money(P$(s,1800)), sub:'Best camera, newest everything.', h:0, c:2, fx:s=>{ s.cash-=P$(s,1800); log(s,'life','neutral','You bought the latest phone.'); }},
+      {l:'Mid-range phone', odds:money(P$(s,600)), sub:'Does everything you need.', h:0, c:1, fx:s=>{ s.cash-=P$(s,600); log(s,'life','neutral','You bought a mid-range phone.'); }},
+      {l:'Repair the old one', odds:money(P$(s,150)), sub:'Good enough for another year.', h:0, fx:s=>{ s.cash-=P$(s,150); log(s,'life','neutral','You repaired your phone.'); }} ]},
+  fitness:{kicker:'Health', title:()=>'Time to get fit?', body:()=>'Your health screening says you should exercise more.',
+    opts:s=>[
+      {l:'Join a gym', odds:`${money(P$(s,150))}/mo`, sub:'Classes, a pool and no excuses.', h:1, c:3, cl:'fit', fx:s=>{ s.extras.gym=150; log(s,'life','good','You joined a gym.'); }},
+      {l:'Run at the park', odds:'$0', sub:'Free, if you actually go.', h:1, c:1, cl:'fit', fx:s=>log(s,'life','good','You started running at the park.') },
+      {l:'Maybe next year', odds:'$0', sub:'The couch is comfortable.', h:0, fx:s=>log(s,'life','neutral','You put off exercising.') } ]},
+  charity:{kicker:'Community', title:()=>'A charity drive at your block', body:()=>'Volunteers are raising money for families in need in your estate.',
+    opts:s=>[
+      {l:'Donate generously', odds:money(P$(s,1000)), sub:'It feels good to give back.', h:3, fx:s=>{ s.cash-=P$(s,1000); log(s,'life','good','You made a generous donation.'); }},
+      {l:'Donate a little', odds:money(P$(s,200)), sub:'Every bit helps.', h:1, fx:s=>{ s.cash-=P$(s,200); log(s,'life','good','You made a donation.'); }},
+      {l:'Not this time', odds:'$0', sub:'Money is tight.', h:0, fx:s=>log(s,'life','neutral','You skipped the charity drive.') } ]},
+  renostyle:{kicker:'Your new home', title:(s,p)=>{ const h=s.props.find(x=>x.id===p.home); return `How will you renovate ${h?h.label:'your new home'}?`; },
+    body:(s,p)=>{ const h=s.props.find(x=>x.id===p.home); return h&&(h.kind==='NL'||h.kind==='EC') ? 'Developers hand over new launches already fitted out. You can add a package on top.' : 'A good renovation makes it feel like home. It also costs a lot.'; },
+    opts:(s,p)=>{ const h=s.props.find(x=>x.id===p.home), dev=h&&(h.kind==='NL'||h.kind==='EC'), set=(lvl,c,v)=>s=>{ if(h){ h.style={lvl,c}; h.valBase*=1+v; } };
+      return dev ? [
+        {l:'Upgrade package', odds:moneyFull(p.c2), sub:'Better kitchen, built-in wardrobes, smart home.', h:2, c:4, fx:s=>{ s.cash-=p.c2; set('Upgrade package',4,.01)(s); log(s,'life','good','You added the upgrade package.'); }},
+        {l:'Basic package', odds:moneyFull(p.c1), sub:'Curtains, lights and a few built-ins.', h:1, c:2, fx:s=>{ s.cash-=p.c1; set('Basic package',2,0)(s); log(s,'life','neutral','You added the basic package.'); }},
+        {l:'Move in as it is', odds:'$0', sub:'The developer\'s finishes are fine.', h:0, fx:s=>{ set('Developer finishes',0,0)(s); log(s,'life','neutral','You moved in with the developer\'s finishes.'); }} ] : [
+        {l:'Luxury', odds:moneyFull(p.c3), sub:'Marble, designer kitchen, custom carpentry. Adds about 3% to its value.', h:4, c:8, fx:s=>{ s.cash-=p.c3; set('Luxury',8,.03)(s); log(s,'life','good','You did a luxury renovation.',true); }},
+        {l:'Modern Japandi', odds:moneyFull(p.c2), sub:'Warm wood, clean lines, good storage.', h:3, c:5, fx:s=>{ s.cash-=p.c2; set('Modern Japandi',5,.01)(s); log(s,'life','good','You did a Japandi renovation.'); }},
+        {l:'Simple and minimal', odds:moneyFull(p.c1), sub:'Paint, lights and the basics.', h:1, c:2, fx:s=>{ s.cash-=p.c1; set('Simple',2,0)(s); log(s,'life','neutral','You did a simple renovation.'); }},
+        {l:'Move in as it is', odds:'$0', sub:'Live with the old owner\'s fittings for now. You can improve it later.', h:-1, c:-2, fx:s=>{ set('As bought',-2,0)(s); log(s,'life','neutral','You moved in without renovating.'); }} ]; }},
   invest:{kicker:'Money', hideFx:true, title:()=>'A friend has a "sure win" investment', body:(s,p)=>`Your friend says ${p.what} will triple in a year.`,
     opts:(s,p)=>{ const go=amt=>s=>{ const r=Math.random(), m=r<.35?0:r<.55?.5:r<.8?1.5:3; s.cash+=amt*(m-1); log(s,'life',m>=1?'good':'bad',`Your money in ${p.what} ${m===0?'is gone':m<1?'halved':m<2?'grew 50%':'tripled'}.`,true); }, big=P$(s,10000), small=P$(s,2000); return [
       {l:`Put in ${moneyFull(big)}`, odds:'High risk', sub:'Could triple, could vanish.', h:0, fx:go(big)},
@@ -1475,6 +1532,7 @@ function milestones(s){
       const bucKeys=(p.kind==='BTO'||p.kind==='SBF'||p.kind==='NL'||p.kind==='EC');
       log(s,'deal','good', bucKeys ? `Keys collected: ${p.label}!${payTxt}` : `Purchase completed: ${p.label}.`, bucKeys);
       moveIn(s,p);
+      if(bucKeys && !p.style) pushChoice(s,'renostyle',{home:p.id});
       if(bucKeys) note(s,'Key collection',`Keys to your ${KIND[p.kind]}!`,`${p.label} is ready and you've moved in.${payTxt}${p.mopT!=null?` MOP ends ${qName(p.mopT)}.`:''}`);
     }
     if(p.mopT!=null && p.mopT===s.t && p.readyT<s.t) s.prompts.push({type:'mop',id:p.id});
@@ -1571,6 +1629,7 @@ function buyProp(L,q){
   else if(q.mustSellIds && q.mustSellIds.length) q.mustSellIds.forEach(oid=>s.pledges.push({newId:id, oldId:oid, amt:0, deadlineT:p.readyT+2, forced:true, done:false}));
   else if(q.mustSell) s.pledges.push({newId:id, oldId:q.mustSell, amt:0, deadlineT:p.readyT+2, forced:true, done:false});
   s.props.push(p); s.auto=null; resetStreak(s); if(s.firstBuyT==null) s.firstBuyT=s.t;
+  if(L.kind==='HDB'||L.kind==='CONDO'||L.kind==='LANDED') pushChoice(s,'renostyle',{home:id});
   if(s.living==='ext' && p.readyT>s.extUntil && p.readyT<=s.t+1) s.extUntil=p.readyT;
   log(s,'deal','good',`Bought ${L.label} for ${moneyFull(L.price)} in ${ownersName(s,owners).toLowerCase()}. Paid ${moneyFull(q.upCPF)} from CPF${q.absd?`, incl. ${moneyFull(q.absd)} ABSD`:''}.`,true,-q.upCash);
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
@@ -1715,9 +1774,9 @@ function render(){
 const TUT=[
   {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Read the news, then decide: buy, sell, hold, rent or wait.</p><p class="small">Skip any time. The Tutorial button at the bottom brings it back.</p>`},
   {sel:'.hud', t:'Your scoreboard', b:()=>`<p>Your date, age, cash, CPF and net worth.</p><p><b>Comfort</b> shows if your home fits your family.</p>`},
+  {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p><p class="small">Prices react over the next few quarters, so there's time to act.</p>`},
   {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This is your home right now.</p><div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built.</span></div>`},
   {sel:'#tut-fam', t:'Your household', b:()=>`<p>Who lives with you, and their ages.</p><p>Life brings choices, like a car or a holiday. Each one changes your cash and your <b>family harmony</b>.</p>`},
-  {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p>`},
   {sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> tags warn you about MOP, SSD and deadlines.</p>`},
   {sel:'details.flow.money', t:'Monthly money', b:()=>`<p>Tap to see money coming in and going out.</p><p><b>Losing</b> means your cash shrinks every month.</p>`},
   {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a new HDB flat (BTO). You can see your odds before you apply.</p>`},
@@ -1952,14 +2011,14 @@ function gameHTML(){
     <div class="tiny" style="margin-top:-6px">${esc(cf.why)}</div>
   </header>
   <div class="stack" style="margin-top:12px">
-    <div class="scene-wrap"><canvas id="scene" width="192" height="90" aria-label="Your home: ${esc(sc.label)}"></canvas><div class="scene-cap">${esc(sc.label)} <span>· ${esc(sc.sub)}</span></div></div>
-    ${famHTML(s)}
     <section class="card news" aria-live="polite">
       <div class="news-top"><span class="cat">${ICON[n.c]||''}${n.c}</span><span class="when">${qName(s.t)} news</span></div>
       <p class="headline">${esc(n.text)}</p>
       ${n.sum?`<p class="ask">${esc(n.sum)}</p>`:''}
-      <div class="recap"><span>Last quarter: HDB resale <b>${signPct(s.mk.dh)}</b></span><span>Private <b>${signPct(s.mk.dp)}</b></span><span>Home loans <b>${R(s)}</b></span></div>
+      <div class="recap"><span>This quarter: HDB resale <b>${signPct(s.mk.dh)}</b></span><span>Private <b>${signPct(s.mk.dp)}</b></span><span>Home loans <b>${R(s)}</b></span></div>
     </section>
+    <div class="scene-wrap"><canvas id="scene" width="192" height="90" aria-label="Your home: ${esc(sc.label)}"></canvas><div class="scene-cap">${esc(sc.label)} <span>· ${esc(sc.sub)}</span></div></div>
+    ${famHTML(s)}
     ${evs.length?`<details class="flow" id="evdet" ${UI.evOpen?'open':''}><summary><span>${skipped?`Skipped ${yrsTxt(UI.skipped)}`:'This quarter'} · ${evs.length} update${evs.length===1?'':'s'}${nGood||nBad?` <span class="small">(${nGood} good, ${nBad} bad)</span>`:''}</span></summary>
       <div class="events" style="margin-top:8px">${evs.slice(0,14).map(e=>`<div class="ev ${e.tone} ${e.big?'big':''}"><span class="dot"></span><div>${skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}${amtTag(e)}</div></div>`).join('')}</div></details>`:''}
     ${s.app?`<div class="ev big"><span class="dot"></span><div><b>Applied:</b> ${s.app.kind} ${exName(s.app.t)}, ${HDB_TIERS[s.app.tier].name} ${s.app.flat} (${oddsTxt(s.app.odds)}). Results next quarter.${s.auto?' Auto-applying until you get a queue number.':''}</div></div>`:''}
@@ -1976,7 +2035,8 @@ function gameHTML(){
 function famWallet(s){ const cf=comfort(s); return `<div class="wallet"><span>Cash <b class="${s.cash<0?'neg':''}">${moneyFull(s.cash)}</b></span><span>Harmony <b style="color:${harmCol(s.harm)}">${Math.round(s.harm)} · ${harmLabel(s.harm)}</b></span><span>Comfort <b style="color:${comfortCol(cf.score)}">${cf.score} · ${cf.label}</b></span></div>`; }
 function famHTML(s){
   const pa=s.par, P=s.people;
-  const chips=[`You · ${Math.floor(P[0].age)}`, ...(couple(s)?[`Partner · ${Math.floor(P[1].age)}`]:[]), ...s.kidList.map(k=>`${k.n} · ${Math.floor(k.a)}${k.job?' · working':''}`)];
+  const home=s.living==='own'&&s.props.find(p=>p.id===s.homeId), ten=(home&&home.rooms)||0;
+  const chips=[`You · ${Math.floor(P[0].age)}`, ...(couple(s)?[`Partner · ${Math.floor(P[1].age)}`]:[]), ...s.kidList.map(k=>`${k.n} · ${Math.floor(k.a)}${k.job?' · working':''}`), ...(ten?[`${ten} room tenant${ten>1?'s':''} (tenant)`]:[])];
   const parTxt = !pa ? '' : pa.alive ? `Mum & Dad · ${Math.floor(pa.age)}${pa.withYou?' · live with you':s.living==='parents'?' · you live with them':''}` : 'Mum & Dad · passed on';
   const canInvite = pa && pa.alive && !pa.withYou && s.living==='own';
   const ex=s.extras||{}, extras=[s.pet?`${s.pet.name} the ${s.pet.kind} · ${s.pet.age}`:''].filter(Boolean);
@@ -2012,6 +2072,7 @@ function propCard(p){
   if(cr.ok) acts.push(`<button class="btn sm" data-a="rent" data-id="${p.id}">${p.rented?'Stop renting out':'Rent it out'}</button>`);
   if(home && ready && s.living==='own'){ if(spareRooms(s,p)>0) acts.push(`<button class="btn sm" data-a="room-add" data-id="${p.id}">Rent out a room · ${money(roomRent(p))}/mo</button>`); if(p.rooms) acts.push(`<button class="btn sm" data-a="room-rem" data-id="${p.id}">End a room rental</button>`); }
   if(canDecouple(p)) acts.push(`<button class="btn sm" data-a="decopen" data-id="${p.id}">Decouple</button>`);
+  if(ready) acts.push(`<button class="btn sm" data-a="improve" data-id="${p.id}">Improve home</button>`);
   acts.push(`<button class="btn sm" data-a="sellopen" data-id="${p.id}" ${cs.ok?'':'disabled'}>Sell</button>`);
   return `<div class="card prop">
     <div class="prop-h"><span class="k">${KIND[p.kind]}</span><b>${esc(p.label)}</b><span class="small">${p.dist?esc(dName(p.dist))+' · ':''}${esc(leaseText(p))}</span></div>
@@ -2120,6 +2181,7 @@ function sheetHTML(){
   if(t==='home') return sheetWrap('Where you live', homeHTML());
   if(t==='skip') return sheetWrap('Skip ahead', skipHTML());
   if(t==='decouple') return sheetWrap('Decouple', decoupleHTML(), walletHTML());
+  if(t==='improve') return sheetWrap('Improve your home', improveHTML(), walletHTML());
   return '';
 }
 function helpHTML(){
@@ -2313,6 +2375,24 @@ function homeHTML(){
     ${own.map(p=>`<button class="tile" data-a="live-own" data-id="${p.id}" aria-pressed="${s.living==='own'&&s.homeId===p.id}"><span class="t1"><span>Live in ${esc(p.label)}</span><span class="odds">Own home</span></span><span class="small">No rent. Upkeep about ${moneyFull(holdCost(p))}/mo.</span></button>`).join('')}
  ${livingList(s).map(([k,v])=>`<button class="tile" data-a="live" data-v="${k}" aria-pressed="${s.living===k}"><span class="t1"><span>${v.name}</span><span class="odds">${moneyFull(rentCost(k))}/mo</span></span><span class="small">${v.note}</span></button>`).join('')}
   </div><p class="small">Moving out of a home you own leaves it empty. You can then rent it out (after MOP for HDB and EC).</p>`;
+}
+/* Home upgrades: one of each per home. Costs scale with the home: HDB lowest, landed highest. */
+const UPG=[
+  {k:'sofa', l:'New sofa and dining set', d:'Somewhere comfy to sit together.', cost:6000, c:3, h:1},
+  {k:'smart', l:'Smart home and new aircon', d:'Cooler nights, lower bills.', cost:8000, c:3, h:0},
+  {k:'kitchen', l:'Kitchen upgrade', d:'Cook at home more. Adds about 1% to its value.', cost:15000, c:2, h:1, v:.01},
+  {k:'bath', l:'Bathroom makeover', d:'No more leaky taps. Adds about 1% to its value.', cost:12000, c:2, h:0, v:.01},
+  {k:'study', l:'Kids\' study corner', d:'A proper place for homework.', cost:4000, c:1, h:3, kids:true},
+  {k:'wall', l:'Family photo wall and plants', d:'Makes the place feel like yours.', cost:1500, c:1, h:2},
+  {k:'balcony', l:'Balcony garden and blinds', d:'Your own green corner.', cost:3000, c:2, h:1}
+];
+const upgF = p => isHDBk(p.kind)?1:p.kind==='LANDED'?2.2:1.4;
+function improveHTML(){
+  const s=S, p=s.props.find(x=>x.id===UI.impId); if(!p) return '';
+  const lives=s.homeId===p.id && s.living==='own', cf=comfort(s);
+  return `<p class="small">${esc(p.label)}${p.style?` · ${esc(p.style.lvl)} finish`:''}. ${lives?`Comfort now: <b style="color:${comfortCol(cf.score)}">${cf.score}</b> · Harmony <b style="color:${harmCol(s.harm)}">${Math.round(s.harm)}</b>.${cf.score>=100?' Comfort is already at the maximum, so upgrades now mainly add harmony and value. They help again if your family grows.':''}`:'You don\'t live here, so upgrades mainly help its value and rent.'}</p>
+  <div class="tiles">${UPG.filter(u=>!u.kids||s.kidList.some(k=>k.a<18)).map(u=>{ const done=p.upg&&p.upg[u.k], cost=P$(s,u.cost*upgF(p));
+    return `<button class="tile" data-a="upg-buy" data-v="${u.k}" ${done||s.cash<cost?'disabled':''}><span class="t1"><span>${u.l}</span><span class="odds">${done?'Done ✓':moneyFull(cost)}</span></span><span class="small">${u.d}</span><span class="fx">${u.h?`<b class="up">Harmony +${u.h}</b>`:'<b>Harmony –</b>'}<b class="up">Comfort +${u.c}</b>${!lives?'<b class="up">Rent +1%</b>':''}</span></button>`; }).join('')}</div>`;
 }
 function skipTargets(){
   const s=S, T=[];
@@ -2598,8 +2678,9 @@ function person(c,x,kind,i){
 function drawPortrait(cv,s){
   const c=cv.getContext('2d'), W=cv.width, H=cv.height; c.imageSmoothingEnabled=false; c.clearRect(0,0,W,H);
   px(c,0,0,W,H,'#f6e7c8'); for(let x=0;x<W;x+=8) px(c,x,0,4,H-8,'#f0dcb6'); px(c,0,H-8,W,8,'#c99a62'); px(c,0,H-8,W,1,'#8a5a2b');
-  const f={elders:eldersHome(s)?2:0, adults:s.people.length, kidAges:s.kidList.map(k=>k.a), pet:s.pet&&s.pet.kind};
-  const w=f.elders*8+f.adults*6+f.kidAges.reduce((t,a)=>t+(a>=16?6:4),0)+(f.pet?8:0);
+  const home=s.living==='own'&&s.props.find(p=>p.id===s.homeId), ten=(home&&home.rooms)||0;
+  const f={elders:eldersHome(s)?2:0, adults:s.people.length, kidAges:s.kidList.map(k=>k.a), pet:s.pet&&s.pet.kind, tenants:ten};
+  const w=f.elders*8+f.adults*6+f.kidAges.reduce((t,a)=>t+(a>=16?6:4),0)+(f.pet?8:0)+(ten?4+ten*6:0);
   c.save(); c.translate(0,-46); drawFolks(c,f,Math.max(1,Math.round((W-w)/2))); c.restore();
 }
 function drawFolks(c,f,x0){
@@ -2607,6 +2688,7 @@ function drawFolks(c,f,x0){
   for(let k=0;k<f.elders;k++) x+=person(c,x,'elder',k);
   for(let k=0;k<f.adults;k++) x+=person(c,x,'adult',k);
   (f.kidAges||[]).forEach((a,k)=>{ x+=person(c,x,a>=16?'adult':'kid',k+2); });
+  if(f.tenants){ x+=4; for(let k=0;k<f.tenants;k++){ const y=60; px(c,x,y,4,4,'#e8b890'); px(c,x,y-1,4,1,'#444'); px(c,x,y+4,4,6,'#9aa2ae'); px(c,x,y+10,1,4,PAL.ink); px(c,x+3,y+10,1,4,PAL.ink); x+=6; } }
   if(f.pet==='dog'){ const y=68, b='#a8743f'; px(c,x+1,y,5,3,b); px(c,x+4,y-2,3,3,b); px(c,x+6,y-1,1,1,PAL.ink); px(c,x,y-1,1,2,b); px(c,x+1,y+3,1,3,b); px(c,x+5,y+3,1,3,b); px(c,x+4,y-2,1,2,'#6b4423'); }
   else if(f.pet==='cat'){ const y=69, b='#8d8f99'; px(c,x+1,y,5,3,b); px(c,x+4,y-3,3,3,b); px(c,x+4,y-4,1,1,b); px(c,x+6,y-4,1,1,b); px(c,x,y-3,1,4,b); px(c,x+1,y+3,1,2,b); px(c,x+5,y+3,1,2,b); }
 }
@@ -2740,6 +2822,9 @@ document.addEventListener('click', e=>{
     case 'room-rem': { const p=S.props.find(x=>x.id===id); if(p && p.rooms){ p.rooms--; log(S,'deal','neutral','Your room tenant moved out.'); toast('Room tenant moved out'); save(); } break; }
     case 'invite-par': if(S.par && S.par.alive && !S.par.withYou){ S.prompts.push({type:'parents', invited:true}); } break;
     case 'drop-x': { const k=v; if(S.extras[k]){ delete S.extras[k]; delete S.cmod[k]; if(k==='car'){ S.cmod.transit=-2; const c=r1k(rnd(5000,20000)); S.cash+=c; S.carT=null; log(S,'life','neutral',`You sold the car for ${moneyFull(c)}.`,true); toast(`Car sold for ${moneyFull(c)}`); } else { harm(S,-1); log(S,'life','neutral',`You ended the ${k}'s contract.`); toast('Monthly costs cut'); } save(); } break; }
+    case 'improve': UI.impId=id; openSheet('improve'); renderLayer(); return;
+    case 'upg-buy': { const p=S.props.find(x=>x.id===UI.impId), u=UPG.find(x=>x.k===v); if(!p||!u) return; const cost=P$(S,u.cost*upgF(p)); if(S.cash<cost||(p.upg&&p.upg[u.k])) return;
+      S.cash-=cost; p.upg=p.upg||{}; p.upg[u.k]={c:u.c}; if(u.v) p.valBase*=1+u.v; if(u.h) harm(S,u.h); log(S,'deal','good',`${u.l} for ${p.label}.`,false,-cost); toast(`${u.l} done`); save(); UI.keepScroll=true; render(); return; }
     case 'par-out': if(S.par && S.par.withYou){ parentsOut(S); harm(S,-6); save(); } break;
     case 'p-ch': { const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
       if(o){ const cash0=S.cash, f0=S.feed[0]; o.fx(S,pr); if(o.h) harm(S,o.h);
