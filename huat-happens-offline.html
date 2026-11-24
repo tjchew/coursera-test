@@ -235,7 +235,7 @@ canvas.chart{width:100%;height:auto;display:block}
 .frame canvas{width:100%;height:auto;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .room{position:relative;border:2px solid var(--ink);border-radius:12px;overflow:hidden;line-height:0;background:#efe7da}
 .room canvas{width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
-.room-tag{position:absolute;left:8px;top:8px;line-height:1.3;background:#ffcd3c;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.room-tag{position:absolute;left:8px;bottom:8px;line-height:1.3;background:#ffcd3c;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
 .chg{font-size:12px;font-weight:700;white-space:nowrap} .chg.up{color:var(--good)} .chg.down{color:var(--bad)}
 .tile .fx{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:2px} .tile .fx b{color:var(--muted)}
 b.amt{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
@@ -590,7 +590,7 @@ const hasSC = (st,ow) => (ow||st.people.map((_,i)=>i)).some(i=>st.people[i].cit=
 const isHDBk = k => k==='BTO'||k==='SBF'||k==='HDB';
 const isPrivK = k => k==='NL'||k==='CONDO'||k==='LANDED'||k==='EC';
 const countOf = (st,i,excl=[]) => st.props.filter(p=>p.owners.includes(i) && !excl.includes(p.id)).length;
-function ownersName(st, ow){ if(!couple(st)) return 'Your name'; if(ow.length===2) return 'Joint names'; return ow[0]===0?'Your name':'Partner\'s name'; }
+function ownersName(st, ow){ const me=st.nick||'Your name'; if(!couple(st)) return me; if(ow.length===2) return 'Joint names'; return ow[0]===0?me:'Partner\'s name'; }
 function ownersKey(ow){ return ow.length===2?'both':ow[0]===0?'me':'pt'; }
 function keyOwners(k){ return k==='both'?[0,1]:k==='pt'?[1]:[0]; }
 function defOwners(kind, st){
@@ -653,7 +653,7 @@ function kidCost(st){ const f=clamp(Math.pow(Math.max(1,gross(st))/9000,.4),.65,
 function famIn(st){ return sum((st.kidList||[]).map(k=>k.job||0)) + (st.kidAllow||0) + (st.par&&st.par.alive&&st.par.withYou?(st.par.chip||0):0); }
 const extrasCost = st => sum(Object.values(st.extras||{}));
 function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou; return (st.people.length*1000+kidCost(st)+(pa?400:0)+extrasCost(st))*infl + .25*take; }
-function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1); }
+function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
 const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
 const bedsOf = p => BEDROOMS[p.flat]||3;
@@ -933,7 +933,8 @@ function genListing(u, st=S){
     return {kind:k, flat:u.ecBeds, sqft:sq, psf, town, dist:d, tenure:99, price:r1k(psf*sq), mkt:'pvt', leaseAge:0, rent:sq*4.3, ecNew:nr, label:`${u.ecBeds} new EC in ${town}`, sub:`${dName(d)} · ${sq} sqft at ${moneyFull(psf)} psf · 99-yr lease · keys in about 3 yrs · ${nr?'new rules: 10-yr MOP':'5-yr MOP'}`}; }
   if(k==='NL'||k==='CONDO'){ const d=+u.dist, D=DIST[d], seg=D[1], Rg=REGIONS[seg.toLowerCase()], sq=BEDS[u.beds], ten=pickTenure(k,seg), prem=ten===99?1:1.1;
     const base = k==='NL' ? Math.max(D[3]*1.4, NL_FLOOR[seg]) : D[3]*1.05;
-    const psf=base*prem*st.mk.pvt*rfOf(d)*rnd(.95,1.05), la=k==='NL'?0:Math.floor(rnd(6,20)), town=D[0].split(',')[0];
+    const la=k==='NL'?0:Math.floor(u.cAge==='new'?rnd(2,10):u.cAge==='mid'?rnd(10,25):u.cAge==='old'?rnd(25,45):rnd(3,40)), town=D[0].split(',')[0];
+    const psf=base*prem*st.mk.pvt*rfOf(d)*rnd(.95,1.05)*(ten===99 && la>12 ? leaseF(la,'CONDO')/leaseF(12,'CONDO') : 1);
     return {kind:k, flat:u.beds, sqft:sq, psf, town, dist:d, seg, tenure:ten, price:r1k(psf*sq), mkt:'pvt', leaseAge:la, rent:sq*Rg.rent, label:`${u.beds} ${k==='NL'?'new launch':'resale condo'} in ${town}`, sub:`${dName(d)} (${seg}) · ${sq} sqft at ${moneyFull(psf)} psf · ${tenureName(ten)} · ${k==='NL'?'keys in 3–4 yrs':la+' yrs old, ready now'}`}; }
   if(k==='LANDED'){ const T=LANDED[u.landed], d=+u.lDist||pick(LANDED_D), ten=pickTenure('LANDED'), town=DIST[d][0].split(',')[0], la=Math.floor(rnd(5,35));
     return {kind:k, flat:T.name, landed:u.landed, town, dist:d, tenure:ten, price:r1k(T.price*(ten===99?.8:1)*st.mk.pvt*rfOf(d)*rnd(.94,1.06)), mkt:'pvt', leaseAge:la, rent:T.rent, label:`${T.name} in ${town}`, sub:`${dName(d)} · ${tenureName(ten)} · ${la} yrs old, ready now`}; }
@@ -944,8 +945,8 @@ function genListing(u, st=S){
    ========================================================= */
 let S=null;
 const UI = {screen:'title', setup:null, sheet:null, ballot:null, buy:null, sellConfirm:null, decId:null, quarterEv:[], skipped:0, real:null};
-function defProp(i){ return i===0 ? {type:'HDB', owner:'both', flat:'4-room', tier:'nm', town:'Punggol', route:'BTO', year:2021, price:380000, dist:19, tenure:99, beds:'3-bed', ecBeds:'3-bed', landed:'terrace', builtKnown:false, built:2010}
-  : {type:'CONDO', owner:'pt', flat:'4-room', tier:'nm', town:'Sengkang', route:'grant', year:2024, price:1500000, dist:19, tenure:99, beds:'2-bed', ecBeds:'3-bed', landed:'terrace', builtKnown:false, built:2015}; }
+function defProp(i){ return i===0 ? {loanMode:'auto', loanAmt:200000, type:'HDB', owner:'both', flat:'4-room', tier:'nm', town:'Punggol', route:'BTO', year:2021, price:380000, dist:19, tenure:99, beds:'3-bed', ecBeds:'3-bed', landed:'terrace', builtKnown:false, built:2010}
+  : {loanMode:'auto', loanAmt:600000, type:'CONDO', owner:'pt', flat:'4-room', tier:'nm', town:'Sengkang', route:'grant', year:2024, price:1500000, dist:19, tenure:99, beds:'2-bed', ecBeds:'3-bed', landed:'terrace', builtKnown:false, built:2015}; }
 function defaultSetup(){
   return {step:0, partner:true, nick:'', kidsNow:0, parents:'alive', me:{age:29,income:5500,cit:'SC',oa:50000}, pt:{age:28,income:5000,cit:'SC',oa:40000}, cash:60000,
     nProps:0, props:[defProp(0), defProp(1)], live:'parents', rentType:'room', pastSubs:0, endAge:65};
@@ -997,7 +998,7 @@ function buildExisting(sp, s, u){
     if(sp.flat==='Executive') flatAge=clamp(flatAge, CFG.startYear-1997, CFG.startYear-1984);
     Object.assign(p,{kind:'HDB', flat:sp.flat, tier:sp.tier, town, dist:distOf(town), label:`${sp.flat} HDB in ${town}`, mkt:'hdb', valBase:base*(flatAge<=12?1.05:flatAge<=30?.93:.75), builtT:-flatAge*4, rent0:HDB_RENT[sp.flat]||3300, mopT:buyT+20});
     total=.8*sp.price; rate=.026; ten=25; type='HDB'; s.hdbLoans=1;
-    if(sp.route!=='nogrant'){ s.subs++; s.firstSub=s.firstSub||sp.flat; }
+    if(sp.route!=='nogrant' && sp.loanMode!=='inh'){ s.subs++; s.firstSub=s.firstSub||sp.flat; }
   } else if(sp.type==='EC'){
     const sq=EC_BEDS[sp.ecBeds], town=EC_TOWNS.includes(sp.town)?sp.town:'Sengkang', d=distOf(town);
     Object.assign(p,{kind:'EC', flat:sp.ecBeds, sqft:sq, town, dist:d, label:`${sp.ecBeds} EC in ${town}`, mkt:'pvt', valBase:DIST[d][3]*sq*(yrs<10?.95:1.02), builtT:-yrs*4, rent0:sq*4.3, mopT:buyT+20});
@@ -1024,6 +1025,10 @@ function buildExisting(sp, s, u){
   p.loan = bal>1 ? {type, total:bal, drawn:bal, bal, n:ten*12-el, startT:-99, buc:false} : null;
   const used=(sp.price-total)*.7+m*el*.85, cpfOwners=owners.filter(i=>s.people[i].cit!=='FR');
   if(cpfOwners.length){ const acc=used*(Math.pow(1.025,yrs/2)-1); cpfOwners.forEach(i=>{ p.cu[i]=used/cpfOwners.length; p.ca[i]=acc/cpfOwners.length; }); }
+  // What the player says is still owed
+  if(sp.loanMode==='none' || sp.loanMode==='inh') p.loan=null;
+  else if(sp.loanMode==='custom'){ const b=Math.max(0,Math.min(sp.loanAmt||0,sp.price)); p.loan = b>1 ? {type, total:b, drawn:b, bal:b, n:Math.max(60,ten*12-el>0?ten*12-el:240), startT:-99, buc:false} : null; }
+  if(sp.loanMode==='inh'){ p.cu=[0,0]; p.ca=[0,0]; p.inherited=true; p.inhV=p.valBase; p.ssd=null; p.mopT=null; }
   s.props.push(p);
 }
 function propText(sp, u){
@@ -1052,7 +1057,7 @@ function rollNews(s){
   let n, i;
   const rec=recordNews(s);
   if(rec){ n=rec; i=-1; }
-  else if(Math.random()<.22){
+  else if(Math.random()<.15){
     const rf=s.recentFun||(s.recentFun=[]); let fp=FUN.map((x,j)=>j).filter(j=>!rf.includes(j)); if(!fp.length){ rf.length=0; fp=FUN.map((x,j)=>j); }
     const j=pick(fp); rf.push(j); n=FUN[j]; i=-1;
   } else {
@@ -1061,7 +1066,14 @@ function rollNews(s){
     // Stories tied to a few years (Paya Lebar, VERS) get priority while their window is open
     const win=all.filter(o=>o.n.maxY && !seen.includes(o.i)); if(win.length && Math.random()<.3) pool=win;
     if(!pool.length) pool=all.filter(o=>!seen.includes(o.i));
-    if(!pool.length){ pool=[{n:{c:'Market', s:0, t:x=>pick(['Market wrap: a quiet quarter for property','Market wrap: buyers and sellers hold their ground','Market wrap: no big moves this quarter','Market wrap: agents report steady viewings','Market wrap: prices drift as the year rolls on']), d:`Last quarter HDB resale prices moved ${signPct(s.mk.dh)} and private prices ${signPct(s.mk.dp)}. Home loans are at ${R(s)}.`}, i:-1}]; }
+    if(!pool.length){ const up=x=>x>=0, pc=x=>Math.abs(x*100).toFixed(1)+'%', W=[
+        [`HDB resale prices ${up(s.mk.dh)?'up':'down'} ${pc(s.mk.dh)} last quarter, flash estimate shows`, 'HDB\'s early figures for the quarter. The final numbers come out next month.'],
+        [`Private home prices ${up(s.mk.dp)?'rise':'slip'} ${pc(s.mk.dp)} in the latest URA data`, 'Prices moved across all three regions.'],
+        [`Home loan rates now around ${R(s)}`, 'Banks adjusted their packages this quarter.'],
+        [`${pick(['Condo','HDB resale','New launch','Landed'])} deals ${pick(['pick up','slow down','hold steady'])} this quarter`, 'Agents say buyers are watching interest rates and supply closely.'],
+        [`Agents report ${pick(['busy weekend viewings','quieter showflats','more sellers testing the market','buyers negotiating harder','more first-timers looking'])}`, 'The market feels different depending on who you ask.'],
+        [`${pick(['Rents','Room rents','Condo rents'])} ${pick(['edge up','ease','hold steady'])} as ${pick(['students return','expats arrive','new condos complete','the year winds down'])}`, 'Landlords and tenants are both watching the numbers.']];
+      const w=W[Math.floor(Math.random()*W.length)]; pool=[{n:{c:'Market', s:0, t:()=>w[0], d:w[1]}, i:-1}]; }
     ({n,i}=pick(pool));
     if(i>=0 && n.once) used.push(i);
     if(n.set) flags[n.set]=true;
@@ -1089,19 +1101,20 @@ function rollNews(s){
 }
 
 /* When typical prices cross a round number, that's the headline */
+/* Record headlines follow the top prices that PropertyGuni can list, so news and listings agree */
 function recordNews(s){
-  const m=s.mk, R=(s.flags.rec=s.flags.rec||{});
+  const m=s.mk, R=(s.flags.rec=s.flags.rec||{}), y=yearOf(s.t), top=1.06*1.05;
+  const prime=Math.max(DIST[9][3]*1.4,NL_FLOOR.CCR)*1.1*BEDS['3-bed']*1.05;
   const seg=[
-    // HDB records: today's highest prices (about $1.6M for a 4-room, $1.75M for a 5-room), growing with the HDB index
-    {k:'r4', v:1600000*m.hdb, step:250000, from:1750000, t:v=>`New record: a 4-room HDB flat sells for ${moneyFull(v)}`, d:'The buyer paid well above valuation for a high-floor unit near the MRT in a central town. Agents say demand for top-end flats is still strong.'},
-    {k:'r5', v:1750000*m.hdb, step:250000, from:2000000, t:v=>`New record: a 5-room HDB flat crosses ${moneyFull(v)}`, d:'Large flats in central towns with good views keep setting new highs.'},
-    {k:'nl', v:NL_FLOOR.OCR*1.05*BEDS['3-bed']*m.pvt, step:500000, from:2500000, t:v=>`A 3-bed new launch condo in the suburbs now costs ${moneyFull(v)}`, d:'Suburban launch prices keep climbing as land costs rise.'},
-    {k:'bg', v:LANDED.bung.price*m.pvt, step:5000000, from:15000000, t:v=>`Good Class Bungalow sells for a record ${moneyFull(v)}`, d:'Wealthy buyers are paying up for the rarest homes in Singapore.'}
+    {k:'r4', v:RESALE.c.p['4-room']*top*m.hdb, t:v=>`A 4-room flat in a city-fringe town sells for a record ${moneyFull(v)}`, d:'A young flat near the MRT went for well above valuation. Agents say buyers are paying up for location and lease.'},
+    {k:'r5', v:RESALE.c.p['5-room']*top*m.hdb, t:v=>`Record: a 5-room flat in a city-fringe town sells for ${moneyFull(v)}`, d:'Big flats in central towns with long leases keep setting new highs.'},
+    {k:'nl', v:prime*m.pvt, t:v=>`A 3-bed new launch in the prime districts now costs ${moneyFull(v)}`, d:'Land costs in the city keep pushing launch prices up.'},
+    {k:'bg', v:LANDED.bung.price*top*m.pvt, t:v=>`A bungalow in a prime district sells for ${moneyFull(v)}`, d:'Buyers are paying more for big plots in good areas.'}
   ];
-  // A new record must beat the last headline by 15%, and at most one HDB record headline a year
-  const y=yearOf(s.t);
-  for(const g of seg){ const next=R[g.k]?R[g.k]*1.15:g.from, hdb=g.k[0]==='r';
-    if(g.v>=next && !(hdb && R.hdbY===y)){ const step=g.v<3e6?g.step:g.step*2, th=Math.max(g.from,Math.floor(g.v/step)*step); R[g.k]=th; if(hdb) R.hdbY=y; return {c:'Market', s:0, t:()=>g.t(th), d:g.d}; } }
+  // The first reading sets the bar; a headline needs a 15% jump, and at most one record story every 6 years
+  for(const g of seg) if(R[g.k]==null) R[g.k]=g.v;
+  if(y-(R.lastY??-9)<6 || Math.random()<.5) return null;
+  for(const g of seg){ if(g.v>=R[g.k]*1.15){ const v=Math.round(g.v/10000)*10000; R[g.k]=g.v; R.lastY=y; return {c:'Market', s:0, t:()=>g.t(v), d:g.d}; } }
   return null;
 }
 function tick(){
@@ -1383,8 +1396,8 @@ const CHOICES={
       {l:'Stick with MRT and Grab', odds:'$0', sub:'Keep the money working for you. A bit less convenient.', h:0, c:-2, cl:'transit', fx:s=>log(s,'life','neutral','You skipped the car.') } ]},
   coe:{kicker:'Lifestyle', title:()=>'Your car\'s COE is running out', body:()=>'You can renew the COE, buy another car, or go car-free.',
     opts:s=>[
-      {l:'Renew the COE', odds:money(P$(s,30000)), sub:'Keep the same car for 5 or 10 more years.', h:0, fx:s=>{ s.cash-=P$(s,30000); s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
-      {l:'Buy another car', odds:money(P$(s,45000)), sub:'A newer car, same monthly costs.', h:1, c:2, fx:s=>{ s.cash-=P$(s,45000); s.extras.car=1900; s.carT=s.t+40; log(s,'life','neutral','You bought another car.',true); }},
+      {l:'Renew the COE', odds:money(P$(s,30000)), sub:'Keep the same car for 5 or 10 more years.', h:1, c:1, fx:s=>{ s.cash-=P$(s,30000); s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
+      {l:'Buy another car', odds:money(P$(s,45000)), sub:'A newer car, same monthly costs.', h:2, c:3, fx:s=>{ s.cash-=P$(s,45000); s.extras.car=1900; s.carT=s.t+40; log(s,'life','neutral','You bought another car.',true); }},
       {l:'Go car-free', odds:'Save $1,000+/mo', sub:'Scrap the car and take the MRT and Grab.', h:-1, c:-2, cl:'transit', fx:s=>{ delete s.extras.car; delete s.cmod.car; s.carT=null; log(s,'life','good','You scrapped the car. Your monthly costs dropped.',true); }} ]},
   helper:{kicker:'Family', title:(s,p)=>V(p,['You\'re stretched thin at home','Nobody is sleeping enough','The housework never ends']), body:s=>`Between work, ${s.kidList.some(k=>k.a<12)?'young kids':'caring for your parents'} and housework, nobody is getting enough sleep.`,
     opts:s=>[
@@ -1462,14 +1475,14 @@ const CHOICES={
       {l:'Pass', odds:'$0', sub:'If it sounds too good to be true…', h:0, fx:s=>log(s,'life','neutral','You passed on the "sure win".') } ]; }},
   scam:{kicker:'Phone call', hideFx:true, title:()=>'An urgent call', body:(s,p)=>`A caller ${p.how}. They sound official and say you must act now.`,
     opts:(s,p)=>[
-      {l:`Do what they say (${moneyFull(p.c)})`, odds:'Risky', sub:'They sound so convincing…', h:-3, c:-4, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`It was a scam. ${moneyFull(p.c)} is gone.`,true); note(s,'Scam','It was a scam',`The "official" took ${moneyFull(p.c)}. Banks and the police will never ask you to move money over the phone. Hang up and call the number on the official website.`); }},
-      {l:'Hang up and call the official number', odds:'Safe', sub:'Check it yourself.', h:0, fx:s=>log(s,'life','good','You hung up and checked. It was a scam, and you lost nothing.',true) },
-      {l:'Hang up and report it', odds:'Safe', sub:'Help stop them calling others.', h:1, fx:s=>log(s,'life','good','You reported the scam call.') } ]},
+      {l:`Do what they say (${moneyFull(p.c)})`, odds:'', sub:'They sound so convincing…', h:-3, c:-4, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`It was a scam. ${moneyFull(p.c)} is gone.`,true); note(s,'Scam','It was a scam',`The "official" took ${moneyFull(p.c)}. Banks and the police will never ask you to move money over the phone. Hang up and call the number on the official website.`); }},
+      {l:'Hang up and call the official number', odds:'', sub:'Check it yourself.', h:0, fx:s=>log(s,'life','good','You hung up and checked. It was a scam, and you lost nothing.',true) },
+      {l:'Hang up and report it', odds:'', sub:'Help stop them calling others.', h:1, fx:s=>log(s,'life','good','You reported the scam call.') } ]},
   lovescam:{kicker:'Online', hideFx:true, title:()=>'Someone special online…', body:(s,p)=>`You've been chatting for weeks with ${p.name}. They say they love you, and need ${moneyFull(p.c)} to fly to Singapore to meet you.`,
     opts:(s,p)=>[
-      {l:`Send ${moneyFull(p.c)}`, odds:'Love is blind', sub:'They promise to pay you back.', h:-2, c:-5, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`${p.name.split(',')[0]} vanished with ${moneyFull(p.c)}. It was a love scam.`,true); note(s,'Scam','It was a love scam',`Your online sweetheart disappeared with ${moneyFull(p.c)}. Never send money to someone you haven't met in person.`); }},
-      {l:'Ask for a video call first', odds:'Smart', sub:'A real person will say yes.', h:0, fx:s=>{ if(Math.random()<.5){ log(s,'life','good','They kept making excuses not to video call. You stopped replying.',true); } else { log(s,'life','good','They said yes, and they\'re real! You\'ve started dating.',true); if(!couple(s)){ s.dating={t:s.t}; s.extras.dating=400; } } } },
-      {l:'Block them', odds:'Safe', sub:'Too good to be true.', h:0, fx:s=>log(s,'life','neutral','You blocked them.') } ]},
+      {l:`Send ${moneyFull(p.c)}`, odds:'', sub:'They promise to pay you back.', h:-2, c:-5, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`${p.name.split(',')[0]} vanished with ${moneyFull(p.c)}. It was a love scam.`,true); note(s,'Scam','It was a love scam',`Your online sweetheart disappeared with ${moneyFull(p.c)}. Never send money to someone you haven't met in person.`); }},
+      {l:'Ask for a video call first', odds:'', sub:'A real person will say yes.', h:0, fx:s=>{ if(Math.random()<.5){ log(s,'life','good','They kept making excuses not to video call. You stopped replying.',true); } else { log(s,'life','good','They said yes, and they\'re real! You\'ve started dating.',true); if(!couple(s)){ s.dating={t:s.t}; s.extras.dating=400; } } } },
+      {l:'Block them', odds:'', sub:'Too good to be true.', h:0, fx:s=>log(s,'life','neutral','You blocked them.') } ]},
   dating:{kicker:'Love life', title:()=>'A friend wants to set you up', body:()=>'They know someone they think you\'d really get along with.',
     opts:s=>[
       {l:'Start dating', odds:`About ${money(P$(s,400))}/mo`, sub:'Dinners, movies, weekend trips. Maybe it goes somewhere.', h:4, c:2, fx:s=>{ s.dating={t:s.t}; s.extras.dating=400; log(s,'life','good','You started dating someone.',true); }},
@@ -1666,7 +1679,7 @@ function buyProp(L,q){
   s.props.push(p); s.auto=null; resetStreak(s); if(s.firstBuyT==null) s.firstBuyT=s.t;
   if(L.kind==='HDB'||L.kind==='CONDO'||L.kind==='LANDED') pushChoice(s,'renostyle',{home:id});
   if(s.living==='ext' && p.readyT>s.extUntil && p.readyT<=s.t+1) s.extUntil=p.readyT;
-  log(s,'deal','good',`Bought ${L.label} for ${moneyFull(L.price)} in ${ownersName(s,owners).toLowerCase()}. Paid ${moneyFull(q.upCPF)} from CPF${q.absd?`, incl. ${moneyFull(q.absd)} ABSD`:''}.`,true,-q.upCash);
+  log(s,'deal','good',`Bought ${L.label} for ${moneyFull(L.price)} in ${owners.length===2?'joint names':owners[0]===0?(s.nick?s.nick+'\'s name':'your name'):'your partner\'s name'}. Paid ${moneyFull(q.upCPF)} from CPF${q.absd?`, incl. ${moneyFull(q.absd)} ABSD`:''}.`,true,-q.upCash);
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
   return p;
 }
@@ -1867,7 +1880,7 @@ function postRender(){
 function titleHTML(){
   const saved=load();
   return `<div class="title-hero">
-    <div class="row" style="justify-content:space-between"><span class="chip">A Singapore property life game</span><span class="tiny">${esc(CFG.handle)}</span></div>
+    <div class="row" style="justify-content:space-between"><span class="chip">A Singapore property life game</span>${musicBtn()}</div>
     <h1><span>Huat</span> Happens?</h1>
     <p class="headline" style="margin-top:-6px">Sell or hold? Buy or wait? You decide.</p>
     <p class="lead">Start from wherever you are today: with your parents, renting, or already owning an HDB, condo or landed home. Ballot, buy, sell, hold and rent your way to retirement.</p>
@@ -1935,6 +1948,9 @@ function propBlock(i){
       ${slider(k+'.year','Year bought',1990,2026,1,'year')}
       ${builtBlk}
       ${slider(k+'.price','Price paid',1500000,20000000,100000,'money')}`;
+  const lm=sp.loanMode||'auto';
+  h+=`<span class="qlabel">Loan still owed</span><div class="opts">${chip(k+'.loanMode','auto','Estimate it',lm==='auto')}${chip(k+'.loanMode','custom','I know the amount',lm==='custom')}${chip(k+'.loanMode','none','Fully paid',lm==='none')}${chip(k+'.loanMode','inh','Inherited, no loan',lm==='inh')}</div>
+    ${lm==='custom'?slider(k+'.loanAmt','Loan left',0,Math.max(100000,sp.price),10000,'money'):lm==='inh'?'<p class="small">No loan, no CPF used, and it doesn\'t count as a subsidised purchase. It still counts as a home you own for ABSD.</p>':lm==='none'?'<p class="small">All equity. The CPF you used still goes back to your OA when you sell.</p>':''}`;
   return h+`<p class="small" id="est-${i}">${estLine(i)}</p></div>`;
 }
 function previewProp(sp,u){
@@ -1951,7 +1967,7 @@ function estLine(i){
   else if(e.mode==='low') why+=` That comes to ${moneyFull(e.paidV)}, well below typical prices for this kind of home, so the game raises it.`;
   return `Estimated value in ${CFG.startYear}: <b>${moneyFull(p.valBase)}</b>. ${esc(why)}`;
 }
-function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
+function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.loanMode==='inh') continue; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
 function setupHTML(){
   const u=UI.setup, st=u.step, N=6;
   let body='';
@@ -2061,7 +2077,7 @@ function gameHTML(){
     </div></details>
     ${flowHTML()}
     <details class="flow" id="tldet" ${UI.tlOpen?'open':''}><summary><span>Timeline · everything so far</span></summary><div class="feed" style="margin-top:8px">${s.feed.slice(0,60).map(e=>`<div><span class="q">${qName(e.t)}</span><span class="${e.tone}">${esc(e.x)}${amtTag(e)}</span></div>`).join('')}</div></details>
-    <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="tut-open">Tutorial</button></div><button class="btn sm" data-a="quit">New game</button></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="tut-open">Tutorial</button>${musicBtn()}</div><button class="btn sm" data-a="quit">New game</button></div>
   </div>
   ${dockHTML()}`;
 }
@@ -2281,13 +2297,14 @@ function anyPick(u){
   if(v.region==='any') v.region=pick(Object.keys(REGIONS));
   if(v.dist==='any' || u.region==='any' || ((v.kind==='NL'||v.kind==='CONDO') && DIST[v.dist] && DIST[v.dist][1]!==v.region.toUpperCase())) v.dist=pick(Object.keys(DIST).filter(d=>DIST[d][1]===v.region.toUpperCase()));
   if(v.lDist==='any') v.lDist=String(pick(LANDED_D));
+  if(v.lease==='any') v.lease=v.flat==='Executive'?pick(['mid','old']):pick(['young','mid','mid','old']);
   return v;
 }
 function filterTxt(u){
-  if(u.kind==='HDB') return `${u.town==='any'?'Any town':RESALE[u.town].name}${u.hTown&&u.town!=='any'?' · '+u.hTown:''} · ${u.flat} · ${LEASE[u.lease].name.split(' (')[0]}`;
+  if(u.kind==='HDB') return `${u.town==='any'?'Any town':RESALE[u.town].name}${u.hTown&&u.town!=='any'?' · '+u.hTown:''} · ${u.flat} · ${u.lease==='any'?'Any age':LEASE[u.lease].name.split(' (')[0]}`;
   if(u.kind==='EC') return u.ecBeds;
   if(u.kind==='LANDED') return `${LANDED[u.landed].name} · ${u.lDist==='any'?'Any district':'D'+u.lDist}`;
-  return `${u.region==='any'?'Anywhere':REGIONS[u.region].name} · ${u.dist==='any'||u.region==='any'?'Any district':'D'+u.dist} · ${u.beds}`;
+  return `${u.region==='any'?'Anywhere':REGIONS[u.region].name} · ${u.dist==='any'||u.region==='any'?'Any district':'D'+u.dist} · ${u.beds}${u.kind==='CONDO'&&u.cAge&&u.cAge!=='any'?' · '+{new:'under 10 yrs',mid:'10–25 yrs',old:'25+ yrs'}[u.cAge]:''}`;
 }
 function buyView(){
   const u=UI.buy, s=S, couple2=couple(s);
@@ -2305,11 +2322,12 @@ function buyView(){
     if(u.kind==='HDB') opts=`<div class="opts">${chip2('u-town','any','Any',u.town==='any')}${Object.entries(RESALE).map(([k,v])=>chip2('u-town',k,v.name,u.town===k)).join('')}</div>
       ${u.town==='any'?'':sel2('hTown',[['','Any town'],...RESALE[u.town].eg.map(x=>[x,`${x} (D${distOf(x)})`])],u.hTown||'','Town')}
       <div class="opts">${['3-room','4-room','5-room','Executive'].map(f=>chip2('u-flat',f,f,u.flat===f)).join('')}</div>
-      <div class="opts">${Object.entries(LEASE).map(([k,v])=>chip2('u-lease',k,u.flat==='Executive'&&k==='mid'?'Middle (30+ yrs old)':v.name,u.lease===k,u.flat==='Executive'&&k==='young')).join('')}</div>`;
+      <div class="opts">${chip2('u-lease','any','Any age',u.lease==='any')}${Object.entries(LEASE).map(([k,v])=>chip2('u-lease',k,u.flat==='Executive'&&k==='mid'?'Middle (30+ yrs old)':v.name,u.lease===k,u.flat==='Executive'&&k==='young')).join('')}</div>`;
     if(u.kind==='EC') opts=`<div class="opts">${Object.keys(EC_BEDS).map(b=>chip2('u-ecBeds',b,b,u.ecBeds===b)).join('')}</div>`;
     if(u.kind==='NL'||u.kind==='CONDO') opts=`<div class="opts">${chip2('u-region','any','Anywhere',u.region==='any')}${Object.entries(REGIONS).map(([k,v])=>chip2('u-region',k,`${v.name} · ${v.long}`,u.region===k)).join('')}</div>
       ${u.region==='any'?'':sel2('dist',[['any','Any district'],...Object.keys(DIST).filter(d=>DIST[d][1]===u.region.toUpperCase()).map(d=>[d,`D${d} · ${DIST[d][0]}`])],u.dist,'District')}
-      <div class="opts">${Object.keys(BEDS).map(b=>chip2('u-beds',b,b,u.beds===b)).join('')}</div>`;
+      <div class="opts">${Object.keys(BEDS).map(b=>chip2('u-beds',b,b,u.beds===b)).join('')}</div>
+      ${u.kind==='CONDO'?`<div class="opts">${[['any','Any age'],['new','Under 10 yrs'],['mid','10–25 yrs'],['old','25+ yrs (en bloc chance)']].map(([k,l])=>chip2('u-cAge',k,l,(u.cAge||'any')===k)).join('')}</div>`:''}`;
     if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
       ${sel2('lDist',[['any','Any district'],...LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`])],u.lDist,'District')}`;
     const NAMES={both:'both names',me:'your name',pt:'your partner\'s name'};
@@ -2324,7 +2342,7 @@ function buyView(){
     const inner=`<div class="pg">${chrome}
       <div class="pg-body stack"><div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
       <details class="pg-filters" ${u.fOpen?'open':''}><summary>Filters · ${esc(filterTxt(u))}</summary><div class="stack" style="gap:10px;margin-top:10px">${opts}</div></details>
-      <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1">${sel2('budget',[[0,'Any budget'],...[500000,750000,1000000,1500000,2000000,3000000,5000000,10000000].map(v=>[v,'Up to '+money(v)])],u.budget||0,'Budget')}</div>
+      <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1">${sel2('budget',[[0,'Any budget'],...[500000,750000,1000000,1500000,2000000,3000000,5000000,10000000,20000000,50000000].map(v=>[v,'Up to '+money(v)])],u.budget||0,'Budget')}</div>
         <div class="opts" style="flex:none">${chip2('u-sort','low','Price ↑',u.sort!=='high')}${chip2('u-sort','high','Price ↓',u.sort==='high')}</div></div>
       ${u.listings.length?`<span class="pg-count">${Math.floor(rnd(40,400))} homes match · showing ${u.listings.length}</span>`:`<div class="empty">No homes found${+u.budget?` under ${money(+u.budget)}`:''}. Try a higher budget or another area.</div>`}
       <div class="pg-list">${cards}</div></div></div>`;
@@ -2432,7 +2450,7 @@ function improveHTML(){
   return `<div class="room"><canvas id="roomcv" width="192" height="100" aria-label="Your living room"></canvas>${prev?`<span class="room-tag">Preview: ${esc(prev.l)}</span>`:''}</div>
   <p class="small">${esc(p.label)}${p.style?` · ${esc(p.style.lvl)} finish`:''}. ${lives?`Comfort <b style="color:${comfortCol(cf.score)}">${cf.score}</b> · Harmony <b style="color:${harmCol(s.harm)}">${Math.round(s.harm)}</b>.${cf.score>=100?' Comfort is already at the maximum, so upgrades now mainly add harmony and value.':''}`:'You don\'t live here, so upgrades mainly help its value and rent.'} Tap an item to see it in your room.</p>
   <div class="tiles">${UPG.filter(u=>!u.kids||s.kidList.some(k=>k.a<18)).map(u=>{ const done=p.upg&&p.upg[u.k], cost=P$(s,u.cost*upgF(p));
-    return `<button class="tile" data-a="upg-pick" data-v="${u.k}" aria-pressed="${UI.impPrev===u.k}" ${done?'disabled':''}><span class="t1"><span>${u.l}</span><span class="odds">${done?'In your home ✓':moneyFull(cost)}</span></span><span class="small">${u.d}</span><span class="fx">${u.h?`<b class="up">Harmony +${u.h}</b>`:'<b>Harmony –</b>'}<b class="up">Comfort +${u.c}</b>${!lives?'<b class="up">Rent +1%</b>':''}</span></button>`; }).join('')}</div>`;
+    return `<button class="tile" data-a="upg-pick" data-v="${u.k}" aria-pressed="${UI.impPrev===u.k}" ${done?'disabled':''}><span class="t1"><span>${u.l}</span><span class="odds">${done?'In your home ✓':moneyFull(cost)}</span></span><span class="small">${u.d}</span><span class="fx">${u.h?`<b class="up">Harmony +${u.h}</b>`:'<b>Harmony –</b>'}<b class="up">Comfort +${u.c}</b><b class="up">Rent +1%</b></span></button>`; }).join('')}</div>`;
 }
 function improveFoot(){
   const s=S, p=s.props.find(x=>x.id===UI.impId), u=UPG.find(x=>x.k===UI.impPrev);
@@ -2811,7 +2829,7 @@ function wrapText(c,text,x,y,maxW,lh){ const words=text.split(' '); let line='';
 function openSheet(t){
   UI.sheet=t; UI.sellConfirm=null;
   if(t==='ballot' && !UI.ballot) UI.ballot={kind:'BTO', tier:'std', flat:couple(S)?'4-room':'2-room Flexi', loan:'HDB', auto:true};
-  if((t==='buy'||t==='swap') && !UI.buy) UI.buy={kind:'HDB', town:'any', hTown:'', flat:'4-room', lease:'young', region:'any', dist:'any', lDist:'any', budget:0, sort:'low', beds:'3-bed', ecBeds:'3-bed', landed:'terrace', loan:'HDB', pledge:false, phg:'none', owners:'both', listing:null};
+  if((t==='buy'||t==='swap') && !UI.buy) UI.buy={kind:'HDB', town:'any', hTown:'', flat:'4-room', lease:'any', cAge:'any', region:'any', dist:'any', lDist:'any', budget:0, sort:'low', beds:'3-bed', ecBeds:'3-bed', landed:'terrace', loan:'HDB', pledge:false, phg:'none', owners:'both', listing:null};
   if(t==='buy'||t==='swap'){ UI.buy.listings=null; UI.buy.sel=null; }
 }
 function advance(target){
@@ -2860,7 +2878,7 @@ document.addEventListener('click', e=>{
       log(S,'ballot','neutral',`Applied for ${bb.kind} ${exName(S.t)}: ${HDB_TIERS[bb.tier].name} ${bb.flat} in ${town} (${oddsTxt(S.app.odds)}).`);
       UI.sheet=null; save(); toast(`Applied! Results next quarter (${oddsTxt(S.app.odds)})`); break; }
     case 'u-kind': UI.buy.kind=v; UI.buy.listings=null; UI.buy.sel=null; UI.buy.pledge=false; UI.keepScroll=true; renderLayer(); return;
-    case 'u-town': case 'u-flat': case 'u-lease': case 'u-region': case 'u-beds': case 'u-ecBeds': case 'u-landed':
+    case 'u-town': case 'u-flat': case 'u-lease': case 'u-region': case 'u-beds': case 'u-ecBeds': case 'u-landed': case 'u-cAge':
       UI.buy[a.slice(2)]=v; if(a==='u-region') UI.buy.dist=v==='any'?'any':Object.keys(DIST).find(d=>DIST[d][1]===v.toUpperCase()); if(a==='u-town') UI.buy.hTown='';
       UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return;
     case 'swap-pick': UI.swapId=Number(v); UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return;
@@ -2909,6 +2927,7 @@ document.addEventListener('click', e=>{
     case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); UI.sheet=null; save(); break;
     case 'p-ok': S.prompts.shift(); save(); break;
     case 'img-close': UI.bigImg=null; renderLayer(); return;
+    case 'music': { const on=!musicPref(); musicSetPref(on); if(on) musicStart(); else musicStop(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
     case 'sum-ok': UI.sumEv=null; renderLayer(); return;
     case 'p-next': { S.prompts.shift();
       if(v==='buy') openSheet('buy');
@@ -2946,6 +2965,38 @@ document.addEventListener('input', e=>{
 document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
+
+/* =========================================================
+   MUSIC: a soft chiptune loop made in the browser, no files
+   ========================================================= */
+const MUSIC={on:false, ctx:null, timer:null, step:0, next:0};
+function musicPref(){ try{ return localStorage.getItem(CFG.key+'.music')!=='off'; }catch(e){ return true; } }
+function musicSetPref(on){ try{ localStorage.setItem(CFG.key+'.music', on?'on':'off'); }catch(e){} }
+const MEL=[0,4,7,9, 7,4,2,4, 0,2,4,7, 9,7,4,null, 2,4,7,12, 9,7,4,2, 4,2,0,2, 4,null,0,null];
+const BASS=[0,-5,-3,-7];
+function musicNote(t,semi,len,type,vol){
+  const c=MUSIC.ctx, o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.value=261.63*Math.pow(2,semi/12);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(g); g.connect(MUSIC.master); o.start(t); o.stop(t+len+.05);
+}
+function musicStart(){
+  if(MUSIC.on) return;
+  try{ MUSIC.ctx=MUSIC.ctx||new (window.AudioContext||window.webkitAudioContext)(); MUSIC.ctx.resume(); }catch(e){ return; }
+  const c=MUSIC.ctx; if(!MUSIC.master){ MUSIC.master=c.createGain(); MUSIC.master.connect(c.destination); }
+  MUSIC.master.gain.setValueAtTime(.06,c.currentTime); MUSIC.on=true; MUSIC.next=c.currentTime+.1;
+  const beat=.28;
+  MUSIC.timer=setInterval(()=>{ if(!MUSIC.on) return; while(MUSIC.next<c.currentTime+.5){ const i=MUSIC.step++, n=MEL[i%MEL.length];
+    if(n!=null) musicNote(MUSIC.next,n,beat*.9,'square',.5);
+    if(i%8===0) musicNote(MUSIC.next,BASS[Math.floor(i/8)%BASS.length]-12,beat*7.5,'triangle',.8);
+    if(i%2===1) musicNote(MUSIC.next,BASS[Math.floor(i/8)%BASS.length]+7-12,beat*.5,'triangle',.25);
+    MUSIC.next+=beat; } },120);
+}
+function musicStop(){ MUSIC.on=false; clearInterval(MUSIC.timer); MUSIC.timer=null; if(MUSIC.master && MUSIC.ctx) MUSIC.master.gain.setTargetAtTime(0,MUSIC.ctx.currentTime,.05); }
+function musicBtn(){ const on=musicPref(); return `<button class="btn sm" data-a="music" aria-pressed="${on}" aria-label="Music ${on?'on':'off'}">${on?'♪ Music on':'♪ Music off'}</button>`; }
+// Browsers only allow sound after a tap: start on the first one if music is on
+document.addEventListener('pointerdown', ()=>{ if(musicPref() && !MUSIC.on) musicStart(); }, {once:true});
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) musicStop(); else if(musicPref() && MUSIC.ctx) musicStart(); });
 
 /* =========================================================
    BOOT
