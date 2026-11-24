@@ -1092,12 +1092,16 @@ function rollNews(s){
 function recordNews(s){
   const m=s.mk, R=(s.flags.rec=s.flags.rec||{});
   const seg=[
-    {k:'h5', v:RESALE.c.p['5-room']*m.hdb, step:500000, from:1500000, t:v=>`Record: a 5-room HDB flat in a city-fringe town sells for ${moneyFull(v)}`, d:'Buyers paid well above valuation for a flat near the MRT. Agents say more seven-figure flats are coming.'},
-    {k:'h4', v:RESALE.m.p['4-room']*m.hdb, step:250000, from:1000000, t:v=>`Record: a 4-room flat in a mature town crosses ${moneyFull(v)}`, d:'Mature towns with good schools and MRT links keep setting new highs.'},
+    // HDB records: today's highest prices (about $1.6M for a 4-room, $1.75M for a 5-room), growing with the HDB index
+    {k:'r4', v:1600000*m.hdb, step:250000, from:1750000, t:v=>`New record: a 4-room HDB flat sells for ${moneyFull(v)}`, d:'The buyer paid well above valuation for a high-floor unit near the MRT in a central town. Agents say demand for top-end flats is still strong.'},
+    {k:'r5', v:1750000*m.hdb, step:250000, from:2000000, t:v=>`New record: a 5-room HDB flat crosses ${moneyFull(v)}`, d:'Large flats in central towns with good views keep setting new highs.'},
     {k:'nl', v:NL_FLOOR.OCR*1.05*BEDS['3-bed']*m.pvt, step:500000, from:2500000, t:v=>`A 3-bed new launch condo in the suburbs now costs ${moneyFull(v)}`, d:'Suburban launch prices keep climbing as land costs rise.'},
     {k:'bg', v:LANDED.bung.price*m.pvt, step:5000000, from:15000000, t:v=>`Good Class Bungalow sells for a record ${moneyFull(v)}`, d:'Wealthy buyers are paying up for the rarest homes in Singapore.'}
   ];
-  for(const g of seg){ const th=Math.floor(g.v/g.step)*g.step; if(th>=g.from && th>(R[g.k]||0)){ R[g.k]=th; return {c:'Market', s:0, t:()=>g.t(th), d:g.d}; } }
+  // A new record must beat the last headline by 15%, and at most one HDB record headline a year
+  const y=yearOf(s.t);
+  for(const g of seg){ const next=R[g.k]?R[g.k]*1.15:g.from, hdb=g.k[0]==='r';
+    if(g.v>=next && !(hdb && R.hdbY===y)){ const step=g.v<3e6?g.step:g.step*2, th=Math.max(g.from,Math.floor(g.v/step)*step); R[g.k]=th; if(hdb) R.hdbY=y; return {c:'Market', s:0, t:()=>g.t(th), d:g.d}; } }
   return null;
 }
 function tick(){
