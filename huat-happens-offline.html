@@ -286,6 +286,8 @@ dl.gloss dt{font-weight:800} dl.gloss dd{margin:0;color:var(--ink-2)}
 .pg-info{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pg-price{font-family:var(--f-head);font-size:19px;font-weight:800;color:#1a1f2b}
 .pg-t{font-weight:700;font-size:14px} .pg-m{font-size:12px;color:#5b6679}
+.pg-who{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px} .pg-who i{font-style:normal;font-size:11px;font-weight:700;border-radius:5px;padding:0 5px} .pg-who i.y{background:var(--good-bg);color:var(--good)} .pg-who i.n{background:#eef0f4;color:#8a93a3}
+.pg-as{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #d9dee6;border-radius:10px;padding:10px 12px}
 .pg-ok{font-size:12px;font-weight:700;margin-top:3px} .pg-ok.yes{color:var(--good)} .pg-ok.no{color:var(--bad)}
 /* Tutorial */
 .tut-dim{position:fixed;inset:0;z-index:44;background:rgba(23,32,47,.55)}
@@ -629,8 +631,10 @@ function subsLabel(st){ return st.subs>=2 ? 'Both housing subsidies used' : st.s
 function leaseF(age, kind){ const sl = isHDBk(kind)?.0095:.006; return Math.max(.3, 1-Math.max(0,age-25)*sl); }
 const ageAt = (p,t) => Math.max(0,(t-p.builtT)/4);
 function leaseFor(p,t){ return (p.tenure&&p.tenure!==99) ? 1 : leaseF(ageAt(p,t), p.kind); }
+/* 1-bed condos and new launches don't keep pace with the market: 1-beds grow at ~60% of it, new launches ~85% (their launch price already has a premium) */
+const growthX = p => (p.flat==='1-bed'?.6:1) * (p.kind==='NL'?.85:1);
 function value(p, st=S){
-  const idx = st.mk[p.mkt]/p.idxBase, yrs = Math.max(0,(st.t-p.valT)/4);
+  const idx = Math.pow(st.mk[p.mkt]/p.idxBase, growthX(p)), yrs = Math.max(0,(st.t-p.valT)/4);
   const rf = p.dist&&st.mk.rf ? Math.pow((st.mk.rf[p.dist]||1)/(p.rfBase||1), isHDBk(p.kind)?.6:1) : 1;
   const lf = leaseFor(p,st.t)/leaseFor(p,p.valT);
   const dr = p.drift ? Math.min(p.drift.cap, p.drift.r*yrs) : 0;
@@ -944,7 +948,7 @@ function genListing(u, st=S){
   if(k==='NL'||k==='CONDO'){ const d=+u.dist, D=DIST[d], seg=D[1], Rg=REGIONS[seg.toLowerCase()], sq=BEDS[u.beds], ten=pickTenure(k,seg), prem=ten===99?1:1.1;
     const base = k==='NL' ? Math.max(D[3]*1.4, NL_FLOOR[seg]) : D[3]*1.05;
     const la=k==='NL'?0:Math.floor(u.cAge==='new'?rnd(2,10):u.cAge==='mid'?rnd(10,25):u.cAge==='old'?rnd(25,45):rnd(3,40)), town=D[0].split(',')[0];
-    const psf=base*prem*st.mk.pvt*rfOf(d)*rnd(.95,1.05)*(ten===99 && la>12 ? leaseF(la,'CONDO')/leaseF(12,'CONDO') : 1);
+    const psf=base*prem*Math.pow(st.mk.pvt, u.beds==='1-bed'?.6:1)*rfOf(d)*rnd(.95,1.05)*(ten===99 && la>12 ? leaseF(la,'CONDO')/leaseF(12,'CONDO') : 1);
     return {kind:k, flat:u.beds, sqft:sq, psf, town, dist:d, seg, tenure:ten, price:r1k(psf*sq), mkt:'pvt', leaseAge:la, rent:sq*Rg.rent, label:`${u.beds} ${k==='NL'?'new launch':'resale condo'} in ${town}`, sub:`${dName(d)} (${seg}) · ${sq} sqft at ${moneyFull(psf)} psf · ${tenureName(ten)} · ${k==='NL'?'keys in 3–4 yrs':la+' yrs old, ready now'}`}; }
   if(k==='LANDED'){ const T=LANDED[u.landed], d=+u.lDist||pick(LANDED_D), ten=pickTenure('LANDED'), town=DIST[d][0].split(',')[0], la=Math.floor(rnd(5,35));
     return {kind:k, flat:T.name, landed:u.landed, town, dist:d, tenure:ten, price:r1k(T.price*(ten===99?.8:1)*st.mk.pvt*rfOf(d)*rnd(.94,1.06)), mkt:'pvt', leaseAge:la, rent:T.rent, label:`${T.name} in ${town}`, sub:`${dName(d)} · ${tenureName(ten)} · ${la} yrs old, ready now`}; }
@@ -1300,6 +1304,11 @@ function otherEvents(s){
     else if(s.extras.car){ const c=r1k(INF(s)*rnd(3000,8000)); s.cash-=c; log(s,'life','bad','A flash flood damaged your car in a basement car park.',true,-c); }
     else log(s,'life','neutral','Flash floods hit your area. Your home was spared.'); }
   if(emp.length && Math.random()<.04){ const c=r1k(INF(s)*rnd(2000,8000)); s.cash+=c; harm(s,2); log(s,'life','good',`${pick(['You were named Employee of the Year','Your team won an industry award','You won a company innovation prize'])}!`,true,c); }
+  // The weekly lottery: small wins happen, the jackpot almost never does
+  if(Math.random()<.10){ const r=Math.random(), prize = r<.60?50 : r<.80?200 : r<.90?1000 : r<.96?10000 : r<.9975?100000 : 2000000;  // jackpot: about 1 game in 100
+    s.cash+=prize; if(prize>=10000) harm(s,prize>=100000?6:2);
+    log(s,'life','good',prize>=100000?'You hit a big lottery prize!':'You won a small lottery prize.',prize>=10000,prize);
+    if(prize>=10000) note(s,'Lottery',prize>=2000000?'JACKPOT!':'Lucky ticket!',`Your ticket won ${moneyFull(prize)}. ${prize>=2000000?'Life-changing money. Will you pay off the home, upgrade, or invest it?':'A nice boost. What will you do with it?'}`); }
   if(s.kidList.some(k=>k.a>=7&&k.a<18) && Math.random()<.06){ const k=pick(s.kidList.filter(k=>k.a>=7&&k.a<18)); harm(s,3); log(s,'life','good',`${k.n} won ${pick(['a science competition','a school art prize','a national chess tournament','a sports medal','a writing award'])}!`,true); }
   if(s.biz && !s.biz.done && s.t>=s.biz.t){ const b=s.biz, r=Math.random(); b.done=true;
     if(r<b.win){ s.bizInc=r50(P$(s,b.inc)); log(s,'life','good',`Your ${b.name} is a success! It now pays you about ${moneyFull(s.bizInc)} a month.`,true); note(s,'Business',`Your ${b.name} took off`,`It now brings in about ${moneyFull(s.bizInc)} a month on top of your salary.`); }
@@ -1743,7 +1752,7 @@ function buyProp(L,q){
   const p={id, kind:L.kind, label:L.label, town:L.town, flat:L.flat, dist:L.dist, rfBase:(s.mk.rf&&s.mk.rf[L.dist])||1, tenure:L.tenure||99, landed:L.landed, sqft:L.sqft, price:L.price, owners, cu:[0,0], ca:[0,0], buyT:s.t, mkt:L.mkt, idxBase:s.mk[L.mkt], valBase:L.price, valT:s.t, builtT:s.t-(L.leaseAge||0)*4, rent0:L.rent, rented:false, ssd:null, claw:0, mopT:null};
   if(L.kind==='HDB'){ p.readyT=s.t+1; p.mopT=p.readyT+20; if(q.phgMode==='with' && s.par){ p.phgWith=true; s.par.phgLock=p.mopT; } }
   if(L.kind==='CONDO'||L.kind==='LANDED'){ p.readyT=s.t+1; p.ssd='new'; }
-  if(L.kind==='NL'){ p.readyT=s.t+Math.round(rnd(12,16)); p.ssd='new'; p.drift={r:.008,cap:.04}; p.builtT=p.readyT; }
+  if(L.kind==='NL'){ p.readyT=s.t+Math.round(rnd(12,16)); p.ssd='new'; p.builtT=p.readyT; }
   if(L.kind==='EC'){ p.readyT=s.t+Math.round(rnd(11,14)); p.mopT=p.readyT+(L.ecNew?40:20); p.ecNew=!!L.ecNew; p.drift={r:.015,cap:L.ecNew?.22:.15}; p.builtT=p.readyT; }
   s.cash-=q.upCash; drawOA(s,owners,q.upCPF,p); owners.forEach(i=>p.cu[i]+=q.grant/owners.length);
   p.loan = q.loan>0 ? {type:q.loanType, total:q.loan, drawn:buc?0:q.loan, bal:buc?0:q.loan, n:q.tenure*12, startT:buc?s.t:p.readyT, buc} : null;
@@ -2413,17 +2422,20 @@ function buyView(){
       ${u.kind==='CONDO'?`<div class="opts">${[['any','Any age'],['new','Under 10 yrs'],['mid','10–25 yrs'],['old','25+ yrs (en bloc chance)']].map(([k,l])=>chip2('u-cAge',k,l,(u.cAge||'any')===k)).join('')}</div>`:''}`;
     if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
       ${sel2('lDist',[['any','Any district'],...LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`])],u.lDist,'District')}`;
-    const NAMES={both:'both names',me:'your name',pt:'your partner\'s name'};
+    const NAMES={both:'both names',me:'your name',pt:'your partner\'s name'}, SHORT={both:'Joint',me:s.nick||'You',pt:'Partner'};
     const cards=u.listings.map((L,i)=>{ const q=quote(L,s,opt), fail=q.checks.find(c=>!c.ok);
-      let alt=null; if(!q.ok && couple2) for(const k of ['both','pt','me']){ if(k===u.owners) continue; if(quote(L,s,{...opt,owners:keyOwners(k),pledge:false}).ok){ alt=k; break; } }
+      const who = couple2 ? ['both','me','pt'].map(k=>({k, ok:k===u.owners?q.ok:quote(L,s,{...opt,owners:keyOwners(k),pledge:false}).ok})) : null;
+      let alt=null; if(!q.ok && who) { const w=who.find(x=>x.ok); alt=w?w.k:null; }
       L.alt=alt;
       const facts = L.kind==='HDB' ? `${L.flat} · ${L.leaseAge} yrs old · ${99-L.leaseAge} yrs lease left` : L.kind==='LANDED' ? `${tenureName(L.tenure)} · ${L.leaseAge} yrs old` : `${L.flat} · ${L.sqft} sqft · ${tenureName(L.tenure)}${L.kind==='CONDO'?` · ${L.leaseAge} yrs old`:' · brand new'}`;
       return `<button class="pg-card" data-a="u-pick" data-v="${i}">
         <div class="pg-ph"><canvas width="192" height="90" data-sc="${listingScene(L,i)}"></canvas><span class="pg-badge">${L.kind==='NL'||L.kind==='EC'?'New':'Resale'}</span></div>
         <div class="pg-info"><b class="pg-price">${moneyFull(L.price)}</b><span class="pg-t">${esc(L.label)}</span><span class="pg-m">${esc(facts)}</span><span class="pg-m">${esc(L.dist?dName(L.dist):L.town)}</span>
-        <span class="pg-ok ${q.ok||alt?'yes':'no'}">${q.ok?`✓ You can buy this${couple2?` (${NAMES[u.owners]})`:''}`:alt?`✓ You can buy this in ${NAMES[alt]}`:'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
+        ${who?`<span class="pg-who">${who.map(x=>`<i class="${x.ok?'y':'n'}">${x.ok?'✓':'✕'} ${esc(SHORT[x.k])}</i>`).join('')}</span>`:''}
+        <span class="pg-ok ${q.ok||alt?'yes':'no'}">${q.ok?`✓ You can buy this${couple2?` (${NAMES[u.owners]})`:''}`:alt?`✓ Buy it in ${NAMES[alt]}`:'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
     const inner=`<div class="pg">${chrome}
       <div class="pg-body stack"><div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
+      ${couple2?`<div class="pg-as"><span class="small"><b>Buying as</b></span><div class="opts">${[['both','Joint'],['me',s.nick||'You'],['pt','Partner']].map(([k,l])=>{ const ab=isHDBk(u.kind)||u.kind==='EC'?null:absdCalc(s,keyOwners(k)); return chip2('u-owners',k,`${esc(l)}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k); }).join('')}</div></div>`:''}
       <details class="pg-filters" ${u.fOpen?'open':''}><summary>Filters · ${esc(filterTxt(u))}</summary><div class="stack" style="gap:10px;margin-top:10px">${opts}</div></details>
       <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1">${sel2('budget',[[0,'Any budget'],...[500000,750000,1000000,1500000,2000000,3000000,5000000,10000000,20000000,50000000].map(v=>[v,'Up to '+money(v)])],u.budget||0,'Budget')}</div>
         <div class="opts" style="flex:none">${chip2('u-sort','low','Price ↑',u.sort!=='high')}${chip2('u-sort','high','Price ↓',u.sort==='high')}</div></div>
