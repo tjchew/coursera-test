@@ -241,6 +241,7 @@ canvas.chart{width:100%;height:auto;display:block}
 .tile .fx{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:2px} .tile .fx b{color:var(--muted)}
 b.amt{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
 b.amt.out{color:var(--bad);background:var(--bad-bg)} b.amt.in{color:var(--good);background:var(--good-bg)}
+.memory{display:block;font-size:12px;color:var(--muted);font-style:italic;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
 .linkbtn{display:inline-block;margin-top:2px;font:inherit;font-size:12px;font-weight:700;color:var(--focus);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 button.xs{font:inherit;font-size:11px;font-weight:700;margin-left:4px;border:1.5px solid var(--ink);background:var(--card);border-radius:6px;padding:0 6px;cursor:pointer}
 .tile b.up{color:var(--good)} .tile b.down{color:var(--bad)}
@@ -1606,7 +1607,7 @@ function inheritProp(s,L){
   return p;
 }
 function parentsPass(s){
-  const pa=s.par; pa.alive=false; const wasWith=pa.withYou; pa.withYou=false; pa.chip=0; harm(s, wasWith?-6:-3);
+  const pa=s.par; pa.alive=false; pa.passY=yearOf(s.t); const wasWith=pa.withYou; pa.withYou=false; pa.chip=0; harm(s, wasWith?-6:-3);
   const sib = pa.sib ?? (Math.random()<.65 ? 1+Math.floor(Math.random()*3) : 0);
   log(s,'life','bad','Your parents passed away.',true);
   if(pa.flat==='sold' || Math.random()<.15){
@@ -2176,7 +2177,7 @@ function famHTML(s){
   const pa=s.par, P=s.people;
   const home=s.living==='own'&&s.props.find(p=>p.id===s.homeId), ten=(home&&home.rooms)||0;
   const chips=[`You · ${Math.floor(P[0].age)}`, ...(couple(s)?[`Partner · ${Math.floor(P[1].age)}`]:[]), ...s.kidList.map(k=>`${k.n} · ${Math.floor(k.a)}${k.job?' · working':''}`), ...(ten?[`${ten} room tenant${ten>1?'s':''}`]:[])];
-  const parTxt = !pa ? '' : pa.alive ? `Mum & Dad · ${Math.floor(pa.age)}${pa.withYou?' · live with you':s.living==='parents'?' · you live with them':''}` : 'Mum & Dad · passed on';
+  const parTxt = !pa ? '' : pa.alive ? `Mum & Dad · ${Math.floor(pa.age)}${pa.withYou?' · live with you':s.living==='parents'?' · you live with them':''}` : '';
   const canInvite = pa && pa.alive && !pa.withYou && s.living==='own';
   const ex=s.extras||{}, extras=[s.pet?`${s.pet.name} the ${s.pet.kind} · ${s.pet.age}`:''].filter(Boolean);
   const drops=[['car','Car','Sell'],['helper','Helper','End'],['cleaner','Cleaner','End']].filter(([k])=>ex[k]).map(([k,l,v])=>`<span class="badge">${l} · ${moneyFull(ex[k])}/mo <button class="xs" data-a="drop-x" data-v="${k}">${v}</button></span>`).join('');
@@ -2184,7 +2185,8 @@ function famHTML(s){
     <div class="fam-top"><div class="frame"><canvas id="portrait" width="64" height="30" aria-label="Family portrait"></canvas></div>
       <div class="stack" style="gap:6px;min-width:0"><span class="lbl">Your household</span>
         <div class="badges">${chips.map(c=>`<span class="badge">${esc(c)}</span>`).join('')}${parTxt?`<span class="badge">${esc(parTxt)}</span>`:''}${extras.map(c=>`<span class="badge">${esc(c)}</span>`).join('')}${drops}</div>
-        ${s.kidsGone.length?`<span class="tiny">Moved out: ${s.kidsGone.map(k=>esc(k.n)+(k.married?' (married)':'')).join(', ')}</span>`:''}</div></div>
+        ${s.kidsGone.length?`<span class="tiny">Moved out: ${s.kidsGone.map(k=>esc(k.n)+(k.married?' (married)':'')).join(', ')}</span>`:''}
+        ${pa&&!pa.alive?`<span class="memory">🕯️ In loving memory of Mum & Dad${pa.passY?` · ${pa.passY}`:''}</span>`:''}</div></div>
     <div class="comfort"><span class="lbl">Harmony</span><div class="cbar"><i style="width:${s.harm}%;background:${harmCol(s.harm)}"></i></div><b>${Math.round(s.harm)} · ${harmLabel(s.harm)}</b></div>
     ${(()=>{ const cf=comfort(s); return `<div class="comfort"><span class="lbl">Comfort</span><div class="cbar"><i style="width:${cf.score}%;background:${comfortCol(cf.score)}"></i></div><b>${cf.score} · ${cf.label}</b></div><div class="tiny" style="margin-top:-6px">${esc(cf.why)}</div>`; })()}
     ${canInvite?`<button class="btn sm" data-a="invite-par" style="align-self:flex-start">Invite your parents to live with you</button>`:''}
@@ -2423,7 +2425,7 @@ function buyView(){
       ${u.kind==='CONDO'?`<div class="opts">${[['any','Any age'],['new','Under 10 yrs'],['mid','10–25 yrs'],['old','25+ yrs (en bloc chance)']].map(([k,l])=>chip2('u-cAge',k,l,(u.cAge||'any')===k)).join('')}</div>`:''}`;
     if(u.kind==='LANDED') opts=`<div class="opts">${Object.entries(LANDED).map(([k,v])=>chip2('u-landed',k,v.name,u.landed===k)).join('')}</div>
       ${sel2('lDist',[['any','Any district'],...LANDED_D.map(d=>[d,`D${d} · ${DIST[d][0]}`])],u.lDist,'District')}`;
-    const NAMES={both:'both names',me:'your name',pt:'your partner\'s name'}, SHORT={both:'Joint',me:s.nick||'You',pt:'Partner'};
+    const NAMES={both:'both names',me:'your name',pt:'your partner\'s name'}, SHORT={both:'Joint names',me:'Your name',pt:'Partner\'s name'};
     const cards=u.listings.map((L,i)=>{ const q=quote(L,s,opt), fail=q.checks.find(c=>!c.ok);
       const who = couple2 ? ['both','me','pt'].map(k=>({k, ok:k===u.owners?q.ok:quote(L,s,{...opt,owners:keyOwners(k),pledge:false}).ok})) : null;
       let alt=null; if(!q.ok && who) { const w=who.find(x=>x.ok); alt=w?w.k:null; }
@@ -2436,7 +2438,7 @@ function buyView(){
         <span class="pg-ok ${q.ok||alt?'yes':'no'}">${q.ok?`✓ You can buy this${couple2?` (${NAMES[u.owners]})`:''}`:alt?`✓ Buy it in ${NAMES[alt]}`:'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
     const inner=`<div class="pg">${chrome}
       <div class="pg-body stack"><div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
-      ${couple2?`<div class="pg-as"><span class="small"><b>Buying as</b></span><div class="opts">${[['both','Joint'],['me',s.nick||'You'],['pt','Partner']].map(([k,l])=>{ const ab=isHDBk(u.kind)||u.kind==='EC'?null:absdCalc(s,keyOwners(k)); return chip2('u-owners',k,`${esc(l)}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k); }).join('')}</div></div>`:''}
+      ${couple2?`<div class="pg-as"><span class="small"><b>Buying as</b></span><div class="opts">${[['both','Joint names'],['me','Your name'],['pt','Partner\'s name']].map(([k,l])=>{ const ab=isHDBk(u.kind)||u.kind==='EC'?null:absdCalc(s,keyOwners(k)); return chip2('u-owners',k,`${esc(l)}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k); }).join('')}</div></div>`:''}
       <details class="pg-filters" ${u.fOpen?'open':''}><summary>Filters · ${esc(filterTxt(u))}</summary><div class="stack" style="gap:10px;margin-top:10px">${opts}</div></details>
       <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1">${sel2('budget',[[0,'Any budget'],...[500000,750000,1000000,1500000,2000000,3000000,5000000,10000000,20000000,50000000].map(v=>[v,'Up to '+money(v)])],u.budget||0,'Budget')}</div>
         <div class="opts" style="flex:none">${chip2('u-sort','low','Price ↑',u.sort!=='high')}${chip2('u-sort','high','Price ↓',u.sort==='high')}</div></div>
