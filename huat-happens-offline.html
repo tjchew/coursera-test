@@ -830,7 +830,8 @@ function quote(L, st=S, opt={}){
   const serv = pv(sr, tenure*12, cap);
   q.loanMax = Math.min(ltv*price, serv);
   q.limitedBy = serv < ltv*price ? (useMSR?'MSR':'TDSR') : 'LTV';
-  q.loan = Math.max(0, Math.floor(q.loanMax/1000)*1000);
+  q.loan = Math.max(0, Math.floor(q.loanMax/1000)*1000); q.loanCap=q.loan;
+  if(opt.loanAmt!=null && opt.loanAmt>=0) q.loan=Math.min(q.loan, Math.floor(opt.loanAmt/1000)*1000);
   Object.assign(q,{ltv,tenure,rate:r,stressR:sr,cap,minCash,inc});
   q.monthly = pmt(r,tenure*12,q.loan);
   q.stressPmt = pmt(sr,tenure*12,q.loan);
@@ -2202,6 +2203,7 @@ function propCard(p){
   if(home && ready && s.living==='own'){ if(spareRooms(s,p)>0) acts.push(`<button class="btn sm" data-a="room-add" data-id="${p.id}">Rent out a room · ${money(roomRent(p))}/mo</button>`); if(p.rooms) acts.push(`<button class="btn sm" data-a="room-rem" data-id="${p.id}">End a room rental</button>`); }
   if(canDecouple(p)) acts.push(`<button class="btn sm" data-a="decopen" data-id="${p.id}">Decouple</button>`);
   if(ready) acts.push(`<button class="btn sm" data-a="improve" data-id="${p.id}">Improve home</button>`);
+  if(ready && p.loan && p.loan.bal>1 && s.t>=p.loan.startT) acts.push(`<button class="btn sm" data-a="payopen" data-id="${p.id}">Pay down loan</button>`);
   acts.push(`<button class="btn sm" data-a="sellopen" data-id="${p.id}" ${cs.ok?'':'disabled'}>Sell</button>`);
   return `<div class="card prop">
     <div class="prop-h"><span class="k">${KIND[p.kind]}</span><b>${esc(p.label)}</b><span class="small">${p.dist?esc(dName(p.dist))+' · ':''}${esc(leaseText(p))}</span></div>
@@ -2314,6 +2316,7 @@ function sheetHTML(){
   if(t==='skip') return sheetWrap('Skip ahead', skipHTML());
   if(t==='decouple') return sheetWrap('Decouple', decoupleHTML(), walletHTML());
   if(t==='improve') return sheetWrap('Improve your home', improveHTML(), improveFoot());
+  if(t==='paydown') return payHTML();
   return '';
 }
 function helpHTML(){
@@ -2429,7 +2432,8 @@ function buyView(){
     return sheetWrap('Buy a home', inner, `${walletHTML()}<button class="btn" data-a="u-reroll">Refresh listings</button>`);
   }
   // Listing detail: the full numbers
-  const L=u.listings[u.sel], q=quote(L,s,opt), mb=maxBudget({...L},s,opt);
+  const L=u.listings[u.sel], q=quote(L,s,{...opt,loanAmt:u.loanAmt}), mb=maxBudget({...L},s,opt);
+  const intTotal=Math.max(0,q.monthly*q.tenure*12-q.loan), qMax=u.loanAmt!=null&&u.loanAmt<q.loanCap?quote(L,s,opt):null, intMax=qMax?Math.max(0,qMax.monthly*qMax.tenure*12-qMax.loan):0;
   const ownerChips = couple2 ? `<span class="qlabel">Buy in whose name?</span><div class="opts">${[['both','Both names'],['me','My name'],['pt','Partner\'s name']].map(([k,l])=>{ const ow=keyOwners(k); const ab=isHDBk(L.kind)||L.kind==='EC'?null:absdCalc(s,ow); const dis=(isHDBk(L.kind)||L.kind==='EC')&&ow.some(i=>s.people[i].cit==='FR'); return chip2('u-owners',k,`${l}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k,dis); }).join('')}</div>
     <p class="small">Buying in one name uses only that person's income and CPF.${isHDBk(L.kind)?' The other spouse is listed as an occupier. After the MOP, an occupier who owns nothing can buy private with 0% ABSD (citizens).':''}</p>` : '';
   const buc=(L.kind==='NL'||L.kind==='EC'), noHome=!s.props.some(p=>s.t>=p.readyT);
@@ -2462,6 +2466,9 @@ function buyView(){
     ${u.phg==='with'?'<p class="small"><b>Condition:</b> your parents must move in and live with you in this flat until its MOP ends. You can\'t move into their place instead.</p>':u.phg==='near'?'<p class="small"><b>Condition:</b> you must live within 4km of your parents\' home.</p>':''}${!s.par||!s.par.alive?'<p class="small">The Proximity Housing Grant needs living parents.</p>':''}`:''}
     ${ownerChips}
     ${q.hdbLoanOK?`<div class="opts">${chip2('u-loan','HDB','HDB loan 2.6%',q.loanType==='HDB')}${chip2('u-loan','BANK',`Bank loan ${R(s)}`,q.loanType==='BANK')}</div>`:''}
+    ${q.loanCap>0?`<div class="card stack"><label class="field" for="u-loanAmt"><span>How much to borrow <b id="loanAmtV">${moneyFull(q.loan)}</b></span><input type="range" id="u-loanAmt" min="0" max="${q.loanCap}" step="1000" value="${q.loan}"></label>
+      <div class="row" style="justify-content:space-between"><span class="tiny">$0 (pay it all now)</span><span class="tiny">Up to ${moneyFull(q.loanCap)}</span></div>
+      <span class="small">Interest over the loan: about <b>${moneyFull(intTotal)}</b>${qMax?` (you save about <b class="up" style="color:var(--good)">${moneyFull(intMax-intTotal)}</b> by borrowing less)`:''}. A smaller loan means more cash or CPF up front.</span></div>`:''}
     ${sellList.length?`<div class="redbox"><b>You must sell ${sellList.map(p=>esc(p.label)).join(' and ')}</b> within 6 months of getting the keys to this home. If you don't, it will be sold for you at 5% below market.</div>`:''}
     <div class="card stack"><span class="lbl">Can you afford it?</span>
       <div class="rows" style="margin-top:0">
@@ -2532,6 +2539,33 @@ function improveHTML(){
   <p class="small">${esc(p.label)}${p.style?` · ${esc(p.style.lvl)} finish`:''}. ${lives?`Comfort <b style="color:${comfortCol(cf.score)}">${cf.score}</b> · Harmony <b style="color:${harmCol(s.harm)}">${Math.round(s.harm)}</b>.${cf.score>=100?' Comfort is already at the maximum, so upgrades now mainly add harmony and value.':''}`:'You don\'t live here, so upgrades mainly help its value and rent.'} Tap an item to see it in your room.</p>
   <div class="tiles">${UPG.filter(u=>!u.kids||s.kidList.some(k=>k.a<18)).map(u=>{ const done=p.upg&&p.upg[u.k], cost=P$(s,u.cost*upgF(p));
     return `<button class="tile" data-a="upg-pick" data-v="${u.k}" aria-pressed="${UI.impPrev===u.k}" ${done?'disabled':''}><span class="t1"><span>${u.l}</span><span class="odds">${done?'In your home ✓':moneyFull(cost)}</span></span><span class="small">${u.d}</span><span class="fx">${u.h?`<b class="up">Harmony +${u.h}</b>`:'<b>Harmony –</b>'}<b class="up">Comfort +${u.c}</b><b class="up">Rent +1%</b></span></button>`; }).join('')}</div>`;
+}
+/* Paying a loan down early. Bank loans charge 1.5% in the first 3 years; HDB loans don't. */
+function payInfo(s,p,amt,src){
+  const L=p.loan, bank=L.type!=='HDB', lock=bank && s.t-(L.startT<0?-99:L.startT)<12, pen=lock?Math.round(amt*.015):0;
+  const r=loanRate(p,s), now=pmt(r,Math.max(1,L.n),L.bal), left=Math.max(0,L.bal-amt), after=left>1?pmt(r,Math.max(1,L.n),left):0;
+  const saved=Math.max(0,(now-after)*L.n-amt), have=src==='cpf'?oaOf(s,p.owners):Math.max(0,s.cash);
+  return {L,bank,lock,pen,now,after,left,saved,have};
+}
+function payHTML(){
+  const s=S, p=s.props.find(x=>x.id===UI.payId); if(!p||!p.loan) return '';
+  const src=UI.paySrc||'cash', maxA=Math.max(0,Math.min(p.loan.bal, (src==='cpf'?oaOf(s,p.owners):Math.max(0,s.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
+  const full=maxA>=p.loan.bal-.5, top=full?Math.ceil(p.loan.bal/1000)*1000:Math.floor(maxA/1000)*1000;
+  let amt=Math.min(UI.payAmt??top, top); if(full && amt>=top) amt=p.loan.bal; amt=Math.min(amt,maxA); const I=payInfo(s,p,amt,src);
+  const inner=`<p class="small">${esc(p.label)} · ${p.loan.type==='HDB'?'HDB loan':'Bank loan'} at ${pct(loanRate(p),2)} · ${Math.ceil(p.loan.n/12)} yrs left</p>
+    <div class="card"><div class="rows" style="margin-top:0">
+      <div><span>Loan left</span><b>${moneyFull(p.loan.bal)}</b></div>
+      <div><span>Monthly payment now</span><b>${moneyFull(I.now)}</b></div></div></div>
+    <span class="qlabel">Pay with</span><div class="opts">${chip2('pay-src','cash',`Cash (${money(Math.max(0,s.cash))})`,src==='cash')}${chip2('pay-src','cpf',`CPF OA (${money(oaOf(s,p.owners))})`,src==='cpf')}</div>
+    ${maxA>=1000?`<label class="field" for="pay-amt"><span>Amount <b id="payAmtV">${moneyFull(amt)}</b></span><input type="range" id="pay-amt" min="0" max="${top}" step="1000" value="${Math.min(top,Math.ceil(amt/1000)*1000)}"></label>`:'<div class="empty">Not enough in this account to pay down the loan.</div>'}
+    <div class="card"><div class="rows" style="margin-top:0">
+      <div class="minus"><span>You pay now</span><b>−${moneyFull(amt+I.pen)}</b></div>
+      ${I.pen?`<div class="minus ssd"><span>⚠ Early repayment penalty 1.5% (bank loan, first 3 years)</span><b>−${moneyFull(I.pen)}</b></div>`:''}
+      <div><span>Loan left after</span><b>${I.left>1?moneyFull(I.left):'Fully paid! 🎉'}</b></div>
+      <div class="plus"><span>New monthly payment</span><b>${moneyFull(I.after)}</b></div>
+      <div class="plus"><span>Interest you save (about)</span><b>+${moneyFull(I.saved)}</b></div></div>
+      <p class="small" style="margin-top:8px">Paying down early saves interest, but that money is locked in your home. Keep enough cash for 6 months of expenses.</p></div>`;
+  return sheetWrap('Pay down your loan', inner, `<button class="btn primary" data-a="pay-do" ${amt>=1?'':'disabled'}>Pay ${moneyFull(amt+I.pen)}${I.left<=1?' and clear the loan':''}</button>`);
 }
 function improveFoot(){
   const s=S, p=s.props.find(x=>x.id===UI.impId), u=UPG.find(x=>x.k===UI.impPrev);
@@ -2971,10 +3005,10 @@ document.addEventListener('click', e=>{
     case 'u-sort': UI.buy.sort=v; UI.keepScroll=true; renderLayer(); return;
     case 'u-loan': case 'u-phg': case 'u-owners': UI.buy[a.slice(2)]=v; if(a==='u-owners') UI.buy.pledge=false; UI.keepScroll=true; renderLayer(); return;
     case 'u-reroll': UI.buy.listings=null; UI.buy.sel=null; renderLayer(); return;
-    case 'u-pick': { const L=UI.buy.listings&&UI.buy.listings[Number(v)]; UI.buy.sel=Number(v); UI.buy.confirm=false; if(L && L.alt){ UI.buy.owners=L.alt; UI.buy.pledge=false; toast(`Switched to buying in ${L.alt==='both'?'both names':L.alt==='me'?'your name':'your partner\'s name'}`); } renderLayer(); return; }
+    case 'u-pick': { const L=UI.buy.listings&&UI.buy.listings[Number(v)]; UI.buy.sel=Number(v); UI.buy.confirm=false; UI.buy.loanAmt=null; if(L && L.alt){ UI.buy.owners=L.alt; UI.buy.pledge=false; toast(`Switched to buying in ${L.alt==='both'?'both names':L.alt==='me'?'your name':'your partner\'s name'}`); } renderLayer(); return; }
     case 'u-back': UI.buy.sel=null; UI.buy.confirm=false; renderLayer(); return;
     case 'u-noconf': UI.buy.confirm=false; UI.keepScroll=true; renderLayer(); return;
-    case 'u-buy': { const u=UI.buy, L=u.listings&&u.listings[u.sel]; if(!L) return; const owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg}); if(!q.ok) return;
+    case 'u-buy': { const u=UI.buy, L=u.listings&&u.listings[u.sel]; if(!L) return; const owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg,loanAmt:u.loanAmt}); if(!q.ok) return;
       if(((q.mustSellIds||[]).length || q.mustSell) && !u.confirm){ u.confirm=true; renderLayer(); return; }
       buyProp(L,q); u.listings=null; u.sel=null; u.confirm=false; u.pledge=false; UI.sheet=null; save(); toast('Bought! '+L.label); break; }
     case 'sellopen': openSheet('sell'); UI.sellConfirm=id; renderLayer(); return;
@@ -2987,6 +3021,16 @@ document.addEventListener('click', e=>{
     case 'room-rem': { const p=S.props.find(x=>x.id===id); if(p && p.rooms){ p.rooms--; log(S,'deal','neutral','Your room tenant moved out.'); toast('Room tenant moved out'); save(); } break; }
     case 'invite-par': if(S.par && S.par.alive && !S.par.withYou){ S.prompts.push({type:'parents', invited:true}); } break;
     case 'drop-x': { const k=v; if(S.extras[k]){ delete S.extras[k]; delete S.cmod[k]; if(k==='car'){ S.cmod.transit=-2; const c=r1k(rnd(5000,20000)); S.cash+=c; S.carT=null; log(S,'life','neutral',`You sold the car for ${moneyFull(c)}.`,true); toast(`Car sold for ${moneyFull(c)}`); } else { harm(S,-1); log(S,'life','neutral',`You ended the ${k}'s contract.`); toast('Monthly costs cut'); } save(); } break; }
+    case 'payopen': UI.payId=id; UI.payAmt=null; UI.paySrc='cash'; openSheet('paydown'); renderLayer(); return;
+    case 'pay-src': UI.paySrc=v; UI.payAmt=null; UI.keepScroll=true; renderLayer(); return;
+    case 'pay-do': { const p=S.props.find(x=>x.id===UI.payId); if(!p||!p.loan) return; const src=UI.paySrc||'cash';
+      const maxA=Math.max(0,Math.min(p.loan.bal,(src==='cpf'?oaOf(S,p.owners):Math.max(0,S.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
+      const full=maxA>=p.loan.bal-.5, top=full?Math.ceil(p.loan.bal/1000)*1000:Math.floor(maxA/1000)*1000;
+      let amt=Math.min(UI.payAmt??top, top); if(full && amt>=top) amt=p.loan.bal; amt=Math.min(amt,maxA); const I=payInfo(S,p,amt,src); if(amt<1) return;
+      if(src==='cpf') drawOA(S,p.owners,amt,p); else S.cash-=amt; S.cash-=I.pen;
+      p.loan.bal=Math.max(0,p.loan.bal-amt); if(p.loan.bal<1){ p.loan.bal=0; }
+      log(S,'deal','good',p.loan.bal<1?`You cleared the loan on ${p.label}!`:`You paid down the loan on ${p.label} with ${src==='cpf'?'CPF':'cash'}.`,true,src==='cpf'?-I.pen:-(amt+I.pen));
+      toast(p.loan.bal<1?'Loan cleared!':'Loan paid down'); UI.sheet=null; save(); break; }
     case 'improve': UI.impId=id; UI.impPrev=null; openSheet('improve'); renderLayer(); return;
     case 'upg-pick': UI.impPrev=v; UI.keepScroll=true; renderLayer(); return;
     case 'upg-cancel': UI.impPrev=null; UI.keepScroll=true; renderLayer(); return;
@@ -3036,11 +3080,15 @@ document.addEventListener('change', e=>{
   if(t.tagName==='SELECT' && t.dataset.k && UI.screen==='setup'){ const k=t.dataset.k, v=/^\d+$/.test(t.value)?Number(t.value):t.value; setPath(UI.setup,k,v); const m=k.match(/^props\.(\d)\.dist$/); if(m){ const sp=UI.setup.props[+m[1]]; sp.price=defPrice(sp); } const y=window.scrollY; render(); window.scrollTo(0,y); return; }
   if(t.tagName==='SELECT' && t.dataset.k && UI.buy){ UI.buy[t.dataset.k]=t.value; UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return; }
   if(t.id==='b-auto'){ UI.ballot.auto=t.checked; return; }
+  if(t.id==='u-loanAmt'){ UI.buy.loanAmt=+t.value; UI.keepScroll=true; renderLayer(); return; }
+  if(t.id==='pay-amt'){ UI.payAmt=+t.value; UI.keepScroll=true; renderLayer(); return; }
   if(t.id==='u-pledge'){ UI.buy.pledge=t.checked; UI.keepScroll=true; renderLayer(); return; }
 });
 document.addEventListener('input', e=>{
   const t=e.target;
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
+  if(t.id==='u-loanAmt'){ const el=document.getElementById('loanAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
+  if(t.id==='pay-amt'){ const el=document.getElementById('payAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
 document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
