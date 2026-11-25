@@ -1987,7 +1987,6 @@ function titleHTML(){
       ${saved && !saved.S.over ? `<button class="btn block" data-a="resume">Continue my game (${qName(saved.S.t)}, age ${Math.floor(saved.S.people[0].age)})</button>`:''}
       <button class="btn block" data-a="sheet" data-s="help">How the rules work</button>
     </div>
-    ${hallHTML()}
     ${hiHTML()}
     <div class="byline"><span>Made by ${esc(CFG.agent)} · <a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">${esc(CFG.waShow)}</a> · ${esc(CFG.handle)}</span><span>A game, not financial advice</span></div>
   </div>`;
@@ -2732,7 +2731,7 @@ function endHTML(){
     <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would say</h3>${(()=>{ const pool=[...sm.lessons, ...sm.tips.map(esc)]; if(!s.tjPick || s.tjPick.n!==pool.length){ const idx=pool.map((_,i)=>i); for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; } s.tjPick={n:pool.length, idx:idx.slice(0,3)}; } return s.tjPick.idx.map(i=>pool[i]); })().map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
     <div class="card cta stack">
       <h3 style="color:#fff">Want ${esc(CFG.agent.split(' ')[0])} to run your real numbers?</h3>
-      <p class="small">Tap below to open WhatsApp with your score and player details already typed. Just press send. Top scores go up on the Hall of Fame${s.nick?` as "${esc(s.nick)}"`:''}.</p>
+      <p class="small">Tap below to open WhatsApp with your score and player details already typed. Just press send.</p>
       <span class="lbl" style="color:#c4cde0">Is your player close to your real life?</span>
       <div class="opts">${['Pretty close','Roughly','Just playing'].map(v=>`<button class="opt" data-a="real" data-v="${v}" aria-pressed="${UI.real===v}">${v}</button>`).join('')}</div>
       <a class="btn green block" href="${waLink()}" target="_blank" rel="noopener">Message ${esc(CFG.agent.split(' ')[0])} on WhatsApp</a>
@@ -2741,7 +2740,6 @@ function endHTML(){
     <div class="card stack share"><h3>Share your result</h3><p class="small">Press and hold the image to save it, then post it with your score in the comments.</p>
       <img id="shareimg" alt="Your ${esc(CFG.name)} score card" hidden>
       <div class="row"><button class="btn primary" data-a="share-img" style="flex:1">Save or share image</button><button class="btn" data-a="copy-result" style="flex:1">Copy my result</button></div></div>
-    ${hallHTML()}
     ${hiHTML(s.recorded)}
     <button class="btn primary block" data-a="again">Play again</button>
     <p class="tiny">A game, not financial advice. Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules.</p>
@@ -2776,7 +2774,7 @@ Score: ${sm.score}/100 (${sm.title})
 My player: ${who}, household income about ${moneyFull(pf.inc)}/mo, CPF OA about ${money(pf.oa)}, cash about ${money(pf.cash)}.
 Property now: ${pf.homeTxt}.
 Close to my real life: ${UI.real||'not sure'}
-Hall of Fame name: ${s.nick||'(add a name)'} · net worth ${money(sm.nw)}
+Net worth at the end: ${money(sm.nw)}
 Can you run my real numbers?`;
   return `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
 }
