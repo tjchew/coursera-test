@@ -456,7 +456,6 @@ const NEWS = [
   {c:'Global', s:-1, pvt:-.004, t:()=>`Canada extends its ban on foreign home buyers`, d:'Other countries are watching to see whether keeping out foreign buyers cools prices.'},
   {c:'Global', s:1,  pvt:.004, t:()=>`Wealthy families move to Singapore as tensions rise elsewhere`, d:'Wealth managers report more enquiries from families looking for a stable base in Asia.'},
   {c:'Global', s:2,  r:-.002, j:-.2, t:()=>`Central banks around the world cut rates together`, d:'A joint move to support growth pushes borrowing costs down across Asia.'},
-  {c:'Global', s:-3, j:.6, r:-.004, pvt:-.01, hdb:-.004, rent:-.05, once:1, t:()=>`New pandemic: borders close and the economy slows sharply`, d:'Offices shut and travel stops. The central bank signals lower rates for longer. Landlords with foreign tenants are hit first.'},
   {c:'Global', s:-1, r:.002, t:()=>`Japan ends cheap money for good, and global rates edge up`, d:'The last big economy with near-zero rates is raising them. Borrowing costs everywhere feel the pull.'},
   /* Jobs and growth */
   {c:'Jobs',   s:2,  j:-.3, pvt:.003, t:()=>`AI boom: global tech firms expand their Singapore hubs`, d:'Thousands of jobs in AI and data centres are being added, many of them well paid.'},
@@ -501,6 +500,13 @@ const FUN=[
 ].map(([t,d])=>({c:'Kopi talk', s:0, t:()=>t, d}));
 /* More market stories */
 NEWS.push(
+  {c:'Global', s:-2, j:.3, r:.002, pvt:-.004, once:1, set:'war', t:()=>'War breaks out between Valdoria and Krastovia', d:'Oil prices jump and markets fall. Singapore is far from the fighting, but trade and shipping are hit.'},
+  {c:'Global', s:-1, r:.001, need:'war', once:1, t:()=>'The Valdoria–Krastovia war drags on, and shipping costs soar', d:'Imported goods are getting pricier. The central bank warns of higher inflation.'},
+  {c:'Global', s:1, pvt:.004, need:'war', once:1, t:()=>'Wealthy families flee the Valdoria–Krastovia war, some to Singapore', d:'Private bankers report a rush of enquiries. Prime condos are drawing interest.'},
+  {c:'Global', s:2, need:'war', once:1, t:()=>'Valdoria and Krastovia sign a ceasefire', d:'Markets rally on hopes of peace and oil prices fall back.'},
+  {c:'Global', s:-1, j:.2, once:1, set:'trade', t:()=>'Trade war: Zembara and Ostrava slap tariffs on each other', d:'Singapore exporters caught in the middle are cutting back.'},
+  {c:'Global', s:1, j:-.1, need:'trade', once:1, t:()=>'Zembara and Ostrava strike a trade deal', d:'Tariffs are coming down and regional factories are hiring again.'},
+  {c:'Global', s:-1, r:.001, once:1, t:()=>'Coup in Marisol sends investors running for safety', d:'Money is flowing into safe havens like Singapore dollars and bonds.'},
   {c:'Policy', s:1, rg:{19:.03}, once:1, t:()=>`Punggol Digital District fully open: tech firms move in`, d:'Thousands of jobs are arriving in the north-east. Agents expect demand for homes nearby to rise over the next year.'},
   {c:'Policy', s:1, rg:{24:.03,23:.01}, once:1, t:()=>`Tengah's forest town is nearly complete, with a new mall and MRT`, d:'Early residents complained of few amenities. That is about to change.'},
   {c:'Policy', s:1, rg:{9:.02,10:.01}, once:1, t:()=>`Orchard Road revamp: more homes, parks and car-free weekends`, d:'The government wants Orchard to be lived in, not just shopped in.'},
@@ -650,7 +656,7 @@ function rentCost(type, st=S){ if(!LIVING[type]) return 0; if(type==='parents') 
 /* Kids cost more in higher-income homes and less where money is tight. Working kids chip in. */
 function kidCost(st){ const f=clamp(Math.pow(Math.max(1,gross(st))/9000,.4),.65,1.4); return sum((st.kidList||[]).map(k=> (k.job?300:k.a<7?900:k.a<19?1100:k.a<23?(k.abroad?0:1300):300)*f)); }
 /* Money the family puts in: working kids at home, grown-up kids' allowance, parents chipping in */
-function famIn(st){ return sum((st.kidList||[]).map(k=>k.job||0)) + (st.kidAllow||0) + (st.par&&st.par.alive&&st.par.withYou?(st.par.chip||0):0); }
+function famIn(st){ return sum((st.kidList||[]).map(k=>k.job||0)) + (st.kidAllow||0) + (st.bizInc||0) + (st.par&&st.par.alive&&st.par.withYou?(st.par.chip||0):0); }
 const extrasCost = st => sum(Object.values(st.extras||{}));
 function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou; return (st.people.length*1000+kidCost(st)+(pa?400:0)+extrasCost(st))*infl + .25*take; }
 function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
@@ -969,6 +975,7 @@ function newGame(u){
   if(u.partner) s.people.push({who:'Partner', age:u.pt.age, income:u.pt.income, cit:u.pt.cit, oa:u.pt.cit==='FR'?0:u.pt.oa, ra:0, emp:true, out:0});
   s.startAge=u.me.age;
   s.par={age:Math.round(u.me.age+rnd(26,32)), alive:u.parents!=='passed', withYou:false, askT:0};
+  s.pandT = Math.random()<.05 ? 6+Math.floor(Math.random()*100) : null;  // about 1 game in 20 has a pandemic
   s.kidList=[]; s.kidsGone=[]; s.born=0; s.harm=70; s.extras={}; s.flags={}; s.chT={}; s.iou=[];
   for(let i=0;i<(u.kidsNow||0);i++) addKid(s, Math.floor(rnd(0, Math.max(1,Math.min(12,u.me.age-24)))), false);
   s.kidList.sort((a,b)=>b.a-a.a).forEach((k,i)=>k.ord=i+1);
@@ -1055,8 +1062,11 @@ function rollNews(s){
   const used=s.usedOnce||(s.usedOnce=[]), fresh=o=>!(o.n.once && used.includes(o.i));
   const flags=s.flags||(s.flags={}), y=yearOf(s.t), ready=o=>(!o.n.minY || y>=o.n.minY) && (!o.n.maxY || y<=o.n.maxY) && (!o.n.need || flags[o.n.need]);
   let n, i;
-  const rec=recordNews(s);
-  if(rec){ n=rec; i=-1; }
+  if(s.pandT!=null && s.t>=s.pandT && !s.flags.pand) startPandemic(s);
+  const forced=(s.fnews||[]).find(x=>x.at===s.t);
+  const rec=forced?null:recordNews(s);
+  if(forced){ n=forced.n; i=-1; }
+  else if(rec){ n=rec; i=-1; }
   else if(Math.random()<.15){
     const rf=s.recentFun||(s.recentFun=[]); let fp=FUN.map((x,j)=>j).filter(j=>!rf.includes(j)); if(!fp.length){ rf.length=0; fp=FUN.map((x,j)=>j); }
     const j=pick(fp); rf.push(j); n=FUN[j]; i=-1;
@@ -1101,6 +1111,20 @@ function rollNews(s){
 }
 
 /* When typical prices cross a round number, that's the headline */
+/* A pandemic: prices dip first, then usually (4 in 5) rally hard as rates are cut */
+function startPandemic(s){
+  const up=Math.random()<.8, t=s.t; s.flags.pand=t; s.flags.pandUp=up;
+  const N=(o)=>({c:'Global', ...o});
+  s.fnews=[
+    {at:t,   n:N({s:-3, j:.6, r:-.006, hdb:-.05, pvt:-.07, rent:-.06, t:()=>'A new virus spreads worldwide: borders close and offices shut', d:'Nobody knows how long this will last. Property viewings have stopped and buyers are holding back.'})},
+    {at:t+1, n:N({s:-2, j:.3, hdb:-.03, pvt:-.04, t:()=>'Lockdown: everyone works from home as home sales freeze', d:'Agents say deals have dried up. Some owners are cutting prices to sell.'})},
+    {at:t+2, n:N({c:'Banks', s:1, r:-.005, t:()=>'Rates slashed to near zero; government rolls out support packages', d:'Cheap loans and support for jobs aim to keep the economy afloat.'})},
+    {at:t+4, n:up ? N({c:'Market', s:2, hdb:.06, pvt:.05, t:()=>'Buyers rush for bigger homes to work from home in', d:'Cheap loans and more time at home are driving demand for space.'}) : N({c:'Market', s:-2, j:.3, hdb:-.03, pvt:-.04, t:()=>'Prices keep sliding as job losses mount', d:'More owners are forced to sell as the downturn drags on.'})},
+    {at:t+6, n:up ? N({c:'Market', s:2, hdb:.08, pvt:.06, t:()=>'Home prices hit new highs as building delays cut supply', d:'Construction stopped during lockdown, so fewer new homes are coming. Buyers are competing hard.'}) : N({c:'Market', s:0, t:()=>'The market finds a floor as the economy reopens', d:'Prices have stopped falling. Bargain hunters are back at showflats.'})},
+    {at:t+8, n:up ? N({c:'Market', s:1, hdb:.06, pvt:.04, t:()=>'Prices up sharply since the pandemic began', d:'Those who held on, or bought during the dip, are sitting on big gains.'}) : N({c:'Market', s:1, hdb:.01, pvt:.01, t:()=>'A slow recovery begins', d:'Prices are edging back up, but it will take time to regain the lost ground.'})}
+  ];
+  note(s,'Breaking news','A pandemic has hit',`Borders are closing, offices are shutting and home sales have frozen. Prices are already falling. Nobody knows what happens next. Do you sell, hold on, or go bargain hunting?`);
+}
 /* Record headlines follow the top prices that PropertyGuni can list, so news and listings agree */
 function recordNews(s){
   const m=s.mk, R=(s.flags.rec=s.flags.rec||{}), y=yearOf(s.t), top=1.06*1.05;
@@ -1206,6 +1230,8 @@ function lifeEvents(s){
 
 /* ---------- Family: kids, harmony, choices ---------- */
 const KID_NAMES=['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Zoe','Isaac','Hannah','Marcus','Rachel','Aiden','Natalie','Caleb','Megan'];
+const SONS=['Ethan','Ryan','Jayden','Lucas','Isaac','Marcus','Aiden','Caleb'];
+const isSon = k => SONS.includes(k.n);
 function migrate(s){
   if(!s) return;
   if(!s.kidList){ s.kidList=(s.kidAges||Array(s.kids||0).fill(5)).map((a,i)=>({n:KID_NAMES[i],a,ord:i+1,job:0})); s.born=s.kidList.length; }
@@ -1231,7 +1257,9 @@ function kidEvents(s,q){
   s.kidList.forEach(k=>{
     k.a+=.25;
     if(k.a>=7 && k.a-.25<7) log(s,'life','neutral',`${k.n} started Primary 1.`);
-    if(k.a>=18 && !k.uniAsked){ k.uniAsked=true; pushChoice(s,'uni',{kid:k.n}); }
+    if(isSon(k) && k.a>=18 && k.a-.25<18){ k.ns=true; log(s,'life','neutral',`${k.n} enlisted for National Service.`,true); note(s,'Family',`${k.n} is off to NS`,`${k.n} is serving two years of National Service. University or work will have to wait until he's 20.`); }
+    if(isSon(k) && k.a>=20 && k.a-.25<20){ harm(s,2); log(s,'life','good',`Proud moment: ${k.n} finished National Service.`,true); }
+    if(k.a>=(isSon(k)?20:18) && !k.uniAsked){ k.uniAsked=true; pushChoice(s,'uni',{kid:k.n}); }
     if(k.start && !k.job && k.a>=k.start){
       const pay=r50(rnd(2800,4500)*(k.boost||1)*Math.pow(1.025,Math.max(0,yearOf(s.t)-CFG.startYear)));
       k.pay=pay; k.job=r50(pay*rnd(.12,.2));
@@ -1258,6 +1286,21 @@ function otherEvents(s){
     else if(Math.random()<.03){ const c=r1k(INF(s)*rnd(3000,8000)); s.cash-=c; log(s,'life','bad',`Tenant damage at ${p.label}, after the deposit.`,true,-c); }
   });
   if(s.extras.car && s.carT!=null && s.t>=s.carT) pushChoice(s,'coe');
+  if(s.extras.car){ const r=Math.random();
+    if(r<.08){ const c=P$(s,300); s.cash-=c; harm(s,-1); log(s,'life','bad','Speeding ticket! A fine and demerit points.',false,-c); }
+    else if(r<.14){ const c=r1k(INF(s)*rnd(1500,3000)); s.cash-=c; log(s,'life','bad','A minor accident in a car park. The bumper needed fixing.',true,-c); }
+    else if(r<.17){ const c=r1k(INF(s)*rnd(3000,6000)); s.cash-=c; s.cboost=(s.cboost||0)-3; log(s,'life','bad','A serious car accident. Everyone is okay, but you paid the insurance excess and were without a car for weeks.',true,-c); }
+    else if(r<.27){ const c=r1k(INF(s)*rnd(800,2500)); s.cash-=c; log(s,'life','bad','Your car broke down and needed repairs.',true,-c); } }
+  if(Math.random()<.025){ const land=home&&home.kind==='LANDED';
+    if(land){ const c=r1k(INF(s)*rnd(10000,30000)); s.cash-=c; log(s,'life','bad','A flash flood swept through your street and water got into your house.',true,-c); }
+    else if(s.extras.car){ const c=r1k(INF(s)*rnd(3000,8000)); s.cash-=c; log(s,'life','bad','A flash flood damaged your car in a basement car park.',true,-c); }
+    else log(s,'life','neutral','Flash floods hit your area. Your home was spared.'); }
+  if(emp.length && Math.random()<.04){ const c=r1k(INF(s)*rnd(2000,8000)); s.cash+=c; harm(s,2); log(s,'life','good',`${pick(['You were named Employee of the Year','Your team won an industry award','You won a company innovation prize'])}!`,true,c); }
+  if(s.kidList.some(k=>k.a>=7&&k.a<18) && Math.random()<.06){ const k=pick(s.kidList.filter(k=>k.a>=7&&k.a<18)); harm(s,3); log(s,'life','good',`${k.n} won ${pick(['a science competition','a school art prize','a national chess tournament','a sports medal','a writing award'])}!`,true); }
+  if(s.biz && !s.biz.done && s.t>=s.biz.t){ const b=s.biz, r=Math.random(); b.done=true;
+    if(r<b.win){ s.bizInc=r50(P$(s,b.inc)); log(s,'life','good',`Your ${b.name} is a success! It now pays you about ${moneyFull(s.bizInc)} a month.`,true); note(s,'Business',`Your ${b.name} took off`,`It now brings in about ${moneyFull(s.bizInc)} a month on top of your salary.`); }
+    else if(r<b.win+.35){ const back=Math.round(b.cost*.5); s.cash+=back; log(s,'life','neutral',`Your ${b.name} only broke even, so you closed it and sold the equipment.`,true,back); }
+    else { harm(s,-3); log(s,'life','bad',`Your ${b.name} failed. The money you put in is gone.`,true); } }
   if(s.extras.car && s.carT==null) s.carT=s.t+20;
   const pet=s.pet;
   if(pet){ pet.age++;
@@ -1281,7 +1324,7 @@ function elderEvents(s){
   if(retiredHH(s)) harm(s,2);
   if(s.people[0].age<60 || !s.kidsGone.length) return;
   if(s.harm>=70 && !s.kidAllow && Math.random()<.35){
-    s.kidAllow=r50(rnd(300,600)*s.kidsGone.length);
+    s.kidAllow=r50(rnd(300,600)*Math.max(1,s.kidsGone.filter(k=>!k.abroad).length));
     log(s,'life','good',`Your grown-up kids now give you ${moneyFull(s.kidAllow)} a month.`,true);
     note(s,'Family','Your kids are giving back',`${s.kidsGone.map(k=>k.n).join(' and ')} now give you ${moneyFull(s.kidAllow)} a month between them, and say there's always a room for you. You were there for them, and they remember.`);
   } else if(s.harm<35 && !s.flags.cold && Math.random()<.3){
@@ -1294,7 +1337,7 @@ function elderEvents(s){
 const INF = s => Math.pow(1.025, s.t/4);
 const P$ = (s,x) => Math.round(x*INF(s)/100)*100;
 /* How long before the same kind of choice can come up again (quarters) */
-const COOL={holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, gadget:10, fitness:16, charity:8};
+const COOL={business:40, career:40, hobby:24, emigrate:16, holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, gadget:10, fitness:16, charity:8};
 function pushChoice(s,id,extra={}){
   if(s.prompts.some(x=>x.type==='choice' && x.id===id && x.kid===extra.kid && x.who===extra.who)) return;
   const init=CH_INIT[id]; s.prompts.push({type:'choice', id, v:Math.floor(Math.random()*1000), ...extra, ...(init?init(s,extra):{})}); s.chT[id]=s.t;
@@ -1314,7 +1357,10 @@ function randomChoice(s){
   if(s.cash>P$(s,15000)) C.push('invest');
   if(s.cash>P$(s,10000)){ C.push('scam'); if(ret) C.push('scam'); }
   if(!couple(s)){ if(s.cash>P$(s,10000)){ C.push('lovescam'); if(ret) C.push('lovescam'); } if(!s.dating && P[0].age<50) C.push('dating','dating'); }
-  C.push('angbao','gadget','fitness','charity');
+  C.push('angbao','gadget','fitness','charity','hobby');
+  if(!s.biz && P[0].age<60 && s.cash>P$(s,15000)) C.push('business');
+  if(P.some(p=>p.emp && !p.retired && p.age>=30 && p.age<50)) C.push('career');
+  if(s.kidsGone.some(k=>!k.abroad && !k.stayAsked)) C.push('emigrate');
   const ok=C.filter(id=>s.t-(s.chT[id]??-99) >= (id==='holiday'&&ret?4:(COOL[id]||16)));
   if(ok.length){ pushChoice(s,pick(ok)); return true; } return false;
 }
@@ -1359,11 +1405,11 @@ const V=(p,arr)=>arr[((p&&p.v)||0)%arr.length];
 const whoTxt=(s,i)=>s.people[i].who==='You'?'You':'Your partner';
 const ppl=(s,i)=>s.people[i].who==='You'?'you':'your partner';
 const CHOICES={
-  uni:{kicker:'Family', title:(s,p)=>`${p.kid} just finished school. What next?`, body:(s,p)=>`${p.kid} is 18. University costs money now, but usually means better pay later.`,
+  uni:{kicker:'Family', title:(s,p)=>`${p.kid} ${kidOf(s,p.kid)&&kidOf(s,p.kid).ns?'just finished NS':'just finished school'}. What next?`, body:(s,p)=>`${p.kid} is ${Math.floor((kidOf(s,p.kid)||{a:18}).a)}. University costs money now, but usually means better pay later.`,
     opts:(s,p)=>{ const k=kidOf(s,p.kid); return [
-      {l:'Local university', odds:`About ${money(P$(s,8000))} a year`, sub:'Starts work around 23.', h:3, fx:s=>{ if(k){ k.start=23; k.boost=1; } log(s,'life','good',`${p.kid} is going to a local university.`); }},
-      {l:'Overseas university', odds:moneyFull(p.c), sub:'Pricey, but a head start, and they\'ll remember it. More room at home too.', h:8, c:2, fx:s=>{ s.cash-=p.c; if(k){ k.start=23; k.abroad=true; k.boost=1.2; } log(s,'life','neutral',`${p.kid} is off to university overseas.`,true); }},
-      {l:'Straight to work', odds:'Saves money', sub:'Starts work at 19, on lower pay. They may feel you didn\'t back them.', h:-5, fx:s=>{ if(k){ k.start=19; k.boost=.8; } log(s,'life','neutral',`${p.kid} is going straight to work.`); }} ]; }},
+      {l:'Local university', odds:`About ${money(P$(s,8000))} a year`, sub:`Starts work around ${k&&k.ns?25:23}.`, h:3, fx:s=>{ if(k){ k.start=k.ns?25:23; k.boost=1; } log(s,'life','good',`${p.kid} is going to a local university.`); }},
+      {l:'Overseas university', odds:moneyFull(p.c), sub:'Pricey, but a head start, and they\'ll remember it. More room at home too.', h:8, c:2, fx:s=>{ s.cash-=p.c; if(k){ k.start=k.ns?25:23; k.abroad=true; k.boost=1.2; } log(s,'life','neutral',`${p.kid} is off to university overseas.`,true); }},
+      {l:'Straight to work', odds:'Saves money', sub:`Starts work at ${k&&k.ns?21:19}, on lower pay. They may feel you didn't back them.`, h:-5, fx:s=>{ if(k){ k.start=k.ns?21:19; k.boost=.8; } log(s,'life','neutral',`${p.kid} is going straight to work.`); }} ]; }},
   wed:{kicker:'Family', title:(s,p)=>`${p.kid} is getting married!`, body:(s,p)=>`${p.kid} is applying for a BTO with their partner and asked if you can help with the wedding and the downpayment.`,
     opts:(s,p)=>{ const k=kidOf(s,p.kid), go=(s,cold)=>{ if(k){ if(cold) k.cold=true; leaveHome(s,k,true); } }, big=P$(s,30000), small=P$(s,10000); return [
       {l:`Give ${moneyFull(big)}`, odds:'Generous', sub:'Covers most of their downpayment.', h:12, fx:s=>{ s.cash-=big; go(s); log(s,'life','good',`${p.kid} got married. You helped with their first home.`,true); }},
@@ -1429,6 +1475,26 @@ const CHOICES={
       {l:'Short course', odds:money(P$(s,3000)), sub:'Pay might or might not increase in the next few years.', h:0, fx:s=>{ s.cash-=P$(s,3000); P.boostUntil=s.t+20; P.boostF=pick([1,1,1.3,1.6,2.2]); log(s,'life','neutral','You finished a short course.'); }},
       {l:'Part-time degree', odds:money(P$(s,25000)), sub:'Three tough years. Pay will probably rise afterwards, by how much is anyone\'s guess.', h:-2, c:-4, fx:s=>{ s.cash-=P$(s,25000); P.degT=s.t+12; P.degR=rnd(.05,.3); log(s,'life','neutral','You started a part-time degree.',true); }},
       {l:'Not now', odds:'$0', sub:'Too busy.', h:0, fx:s=>log(s,'life','neutral','You skipped the course.') } ]; }},
+  business:{kicker:'Big idea', title:(s,p)=>V(p,['Start your own business?','Be your own boss?','A business idea won\'t leave you alone']), body:(s,p)=>V(p,['You\'ve always wanted to run something of your own.','A friend wants a partner for a new venture.','Your weekend hobby has paying customers asking for more.']),
+    opts:s=>[
+      {l:'Open a small café', odds:money(P$(s,60000)), sub:'Big money in, big risk. About a third succeed.', h:1, c:-2, fx:s=>{ s.cash-=P$(s,60000); s.biz={name:'café', cost:P$(s,60000), t:s.t+4, win:.35, inc:3000}; log(s,'life','neutral','You opened a café. Results in about a year.',true,-P$(s,60000)); }},
+      {l:'Start an online shop', odds:money(P$(s,10000)), sub:'Smaller bet, smaller payoff.', h:0, c:-1, fx:s=>{ s.cash-=P$(s,10000); s.biz={name:'online shop', cost:P$(s,10000), t:s.t+4, win:.4, inc:800}; log(s,'life','neutral','You started an online shop. Results in about a year.',true,-P$(s,10000)); }},
+      {l:'Keep your day job', odds:'$0', sub:'Steady is good.', h:0, fx:s=>log(s,'life','neutral','You kept your day job.') } ]},
+  career:{kicker:'Career', title:(s,p)=>V(p,['A mid-career switch?','Time for something new?','Tired of the same old job?']), body:(s,p)=>V(p,['You\'ve been in the same field for years and it no longer excites you.','A government programme pays you to retrain in a new industry.','A friend says their industry is hiring, and growing fast.']),
+    opts:s=>{ const P=s.people.find(p=>p.emp && !p.retired && p.age>=30 && p.age<50)||s.people[0]; return [
+      {l:'Switch careers', odds:'Pay −20% now', sub:'Start lower, but pay could grow faster. You\'ll enjoy work more.', h:1, c:3, cl:'career', fx:s=>{ P.income=r50(P.income*.8); P.boostUntil=s.t+24; P.boostF=pick([1.3,1.8,2.4]); log(s,'life','neutral',`${P.who==='You'?'You':'Your partner'} switched careers.`,true); }},
+      {l:'Take a night course first', odds:money(P$(s,4000)), sub:'Test the waters before jumping.', h:0, c:-1, fx:s=>{ s.cash-=P$(s,4000); P.boostUntil=s.t+12; P.boostF=pick([1,1.3,1.6]); log(s,'life','neutral','You took a night course.'); }},
+      {l:'Stay where you are', odds:'Safe', sub:'Better the devil you know.', h:0, fx:s=>log(s,'life','neutral','You stayed in your field.') } ]; }},
+  hobby:{kicker:'Lifestyle', title:(s,p)=>V(p,['A new hobby?','Weekends feel empty','Try something new?']), body:(s,p)=>V(p,['You\'ve been meaning to pick up something fun.','Your friends all seem to have a hobby except you.','A community club is running new classes.']),
+    opts:s=>[
+      {l:'Photography', odds:money(P$(s,3000)), sub:'A good camera and weekend photo walks.', h:1, c:3, cl:'hobby', fx:s=>{ s.cash-=P$(s,3000); log(s,'life','good','You took up photography.'); }},
+      {l:'Cooking classes', odds:money(P$(s,800)), sub:'Better dinners for everyone at home.', h:3, c:1, cl:'hobby', fx:s=>{ s.cash-=P$(s,800); log(s,'life','good','You took up cooking.'); }},
+      {l:'Join a running club', odds:money(P$(s,200)), sub:'Cheap, healthy and social.', h:1, c:2, cl:'hobby', fx:s=>{ s.cash-=P$(s,200); log(s,'life','good','You joined a running club.'); }} ]},
+  emigrate:{kicker:'Family', title:(s,p)=>{ const k=s.kidsGone.find(x=>!x.abroad&&!x.stayAsked); return `${k?k.n:'Your child'} wants to move overseas`; }, body:(s,p)=>`They got a job offer in ${V(p,['Australia','London','Canada','New Zealand','the US'])} and want to settle there.`,
+    opts:s=>{ const k=s.kidsGone.find(x=>!x.abroad&&!x.stayAsked); return [
+      {l:'Support them', odds:money(P$(s,10000)), sub:'A send-off gift to help them settle in.', h:4, fx:s=>{ s.cash-=P$(s,10000); if(k) k.abroad=true; log(s,'life','neutral',`${k?k.n:'Your child'} moved overseas with your blessing.`,true); }},
+      {l:'Give your blessing', odds:'$0', sub:'Video calls every Sunday.', h:1, fx:s=>{ if(k) k.abroad=true; log(s,'life','neutral',`${k?k.n:'Your child'} moved overseas.`,true); }},
+      {l:'Ask them to stay', odds:'$0', sub:'They might listen. They might not.', h:-6, fx:s=>{ if(!k) return; k.stayAsked=true; if(Math.random()<.5) log(s,'life','neutral',`${k.n} decided to stay in Singapore.`,true); else { k.abroad=true; harm(s,-2); log(s,'life','bad',`${k.n} moved overseas anyway.`,true); } }} ]; }},
   angbao:{kicker:'Friends', title:(s,p)=>V(p,['A wedding invitation','Another wedding dinner','Save the date!']), body:(s,p)=>`${V(p,['A colleague','An old schoolmate','Your cousin','A good friend','Your neighbour\'s son','Your army buddy'])} is getting married at a ${V({v:(p.v||0)>>2},['hotel banquet','Chinese restaurant','garden wedding','beach resort'])}.`,
     opts:s=>{ const n=couple(s)?2:1, hi=P$(s,200*n), mid=P$(s,130*n); return [
       {l:'Go and give a generous ang bao', odds:moneyFull(hi), sub:'A good night out with old friends.', h:2, c:1, fx:s=>{ s.cash-=hi; log(s,'life','good','You went to the wedding dinner.'); }},
@@ -2166,6 +2232,7 @@ function flowHTML(){
     ${f.mort?`<div class="minus"><span>Mortgage (CPF pays ${moneyFull(f.oaPays)})</span><b>−${moneyFull(f.mort-f.oaPays)}</b></div>`:''}
     ${f.hold?`<div class="minus"><span>Upkeep, S&amp;CC, tax</span><b>−${moneyFull(f.hold)}</b></div>`:''}
     ${f.rentIn?`<div class="plus"><span>Rent you collect</span><b>+${moneyFull(f.rentIn)}</b></div>`:''}
+    ${s.bizInc?`<div class="plus"><span>Your business</span><b>+${moneyFull(s.bizInc)}</b></div>`:''}
     ${s.kidAllow?`<div class="plus"><span>Allowance from your grown-up kids</span><b>+${moneyFull(s.kidAllow)}</b></div>`:''}
     ${(s.kidList||[]).filter(k=>k.job).map(k=>`<div class="plus"><span>${esc(k.n)} chips in</span><b>+${moneyFull(k.job)}</b></div>`).join('')}
     ${s.par&&s.par.alive&&s.par.withYou&&s.par.chip?`<div class="plus"><span>Your parents chip in</span><b>+${moneyFull(s.par.chip)}</b></div>`:''}
