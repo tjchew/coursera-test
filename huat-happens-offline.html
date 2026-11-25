@@ -242,7 +242,7 @@ canvas.chart{width:100%;height:auto;display:block}
 b.amt{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
 b.amt.out{color:var(--bad);background:var(--bad-bg)} b.amt.in{color:var(--good);background:var(--good-bg)}
 .memory{display:block;font-size:12px;color:var(--muted);font-style:italic;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
-.linkbtn{display:inline-block;margin-top:2px;font:inherit;font-size:12px;font-weight:700;color:var(--focus);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.linkbtn{display:inline;margin-left:6px;vertical-align:baseline;font:inherit;font-size:12px;font-weight:700;color:var(--focus);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 button.xs{font:inherit;font-size:11px;font-weight:700;margin-left:4px;border:1.5px solid var(--ink);background:var(--card);border-radius:6px;padding:0 6px;cursor:pointer}
 .tile b.up{color:var(--good)} .tile b.down{color:var(--bad)}
 .why{display:inline-block;color:var(--bad);font-weight:700;font-size:12px;background:var(--bad-bg);border:1.5px solid #f0a99c;border-radius:6px;padding:2px 7px}
@@ -2222,7 +2222,7 @@ function propCard(p){
     <div class="kv">
       <div><span>${ready?'Market value':'Est. value at keys'}</span><b>${moneyFull(v)}${(()=>{ const base=p.inherited?p.inhV:p.price; if(!base) return ''; const ch=v/base-1; return ` <span class="chg ${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} (${signPct(ch)})</span>`; })()}</b></div>
       <div><span>${p.inherited?'Inherited':'Bought'}</span><b>${yearOf(p.buyT)} (${(()=>{ const y=Math.floor((s.t-p.buyT)/4); return y<1?'under 1 yr':y+' yr'+(y>1?'s':''); })()})</b></div>
-      <div><span>Loan left</span><b>${moneyFull(lo)}</b>${ready && p.loan && p.loan.bal>1 && s.t>=p.loan.startT?`<button class="linkbtn" data-a="payopen" data-id="${p.id}">Clear loan</button>`:''}</div>
+      <div><span>Loan left</span><b>${moneyFull(lo)}${ready && p.loan && p.loan.bal>1 && s.t>=p.loan.startT?` <button class="linkbtn" data-a="payopen" data-id="${p.id}">Clear loan</button>`:''}</b></div>
       <div><span>Your equity</span><b class="${eq<0?'neg':''}">${moneyFull(eq)}</b></div>
       <div><span>CPF used + interest</span><b>${moneyFull(cpfIn(p))}</b></div>
       ${m?`<div><span>Mortgage</span><b>${moneyFull(m)}/mo</b></div><div><span>Rate</span><b>${pct(loanRate(p),2)} ${p.loan.type==='HDB'?'HDB':'bank'}</b></div>`:''}
@@ -2898,6 +2898,8 @@ function person(c,x,kind,i){
 function drawPortrait(cv,s){
   const c=cv.getContext('2d'), W=cv.width, H=cv.height; c.imageSmoothingEnabled=false; c.clearRect(0,0,W,H);
   px(c,0,0,W,H,'#f6e7c8'); for(let x=0;x<W;x+=8) px(c,x,0,4,H-8,'#f0dcb6'); px(c,0,H-8,W,8,'#c99a62'); px(c,0,H-8,W,1,'#8a5a2b');
+  // Late parents: two small framed photos on the wall
+  if(s.par && !s.par.alive){ [[3,'#8e7cc3'],[12,'#7a9e7e']].forEach(([x,shirt])=>{ px(c,x,2,8,9,'#8a5a2b'); px(c,x+1,3,6,7,'#e9e3d6'); px(c,x+3,4,3,3,'#e8b890'); px(c,x+3,4,3,1,'#d8d8d8'); px(c,x+2,7,5,3,shirt); }); px(c,9,1,3,1,'#6b4423'); }
   const home=s.living==='own'&&s.props.find(p=>p.id===s.homeId), ten=(home&&home.rooms)||0;
   const f={elders:eldersHome(s)?2:0, adults:s.people.length, kidAges:s.kidList.map(k=>k.a), pet:s.pet&&s.pet.kind, tenants:ten};
   const w=f.elders*8+f.adults*6+f.kidAges.reduce((t,a)=>t+(a>=16?6:4),0)+(f.pet?8:0)+(ten?4+ten*6:0);
