@@ -1503,11 +1503,13 @@ const CHOICES={
       {l:'Go and give a standard ang bao', odds:moneyFull(mid), sub:'Enough to cover your seat.', h:1, fx:s=>{ s.cash-=mid; log(s,'life','neutral','You went to the wedding dinner.'); }},
       {l:'Send your regrets', odds:'$0', sub:'Too busy this time.', h:-1, fx:s=>log(s,'life','neutral','You skipped the wedding dinner.') } ]; }},
   gadget:{kicker:'Lifestyle', title:(s,p)=>V(p,['Your phone just died','Your laptop gave up','The TV went black']), body:(s,p)=>V(p,['The screen is cracked and it won\'t charge.','It made a strange noise and never turned on again.','It\'s been dying slowly for months. Today it finally did.']),
-    opts:s=>[
-      {l:'Latest flagship phone', odds:money(P$(s,1800)), sub:'Best camera, newest everything.', h:0, c:2, fx:s=>{ s.cash-=P$(s,1800); log(s,'life','neutral','You bought the latest phone.'); }},
-      {l:'Mid-range phone', odds:money(P$(s,600)), sub:'Does everything you need.', h:0, c:1, fx:s=>{ s.cash-=P$(s,600); log(s,'life','neutral','You bought a mid-range phone.'); }},
-      {l:'Repair the old one', odds:money(P$(s,150)), sub:'Good enough for another year.', h:0, fx:s=>{ s.cash-=P$(s,150); log(s,'life','neutral','You repaired your phone.'); }} ]},
-  fitness:{kicker:'Health', title:(s,p)=>V(p,['Time to get fit?','Your jeans feel tighter','Doctor\'s orders']), body:(s,p)=>V(p,['Your health screening says you should exercise more.','Climbing the stairs leaves you out of breath.','Your friends just signed up for a 10km run and want you to join.']),
+    opts:(s,p)=>{ const G=V(p,[
+        {n:'phone', hi:['Latest flagship phone','Best camera, newest everything.',1800], mid:['Mid-range phone','Does everything you need.',600], fix:['Repair the old one','Good enough for another year.',150]},
+        {n:'laptop', hi:['Top-of-the-range laptop','Fast, light and lasts for years.',2500], mid:['Mid-range laptop','Fine for work and streaming.',1000], fix:['Repair the old one','A new battery and it limps on.',250]},
+        {n:'TV', hi:['Big new OLED TV','Movie nights at home will never be the same.',3000], mid:['Mid-range smart TV','A decent picture for the price.',900], fix:['Repair the old one','A new power board might do it.',200]}]);
+      const o=(x,c)=>({l:x[0], odds:money(P$(s,x[2])), sub:x[1], h:0, c, fx:s=>{ s.cash-=P$(s,x[2]); log(s,'life','neutral',x===G.fix?`You repaired the ${G.n}.`:`You bought a new ${G.n}.`); }});
+      return [o(G.hi,2), o(G.mid,1), o(G.fix,0)]; }},
+  fitness:{kicker:'Health', title:(s,p)=>V(p,['Time to get fit?','Your jeans feel tighter','Doctor\'s orders']), body:(s,p)=>V(p,['Your health screening says you should exercise more.','Climbing the stairs leaves you out of breath.','Your doctor says your blood pressure is creeping up, and it\'s time to get moving.']),
     opts:s=>[
       {l:'Join a gym', odds:`${money(P$(s,150))}/mo`, sub:'Classes, a pool and no excuses.', h:1, c:3, cl:'fit', fx:s=>{ s.extras.gym=150; log(s,'life','good','You joined a gym.'); }},
       {l:'Run at the park', odds:'$0', sub:'Free, if you actually go.', h:1, c:1, cl:'fit', fx:s=>log(s,'life','good','You started running at the park.') },
