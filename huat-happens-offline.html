@@ -2994,7 +2994,7 @@ document.addEventListener('click', e=>{
     case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); UI.sheet=null; save(); break;
     case 'p-ok': S.prompts.shift(); save(); break;
     case 'img-close': UI.bigImg=null; renderLayer(); return;
-    case 'music': { const on=!musicPref(); musicSetPref(on); if(on) musicStart(); else musicStop(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+    case 'music': { if(MUSIC.on){ musicSetPref(false); musicStop(); } else { musicSetPref(true); musicStart(); } return; }
     case 'sum-ok': UI.sumEv=null; renderLayer(); return;
     case 'p-next': { S.prompts.shift();
       if(v==='buy') openSheet('buy');
@@ -3050,8 +3050,9 @@ function musicNote(t,semi,len,type,vol){
 function musicStart(){
   if(MUSIC.on) return;
   try{ MUSIC.ctx=MUSIC.ctx||new (window.AudioContext||window.webkitAudioContext)(); MUSIC.ctx.resume(); }catch(e){ return; }
-  const c=MUSIC.ctx; if(!MUSIC.master){ MUSIC.master=c.createGain(); MUSIC.master.connect(c.destination); }
-  MUSIC.master.gain.setValueAtTime(.06,c.currentTime); MUSIC.on=true; MUSIC.next=c.currentTime+.1;
+  const c=MUSIC.ctx; if(!MUSIC.master){ MUSIC.master=c.createGain(); MUSIC.master.connect(c.destination);
+    try{ const b=c.createBuffer(1,1,22050), src=c.createBufferSource(); src.buffer=b; src.connect(c.destination); src.start(0); }catch(e){} } // unlocks audio on iPhones
+  MUSIC.master.gain.cancelScheduledValues(c.currentTime); MUSIC.master.gain.setValueAtTime(.16,c.currentTime); MUSIC.on=true; MUSIC.next=c.currentTime+.1; musicLabels();
   const beat=.28;
   MUSIC.timer=setInterval(()=>{ if(!MUSIC.on) return; while(MUSIC.next<c.currentTime+.5){ const i=MUSIC.step++, n=MEL[i%MEL.length];
     if(n!=null) musicNote(MUSIC.next,n,beat*.9,'square',.5);
@@ -3059,10 +3060,14 @@ function musicStart(){
     if(i%2===1) musicNote(MUSIC.next,BASS[Math.floor(i/8)%BASS.length]+7-12,beat*.5,'triangle',.25);
     MUSIC.next+=beat; } },120);
 }
-function musicStop(){ MUSIC.on=false; clearInterval(MUSIC.timer); MUSIC.timer=null; if(MUSIC.master && MUSIC.ctx) MUSIC.master.gain.setTargetAtTime(0,MUSIC.ctx.currentTime,.05); }
-function musicBtn(){ const on=musicPref(); return `<button class="btn sm" data-a="music" aria-pressed="${on}" aria-label="Music ${on?'on':'off'}">${on?'♪ Music on':'♪ Music off'}</button>`; }
-// Browsers only allow sound after a tap: start on the first one if music is on
-document.addEventListener('pointerdown', ()=>{ if(musicPref() && !MUSIC.on) musicStart(); }, {once:true});
+function musicStop(){ MUSIC.on=false; clearInterval(MUSIC.timer); MUSIC.timer=null; if(MUSIC.master && MUSIC.ctx){ MUSIC.master.gain.cancelScheduledValues(MUSIC.ctx.currentTime); MUSIC.master.gain.setTargetAtTime(0,MUSIC.ctx.currentTime,.05); } musicLabels(); }
+/* The button shows what you can actually hear */
+const musicLabel = () => MUSIC.on ? '♪ Music on' : '♪ Music off';
+function musicBtn(){ return `<button class="btn sm" data-a="music" aria-pressed="${MUSIC.on}">${musicLabel()}</button>`; }
+function musicLabels(){ document.querySelectorAll('[data-a=music]').forEach(b=>{ b.textContent=musicLabel(); b.setAttribute('aria-pressed',MUSIC.on); }); }
+// Browsers only allow sound after a tap: start on the first tap if music is on (the music button handles itself)
+function firstTap(e){ if(e.target.closest && e.target.closest('[data-a=music]')) return; document.removeEventListener('pointerdown',firstTap); if(musicPref() && !MUSIC.on) musicStart(); }
+document.addEventListener('pointerdown', firstTap);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) musicStop(); else if(musicPref() && MUSIC.ctx) musicStart(); });
 
 /* =========================================================
