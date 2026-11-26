@@ -631,6 +631,12 @@ const maAll = st => sum(st.people.map(p=>p.ma||0));
 const BHS = st => 79000*Math.pow(1.04,st.t/4);   // Basic Healthcare Sum (2026), excess MediSave flows on
 const FRSof = st => 220400*Math.pow(1.035,st.t/4);   // FRS = 2 x BRS ($110,200 in 2026), +3.5% a year
 const frsOf = (p,st) => p.frs || FRSof(st);              // fixed for life in the year you turn 55
+function cpfReq(p){ return p.frs ? p.frs-(p.pledged||0) : Infinity; }     // retirement sum to keep in RA (FRS less home pledge)
+function cpfWdMax(p){ if(p.age<55 || p.cit==='FR' || !p.frs) return 0;
+  const oa=Math.max(0,p.oa), ra=Math.max(0,p.ra||0), m=Math.max(0,oa+ra-cpfReq(p)), base=p.wd5?0:5000;   // $5,000 can be withdrawn even if the sum isn't met
+  return Math.floor(m<base?Math.min(base,oa+ra):m); }
+function cpfWithdraw(p,amt){ amt=Math.min(amt,cpfWdMax(p)); if(amt<=0) return 0;
+  const fromOA=Math.min(Math.max(0,p.oa),amt); p.oa-=fromOA; const r=amt-fromOA; if(r>0){ if((p.ra||0)-r<cpfReq(p)) p.wd5=true; p.ra-=r; } return amt; }
 function cpfRefund(p,x,st){ if(p.frs){ const r=Math.min(x, Math.max(0,p.frs-(p.ra||0))); p.ra=(p.ra||0)+r; x-=r; } p.oa+=x; }   // after 55, refunds set aside the FRS first
 function cpfAdd(p,w,st){ const r=w*raRate(p.age), room=Math.max(0,frsOf(p,st)-(p.ra||0)), toRA=Math.min(r,room);   // RA only up to the FRS, the rest goes to OA
   p.oa+=w*oaRate(p.age)+(r-toRA); p.sa=(p.sa||0)+w*saRate(p.age); p.ra=(p.ra||0)+toRA; p.ma=(p.ma||0)+w*maRate(p.age); maSpill(p,st); }
@@ -1023,6 +1029,7 @@ function newGame(u){
   else if(u.live==='own1' && s.props[1]){ s.living='own'; s.homeId=s.props[1].id; }
   else if(u.live==='rent') s.living=u.rentType;
   else s.living='parents';
+  s.people.forEach(p=>{ if(p.age>=55 && p.cit!=='FR') p.frs=FRSof(s); });
   s.profile={partner:u.partner, ages:s.people.map(p=>p.age), cits:s.people.map(p=>p.cit), inc:gross(s), oa:oaAll(s), cash:u.cash, homeTxt:homeText(u)};
   s.news = rollNews(s); s.mk.dh=0; s.mk.dp=0;
   log(s,'news','neutral', s.news.text);
@@ -1217,7 +1224,7 @@ function lifeEvents(s){
       const counted=Math.min(pledged, FRS/2, Math.max(0,FRS-p.ra)); p.pledged=counted;   // home pledge only covers the shortfall, up to half the FRS; nothing leaves the home
       const need=Math.max(0,FRS-counted-p.ra), fromOA=Math.min(Math.max(0,p.oa),need); p.oa-=fromOA; p.ra+=fromOA;
       const extra=Math.max(0,sa-toRA);
-      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)} for CPF LIFE payouts from 65${extra?`, and the ${moneyFull(extra)} above the ${moneyFull(FRS)} Full Retirement Sum went to OA`:''}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}.${counted?` The home is pledged for the remaining ${moneyFull(counted)} of the ${moneyFull(FRS)} Full Retirement Sum. The CPF used on the home stays in it and is only refunded when it is sold.`:''}`); }
+      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)} for CPF LIFE payouts from 65${extra?`, and the ${moneyFull(extra)} above the ${moneyFull(FRS)} Full Retirement Sum went to OA`:''}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}.${counted?` The home is pledged for the remaining ${moneyFull(counted)} of the ${moneyFull(FRS)} Full Retirement Sum. The CPF used on the home stays in it and is only refunded when it is sold.`:''} CPF above this can now be withdrawn as cash (Monthly money › CPF contributions).`); }
     if(q===1 && p.cit==='PR'){
       const spouseSC=couple(s) && s.people.some(o=>o!==p && o.cit==='SC');
       if(Math.random()<(spouseSC?.10:.05)){ p.cit='SC'; s.stats.citizen=(s.stats.citizen||0)+1;
@@ -1710,7 +1717,7 @@ function monthLoop(s){
     s.cash+=cf;
   }
   s.cash*= s.cash>0 ? 1+.01/4 : 1+.07/4;
-  s.people.forEach(p=>{ if(p.ra) p.ra*=1+.04/4; if(p.sa) p.sa*=1+.04/4; if(p.ma){ p.ma*=1+.04/4; maSpill(p,s); } });
+  s.people.forEach(p=>{ if(p.age>=55 && !p.frs && p.cit!=='FR') p.frs=FRSof(s); if(p.ra) p.ra*=1+.04/4; if(p.sa) p.sa*=1+.04/4; if(p.ma){ p.ma*=1+.04/4; maSpill(p,s); } });
 }
 
 function moveIn(s, p, why){
@@ -2334,7 +2341,7 @@ function flowHTML(){
     ${f.saIn?`<div><span>CPF SA</span><b>+${moneyFull(f.saIn)}</b></div>`:''}
     ${f.raIn?`<div><span>CPF RA</span><b>+${moneyFull(f.raIn)}</b></div>`:''}
     ${f.maIn?`<div><span>MediSave</span><b>+${moneyFull(f.maIn)}</b></div>`:''}
-    ${s.people.map(p=>p.cit==='FR'?'':`<div><span>${p.who==='You'?'Your':'Partner\'s'} CPF</span><b class="tiny">OA ${money(p.oa)} · ${p.age<55?'SA '+money(p.sa||0):'RA '+money(p.ra||0)} · MA ${money(p.ma||0)}</b></div>`).join('')}
+    ${s.people.map(p=>p.cit==='FR'?'':`<div><span>${p.who==='You'?'Your':'Partner\'s'} CPF</span><b class="tiny">OA ${money(p.oa)} · ${p.age<55?'SA '+money(p.sa||0):'RA '+money(p.ra||0)} · MA ${money(p.ma||0)}${cpfWdMax(p)>=1000?` <button class="linkbtn" data-a="wdopen" data-v="${s.people.indexOf(p)}">Withdraw</button>`:''}</b></div>`).join('')}
     </div></details>`:''}
     <div class="minus"><span>Living costs${s.kids?` (incl. ${s.kids} kid${s.kids>1?'s':''})`:''}</span><b>−${moneyFull(f.living)}</b></div>
     ${f.rent?`<div class="minus"><span>${s.living==='parents'?'Allowance to parents':'Rent'}</span><b>−${moneyFull(f.rent)}</b></div>`:''}
@@ -2411,6 +2418,7 @@ function sheetHTML(){
   if(t==='decouple') return sheetWrap('Decouple', decoupleHTML(), walletHTML());
   if(t==='improve') return sheetWrap('Improve your home', improveHTML(), improveFoot());
   if(t==='paydown') return payHTML();
+  if(t==='cpfwd') return wdHTML();
   return '';
 }
 function helpHTML(){
@@ -2644,6 +2652,27 @@ function payInfo(s,p,amt,src){
   const saved=Math.max(0,(now-after)*L.n-amt), have=src==='cpf'?oaOf(s,p.owners):Math.max(0,s.cash);
   return {L,bank,lock,pen,now,after,left,saved,have};
 }
+function wdHTML(){
+  const s=S, i=UI.wdWho??0, p=s.people[i]; if(!p) return '';
+  const maxA=cpfWdMax(p), top=Math.floor(maxA/1000)*1000||Math.floor(maxA), amt=Math.min(UI.wdAmt??top, top);
+  const who=p.who==='You'?'Your':'Partner\'s', oaLoan=s.props.some(x=>x.loan&&x.loan.bal>1&&x.owners.includes(i));
+  const opts=s.people.map((q,k)=>cpfWdMax(q)>=1?chip2('wd-who',k,`${q.who==='You'?'You':'Partner'} (${money(cpfWdMax(q))})`,k===i):'').join('');
+  const inner=`<p class="small">From 55 you can withdraw your OA, and any RA savings above the retirement sum you must keep (${moneyFull(cpfReq(p))}). You can withdraw as many times as you like.</p>
+    ${s.people.filter(q=>cpfWdMax(q)>=1).length>1?`<span class="qlabel">Whose CPF</span><div class="opts">${opts}</div>`:''}
+    <div class="card"><div class="rows" style="margin-top:0">
+      <div><span>${who} OA</span><b>${moneyFull(Math.max(0,p.oa))}</b></div>
+      <div><span>${who} RA</span><b>${moneyFull(p.ra||0)}</b></div>
+      <div><span>Retirement sum to keep</span><b>${moneyFull(cpfReq(p))}</b></div>
+      <div class="plus"><span>You can withdraw</span><b>${moneyFull(maxA)}</b></div></div></div>
+    ${top>=1000?`<label class="field" for="wd-amt"><span>Amount <b id="wdAmtV">${moneyFull(amt)}</b></span><input type="range" id="wd-amt" min="0" max="${top}" step="1000" value="${amt}"></label>`:''}
+    ${oaLoan?`<p class="small">⚠ Your OA helps pay your home loan each month. Withdraw it and more of the loan comes from cash.</p>`:''}
+    ${p.age<65?`<p class="small">Money left in CPF earns 2.5% (OA) to 4% (RA). Cash in the bank earns less.</p>`:''}`;
+  const foot = UI.wdConfirm
+    ? `<div class="note" style="margin:0">Withdraw <b>${moneyFull(amt)}</b> from ${who.toLowerCase()} CPF into cash?</div>
+       <div class="row"><button class="btn" data-a="wd-cancel" style="flex:1">Cancel</button><button class="btn primary" data-a="wd-do" style="flex:1.3">Confirm</button></div>`
+    : `<button class="btn primary" data-a="wd-review" ${amt>=1?'':'disabled'}>Withdraw ${moneyFull(amt)}</button>`;
+  return sheetWrap('Withdraw CPF', inner, foot);
+}
 function payHTML(){
   const s=S, p=s.props.find(x=>x.id===UI.payId); if(!p||!p.loan) return '';
   const src=UI.paySrc||'cash', maxA=Math.max(0,Math.min(p.loan.bal, (src==='cpf'?oaOf(s,p.owners):Math.max(0,s.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
@@ -2777,6 +2806,7 @@ function modalHTML(pr){
   if(pr.type==='crisis'){ const sel=s.props.filter(p=>s.t>=p.readyT);
     return wrap(`<span class="big-t">Cash crunch</span><h2>You're ${moneyFull(-s.cash)} in debt</h2><p>Your cash ran out and the debt grows at 7% a year. The bank wants a plan.</p><p class="small">The bank's limit is <b>${moneyFull(debtLimit(s))}</b> (about 12 months of your income). Past it, the bank forces a sale at 10% below market. With nothing left to sell, you're bankrupt and the game ends.</p>
     ${extrasCost(s)>0?`<div class="tiles"><button class="tile" data-a="p-cut"><span class="t1"><span>Cut costs: sell the car, end the helper and cleaner</span><span class="odds">Save ${moneyFull(sum(['car','helper','cleaner'].map(k=>s.extras[k]||0)))}/mo</span></span><span class="small">Keep your home and trim the lifestyle.</span></button></div>`:''}
+    ${sum(s.people.map(cpfWdMax))>=1000?`<div class="tiles"><button class="tile" data-a="p-wd"><span class="t1"><span>Withdraw CPF to pay the debt</span><span class="odds">Up to ${moneyFull(Math.min(-s.cash,sum(s.people.map(cpfWdMax))))}</span></span><span class="small">You're 55 or older, so CPF above your retirement sum can be taken out.</span></button></div>`:''}
     ${sel.length?`<div class="tiles">${sel.map(p=>{ const sc=saleCalc(p,s,.93); return `<button class="tile" data-a="p-forced" data-id="${p.id}"><span class="t1"><span>Sell ${esc(p.label)}</span><span class="odds">7% below value</span></span><span class="small">About ${moneyFull(sc.cash)} cash after paying off the loan</span></button>`; }).join('')}</div>`:'<p class="small">Nothing is ready to sell. You carry the debt for now.</p>'}
     <button class="btn" data-a="p-ok">${sel.length?'Ride it out (risky)':'OK'}</button>`); }
   return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`);
@@ -3126,6 +3156,12 @@ document.addEventListener('click', e=>{
     case 'room-rem': { const p=S.props.find(x=>x.id===id); if(p && p.rooms){ p.rooms--; log(S,'deal','neutral','Your room tenant moved out.'); toast('Room tenant moved out'); save(); } break; }
     case 'invite-par': if(S.par && S.par.alive && !S.par.withYou){ S.prompts.push({type:'parents', invited:true}); } break;
     case 'drop-x': { const k=v; if(S.extras[k]){ delete S.extras[k]; delete S.cmod[k]; if(k==='car'){ S.cmod.transit=-2; const c=r1k(rnd(5000,20000)); S.cash+=c; S.carT=null; log(S,'life','neutral',`You sold the car for ${moneyFull(c)}.`,true); toast(`Car sold for ${moneyFull(c)}`); } else { harm(S,-1); log(S,'life','neutral',`You ended the ${k}'s contract.`); toast('Monthly costs cut'); } save(); } break; }
+    case 'wdopen': UI.wdWho=+v; UI.wdAmt=null; UI.wdConfirm=false; openSheet('cpfwd'); renderLayer(); return;
+    case 'wd-who': UI.wdWho=+v; UI.wdAmt=null; UI.wdConfirm=false; UI.keepScroll=true; renderLayer(); return;
+    case 'wd-review': UI.wdConfirm=true; UI.keepScroll=true; renderLayer(); return;
+    case 'wd-cancel': UI.wdConfirm=false; UI.keepScroll=true; renderLayer(); return;
+    case 'wd-do': { const p=S.people[UI.wdWho??0]; if(!p) return; const maxA=cpfWdMax(p), top=Math.floor(maxA/1000)*1000||Math.floor(maxA), amt=cpfWithdraw(p,Math.min(UI.wdAmt??top,top)); if(amt<1) return;
+      S.cash+=amt; log(S,'life','neutral',`${p.who==='You'?'You':'Your partner'} withdrew ${moneyFull(amt)} of CPF savings as cash.`,true,amt); toast('CPF withdrawn'); UI.sheet=null; save(); break; }
     case 'payopen': UI.payId=id; UI.payAmt=null; UI.paySrc='cash'; UI.payConfirm=false; openSheet('paydown'); renderLayer(); return;
     case 'pay-src': UI.paySrc=v; UI.payAmt=null; UI.payConfirm=false; UI.keepScroll=true; renderLayer(); return;
     case 'pay-review': UI.payConfirm=true; UI.keepScroll=true; renderLayer(); return;
@@ -3171,6 +3207,8 @@ document.addEventListener('click', e=>{
     case 'p-par': { const pr=S.prompts.shift(); if(v==='no' && pr.invited){ save(); break; } if(v==='yes'){ S.par.withYou=true; harm(S,5); log(S,'life','good','Your parents moved in with you.',true); pushChoice(S,'pflat'); } else { S.par.askT=S.t+12; harm(S,-4); } save(); break; }
     case 'p-sell': S.prompts.shift(); openSheet('sell'); UI.sellConfirm=id; save(); break;
     case 'p-live': S.prompts.shift(); parentsOut(S); S.living=v; S.homeId=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); save(); break;
+    case 'p-wd': { S.prompts.shift(); let need=Math.max(0,-S.cash), got=0; for(const p of S.people){ if(need<=0) break; const g=cpfWithdraw(p,need); got+=g; need-=g; } S.cash+=got;
+      log(S,'life','neutral',`You withdrew ${moneyFull(got)} of CPF savings to pay down the debt.`,true,got); save(); break; }
     case 'p-cut': { S.prompts.shift(); let c=0; if(S.extras.car){ c=r1k(rnd(5000,20000)); S.cash+=c; S.carT=null; } ['car','helper','cleaner'].forEach(k=>{ delete S.extras[k]; delete S.cmod[k]; }); if(c) S.cmod.transit=-2; harm(S,-2); log(S,'life','neutral',`You cut costs${c?` and sold the car for ${moneyFull(c)}`:''}.`,true); save(); break; }
     case 'p-forced': S.prompts.shift(); sellProp(id,.07,true); save(); break;
     case 'real': UI.real=v; break;
@@ -3188,6 +3226,7 @@ document.addEventListener('change', e=>{
   if(t.tagName==='SELECT' && t.dataset.k && UI.buy){ UI.buy[t.dataset.k]=t.value; UI.buy.listings=null; UI.buy.sel=null; UI.keepScroll=true; renderLayer(); return; }
   if(t.id==='b-auto'){ UI.ballot.auto=t.checked; return; }
   if(t.id==='u-loanAmt'){ UI.buy.loanAmt=+t.value; UI.keepScroll=true; renderLayer(); return; }
+  if(t.id==='wd-amt'){ UI.wdAmt=+t.value; UI.wdConfirm=false; UI.keepScroll=true; renderLayer(); return; }
   if(t.id==='pay-amt'){ UI.payAmt=+t.value; UI.payConfirm=false; UI.keepScroll=true; renderLayer(); return; }
   if(t.id==='u-pledge'){ UI.buy.pledge=t.checked; UI.keepScroll=true; renderLayer(); return; }
 });
@@ -3195,6 +3234,7 @@ document.addEventListener('input', e=>{
   const t=e.target;
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
   if(t.id==='u-loanAmt'){ const el=document.getElementById('loanAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
+  if(t.id==='wd-amt'){ const el=document.getElementById('wdAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.id==='pay-amt'){ const el=document.getElementById('payAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
