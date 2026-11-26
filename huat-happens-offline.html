@@ -1300,7 +1300,7 @@ function lifeEvents(s){
   { const c=capsAt(s); if(s.capN==null) s.capN=c.n; if(s.ec27==null) s.ec27=yearOf(s.t)>=2028;
     if(!s.ec27 && yearOf(s.t)>=2028){ s.ec27=true; log(s,'news','neutral','EC household income ceiling rises from $16,000 to $18,000, starting with the first EC launches under the new rules.',true); }
     if(c.n>s.capN){ s.capN=c.n; log(s,'news','neutral',`Income ceilings raised: BTO ${moneyFull(c.bto)}, singles ${moneyFull(c.single)}, EC ${moneyFull(c.ec)}. (Game scenario, not an actual policy.)`,true);
-      note(s,'Policy (game scenario)','Income ceilings raised',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}. This is a game scenario for long games. It is not an announced policy.`); } }
+      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, foot:'This is a game scenario for long games. It is not an announced policy.'}); } }
   s.cexp=s.cexp||{}; for(const k of Object.keys(s.cexp)){ if(s.t>=s.cexp[k]){ delete s.cexp[k]; delete s.cmod[k]; if(k==='fit') log(s,'life','neutral','A year has passed. The gym-pass glow has worn off.'); } }
   s.grandkids=s.grandkids||[];
   for(const k of s.kidsGone){ if(!k.married || k.abroad) continue; k.gkN=k.gkN||0; if(k.wedT==null) k.wedT=s.t; if(k.gkN<2 && s.t-(k.gkT??k.wedT)>=4 && Math.random()<.06){ const g={n:pick(['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Olivia','Kai','Zoe']), of:k.n, t:s.t}; k.gkN++; k.gkT=s.t; s.grandkids.push(g); harm(s,4); log(s,'life','good',`${k.n} had a baby! Say hello to your grandchild, ${g.n}.`,true); note(s,'Family','You\'re a grandparent!',`${k.n} had a baby, ${g.n}. Expect birthday parties, red packets and the occasional babysitting request.`); } }
@@ -2847,7 +2847,7 @@ function decoupleHTML(){
 function modalHTML(pr){
   const s=S;
   const wrap=inner=>`<div class="overlay center"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
-  if(pr.type==='note') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2><p>${esc(pr.body)}</p><button class="btn primary" data-a="p-ok">OK</button>`);
+  if(pr.type==='note') return wrap(`<span class="big-t"${pr.game?' style="color:var(--bad)"':''}>${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2><p>${esc(pr.body)}</p>${pr.foot?`<p class="small" style="color:var(--muted,#6b7280)">* ${esc(pr.foot)}</p>`:''}<button class="btn primary" data-a="p-ok">OK</button>`);
   if(pr.type==='mop'||pr.type==='ssd'){ const p=s.props.find(x=>x.id===pr.id); if(!p) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`);
     const sc=saleCalc(p), after=afterSale(s,p.id);
     const bCondo=maxBudget({kind:'CONDO',price:0,mkt:'pvt',flat:'3-bed'},after,{});
