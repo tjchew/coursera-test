@@ -2598,6 +2598,10 @@ function buyView(){
     : `${walletHTML()}<button class="btn primary" data-a="u-buy" ${q.ok?'':'disabled'}>Buy for ${money(L.price)}</button>`;
   return sheetWrap('Buy a home', inner, foot);
 }
+function refundSplit(st,sc){ let ra=0; sc.parts.forEach((x,i)=>{ const q=st.people[i]; if(q&&q.frs) ra+=Math.min(x,Math.max(0,q.frs-(q.ra||0))); }); return {ra, oa:sc.refund-ra}; }
+function refundRows(st,sc,sign){ const r=refundSplit(st,sc);
+  return r.ra>0?`<div class="plus"><span>Back to CPF RA (up to the FRS)</span><b>${sign}${moneyFull(r.ra)}</b></div>${r.oa>0?`<div class="plus"><span>Back to CPF OA</span><b>${sign}${moneyFull(r.oa)}</b></div>`:''}`
+    :`<div class="plus"><span>Back to CPF OA</span><b>${sign}${moneyFull(sc.refund)}</b></div>`; }
 function sellHTML(){
   const s=S;
   if(!s.props.length) return `<div class="empty">You don't own any property yet.</div>`;
@@ -2609,12 +2613,12 @@ function sellHTML(){
         <div><span>Expected sale price</span><b>${moneyFull(sc.price)}</b></div>
         ${p.inherited?'':`<div class="${sc.price>=p.price?'plus':'minus'}"><span>Growth if you sell now</span><b>${sc.price>=p.price?'+':'−'}${moneyFull(Math.abs(sc.price-p.price))} (${signPct(sc.price/p.price-1)})</b></div>`}
         <div class="minus"><span>Pay off loan</span><b>−${moneyFull(sc.loan)}</b></div>
-        <div class="minus"><span>CPF refund (back to OA)</span><b>−${moneyFull(sc.refund)}</b></div>
+        <div class="minus"><span>CPF refund (CPF used + 2.5% interest)</span><b>−${moneyFull(sc.refund)}</b></div>
         ${sc.ssd?`<div class="minus ssd"><span>⚠ Seller's stamp duty ${pct(sc.ssdR)}</span><b>−${moneyFull(sc.ssd)}</b></div>`:''}
         ${sc.claw?`<div class="minus"><span>Subsidy clawback</span><b>−${moneyFull(sc.claw)}</b></div>`:''}
         <div class="minus"><span>Agent 2% + GST, legal</span><b>−${moneyFull(sc.comm+sc.legal)}</b></div>
         <div class="tot"><span>Cash in hand</span><b class="${sc.cash<0?'neg':''}">${moneyFull(sc.cash)}</b></div>
-        <div class="plus"><span>Back to CPF OA</span><b>+${moneyFull(sc.refund)}</b></div>
+        ${refundRows(s,sc,'+')}
       </div>
       ${!cs.ok?`<p class="why">${esc(cs.why)}</p>`:conf?`${sc.ssd?`<div class="redbox"><b>⚠ Selling now costs ${moneyFull(sc.ssd)} in Seller's Stamp Duty.</b> Wait until ${qName(ssdEndT(p))} to sell SSD-free.</div>`:''}<div class="warnbox">Sell ${esc(p.label)} now?${s.homeId===p.id?' You can stay on for 3 months. Next, you\'ll choose where to live: buy your next home, rent, or move in with family.':''}</div><div class="row"><button class="btn" data-a="sell-no" style="flex:1">Keep it</button><button class="btn dark" data-a="sell-yes" data-id="${p.id}" style="flex:1">Yes, sell</button></div>`:`<button class="btn primary" data-a="sell-ask" data-id="${p.id}">Sell this</button>`}
     </div>`; }).join('');
@@ -2774,7 +2778,7 @@ function modalHTML(pr){
       else { bKeep=maxBudget({kind:'NL',price:0,mkt:'pvt',flat:'3-bed'},s,{pledge:true}); keepTxt='New launch, keeping this one (ABSD back if you sell in time)'; } }
     return wrap(`<span class="big-t">${pr.type==='mop'?'MOP is up':'SSD period is over'}</span><h2>Sell, or hold?</h2>
     <p>${esc(p.label)} is now free to ${pr.type==='mop'?'sell or rent out':'sell with no SSD'}. It's worth about <b>${moneyFull(sc.price)}</b>. You paid ${moneyFull(p.price)}.</p>
-    <div class="rows"><div class="plus"><span>Cash if you sell now</span><b>${moneyFull(sc.cash)}</b></div><div class="plus"><span>Back to CPF OA</span><b>${moneyFull(sc.refund)}</b></div>${sc.claw?`<div class="minus"><span>Subsidy clawback</span><b>−${moneyFull(sc.claw)}</b></div>`:''}</div>
+    <div class="rows"><div class="plus"><span>Cash if you sell now</span><b>${moneyFull(sc.cash)}</b></div>${refundRows(s,sc,'')}${sc.claw?`<div class="minus"><span>Subsidy clawback</span><b>−${moneyFull(sc.claw)}</b></div>`:''}</div>
     <div class="card stack" style="padding:12px"><span class="lbl">If you sell, you could buy up to</span>
       <div class="rows"><div><span>Resale condo</span><b>${bCondo?moneyFull(bCondo):'—'}</b></div><div><span>New launch</span><b>${bNL?moneyFull(bNL):'—'}</b></div><div><span>Resale HDB</span><b>${bHDB?moneyFull(bHDB):'—'}</b></div>
       ${bKeep?`<div><span>${keepTxt}</span><b>${moneyFull(bKeep)}</b></div>`:''}</div></div>
