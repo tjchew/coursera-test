@@ -144,6 +144,14 @@ details.flow summary{cursor:pointer;font-weight:700;list-style:none;display:flex
 details.flow summary::-webkit-details-marker{display:none}
 details.flow summary::after{content:'+';font-family:var(--f-pix)}
 details.flow[open] summary::after{content:'−'}
+details.cpfd{border-bottom:1px dashed var(--line);padding:6px 0;font-size:14px}
+details.cpfd summary{font-weight:400;display:flex;justify-content:space-between;gap:12px}
+details.flow details.cpfd summary::after{content:none !important;display:none}
+details.cpfd summary span::after{content:' ▸';color:var(--muted,#667)}
+details.cpfd[open] summary span::after{content:' ▾'}
+details.cpfd summary b{font-variant-numeric:tabular-nums}
+details.cpfd .rows{margin:4px 0 0 12px}
+details.cpfd .rows > div{font-size:13px}
 .rows{display:flex;flex-direction:column;margin-top:8px}
 .rows > div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .rows > div:last-child{border-bottom:0}
@@ -2321,11 +2329,13 @@ function flowHTML(){
     ${s.people.map(p=>`<div><span>${p.who==='You'?'Your':'Partner\'s'} salary (${CIT[p.cit]})${p.retired?' · retired':p.partTime&&p.emp?' · part-time':p.emp?'':' · between jobs'}</span><b>${moneyFull(p.emp?p.income:0)}</b></div>`).join('')}
     <div class="plus"><span>Take-home pay (after CPF)${f.cpfLife?', incl. CPF LIFE payouts':''}</span><b>${moneyFull(f.take)}</b></div>
     ${f.cpfLife?`<div class="plus"><span>CPF LIFE payout</span><b>+${moneyFull(f.cpfLife)}</b></div>`:''}
+    ${(f.oaIn+f.saIn+f.raIn+f.maIn)>0||s.people.some(p=>p.cit!=='FR')?`<details class="cpfd" id="cpfdet"${UI.cpfOpen?' open':''}><summary><span>CPF contributions</span><b>+${moneyFull(f.oaIn+f.saIn+f.raIn+f.maIn)}</b></summary><div class="rows">
     <div><span>CPF OA</span><b>+${moneyFull(f.oaIn)}</b></div>
     ${f.saIn?`<div><span>CPF SA</span><b>+${moneyFull(f.saIn)}</b></div>`:''}
     ${f.raIn?`<div><span>CPF RA</span><b>+${moneyFull(f.raIn)}</b></div>`:''}
     ${f.maIn?`<div><span>MediSave</span><b>+${moneyFull(f.maIn)}</b></div>`:''}
     ${s.people.map(p=>p.cit==='FR'?'':`<div><span>${p.who==='You'?'Your':'Partner\'s'} CPF</span><b class="tiny">OA ${money(p.oa)} · ${p.age<55?'SA '+money(p.sa||0):'RA '+money(p.ra||0)} · MA ${money(p.ma||0)}</b></div>`).join('')}
+    </div></details>`:''}
     <div class="minus"><span>Living costs${s.kids?` (incl. ${s.kids} kid${s.kids>1?'s':''})`:''}</span><b>−${moneyFull(f.living)}</b></div>
     ${f.rent?`<div class="minus"><span>${s.living==='parents'?'Allowance to parents':'Rent'}</span><b>−${moneyFull(f.rent)}</b></div>`:''}
     ${f.mort?`<div class="minus"><span>Mortgage (CPF pays ${moneyFull(f.oaPays)})</span><b>−${moneyFull(f.mort-f.oaPays)}</b></div>`:''}
@@ -3188,7 +3198,7 @@ document.addEventListener('input', e=>{
   if(t.id==='pay-amt'){ const el=document.getElementById('payAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
-document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
+document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='cpfdet') UI.cpfOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
