@@ -147,7 +147,7 @@ details.flow[open] summary::after{content:'−'}
 details.cpfd{border-bottom:1px dashed var(--line);padding:6px 0;font-size:14px}
 details.cpfd summary{font-weight:400;display:flex;justify-content:space-between;gap:12px}
 details.flow details.cpfd summary::after{content:none !important;display:none}
-details.cpfd summary span::after{content:' ▸';color:#ffcd3c;font-size:1.3em;line-height:1;vertical-align:-1px;-webkit-text-stroke:1px #17202f}
+details.cpfd summary span::after{content:' ▸';color:#ffcd3c;font-size:1.82em;line-height:0;vertical-align:-.1em;-webkit-text-stroke:1.2px #17202f}
 details.cpfd[open] summary span::after{content:' ▾'}
 .rows > div.cpfbal{flex-wrap:wrap;align-items:center}
 .rows > div.cpfbal b{flex:1 1 auto;min-width:0;white-space:normal}
@@ -346,7 +346,7 @@ const CFG = {
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
   hall: [],
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,5,50,53,57,59,61,63,65,67,68,70,71,72,73,74,77,78,81,86,99], distN: 400
+  dist: [5,5,48,53,57,60,62,64,65,67,68,70,71,72,73,75,76,79,85,91,99], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -743,11 +743,26 @@ function ssdRate(p, st=S){
 const ssdEndT = p => p.buyT + (p.ssd==='old'?12:16);
 function drawFrac(p, st){ const dur=Math.max(1,p.readyT-p.buyT); if(st.t<p.readyT) return Math.min(.8,.07+.73*(st.t-p.buyT)/dur); return Math.min(1,.8+.2*(st.t-p.readyT)/4); }
 /* Pull CPF from owners' OAs in proportion to their balances. Records it as CPF used on property p. */
+/* CPF housing limits: Valuation Limit (price at purchase) and Withdrawal Limit (120% of VL, only with the BRS set aside).
+   They apply to homes on bank loans (private, EC, HDB with bank loan). HDB-loan flats are exempt. */
+const cpfLimited = p => !!p && !(p.loan && p.loan.type==='HDB') && !p.inherited;
+const vlOf = p => p.vl || p.price || 0;
+const BRSof = st => 110200*Math.pow(1.035,st.t/4);
+function brsFree(st,q){ const brs=q.frs?q.frs/2:BRSof(st), oa=Math.max(0,q.oa);       // OA usable beyond the VL once the BRS is kept aside
+  return q.age<55 ? Math.min(oa, Math.max(0, oa+(q.sa||0)-brs)) : Math.max(0, oa-Math.max(0, brs-(q.ra||0))); }
+function cpfRoom(st,p,owners){ owners=owners||p.owners; const all=sum(owners.map(i=>Math.max(0,st.people[i].oa)));
+  if(!cpfLimited(p)) return {max:all, r1:Infinity, r2:Infinity};
+  const vl=vlOf(p), used=sum(p.cu), r1=Math.max(0,vl-used), r2=Math.max(0,1.2*vl-Math.max(used,vl)), t1=Math.min(r1,all);
+  const free=sum(owners.map(i=>brsFree(st,st.people[i]))); return {max:t1+Math.min(r2,free,all-t1), r1, r2, vl}; }
 function drawOA(st, owners, amt, p){
-  const bal=owners.map(i=>Math.max(0,st.people[i].oa)), tot=sum(bal), take=Math.min(amt,tot);
-  if(take<=0) return 0;
-  owners.forEach((i,k)=>{ const part=take*bal[k]/tot; st.people[i].oa-=part; if(p) p.cu[i]+=part; });
-  return take;
+  const pull=(w,a)=>{ const tot=sum(w); if(tot<=0||a<=0) return 0; const t=Math.min(a,tot); owners.forEach((i,k)=>{ const part=t*w[k]/tot; st.people[i].oa-=part; if(p) p.cu[i]+=part; }); return t; };
+  if(!cpfLimited(p)) return pull(owners.map(i=>Math.max(0,st.people[i].oa)), amt);
+  const R0=cpfRoom(st,p,owners); let got=pull(owners.map(i=>Math.max(0,st.people[i].oa)), Math.min(amt,R0.r1));
+  if(amt-got>0 && R0.r2>0) got+=pull(owners.map(i=>brsFree(st,st.people[i])), Math.min(amt-got,R0.r2));
+  const used=sum(p.cu), vl=vlOf(p);
+  if(!p.vlHit && used>=vl-1 && vl>0){ p.vlHit=true; log(st,'deal','bad',`CPF used on ${p.label} reached its Valuation Limit (${moneyFull(vl)}). From now, CPF can only go up to ${moneyFull(vl*1.2)} if each owner keeps the Basic Retirement Sum in CPF. The rest is paid in cash.`,true); }
+  if(!p.wlHit && used>=vl*1.2-1 && vl>0){ p.wlHit=true; log(st,'deal','bad',`CPF used on ${p.label} reached its Withdrawal Limit (${moneyFull(vl*1.2)}). All instalments are now paid in cash.`,true); }
+  return got;
 }
 /* What is stopping the household from balloting or buying right now */
 function locks(st=S){
@@ -2312,6 +2327,7 @@ function propCard(p){
       <div><span>Loan left</span><b>${moneyFull(lo)}${ready && p.loan && p.loan.bal>1 && s.t>=p.loan.startT?` <button class="linkbtn" data-a="payopen" data-id="${p.id}">Clear loan</button>`:''}</b></div>
       <div><span>Your equity</span><b class="${eq<0?'neg':''}">${moneyFull(eq)}</b></div>
       <div><span>CPF used + interest</span><b>${moneyFull(cpfIn(p))}</b></div>
+      ${cpfLimited(p)&&!p.inherited?`<div><span>CPF limit used</span><b class="${sum(p.cu)>=vlOf(p)-1?'neg':''}">${Math.round(sum(p.cu)/vlOf(p)*100)}% of VL ${money(vlOf(p))}${sum(p.cu)>=vlOf(p)*1.2-1?' · cash only':''}</b></div>`:''}
       ${m?`<div><span>Mortgage</span><b>${moneyFull(m)}/mo</b></div><div><span>Rate</span><b>${pct(loanRate(p),2)} ${p.loan.type==='HDB'?'HDB':'bank'}</b></div>`:''}
       ${p.atKeys?`<div><span>Due at keys</span><b>${moneyFull(p.atKeys)}</b></div>`:''}
       ${p.inherited?'<div><span>How you got it</span><b>Inherited</b></div>':`<div><span>You paid</span><b>${moneyFull(p.price)}</b></div>`}
@@ -2328,7 +2344,8 @@ function monthlyFlow(st=S){
   const rent=LIVING[st.living]?rentCost(st.living,st):0;
   let mort=0,hold=0,rentIn=0;
   st.props.forEach(p=>{ if(st.t>=p.readyT){ hold+=holdCost(p,st); if(p.rented&&st.homeId!==p.id) rentIn+=rentOf(p,st)*.9; if(p.rooms&&st.homeId===p.id&&st.living==='own') rentIn+=roomRent(p,st)*p.rooms*.95; } mort+=curPmt(p,st); });
-  const oaPays=Math.min(mort, oaIn+Math.max(0,oaAll(st))/3);
+  const cpfOK=sum(st.props.map(p=>{ const m=curPmt(p,st); if(!m) return 0; return cpfLimited(p)?Math.min(m,cpfRoom(st,p).max):m; }));
+  const oaPays=Math.min(cpfOK, oaIn+Math.max(0,oaAll(st))/3);
   const fam=famIn(st);
   return {g,take,oaIn,saIn,raIn,maIn,living,rent,mort,hold,rentIn,fam,cpfLife,oaPays,net:take-living-rent-hold+rentIn+fam-(mort-oaPays)};
 }
@@ -2682,7 +2699,7 @@ function wdHTML(){
 }
 function payHTML(){
   const s=S, p=s.props.find(x=>x.id===UI.payId); if(!p||!p.loan) return '';
-  const src=UI.paySrc||'cash', maxA=Math.max(0,Math.min(p.loan.bal, (src==='cpf'?oaOf(s,p.owners):Math.max(0,s.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
+  const src=UI.paySrc||'cash', maxA=Math.max(0,Math.min(p.loan.bal, (src==='cpf'?cpfRoom(s,p).max:Math.max(0,s.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
   const full=maxA>=p.loan.bal-.5, top=full?Math.ceil(p.loan.bal/1000)*1000:Math.floor(maxA/1000)*1000;
   let amt=Math.min(UI.payAmt??top, top); if(full && amt>=top) amt=p.loan.bal; amt=Math.min(amt,maxA); const I=payInfo(s,p,amt,src);
   const endAge=Math.floor(s.people[0].age+p.loan.n/12);
@@ -2692,7 +2709,7 @@ function payHTML(){
       <div><span>Monthly payment now</span><b>${moneyFull(I.now)}</b></div>
       <div><span>Loan ends when you're</span><b>${endAge}</b></div></div>
       ${endAge>=63?`<p class="small" style="margin-top:8px">You'd still be paying this loan in retirement, when income usually drops. Clearing some now lightens that load.</p>`:''}</div>
-    <span class="qlabel">Pay with</span><div class="opts">${chip2('pay-src','cash',`Cash (${money(Math.max(0,s.cash))})`,src==='cash')}${chip2('pay-src','cpf',`CPF OA (${money(oaOf(s,p.owners))})`,src==='cpf')}</div>
+    <span class="qlabel">Pay with</span><div class="opts">${chip2('pay-src','cash',`Cash (${money(Math.max(0,s.cash))})`,src==='cash')}${chip2('pay-src','cpf',`CPF OA (${money(cpfRoom(s,p).max)}${cpfLimited(p)&&cpfRoom(s,p).max<oaOf(s,p.owners)-1?' within limit':''})`,src==='cpf')}</div>
     ${maxA>=1000?`<label class="field" for="pay-amt"><span>Amount <b id="payAmtV">${moneyFull(amt)}</b></span><input type="range" id="pay-amt" min="0" max="${top}" step="1000" value="${Math.min(top,Math.ceil(amt/1000)*1000)}"></label>`:'<div class="empty">Not enough in this account to pay down the loan.</div>'}
     <div class="card"><div class="rows" style="margin-top:0">
       <div class="minus"><span>You pay now</span><b>−${moneyFull(amt+I.pen)}</b></div>
@@ -3174,7 +3191,7 @@ document.addEventListener('click', e=>{
     case 'pay-review': UI.payConfirm=true; UI.keepScroll=true; renderLayer(); return;
     case 'pay-cancel': UI.payConfirm=false; UI.keepScroll=true; renderLayer(); return;
     case 'pay-do': { const p=S.props.find(x=>x.id===UI.payId); if(!p||!p.loan) return; const src=UI.paySrc||'cash';
-      const maxA=Math.max(0,Math.min(p.loan.bal,(src==='cpf'?oaOf(S,p.owners):Math.max(0,S.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
+      const maxA=Math.max(0,Math.min(p.loan.bal,(src==='cpf'?cpfRoom(S,p).max:Math.max(0,S.cash))-(src==='cash'&&p.loan.type!=='HDB'?p.loan.bal*.015:0)));
       const full=maxA>=p.loan.bal-.5, top=full?Math.ceil(p.loan.bal/1000)*1000:Math.floor(maxA/1000)*1000;
       let amt=Math.min(UI.payAmt??top, top); if(full && amt>=top) amt=p.loan.bal; amt=Math.min(amt,maxA); const I=payInfo(S,p,amt,src); if(amt<1) return;
       if(src==='cpf') drawOA(S,p.owners,amt,p); else S.cash-=amt; S.cash-=I.pen;
