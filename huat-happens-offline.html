@@ -335,7 +335,7 @@ const CFG = {
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
   hall: [],
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,5,53,57,61,63,65,67,69,70,72,73,75,76,77,79,81,83,86,90,99], distN: 400
+  dist: [5,5,50,53,57,59,61,63,65,67,68,70,71,72,73,74,77,78,81,86,99], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -671,7 +671,7 @@ function leaseText(p, st=S){
 const loanOut = p => p.loan ? p.loan.bal + (p.loan.total - p.loan.drawn) : 0;
 const cpfIn = p => p.cu[0]+p.cu[1]+p.ca[0]+p.ca[1];
 function equity(p, st=S){ const v=value(p,st); return v - loanOut(p) - (p.atKeys||0) - v*(p.claw||0); }
-function netWorth(st=S){ return st.cash + oaAll(st) + raAll(st) + saAll(st) + maAll(st) + sum(st.props.map(p=>equity(p,st))); }
+function netWorth(st=S){ return st.cash + oaAll(st) + raAll(st) + saAll(st) + sum(st.props.map(p=>equity(p,st))); }
 const loanRate = (p, st=S) => p.loan.type==='HDB' ? CFG.hdbRate : st.mk.rate + CFG.spread;
 function stressPmt(p){ const L=p.loan; if(!L) return 0; const out=loanOut(p); if(out<1) return 0; return pmt(L.type==='HDB'?CFG.hdbStress:CFG.bankStress, Math.max(12,L.n), out); }
 function curPmt(p, st=S){ const L=p.loan; if(!L||st.t<L.startT||L.bal<1) return 0; return pmt(loanRate(p,st), Math.max(1,L.n), L.bal); }
@@ -2790,7 +2790,7 @@ function endHTML(){
     <div class="grid2">
       <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span></div>
       <div><span class="lbl">Property equity</span><b>${moneyFull(sum(s.props.map(p=>equity(p,s))))}</b></div>
-      <div><span class="lbl">CPF (OA, SA, RA, MediSave)</span><b>${moneyFull(oaAll(s)+saAll(s)+raAll(s)+maAll(s))}</b></div>
+      <div><span class="lbl">CPF (OA, SA, RA)</span><b>${moneyFull(oaAll(s)+saAll(s)+raAll(s))}</b></div>
       <div><span class="lbl">Cash</span><b>${moneyFull(s.cash)}</b></div>
       <div><span class="lbl">Homes owned now</span><b>${s.props.length}</b></div>
       <div><span class="lbl">Homes bought</span><b>${s.stats.buys}</b></div>
