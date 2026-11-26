@@ -591,6 +591,7 @@ const oddsTxt = o => o>=.5 ? `${Math.round(o*100)}% chance` : `1 in ${Math.max(2
    HOUSEHOLD + RULES
    ========================================================= */
 const couple = st => st.people.length===2;
+const singleParent = st => !couple(st) && (st.kidList||[]).some(k=>k.a<18);
 const gross = st => sum(st.people.map(p=>p.emp?p.income:0));
 const grossOf = (st,ow) => sum(ow.map(i=>st.people[i].emp?st.people[i].income:0));
 const oaOf = (st,ow) => sum(ow.map(i=>Math.max(0,st.people[i].oa)));
@@ -729,7 +730,7 @@ function locks(st=S){
 
 function ballotOdds(kind, tier, flat, st=S){
   let o = HDB_TIERS[tier].odds; if(kind==='SBF') o*=.5;
-  if(!couple(st)) o*=.35;
+  if(!couple(st)) o*=singleParent(st)?.7:.35;
   if(st.subs>0) o*=.4;
   o *= ({'2-room Flexi':1.1,'3-room':1.15,'4-room':1,'5-room':.75})[flat]||1;
   if(st.streak.stdFails>=2 && tier==='std' && couple(st) && st.subs===0) o*=1.4;
@@ -755,7 +756,8 @@ function elig(L, st, owners){
     else if(st.subs===1) add(true, 'Second-timer: lower ballot odds, no first-timer grants, resale levy applies', true);
   }
   if(k==='BTO'||k==='SBF'){
-    if(single){ add(P[0].age>=35,'Singles must be 35 or older'); add(L.flat==='2-room Flexi','Singles can only pick 2-room Flexi'); add(inc<=CFG.btoSingleCap,`Income ceiling $7,000 (yours: ${moneyFull(inc)})`); }
+    if(single && singleParent(st)){ add(P[0].age>=21,'Single parents must be 21 or older'); add(['2-room Flexi','3-room'].includes(L.flat),'Single parents can pick a 2-room Flexi or 3-room flat'); add(inc<=CFG.btoCap,`Household income ceiling $14,000 (yours: ${moneyFull(inc)})`); }
+    else if(single){ add(P[0].age>=35,'Singles must be 35 or older'); add(L.flat==='2-room Flexi','Singles can only pick 2-room Flexi'); add(inc<=CFG.btoSingleCap,`Income ceiling $7,000 (yours: ${moneyFull(inc)})`); }
     else add(inc<=CFG.btoCap, `Household income ceiling $14,000 (yours: ${moneyFull(inc)})`);
     add(own.length===0, own.length ? 'Nobody in the household can own property when applying. Sell first.' : 'Nobody in the household owns property');
     add(st.t-st.lastPrivSaleT>=10, 'No private property sold in the last 30 months');
@@ -763,7 +765,7 @@ function elig(L, st, owners){
   if(k==='HDB'){
     // HDB singles rules: resale at 35 (unmarried/divorced), or 21 if orphaned (a late parent was SC or PR)
     const orphan = !st.par || !st.par.alive;
-    if(single) add(P[0].age>=(orphan?21:35), orphan?'Orphaned singles can buy a resale flat from 21':'Singles must be 35 or older (21 if orphaned)');
+    if(single) add(P[0].age>=(orphan||singleParent(st)?21:35), singleParent(st)?'Single parents can buy a resale flat from 21':orphan?'Orphaned singles can buy a resale flat from 21':'Singles must be 35 or older (21 if orphaned or a single parent)');
     if(ownHDB.length) add(true, `You own ${ownHDB.map(p=>p.label).join(', ')}. You can buy this flat, but must sell your current HDB flat within 6 months of completion.`, true);
     // The 15-month wait-out was removed on 28 Jul 2026. Private owners can buy a resale flat straight away, without an HDB loan, and must sell the private home within 6 months.
     if(ownPriv.length) add(true, `${couple(st)?'Your household owns':'You own'} private property (${ownPriv.map(p=>p.label).join(', ')}). You can buy this flat without an HDB loan or grants, but must sell the private home within 6 months of completion.`, true);
@@ -792,7 +794,7 @@ function quote(L, st=S, opt={}){
   const privRecent = st.props.some(p=>isPrivK(p.kind)) || st.t-st.lastPrivSaleT<10;
   if(st.subs===0 && hasSC(st,owners) && !(k==='HDB' && privRecent)){
     const big=(L.flat==='5-room'||L.flat==='Executive');
-    if(bto) q.subGrant=ehg(hhInc,single);
+    if(bto) q.subGrant=ehg(hhInc,single && !singleParent(st));
     else if(k==='HDB'){ const cap=single?7000:14000; const cpg = hhInc<=cap ? (single?(big?25000:40000):(big?50000:80000)) : 0; q.subGrant=ehg(hhInc,single)+cpg; }
     else if(k==='EC' && !single) q.subGrant = hhInc<=10000?30000 : hhInc<=11000?20000 : hhInc<=12000?10000 : 0;
   }
@@ -1353,7 +1355,7 @@ function elderEvents(s){
 const INF = s => Math.pow(1.025, s.t/4);
 const P$ = (s,x) => Math.round(x*INF(s)/100)*100;
 /* How long before the same kind of choice can come up again (quarters) */
-const COOL={business:40, career:40, hobby:24, emigrate:16, holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, gadget:10, fitness:16, charity:8};
+const COOL={ask:12, business:40, career:40, hobby:24, emigrate:16, holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, gadget:10, fitness:16, charity:8};
 function pushChoice(s,id,extra={}){
   if(s.prompts.some(x=>x.type==='choice' && x.id===id && x.kid===extra.kid && x.who===extra.who)) return;
   const init=CH_INIT[id]; s.prompts.push({type:'choice', id, v:Math.floor(Math.random()*1000), ...extra, ...(init?init(s,extra):{})}); s.chT[id]=s.t;
@@ -1371,8 +1373,8 @@ function randomChoice(s){
   if(s.cash>P$(s,20000)){ C.push('lend'); if(ret) C.push('lend','lend'); }
   if(P.some(p=>p.emp && p.age<55)) C.push('job','course');
   if(s.cash>P$(s,15000)) C.push('invest');
-  if(s.cash>P$(s,10000)){ C.push('scam'); if(ret) C.push('scam'); }
-  if(!couple(s)){ if(s.cash>P$(s,10000)){ C.push('lovescam'); if(ret) C.push('lovescam'); } if(!s.dating && P[0].age<50) C.push('dating','dating'); }
+  if(s.cash>P$(s,5000)){ C.push('ask'); if(ret) C.push('ask'); }
+  if(!couple(s) && !s.dating && P[0].age<50) C.push('dating','dating');
   C.push('angbao','gadget','fitness','charity','hobby');
   if(!s.biz && P[0].age<60 && s.cash>P$(s,15000)) C.push('business');
   if(P.some(p=>p.emp && !p.retired && p.age>=30 && p.age<50)) C.push('career');
@@ -1398,6 +1400,18 @@ const CH_INIT={
   lend:s=>({c:P$(s,rnd(10000,30000)), rel:pick(retiredHH(s)?['nephew','old friend','neighbour','cousin','grandnephew']:['cousin','uncle','sister-in-law','old schoolmate'])}),
   job:s=>{ const ok=s.people.map((p,i)=>i).filter(i=>s.people[i].emp && s.people[i].age<55); return {who:pick(ok), r:rnd(.15,.25)}; },
   invest:()=>({what:pick(['a crypto coin','a friend\'s bubble tea start-up','a "can\'t lose" property fund in another country','a durian plantation in Malaysia'])}),
+  ask:s=>{ const P=s.people, cap=(x)=>Math.max(500,Math.min(Math.round(x/100)*100,Math.round(Math.max(0,s.cash)*.4/100)*100));
+    const S=[
+      {k:'bank', real:0, amt:cap(P$(s,rnd(15000,50000))), title:'A call from your bank', body:a=>`The caller knows your name and address. They say your account was used in a fraud, and you must move ${moneyFull(a)} to a "safe account" today.`, who:'the bank'},
+      {k:'police', real:0, amt:cap(P$(s,rnd(10000,40000))), title:'A call from the police', body:a=>`An officer says your bank account was used for money laundering. To clear your name, you must transfer ${moneyFull(a)} for "investigation".`, who:'the police'},
+      {k:'parcel', real:.1, amt:cap(P$(s,rnd(150,600))), title:'Your parcel is stuck', body:a=>`A message says a parcel for you is held at customs. Pay ${moneyFull(a)} in fees by tonight or it goes back.`, who:'the courier'},
+      {k:'uncle', real:.4, amt:cap(P$(s,rnd(3000,9000))), title:'Your uncle calls from a new number', body:a=>`He's in hospital in Johor after a fall and needs ${moneyFull(a)} for the deposit. He sounds weak and asks you not to tell the family yet.`, who:'your uncle'}
+    ];
+    if(couple(s)) S.push({k:'partner', real:.5, amt:cap(P$(s,rnd(1200,2000))), title:'Your partner calls, crying', body:a=>`They're overseas for work and have lost access to their bank account. They need ${moneyFull(a)} to get home.`, who:'your partner'});
+    if(P.some(p=>p.emp)) S.push({k:'boss', real:.25, amt:cap(P$(s,rnd(3000,9000))), title:'Your boss messages you', body:a=>`"There's an urgent, confidential payment of ${moneyFull(a)} to a supplier that must go out before the end of the day. Can you cover it? I'll pay you back."`, who:'your boss'});
+    if((s.kidsGone||[]).length || s.kidList.some(k=>k.a>=18)) S.push({k:'kid', real:.3, amt:cap(P$(s,rnd(800,3000))), title:'A message from your child\'s new number', body:a=>`"Hi, I lost my phone, this is my new number. Can you send ${moneyFull(a)} for rent? I'll explain later."`, who:'your child'});
+    if(!couple(s)) S.push({k:'love', real:.2, amt:cap(P$(s,rnd(3000,20000))), title:'Someone special online', body:a=>`You've been chatting for weeks with ${pick(['"Daniel", an engineer on an oil rig','"Sophia", a doctor working overseas','"Kevin", a soldier on a peacekeeping mission'])}. They need ${moneyFull(a)} for a flight to finally meet you.`, who:'them'});
+    const x=pick(S); return {k:x.k, real:Math.random()<x.real, amt:x.amt, title:x.title, body:x.body(x.amt), who:x.who}; },
   scam:s=>({c:Math.max(1000,Math.min(Math.round(s.cash*.3/100)*100,P$(s,50000))), how:pick(['says they\'re from your bank: your account is "under investigation" and you must move your savings to a safe account','says they\'re from the police: your bank account was used for money laundering','says your parcel is stuck at customs and you need to pay a "release fee" with your bank details'])}),
   lovescam:s=>({c:Math.max(2000,Math.min(Math.round(s.cash*.25/100)*100,P$(s,40000))), name:pick(['"Daniel", an engineer on an oil rig','"Sophia", a doctor working overseas','"Kevin", a soldier on a peacekeeping mission'])}),
   retire:()=>({}), forcedret:()=>({}), dating:()=>({}), propose:s=>({c:P$(s,rnd(25000,40000))})
@@ -1558,6 +1572,18 @@ const CHOICES={
       {l:`Put in ${moneyFull(big)}`, odds:'High risk', sub:'Could triple, could vanish.', h:0, fx:go(big)},
       {l:`Put in ${moneyFull(small)}`, odds:'Small bet', sub:'Only what you can afford to lose.', h:0, fx:go(small)},
       {l:'Pass', odds:'$0', sub:'If it sounds too good to be true…', h:0, fx:s=>log(s,'life','neutral','You passed on the "sure win".') } ]; }},
+  ask:{kicker:'Message', title:(s,p)=>p.title, body:(s,p)=>p.body,
+    opts:(s,p)=>{ const done=(t,b)=>note(s,'Update',t,b), love=p.k==='love';
+      return [
+      {l:`Send ${moneyFull(p.amt)} now`, odds:'', sub:love?'Love is worth it.':'They need help right away.', h:5, c:3, fx:s=>{ s.cash-=p.amt;
+        if(p.real){ log(s,'life','good',`You helped ${p.who} straight away.`,true,-p.amt); if(love){ s.dating={t:s.t}; s.extras.dating=400; } done(love?'They were real!':'It really was them',love?'They flew in, and you\'ve started dating.':`You helped ${p.who} when it mattered. They won't forget it.`); }
+        else { harm(s,-10); s.cboost=(s.cboost||0)-8; log(s,'life','bad','Uh-oh! It was a scam.',true,-p.amt); done('Uh-oh! It was a scam!',`The ${moneyFull(p.amt)} is gone. The good feeling went the other way: Harmony −5 and Comfort −5 instead of +5 and +3. Always check through a number or channel you already know.`); } }},
+      {l:love?'Ask for a video call first':`Check first: contact ${p.who} on a number you know`, odds:'', sub:'Takes a little time, and it may feel like you don\'t trust them.', h:-1, c:-1, fx:s=>{
+        if(p.real){ s.cash-=p.amt; log(s,'life','neutral',`You checked. It really was ${p.who}, so you helped a bit later.`,true,-p.amt); if(love){ s.dating={t:s.t}; s.extras.dating=400; } done(love?'They were real!':'It really was them',love?'They happily said yes to a video call. You\'ve started dating.':`You helped once you'd checked. They were a little hurt you doubted them.`); }
+        else { log(s,'life','good','You checked first. It was a scam, and you lost nothing.',true); done('Good thing you checked','It was a scam. You lost nothing.'); } }},
+      {l:'Say no', odds:'', sub:'Your money stays yours.', h:-3, c:0, fx:s=>{
+        if(p.real){ harm(s,-3); log(s,'life','bad',`You said no. It really was ${p.who}, and they were hurt.`,true); done('It really was them',`You said no, and ${p.who} had to find help elsewhere. That one will sting for a while.`); }
+        else { harm(s,3); log(s,'life','neutral','You said no. It turned out to be a scam.',true); done('It was a scam after all','You said no, and it turned out to be a scam. No harm done.'); } }} ]; }},
   scam:{kicker:'Phone call', hideFx:true, title:()=>'An urgent call', body:(s,p)=>`A caller ${p.how}. They sound official and say you must act now.`,
     opts:(s,p)=>[
       {l:`Do what they say (${moneyFull(p.c)})`, odds:'', sub:'They sound so convincing…', h:-3, c:-4, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`It was a scam. ${moneyFull(p.c)} is gone.`,true); note(s,'Scam','It was a scam',`The "official" took ${moneyFull(p.c)}. Banks and the police will never ask you to move money over the phone. Hang up and call the number on the official website.`); }},
@@ -1576,7 +1602,9 @@ const CHOICES={
   propose:{kicker:'Love life', title:()=>'Is this the one?', body:()=>'You\'ve been dating for a while and things are going well.',
     opts:(s,p)=>[
       {l:'Get married', odds:moneyFull(p.c), sub:'Wedding, banquet and a new life as a couple. Two incomes, and HDB couple schemes open up.', h:10, c:3, fx:s=>{ s.cash-=p.c; delete s.extras.dating; s.dating=null; addPartner(s); log(s,'life','good','You got married!',true); note(s,'Love life','You\'re married!',`Your partner earns ${moneyFull(s.people[1].income)} a month and has ${moneyFull(s.people[1].oa)} in CPF. You can now apply for couple flats and BTOs.`); }},
-      {l:'Keep dating', odds:'$0', sub:'No rush.', h:0, fx:s=>{ s.dating.t=s.t; log(s,'life','neutral','You\'re taking it slow.'); }},
+      {l:'Keep dating', odds:'$0', sub:(s.dating&&s.dating.keep)?'They\'re starting to wonder where this is going…':'No rush.', h:0, fx:s=>{ const n=(s.dating.keep||0)+1;
+        if(n>=3 || (n===2 && Math.random()<.5)){ delete s.extras.dating; s.dating=null; harm(s,-4); s.cboost=(s.cboost||0)-4; log(s,'life','bad','Your partner broke up with you.',true); note(s,'Love life','They ended it','You kept putting off the big question, and they decided not to wait any longer.'); }
+        else { s.dating.keep=n; s.dating.t=s.t; log(s,'life','neutral','You\'re taking it slow.'); } }},
       {l:'Break up', odds:'$0', sub:'It\'s not working out.', h:-3, c:-3, fx:s=>{ delete s.extras.dating; s.dating=null; log(s,'life','bad','You broke up.',true); }} ]},
   retire:{kicker:'Retirement', title:(s,p)=>`${whoTxt(s,p.who)} could retire`, body:(s,p)=>`${whoTxt(s,p.who)} ${p.who===0?'are':'is'} ${Math.floor(s.people[p.who].age)}. Here's where your money stands.`, info:(s,p)=>retireInfo(s,p.who),
     opts:(s,p)=>{ const P=s.people[p.who]; return [
@@ -1915,7 +1943,8 @@ const TUT=[
   {t:'What a life choice looks like', b:()=>`<p>Every few quarters, life asks you to decide. Each option shows its cost and what it does to your family:</p>
     <div class="tile" style="cursor:default"><span class="t1"><span>A week in Japan</span><span class="odds">$7,000</span></span><span class="small">For 4 people. Good food, good memories.</span><span class="fx"><b class="up">Harmony +4</b><b class="up">Comfort +3</b></span></div>
     <div class="tile" style="cursor:default"><span class="t1"><span>Stick with MRT and Grab</span><span class="odds">$0</span></span><span class="small">Keep the money working for you.</span><span class="fx"><b>Harmony –</b><b class="down">Comfort −2</b></span></div>
-    <ul><li><b>Harmony</b>: how close your family is. Green +, red −, "–" means no change.</li><li><b>Comfort</b>: how well your home and life suit you.</li><li>Both count towards your final score.</li></ul>`},
+    <p class="small" style="margin-top:-2px"><b style="color:var(--good)">Green +</b> goes up · <b style="color:var(--bad)">Red −</b> goes down · <b>–</b> no change</p>
+    <ul><li><b>Harmony</b>: how close your family is.</li><li><b>Comfort</b>: how well your home and life suit you.</li><li>Both count towards your final score.</li></ul>`},
   {sel:'#tut-fam', t:'Your household', b:()=>`<p>Who lives with you, and their ages.</p><p>Life brings choices, like a car or a holiday. Each one changes your cash, your <b>family harmony</b> and your <b>comfort</b> (does your home fit your family?).</p>`},
   {sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> tags warn you about MOP, SSD and deadlines.</p>`},
   {sel:'details.flow.money', t:'Monthly money', b:()=>`<p>Tap to see money coming in and going out.</p><p><b>Losing</b> means your cash shrinks every month.</p>`},
@@ -2350,7 +2379,7 @@ function chip2(a,v,label,on,dis){ return `<button type="button" class="opt" data
 function ballotSheet(){
   const s=S, b=UI.ballot, q=qOf(s.t), sbfNow=q===CFG.sbfQ;
   if(b.kind==='SBF' && !sbfNow) b.kind='BTO';
-  const single=!couple(s), flats = single ? ['2-room Flexi'] : Object.keys(BTO_PRICE[b.tier]);
+  const single=!couple(s), flats = single ? (singleParent(s)?['2-room Flexi','3-room']:['2-room Flexi']) : Object.keys(BTO_PRICE[b.tier]);
   if(!flats.includes(b.flat)) b.flat = flats.includes('4-room')?'4-room':flats[0];
   const owners=defOwners('BTO',s);
   const L=btoListing({kind:b.kind,tier:b.tier,flat:b.flat,town:HDB_TIERS[b.tier].towns[0]},s), qt=quote(L,s,{loan:b.loan,owners});
