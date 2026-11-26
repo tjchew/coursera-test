@@ -1204,10 +1204,12 @@ function lifeEvents(s){
   s.people.forEach(p=>{
     const nm=p.who==='You'?'You':'Your partner';
     if(p.age>=55 && p.age-.25<55 && p.cit!=='FR'){
-      const FRS=FRSof(s), pi=s.people.indexOf(p), pledged=sum(s.props.map(x=>(x.cu?.[pi]||0)+(x.ca?.[pi]||0))), counted=Math.min(pledged,FRS/2); p.frs=FRS; p.pledged=counted;
+      const FRS=FRSof(s), pi=s.people.indexOf(p), pledged=sum(s.props.map(x=>(x.cu?.[pi]||0)+(x.ca?.[pi]||0))); p.frs=FRS;
       const sa=p.sa||0, toRA=Math.min(sa,FRS); p.ra=(p.ra||0)+toRA; p.oa+=sa-toRA; p.sa=0;
+      const counted=Math.min(pledged, FRS/2, Math.max(0,FRS-p.ra)); p.pledged=counted;   // home pledge only covers the shortfall, up to half the FRS; nothing leaves the home
       const need=Math.max(0,FRS-counted-p.ra), fromOA=Math.min(Math.max(0,p.oa),need); p.oa-=fromOA; p.ra+=fromOA;
-      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}${counted?`. ${moneyFull(counted)} of CPF used for your home counts towards your Full Retirement Sum of ${moneyFull(FRS)}`:''}, for CPF LIFE payouts from 65.`); }
+      const extra=Math.max(0,sa-toRA);
+      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)} for CPF LIFE payouts from 65${extra?`, and the ${moneyFull(extra)} above the ${moneyFull(FRS)} Full Retirement Sum went to OA`:''}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}.${counted?` The home is pledged for the remaining ${moneyFull(counted)} of the ${moneyFull(FRS)} Full Retirement Sum. The CPF used on the home stays in it and is only refunded when it is sold.`:''}`); }
     if(q===1 && p.cit==='PR'){
       const spouseSC=couple(s) && s.people.some(o=>o!==p && o.cit==='SC');
       if(Math.random()<(spouseSC?.10:.05)){ p.cit='SC'; s.stats.citizen=(s.stats.citizen||0)+1;
