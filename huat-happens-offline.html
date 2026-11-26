@@ -335,7 +335,7 @@ const CFG = {
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
   hall: [],
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,5,42,48,51,54,57,58,61,63,66,67,69,70,72,73,76,78,81,87,97], distN: 400
+  dist: [5,5,53,57,61,63,65,67,69,70,72,73,75,76,77,79,81,83,86,90,99], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -617,7 +617,17 @@ function empRate(a){ if(a<=55) return .20; if(a<=60) return .18; if(a<=65) retur
 function oaRate(a){ if(a<=35) return .23; if(a<=45) return .21; if(a<=50) return .19; if(a<=55) return .15; if(a<=60) return .12; if(a<=65) return .035; return .01; }
 function saRate(a){ if(a<=35) return .06; if(a<=45) return .07; if(a<=50) return .08; if(a<=55) return .115; return 0; }      // Special Account, up to 55
 function raRate(a){ if(a<=55) return 0; if(a<=60) return .115; if(a<=65) return .11; if(a<=70) return .05; return .01; }       // Retirement Account, after 55
+function maRate(a){ if(a<=35) return .08; if(a<=45) return .09; if(a<=50) return .10; return .105; }                              // MediSave
 const CPF_ANNUAL=102000;
+const maAll = st => sum(st.people.map(p=>p.ma||0));
+const BHS = st => 79000*Math.pow(1.04,st.t/4);   // Basic Healthcare Sum (2026), excess MediSave flows on
+const FRSof = st => 220400*Math.pow(1.035,st.t/4);   // FRS = 2 x BRS ($110,200 in 2026), +3.5% a year
+const frsOf = (p,st) => p.frs || FRSof(st);              // fixed for life in the year you turn 55
+function cpfRefund(p,x,st){ if(p.frs){ const r=Math.min(x, Math.max(0,p.frs-(p.ra||0))); p.ra=(p.ra||0)+r; x-=r; } p.oa+=x; }   // after 55, refunds set aside the FRS first
+function cpfAdd(p,w,st){ const r=w*raRate(p.age), room=Math.max(0,frsOf(p,st)-(p.ra||0)), toRA=Math.min(r,room);   // RA only up to the FRS, the rest goes to OA
+  p.oa+=w*oaRate(p.age)+(r-toRA); p.sa=(p.sa||0)+w*saRate(p.age); p.ra=(p.ra||0)+toRA; p.ma=(p.ma||0)+w*maRate(p.age); maSpill(p,st); }
+function maSpill(p,st){ const x=(p.ma||0)-BHS(st); if(x<=0) return; p.ma-=x;
+  if(p.age<55) p.sa=(p.sa||0)+x; else { const room=Math.max(0,frsOf(p,st)-(p.ra||0)), r=Math.min(x,room); p.ra=(p.ra||0)+r; p.oa+=x-r; } }
 function absdFor(cit, n){ if(cit==='FR') return .60; if(cit==='PR') return n===0?.05:n===1?.30:.35; return n===0?0:n===1?.20:.30; }
 function absdCalc(st, owners, excl=[]){
   const cnt=owners.map(i=>countOf(st,i,excl));
@@ -661,7 +671,7 @@ function leaseText(p, st=S){
 const loanOut = p => p.loan ? p.loan.bal + (p.loan.total - p.loan.drawn) : 0;
 const cpfIn = p => p.cu[0]+p.cu[1]+p.ca[0]+p.ca[1];
 function equity(p, st=S){ const v=value(p,st); return v - loanOut(p) - (p.atKeys||0) - v*(p.claw||0); }
-function netWorth(st=S){ return st.cash + oaAll(st) + raAll(st) + saAll(st) + sum(st.props.map(p=>equity(p,st))); }
+function netWorth(st=S){ return st.cash + oaAll(st) + raAll(st) + saAll(st) + maAll(st) + sum(st.props.map(p=>equity(p,st))); }
 const loanRate = (p, st=S) => p.loan.type==='HDB' ? CFG.hdbRate : st.mk.rate + CFG.spread;
 function stressPmt(p){ const L=p.loan; if(!L) return 0; const out=loanOut(p); if(out<1) return 0; return pmt(L.type==='HDB'?CFG.hdbStress:CFG.bankStress, Math.max(12,L.n), out); }
 function curPmt(p, st=S){ const L=p.loan; if(!L||st.t<L.startT||L.bal<1) return 0; return pmt(loanRate(p,st), Math.max(1,L.n), L.bal); }
@@ -904,7 +914,7 @@ function canRent(p, st=S){
 }
 function afterSale(st, pid){
   const c=structuredClone(st), p=c.props.find(x=>x.id===pid), sc=saleCalc(p,c);
-  c.props=c.props.filter(x=>x.id!==pid); c.cash+=sc.cash; sc.parts.forEach((x,i)=>{ if(c.people[i]) c.people[i].oa+=x; });
+  c.props=c.props.filter(x=>x.id!==pid); c.cash+=sc.cash; sc.parts.forEach((x,i)=>{ if(c.people[i]) cpfRefund(c.people[i],x,c); });
   if(isHDBk(p.kind)) c.lastHdbSale={t:c.t,cash:Math.max(0,sc.cash)}; else if(p.kind!=='EC') c.lastPrivSaleT=c.t;
   return c;
 }
@@ -989,7 +999,7 @@ function newGame(u){
     app:null, queue:null, auto:null, streak:{n:0,startT:null,stdFails:0}, pledges:[], subs:0, firstSub:null, hdbLoans:0, lastHdbSale:null, lastPrivSaleT:-99, crisisCool:-1, extUntil:null, extScene:null,
     mk:{hdb:1, pvt:1, rate:.019, mood:.1, job:0, bto:0, dh:0, dp:0, phase:Math.random()*Math.PI*2}, news:null, recentNews:[], feed:[], prompts:[], hist:[], nextId:1, over:false,
     stats:{income:0,bonus:0,rent:0,rentQ:0,parentsQ:0,rentIn:0,bsd:0,absd:0,absdRefund:0,ssd:0,comm:0,claw:0,levy:0,interest:0,bto:0,sbf:0,buys:0,sells:0,decouple:0,retrench:0,forced:0,maxProps:0,maxRefund:null}};
-  const cpfStart=(m)=>m.cit==='FR'?{oa:0,sa:0,ra:0}:{oa:m.oa, sa:m.age<=55?Math.round(m.oa*.4):0, ra:m.age>55?Math.round(m.oa*.6):0};
+  const cpfStart=(m)=>m.cit==='FR'?{oa:0,sa:0,ra:0,ma:0}:{oa:m.oa, sa:m.age<=55?Math.round(m.oa*.4):0, ra:m.age>55?Math.round(m.oa*.6):0, ma:Math.min(79000,Math.round(m.oa*.35))};
   s.people.push({who:'You', age:u.me.age, income:u.me.income, cit:u.me.cit, ...cpfStart(u.me), emp:true, out:0});
   if(u.partner) s.people.push({who:'Partner', age:u.pt.age, income:u.pt.income, cit:u.pt.cit, ...cpfStart(u.pt), emp:true, out:0});
   s.startAge=u.me.age;
@@ -1194,10 +1204,10 @@ function lifeEvents(s){
   s.people.forEach(p=>{
     const nm=p.who==='You'?'You':'Your partner';
     if(p.age>=55 && p.age-.25<55 && p.cit!=='FR'){
-      const g=Math.pow(1.035,s.t/4), FRS=220400*g, BRS=110200*g, owns=s.props.some(x=>x.owners.includes(s.people.indexOf(p)));
+      const FRS=FRSof(s), pi=s.people.indexOf(p), pledged=sum(s.props.map(x=>(x.cu?.[pi]||0)+(x.ca?.[pi]||0))), counted=Math.min(pledged,FRS/2); p.frs=FRS; p.pledged=counted;
       const sa=p.sa||0, toRA=Math.min(sa,FRS); p.ra=(p.ra||0)+toRA; p.oa+=sa-toRA; p.sa=0;
-      const need=Math.max(0,(owns?BRS:FRS)-p.ra), fromOA=Math.min(Math.max(0,p.oa),need); p.oa-=fromOA; p.ra+=fromOA;
-      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}, for CPF LIFE payouts from 65.`); }
+      const need=Math.max(0,FRS-counted-p.ra), fromOA=Math.min(Math.max(0,p.oa),need); p.oa-=fromOA; p.ra+=fromOA;
+      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}${counted?`. ${moneyFull(counted)} of CPF used for your home counts towards your Full Retirement Sum of ${moneyFull(FRS)}`:''}, for CPF LIFE payouts from 65.`); }
     if(q===1 && p.cit==='PR'){
       const spouseSC=couple(s) && s.people.some(o=>o!==p && o.cit==='SC');
       if(Math.random()<(spouseSC?.10:.05)){ p.cit='SC'; s.stats.citizen=(s.stats.citizen||0)+1;
@@ -1220,7 +1230,7 @@ function lifeEvents(s){
       const months=clamp(1.4+s.mk.mood*.9+randn()*.5,0,4), b=p.income*months, cpf=p.cit!=='FR';
       // Bonus: CPF only on the part that fits under the $102,000 yearly cap after 12 months of capped salary
       const cpfB = cpf ? Math.min(b, Math.max(0, CPF_ANNUAL - Math.min(p.income,CFG.owCeil)*12)) : 0;
-      const bNet=b-cpfB*empRate(p.age); s.cash+=bNet; if(cpf){ p.oa+=cpfB*oaRate(p.age); p.sa=(p.sa||0)+cpfB*saRate(p.age); p.ra=(p.ra||0)+cpfB*raRate(p.age); } s.stats.income+=b; s.stats.bonus+=b;
+      const bNet=b-cpfB*empRate(p.age); s.cash+=bNet; if(cpf) cpfAdd(p,cpfB,s); s.stats.income+=b; s.stats.bonus+=b;
       // Young people on low pay have the most room to grow; older people on low pay the least
       const ageF = p.age<35?1.3 : p.age<45?1 : p.age<55?.55 : .25;
       const lvl = p.income<3500 ? (p.age<35?1.3 : p.age<45?.8 : .4) : p.income<6000 ? (p.age<45?1.05:.7) : p.income>15000 ? .85 : 1;
@@ -1298,7 +1308,7 @@ function kidEvents(s,q){
 }
 function otherEvents(s){
   const emp=s.people.filter(p=>p.emp);
-  s.people.forEach(p=>{ if(Math.random()<.02){ const c=r1k(INF(s)*rnd(3000,25000)); s.cash-=c; log(s,'life','bad',`${p.who==='You'?'You were':'Your partner was'} in hospital. Bills not covered by MediShield and insurance.`,true,-c); } });
+  s.people.forEach(p=>{ if(Math.random()<.02){ const c=r1k(INF(s)*rnd(3000,25000)), ms=Math.min(Math.max(0,p.ma||0), Math.round(c*.6)), cash=c-ms; p.ma=(p.ma||0)-ms; s.cash-=cash; log(s,'life','bad',`${p.who==='You'?'You were':'Your partner was'} in hospital. ${ms?`MediSave paid ${moneyFull(ms)}, the rest came from cash.`:'Bills not covered by MediShield and insurance.'}`,true,-cash); } });
   if(s.par && s.par.alive && s.par.age>=70 && Math.random()<.06){ const c=r1k(INF(s)*rnd(5000,20000)); s.cash-=c; log(s,'life','bad','Your parents needed medical care.',true,-c); }
   if(emp.length && Math.random()<.03){ const c=r1k(INF(s)*rnd(5000,30000)); s.cash+=c; log(s,'life','good','A side project paid off this year.',true,c); }
   const home=s.props.find(p=>p.id===s.homeId);
@@ -1670,7 +1680,7 @@ function monthLoop(s){
   for(let m=0;m<3;m++){
     let take=0, g=0;
     for(const p of s.people){ if(!p.emp) continue; const w=Math.min(p.income,CFG.owCeil), cpf=p.cit!=='FR'; g+=p.income; take+=p.income-(cpf?w*empRate(p.age):0);
-      if(cpf){ p.oa+=w*oaRate(p.age); p.sa=(p.sa||0)+w*saRate(p.age); p.ra=(p.ra||0)+w*raRate(p.age); } }
+      if(cpf) cpfAdd(p,w,s); }
     s.people.forEach(p=>{ if(p.oa>0) p.oa*=1+.025/12; if(p.age>=65 && p.ra>0){ if(!p.raPay) p.raPay=p.ra*.0058; const pay=Math.min(p.ra,p.raPay); p.ra-=pay; take+=pay; } });
     s.stats.income+=g;
     let cf=take-livingCost(s,take,infl)+famIn(s);
@@ -1690,7 +1700,7 @@ function monthLoop(s){
     s.cash+=cf;
   }
   s.cash*= s.cash>0 ? 1+.01/4 : 1+.07/4;
-  s.people.forEach(p=>{ if(p.ra) p.ra*=1+.04/4; if(p.sa) p.sa*=1+.04/4; });
+  s.people.forEach(p=>{ if(p.ra) p.ra*=1+.04/4; if(p.sa) p.sa*=1+.04/4; if(p.ma){ p.ma*=1+.04/4; maSpill(p,s); } });
 }
 
 function moveIn(s, p, why){
@@ -1826,7 +1836,7 @@ function sceneOfProp(p){
 function sellProp(pid, discount=0, forced=false, exact=false){
   const s=S, p=s.props.find(x=>x.id===pid); if(!p) return;
   const sc=saleCalc(p,s, discount?(1-discount):exact?1:rnd(.985,1.02));
-  s.cash+=sc.cash; sc.parts.forEach((x,i)=>{ if(s.people[i]) s.people[i].oa+=x; });
+  s.cash+=sc.cash; sc.parts.forEach((x,i)=>{ if(s.people[i]) cpfRefund(s.people[i],x,s); });
   if(!s.stats.maxRefund || sc.refund>s.stats.maxRefund.amt) s.stats.maxRefund={amt:sc.refund, label:p.label};
   if(isHDBk(p.kind)) s.stats.hdbSold=(s.stats.hdbSold||0)+1;
   s.stats.ssd+=sc.ssd; s.stats.comm+=sc.comm+sc.legal; s.stats.claw+=sc.claw; s.stats.sells++; if(forced) s.stats.forced++;
@@ -1854,7 +1864,7 @@ function decouple(pid, keep){
   const s=S, p=s.props.find(x=>x.id===pid), d=decoupleCalc(p,s,keep); if(!d.ok) return;
   const P=s.people;
   P[keep].oa-=d.cpfUse; p.cu[keep]+=d.cpfUse;
-  P[d.leave].oa+=d.leaveRefund; p.cu[d.leave]=0; p.ca[d.leave]=0;
+  cpfRefund(P[d.leave],d.leaveRefund,s); p.cu[d.leave]=0; p.ca[d.leave]=0;
   s.cash+=d.net;
   p.owners=[keep];
   p.loan={type:'BANK', total:d.total, drawn:d.total, bal:d.total, n:d.tenure*12, startT:s.t, buc:false};
@@ -2292,7 +2302,7 @@ function propCard(p){
   </div>`;
 }
 function monthlyFlow(st=S){
-  let take=0, oaIn=0, saIn=0, g=0; st.people.forEach(p=>{ if(!p.emp) return; const w=Math.min(p.income,CFG.owCeil), cpf=p.cit!=='FR'; g+=p.income; take+=p.income-(cpf?w*empRate(p.age):0); if(cpf){ oaIn+=w*oaRate(p.age); saIn+=w*(saRate(p.age)+raRate(p.age)); } });
+  let take=0, oaIn=0, saIn=0, raIn=0, maIn=0, g=0; st.people.forEach(p=>{ if(!p.emp) return; const w=Math.min(p.income,CFG.owCeil), cpf=p.cit!=='FR'; g+=p.income; take+=p.income-(cpf?w*empRate(p.age):0); if(cpf){ oaIn+=w*oaRate(p.age); saIn+=w*saRate(p.age); raIn+=w*raRate(p.age); maIn+=w*maRate(p.age); } });
   let cpfLife=0; st.people.forEach(p=>{ if(p.age>=65 && p.ra>0) cpfLife+=Math.min(p.ra, p.raPay||p.ra*.0058); }); take+=cpfLife;
   const infl=Math.pow(1.02,st.t/4), living=livingCost(st,take,infl);
   const rent=LIVING[st.living]?rentCost(st.living,st):0;
@@ -2300,7 +2310,7 @@ function monthlyFlow(st=S){
   st.props.forEach(p=>{ if(st.t>=p.readyT){ hold+=holdCost(p,st); if(p.rented&&st.homeId!==p.id) rentIn+=rentOf(p,st)*.9; if(p.rooms&&st.homeId===p.id&&st.living==='own') rentIn+=roomRent(p,st)*p.rooms*.95; } mort+=curPmt(p,st); });
   const oaPays=Math.min(mort, oaIn+Math.max(0,oaAll(st))/3);
   const fam=famIn(st);
-  return {g,take,oaIn,saIn,living,rent,mort,hold,rentIn,fam,cpfLife,oaPays,net:take-living-rent-hold+rentIn+fam-(mort-oaPays)};
+  return {g,take,oaIn,saIn,raIn,maIn,living,rent,mort,hold,rentIn,fam,cpfLife,oaPays,net:take-living-rent-hold+rentIn+fam-(mort-oaPays)};
 }
 function flowHTML(){
   const s=S, f=monthlyFlow();
@@ -2309,10 +2319,11 @@ function flowHTML(){
     ${s.people.map(p=>`<div><span>${p.who==='You'?'Your':'Partner\'s'} salary (${CIT[p.cit]})${p.retired?' · retired':p.partTime&&p.emp?' · part-time':p.emp?'':' · between jobs'}</span><b>${moneyFull(p.emp?p.income:0)}</b></div>`).join('')}
     <div class="plus"><span>Take-home pay (after CPF)${f.cpfLife?', incl. CPF LIFE payouts':''}</span><b>${moneyFull(f.take)}</b></div>
     ${f.cpfLife?`<div class="plus"><span>CPF LIFE payout</span><b>+${moneyFull(f.cpfLife)}</b></div>`:''}
-    <div><span>CPF OA top-up each month</span><b>${moneyFull(f.oaIn)}</b></div>
-    ${f.saIn?`<div><span>Special / Retirement Account top-up</span><b>${moneyFull(f.saIn)}</b></div>`:''}
-    ${s.people.some(p=>p.emp&&p.income>CFG.owCeil)?`<div><span class="tiny">CPF is only paid on the first ${moneyFull(CFG.owCeil)} of monthly salary, and on up to ${moneyFull(CPF_ANNUAL)} of wages a year including bonuses.</span><b></b></div>`:''}
-    ${s.people.map(p=>p.cit==='FR'?'':`<div><span>${p.who==='You'?'Your':'Partner\'s'} CPF OA balance</span><b>${moneyFull(p.oa)}</b></div>`).join('')}
+    <div><span>CPF OA</span><b>+${moneyFull(f.oaIn)}</b></div>
+    ${f.saIn?`<div><span>CPF SA</span><b>+${moneyFull(f.saIn)}</b></div>`:''}
+    ${f.raIn?`<div><span>CPF RA</span><b>+${moneyFull(f.raIn)}</b></div>`:''}
+    ${f.maIn?`<div><span>MediSave</span><b>+${moneyFull(f.maIn)}</b></div>`:''}
+    ${s.people.map(p=>p.cit==='FR'?'':`<div><span>${p.who==='You'?'Your':'Partner\'s'} CPF</span><b class="tiny">OA ${money(p.oa)} · ${p.age<55?'SA '+money(p.sa||0):'RA '+money(p.ra||0)} · MA ${money(p.ma||0)}</b></div>`).join('')}
     <div class="minus"><span>Living costs${s.kids?` (incl. ${s.kids} kid${s.kids>1?'s':''})`:''}</span><b>−${moneyFull(f.living)}</b></div>
     ${f.rent?`<div class="minus"><span>${s.living==='parents'?'Allowance to parents':'Rent'}</span><b>−${moneyFull(f.rent)}</b></div>`:''}
     ${f.mort?`<div class="minus"><span>Mortgage (CPF pays ${moneyFull(f.oaPays)})</span><b>−${moneyFull(f.mort-f.oaPays)}</b></div>`:''}
@@ -2399,7 +2410,7 @@ function helpHTML(){
   <details class="flow"><summary><span>MOP and SSD</span></summary><p style="margin-top:8px">During MOP you can't sell your flat, ballot, or buy another home. Sell private property within 4 years and you pay Seller's Stamp Duty: 16%, 12%, 8% then 4%.</p></details>
   <details class="flow"><summary><span>ABSD and whose name</span></summary><p style="margin-top:8px">ABSD is counted per person. Citizens pay 20% on a 2nd home and 30% on a 3rd. PRs pay 5%, 30% and 35%. Foreigners pay 60%. Buying in the name of a spouse who owns nothing can mean zero ABSD, but only their income and CPF count for the loan. Decoupling moves a joint home into one name. A married couple with a citizen who sells their first home within 6 months gets the ABSD refunded.</p></details>
   <details class="flow"><summary><span>Loans</span></summary><p style="margin-top:8px">HDB loan: 2.6%, up to 75% of the price, monthly payment within 30% of income (MSR). Bank loan: up to 75% if the loan ends by age 65, but only 45% if the borrower still has another home loan. All loans must pass a 55% TDSR at a 4% stress rate. Bank rates move with the news.</p></details>
-  <details class="flow"><summary><span>CPF</span></summary><p style="margin-top:8px">Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. At 55, part of the OA moves to the Retirement Account.</p></details>
+  <details class="flow"><summary><span>CPF</span></summary><p style="margin-top:8px">Each person's OA is topped up monthly and pays their mortgage first. When you sell, the CPF used plus 2.5% accrued interest goes back to each owner's OA. Contributions split into OA, SA (RA after 55) and MediSave by age. At 55, the SA closes into a Retirement Account up to the Full Retirement Sum (2× the BRS, fixed in the year you turn 55); CPF used for your home counts for up to half of it, and OA tops up the rest.</p></details>
   <details class="flow"><summary><span>How a home you already own is valued</span></summary><p style="margin-top:8px">The game starts from what you paid, grows it with the HDB resale or private home price index from the year you bought, then takes off a little for the shorter lease. A BTO is valued at resale prices, not the subsidised price. If the price you enter is far from typical for that kind of home, the value is kept within a sensible range. After that, values move each quarter with the market and the news.</p></details>
   <details class="flow"><summary><span>HDB ownership</span></summary><p style="margin-top:8px">If you already own an HDB flat, you can buy a resale flat but must sell the old one within 6 months of completing the purchase. Or sell first: you can stay on for 3 months while you buy the next one. Singles can buy resale from 35, or from 21 if orphaned (at least one late parent was a citizen or PR). New 2-room Flexi flats need singles to be 35. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If you or your spouse owns private property, you can still buy a resale HDB flat without a grant or HDB loan (no wait since July 2026), but the private home must be sold within 6 months of the flat's completion. If it isn't, it is sold for you at 5% below market. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></details>
   <details class="flow"><summary><span>Selling and moving</span></summary><p style="margin-top:8px">When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></details>
@@ -2779,7 +2790,7 @@ function endHTML(){
     <div class="grid2">
       <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span></div>
       <div><span class="lbl">Property equity</span><b>${moneyFull(sum(s.props.map(p=>equity(p,s))))}</b></div>
-      <div><span class="lbl">CPF (OA, SA, RA)</span><b>${moneyFull(oaAll(s)+saAll(s)+raAll(s))}</b></div>
+      <div><span class="lbl">CPF (OA, SA, RA, MediSave)</span><b>${moneyFull(oaAll(s)+saAll(s)+raAll(s)+maAll(s))}</b></div>
       <div><span class="lbl">Cash</span><b>${moneyFull(s.cash)}</b></div>
       <div><span class="lbl">Homes owned now</span><b>${s.props.length}</b></div>
       <div><span class="lbl">Homes bought</span><b>${s.stats.buys}</b></div>
