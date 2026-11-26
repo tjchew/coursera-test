@@ -346,7 +346,7 @@ const CFG = {
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
   hall: [],
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,43,56,58,60,62,64,66,67,69,70,71,72,74,75,77,78,80,84,89,98], distN: 400
+  dist: [5,5,38,51,55,59,62,64,67,68,70,71,73,74,76,78,80,83,86,91,98], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -699,7 +699,7 @@ function kidCost(st){ const f=clamp(Math.pow(Math.max(1,gross(st))/9000,.4),.65,
 /* Money the family puts in: working kids at home, grown-up kids' allowance, parents chipping in */
 function famIn(st){ return sum((st.kidList||[]).map(k=>k.job||0)) + (st.kidAllow||0) + (st.bizInc||0) + (st.par&&st.par.alive&&st.par.withYou?(st.par.chip||0):0); }
 const extrasCost = st => sum(Object.values(st.extras||{}));
-function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou; return (st.people.length*1000+kidCost(st)+(pa?400:0)+extrasCost(st))*infl + .25*take; }
+function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou; return (st.people.length*1300+kidCost(st)+(pa?400:0)+extrasCost(st))*infl + .25*take; }
 function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
 const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
@@ -778,9 +778,9 @@ function locks(st=S){
   return {ballot:null, buy:null, why:null};
 }
 
-/* Income ceilings. EC rises to $18,000 in 2027. From 2031 the game raises all ceilings every 4 years (game scenario, not actual policy). */
+/* Income ceilings. EC rises to $18,000 in 2028. From 2031 the game raises all ceilings every 4 years (game scenario, not actual policy). */
 function capsAt(st=S){ const y=yearOf(st.t), n=y>=2031?Math.floor((y-2031)/4)+1:0;
-  return {bto:14000+1000*n, single:7000+500*n, ec:(y>=2027?18000:16000)+1000*n, n}; }
+  return {bto:14000+1000*n, single:7000+500*n, ec:(y>=2028?18000:16000)+1000*n, n}; }
 function ballotOdds(kind, tier, flat, st=S){
   let o = HDB_TIERS[tier].odds; if(kind==='SBF') o*=.5;
   if(!couple(st)) o*=singleParent(st)?.6:.25;
@@ -1297,8 +1297,8 @@ function lifeEvents(s){
   kidEvents(s,q);
   if(q===1) otherEvents(s);
   // Something to decide every 2-3 quarters
-  { const c=capsAt(s); if(s.capN==null) s.capN=c.n; if(s.ec27==null) s.ec27=yearOf(s.t)>=2027;
-    if(!s.ec27 && yearOf(s.t)>=2027){ s.ec27=true; log(s,'news','neutral','EC household income ceiling rises from $16,000 to $18,000.',true); }
+  { const c=capsAt(s); if(s.capN==null) s.capN=c.n; if(s.ec27==null) s.ec27=yearOf(s.t)>=2028;
+    if(!s.ec27 && yearOf(s.t)>=2028){ s.ec27=true; log(s,'news','neutral','EC household income ceiling rises from $16,000 to $18,000, starting with the first EC launches under the new rules.',true); }
     if(c.n>s.capN){ s.capN=c.n; log(s,'news','neutral',`Income ceilings raised: BTO ${moneyFull(c.bto)}, singles ${moneyFull(c.single)}, EC ${moneyFull(c.ec)}. (Game scenario, not an actual policy.)`,true);
       note(s,'Policy (game scenario)','Income ceilings raised',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}. This is a game scenario for long games. It is not an announced policy.`); } }
   s.cexp=s.cexp||{}; for(const k of Object.keys(s.cexp)){ if(s.t>=s.cexp[k]){ delete s.cexp[k]; delete s.cmod[k]; if(k==='fit') log(s,'life','neutral','A year has passed. The gym-pass glow has worn off.'); } }
@@ -1672,13 +1672,13 @@ const CHOICES={
       return [
       {l:`Send ${moneyFull(p.amt)} now`, odds:'', sub:love?'Love is worth it.':'They need help right away.', h:5, c:3, fx:s=>{ s.cash-=p.amt;
         if(p.real){ log(s,'life','good',`You helped ${p.who} straight away.`,true,-p.amt); if(love){ s.dating={t:s.t}; s.extras.dating=400; } done(love?'They were real!':'It really was them',love?'They flew in, and you\'ve started dating.':`You helped ${p.who} when it mattered. They won't forget it.`); }
-        else { harm(s,-10); s.cboost=(s.cboost||0)-8; s.stats.scammed=(s.stats.scammed||0)+1; log(s,'life','bad','Uh-oh! It was a scam.',true,-p.amt); done('Uh-oh! It was a scam!',`The ${moneyFull(p.amt)} is gone. The good feeling went the other way: Harmony −5 and Comfort −5 instead of +5 and +3. Always check through a number or channel you already know.`); } }},
+        else { harm(s,-10); s.cboost=(s.cboost||0)-6; s.stats.scammed=(s.stats.scammed||0)+1; log(s,'life','bad','Uh-oh! It was a scam.',true,-p.amt); done('Uh-oh! It was a scam!',`The ${moneyFull(p.amt)} is gone. The good feeling went the other way: Harmony −5 and Comfort −3 instead of +5 and +3. Always check through a number or channel you already know.`); } }},
       {l:love?'Ask for a video call first':`Check first: contact ${p.who} on a number you know`, odds:'', sub:'Takes a little time, and it may feel like you don\'t trust them.', h:-1, c:-1, fx:s=>{
         if(p.real){ s.cash-=p.amt; log(s,'life','neutral',`You checked. It really was ${p.who}, so you helped a bit later.`,true,-p.amt); if(love){ s.dating={t:s.t}; s.extras.dating=400; } done(love?'They were real!':'It really was them',love?'They happily said yes to a video call. You\'ve started dating.':`You helped once you'd checked. They were a little hurt you doubted them.`); }
-        else { log(s,'life','good','You checked first. It was a scam, and you lost nothing.',true); done('Good thing you checked','It was a scam. You lost nothing.'); } }},
+        else { harm(s,2); s.cboost=(s.cboost||0)+2; log(s,'life','good','You checked first. It was a scam, and you lost nothing.',true); done('Good thing you checked','It was a scam, and you lost nothing. Being careful paid off: Harmony +1 and Comfort +1 instead of −1 and −1.'); } }},
       {l:'Say no', odds:'', sub:'Your money stays yours.', h:-3, c:0, fx:s=>{
-        if(p.real){ harm(s,-3); log(s,'life','bad',`You said no. It really was ${p.who}, and they were hurt.`,true); done('It really was them',`You said no, and ${p.who} had to find help elsewhere. That one will sting for a while: Harmony −6 instead of −3.`); }
-        else { log(s,'life','neutral','You said no. It turned out to be a scam.',true); done('It was a scam after all','You said no, and it turned out to be a scam. Your money is safe.'); } }} ]; }},
+        if(p.real){ log(s,'life','bad',`You said no. It really was ${p.who}, and they were hurt.`,true); done('It really was them',`You said no, and ${p.who} had to find help elsewhere. That one will sting for a while.`); }
+        else { harm(s,6); log(s,'life','good','You said no. It turned out to be a scam.',true); done('It was a scam after all','You said no, and it turned out to be a scam. Your money is safe: Harmony +3 instead of −3.'); } }} ]; }},
   scam:{kicker:'Phone call', hideFx:true, title:()=>'An urgent call', body:(s,p)=>`A caller ${p.how}. They sound official and say you must act now.`,
     opts:(s,p)=>[
       {l:`Do what they say (${moneyFull(p.c)})`, odds:'', sub:'They sound so convincing…', h:-3, c:-4, fx:s=>{ s.cash-=p.c; log(s,'life','bad',`It was a scam. ${moneyFull(p.c)} is gone.`,true); note(s,'Scam','It was a scam',`The "official" took ${moneyFull(p.c)}. Banks and the police will never ask you to move money over the phone. Hang up and call the number on the official website.`); }},
@@ -1857,7 +1857,7 @@ function bookFlat(s,L,q,a){
   p.loan = q.loan>0 ? {type:q.loanType, total:q.loan, drawn:q.loan, bal:q.loan, n:q.tenure*12, startT:p.readyT, buc:false} : null;
   s.stats.bsd+=q.bsd; s.stats.levy+=q.levy; s.stats.buys++;
   s.subs++; s.firstSub=s.firstSub||a.flat; if(q.loanType==='HDB') s.hdbLoans++;
-  s.props.push(p); resetStreak(s); if(s.firstBuyT==null){ s.firstBuyT=s.t; s.stats.firstBuyAge=s.people[0].age; }
+  s.props.push(p); trackHome(s,p); resetStreak(s); if(s.firstBuyT==null){ s.firstBuyT=s.t; s.stats.firstBuyAge=s.people[0].age; }
   log(s,'ballot','good',`Booked ${L.label} for ${moneyFull(L.price)}${q.grant?` (${money(q.grant)} grant)`:''}. Keys in ${yrsTxt(wait)}.`,true);
   return id;
 }
@@ -1889,7 +1889,7 @@ function buyProp(L,q){
   if(q.absdRefund && q.pledgeId) s.pledges.push({newId:id, oldId:q.pledgeId, amt:q.absd, deadlineT:p.readyT+2, forced:L.kind==='EC', done:false, minSale:q.senior?L.price:0});
   else if(q.mustSellIds && q.mustSellIds.length) q.mustSellIds.forEach(oid=>s.pledges.push({newId:id, oldId:oid, amt:0, deadlineT:p.readyT+2, forced:true, done:false}));
   else if(q.mustSell) s.pledges.push({newId:id, oldId:q.mustSell, amt:0, deadlineT:p.readyT+2, forced:true, done:false});
-  s.props.push(p); s.auto=null; resetStreak(s); if(s.firstBuyT==null){ s.firstBuyT=s.t; s.stats.firstBuyAge=s.people[0].age; }
+  s.props.push(p); trackHome(s,p); s.auto=null; resetStreak(s); if(s.firstBuyT==null){ s.firstBuyT=s.t; s.stats.firstBuyAge=s.people[0].age; }
   if(isPrivK(L.kind)) s.stats.privBuys=(s.stats.privBuys||0)+1;
   if(L.kind==='HDB'||L.kind==='CONDO'||L.kind==='LANDED') pushChoice(s,'renostyle',{home:id});
   if(s.living==='ext' && p.readyT>s.extUntil && p.readyT<=s.t+1) s.extUntil=p.readyT;
@@ -1948,6 +1948,21 @@ function decouple(pid, keep){
 /* =========================================================
    SCORE
    ========================================================= */
+const TIER_RANK={BTO:1,SBF:1,HDB:1,EC:2,NL:3,CONDO:3,LANDED:4};
+function trackHome(s,p){ const st=s.stats; st.topTier=Math.max(st.topTier||0,TIER_RANK[p.kind]||1); st.topBeds=Math.max(st.topBeds||0,bedsOf(p)); }
+function mantras(s){ const st=s.stats; s.props.forEach(p=>trackHome(s,p)); const fa=st.firstBuyAge, tier=st.topTier||0, beds=st.topBeds||0, out=[];
+  out.push(fa==null?`Buy as early as you can. You never bought, so time in the market never got to work for you.`
+    : fa<=30?`Buy as early as you can. You bought your first home at ${Math.floor(fa)}, and time in the market did the heavy lifting.`
+    : `Buy as early as you can. You started at ${Math.floor(fa)}. Every year earlier is another year of growth working for you.`);
+  out.push(beds>=4?`Buy as big as you can. Your ${beds}-bedroom home gave the family room to grow, and bigger homes stay in demand.`
+    : beds?`Buy as big as you can afford. Your biggest home had ${beds} bedroom${beds>1?'s':''}. One size up fits the next 10 years and costs less than moving twice.`
+    : `Buy as big as you can afford. The right size fits the next 10 years of family life, and costs less than moving twice.`);
+  out.push(tier>=4?`Buy as upclass an asset as you can. Landed homes are scarce, and scarcity is what holds value.`
+    : tier===3?`Buy as upclass an asset as you can. Getting into private property put you on the faster-growing side of the market.`
+    : tier===2?`Buy as upclass an asset as you can. Your EC was a smart step up, and ECs become private property after 10 years.`
+    : tier===1?`Buy as upclass an asset as you can. Your HDB was a great start. The next class up, an EC or condo, is where most families grow their wealth.`
+    : `Buy as upclass an asset as you can. Each step up the ladder, from HDB to EC to condo, opens up more growth.`);
+  return out; }
 function summary(s=S){
   const nw=netWorth(s), gain=nw-s.startNW, ratio=gain/Math.max(1,s.stats.income);
   const wealth=clamp(Math.round(100*(1-Math.exp(-ratio*1.2))),0,100);
@@ -1998,11 +2013,11 @@ function summary(s=S){
     `Know your exit before you buy. MOP, SSD and ABSD decide when you can sell, not just the price.`,
     `Keep 6 months of expenses in cash. Most forced sales start with a cash crunch, not a bad market.`,
     `Location and lease drive long-term value. Older leasehold homes lose value faster as the lease runs down.`,
-    `Every move costs about 5–8% in stamp duty, agent fees, legal fees and renovation. Move for a reason.`,
     `Borrow with room to spare. Your monthly payment, not the price, decides how comfortable you live.`,
     `CPF used for a home comes back with interest when you sell. It's retirement money, so plan for it.`,
     `Every household's numbers are different: CPF, income, MOP dates, whose name it's in and loan tenure all change what you can afford. That's what a proper plan is for.`];
-  for(const r of RULES.sort(()=>Math.random()-.5)){ if(tips.length>=3) break; tips.push(r); }
+  const M=mantras(s).sort(()=>Math.random()-.5); if(tips.length<3) tips.push(M[0]);
+  for(const r of [...M.slice(1),...RULES].sort(()=>Math.random()-.5)){ if(tips.length>=3) break; tips.push(r); }
   return {nw, score, title, blurb, tips:tips.slice(0,3), ratio, wealth, avgC:Math.round(avgC), hm, lessons:lessons(s)};
 }
 function lessons(s){
