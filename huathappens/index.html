@@ -205,6 +205,9 @@ details.cpfd .rows > div{font-size:13px}
 .wallet{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink-2)}
 .wallet b{color:var(--ink);font-variant-numeric:tabular-nums}
 .sheet-pad{height:16px}
+.goalbox{display:flex;flex-direction:column;gap:2px;background:#fff7dd;border:2px solid #e7b93a;border-radius:10px;padding:8px 10px;font-size:14px}
+.goalbox.ok{background:var(--good-bg);border-color:#8fd3b2}
+.goalbox.no{background:var(--bad-bg);border-color:#f0a99c}
 .impcash{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .impcash b{font-family:var(--f-head);font-size:26px;font-variant-numeric:tabular-nums}
 .impcalc{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -989,7 +992,8 @@ function elig(L, st, owners){
   if(lk.buy && !(k==='BTO'||k==='SBF')) add(false, lk.why);
   if(isHDBk(k)||k==='EC'){
     add(owners.every(i=>P[i].cit!=='FR'), 'HDB and EC owners must be citizens or PRs');
-    add(hasSC(st,owners), 'At least one owner is a Singapore Citizen');
+    if(k==='HDB' && !hasSC(st,owners) && couple(st) && owners.length===2 && owners.every(i=>P[i].cit==='PR')){ const left=Math.max(...owners.map(i=>12-(st.t-(P[i].prSince??-99)))); add(left<=0, left<=0?'PR couple: both have been PRs for 3 years, so you can buy a resale flat (no grants, 5% ABSD)':`PR couples can buy a resale flat once both have been PRs for 3 years (${yrsTxt(left)} to go)`); }
+    else add(hasSC(st,owners), 'At least one owner is a Singapore Citizen');
   }
   if(k==='BTO'||k==='SBF'||k==='EC'){
     if(st.subs>=2) add(false, 'You have used both housing subsidies. No more BTO, SBF or new EC.');
@@ -1226,12 +1230,12 @@ function newGame(u){
     mk:{hdb:1, pvt:1, rate:.019, mood:.1, job:0, bto:0, dh:0, dp:0, phase:Math.random()*Math.PI*2}, news:null, recentNews:[], feed:[], prompts:[], hist:[], nextId:1, over:false,
     stats:{income:0,bonus:0,rent:0,rentQ:0,parentsQ:0,rentIn:0,bsd:0,absd:0,absdRefund:0,ssd:0,comm:0,claw:0,levy:0,interest:0,bto:0,sbf:0,buys:0,sells:0,decouple:0,retrench:0,forced:0,maxProps:0,maxRefund:null}};
   const cpfStart=(m)=>m.cit==='FR'?{oa:0,sa:0,ra:0,ma:0}:{oa:m.oa, sa:m.age<=55?Math.round(m.oa*.4):0, ra:m.age>55?Math.round(m.oa*.6):0, ma:Math.min(79000,Math.round(m.oa*.35))};
-  s.people.push({who:'You', age:u.me.age, income:u.me.income, cit:u.me.cit, ...cpfStart(u.me), emp:true, out:0});
-  if(u.partner) s.people.push({who:'Partner', age:u.pt.age, income:u.pt.income, cit:u.pt.cit, ...cpfStart(u.pt), emp:true, out:0});
+  s.people.push({who:'You', age:u.me.age, income:u.me.income, cit:u.me.cit, ...cpfStart(u.me), emp:true, out:0, prSince:u.me.prYrs!=null?-u.me.prYrs*4:-99});
+  if(u.partner) s.people.push({who:'Partner', age:u.pt.age, income:u.pt.income, cit:u.pt.cit, ...cpfStart(u.pt), emp:true, out:0, prSince:u.pt.prYrs!=null?-u.pt.prYrs*4:-99});
   s.startAge=u.me.age;
   s.par={age:Math.round(u.me.age+rnd(26,32)), alive:u.parents!=='passed', withYou:false, askT:0};
   s.pandT = Math.random()<.05 ? 6+Math.floor(Math.random()*100) : null;  // about 1 game in 20 has a pandemic
-  s.kidList=[]; s.kidsGone=[]; s.born=0; s.harm=70; s.saveR=rnd(.28,.34); s.medRisk=!!u.medRisk; s.extras={}; s.flags={}; s.chT={}; s.iou=[];
+  s.kidList=[]; s.kidsGone=[]; s.born=0; s.harm=70; s.saveR=rnd(.28,.34); s.medRisk=!!u.medRisk; s.story=u.story||null; s.goalT={}; s.extras={}; s.flags={}; s.chT={}; s.iou=[];
   for(let i=0;i<(u.kidsNow||0);i++) addKid(s, Math.floor(rnd(0, Math.max(1,Math.min(12,u.me.age-24)))), false);
   s.kidList.sort((a,b)=>b.a-a.a).forEach((k,i)=>k.ord=i+1);
   const r=Math.random(); s.wantKids=Math.max(u.kidsNow||0, r<.2?0:r<.45?1:r<.78?2:r<.93?3:4);
@@ -1414,6 +1418,7 @@ function tick(){
   monthLoop(s);
   milestones(s);
   autoApply(s);
+  goalTick(s);
   const cfn=comfort(s); s.comfortSum=(s.comfortSum||0)+cfn.score; s.comfortN=(s.comfortN||0)+1;
   // Debt limit: banks stop lending at about 12 months of income. Past it, the bank forces a sale; with nothing left to sell, you're bankrupt.
   const lim=debtLimit(s);
@@ -1459,7 +1464,7 @@ function lifeEvents(s){
         log(s,'life','good',`${nm==='You'?'You are':'Your partner is'} now a Singapore Citizen!`,true);
         note(s,'Citizenship approved',`${nm==='You'?'You\'re':'Your partner is'} now a Singapore Citizen`,`From now on ABSD is 0% on a first home, 20% on a second and 30% on a third (PRs pay 5%, 30% and 35%).${couple(s)?' As a citizen household you also qualify for more HDB schemes and grants.':' You can now apply for HDB schemes as a citizen.'}`,{fmt:'letter', org:'Immigration Office', dept:'Citizenship Services', logo:'🇸🇬', re:'Application for citizenship: approved', to:nm==='You'?null:'Partner', letter:'We are pleased to inform you that your application for Singapore citizenship has been approved. Please attend the citizenship ceremony on the date in your appointment letter. Congratulations, and welcome!', sign:'Citizenship Officer'}); }
     } else if(q===1 && p.cit==='FR' && p.emp && Math.random()<.04){
-      p.cit='PR'; p.oa=p.oa||0; log(s,'life','good',`${nm==='You'?'You are':'Your partner is'} now a Singapore PR.`,true);
+      p.cit='PR'; p.oa=p.oa||0; p.prSince=s.t; log(s,'life','good',`${nm==='You'?'You are':'Your partner is'} now a Singapore PR.`,true);
       note(s,'PR approved',`${nm==='You'?'You\'re':'Your partner is'} now a Singapore PR`,'You now get CPF contributions, and ABSD drops from 60% to 5% on a first home. Many HDB purchases still need at least one Singapore Citizen.',{fmt:'letter', org:'Immigration Office', dept:'Permanent Residence Services', logo:'🇸🇬', re:'Application for permanent residence: approved', to:nm==='You'?null:'Partner', letter:'We are pleased to inform you that your application for Singapore permanent residence has been approved. Please complete the formalities within two months of this letter.', sign:'PR Officer'});
     }
     if(p.retired) return;
@@ -2139,7 +2144,7 @@ function buyProp(L,q){
   if(L.kind==='EC'){ p.readyT=s.t+Math.round(rnd(11,14)); p.mopT=p.readyT+(L.ecNew?40:20); p.ecNew=!!L.ecNew; p.drift={r:.015,cap:L.ecNew?.22:.15}; p.builtT=p.readyT; }
   s.cash-=q.upCash; drawOA(s,owners,q.upCPF,p); owners.forEach(i=>p.cu[i]+=q.grant/owners.length);
   p.loan = q.loan>0 ? {type:q.loanType, total:q.loan, drawn:buc?0:q.loan, bal:buc?0:q.loan, n:q.tenure*12, startT:buc?s.t:p.readyT, buc} : null;
-  s.stats.bsd+=q.bsd; s.stats.absd+=q.absd; s.stats.levy+=q.levy; s.stats.buys++;
+  s.stats.bsd+=q.bsd; s.stats.absd+=q.absd; s.stats.levy+=q.levy; s.stats.buys++; s.stats.maxAbsdR=Math.max(s.stats.maxAbsdR||0,q.absdRate||0);
   if(isHDBk(L.kind)&&q.subGrant>0 || L.kind==='EC'){ s.subs++; s.firstSub=s.firstSub||(L.kind==='EC'?'EC':L.flat); }
   if(isHDBk(L.kind) && q.loanType==='HDB') s.hdbLoans++;
   if(q.absdRefund && q.pledgeId) s.pledges.push({newId:id, oldId:q.pledgeId, amt:q.absd, deadlineT:p.readyT+2, forced:L.kind==='EC', done:false, minSale:q.senior?L.price:0});
@@ -2225,6 +2230,7 @@ function summary(s=S){
   const avgC = s.comfortN ? s.comfortSum/s.comfortN : comfort(s).score;
   const hm=Math.round(s.harm??70);
   let score=Math.round(.8*wealth+.1*avgC+.1*hm);
+  const goal=goalRes(s,true); score+=goalPts(goal);
   if(s.stats.forced) score-=8;
   score=clamp(score,1,99);
   if(s.bankrupt) score=Math.min(score,5);
@@ -2278,7 +2284,7 @@ function summary(s=S){
     {k:'loanAge', t:`Bank loans that run past age 65 get a lower limit. Buying earlier, or taking a shorter loan, keeps more of the loan available to you.`}];
   const M=mantras(s).map((t,i)=>({k:['wait','size','upgrade'][i], t})).sort(()=>Math.random()-.5); if(tips.length<3) tips.push(M[0]);
   for(const r of [...M.slice(1),...RULES].sort(()=>Math.random()-.5)){ if(tips.length>=3) break; tips.push(r); }
-  return {nw, score, title, blurb, tips:tips.slice(0,3), ratio, wealth, avgC:Math.round(avgC), hm, lessons:lessons(s)};
+  return {nw, score, title, blurb, goal, tips:tips.slice(0,3), ratio, wealth, avgC:Math.round(avgC), hm, lessons:lessons(s)};
 }
 function lessons(s){
   const L=[], yrs=Math.max(1,Math.round(s.t/4)), inc0=Math.max(1,s.profile.inc), inc1=Math.max(1,sum(s.people.map(p=>p.income)));
@@ -2546,7 +2552,7 @@ function estLine(i){
 function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.loanMode==='inh') continue; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
 /* Live score: the same formula as the end screen */
 function scoreOf(s){ const ratio=(netWorth(s)-s.startNW)/Math.max(1,s.stats.income), wealth=clamp(Math.round(100*(1-Math.exp(-ratio*1.2))),0,100);
-  const avgC=s.comfortN?s.comfortSum/s.comfortN:comfort(s).score; let sc=Math.round(.8*wealth+.1*avgC+.1*Math.round(s.harm??70)); if(s.stats.forced) sc-=8; sc=clamp(sc,1,99); return s.bankrupt?Math.min(sc,5):sc; }
+  const avgC=s.comfortN?s.comfortSum/s.comfortN:comfort(s).score; let sc=Math.round(.8*wealth+.1*avgC+.1*Math.round(s.harm??70))+goalPts(goalRes(s,false)); if(s.stats.forced) sc-=8; sc=clamp(sc,1,99); return s.bankrupt?Math.min(sc,5):sc; }
 function journeyHTML(start, age, end){
   const span=Math.max(1,end-start), p=clamp((age-start)/span,0,1), left=Math.max(0,end-age), ticks=[];
   for(let d=Math.ceil((start+1)/10)*10; d<end; d+=10) ticks.push(d);
@@ -2602,10 +2608,10 @@ function randomSetup(){
 }
 /* Singapore stories: fixed players that cover the range of households today, each with its own challenge */
 const PRESETS=[
-  {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Hard', who:'27 & 26 · $4,200/mo together · with parents',
+  {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Expert', who:'27 & 26 · $4,200/mo together · with parents',
     b:'A delivery rider and a retail assistant with little cash saved. Grants are generous at their income, but the cash for the downpayment is tight. Can they get their first HDB flat?',
     f:u=>{ u.partner=true; u.nick='Hafiz & Nur'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
-  {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Easy', who:'25 & 25 · $8,900/mo · with parents',
+  {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Hard', who:'25 & 25 · $8,900/mo · with parents',
     b:'Just started work, just got engaged. First-timer odds on their side. Do they wait for a BTO, buy resale, or aim higher from day one?',
     f:u=>{ u.partner=true; u.nick='Wei Jie & Shan'; u.me={age:25,income:4600,cit:'SC',oa:28000}; u.pt={age:25,income:4300,cit:'SC',oa:24000}; u.cash=35000; u.live='parents'; }},
   {k:'single35', e:'🧍', t:'Single at 35', tag:'Medium', who:'35 · $5,800/mo · renting a room',
@@ -2626,32 +2632,71 @@ const PRESETS=[
     b:'Big salaries, a big mortgage and expensive tastes. A helper, a car and international school fees can drain even a top income. Can they reach landed, or will ABSD and TDSR stop them?',
     f:u=>{ u.partner=true; u.nick='Marcus & Joanne'; u.me={age:41,income:19000,cit:'SC',oa:220000}; u.pt={age:39,income:13000,cit:'SC',oa:170000}; u.cash=350000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'CONDO', owner:'both', dist:15, beds:'3-bed', tenure:99, year:2019, price:1850000, loanMode:'auto', builtKnown:false}); u.live='own0'; }},
-  {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Hard', who:'31 & 30 · $14,000/mo · both PRs · renting',
-    b:'Good jobs but no Singapore Citizen in the household. No BTO, no CPF grants, and ABSD on every home. Do they keep renting, buy resale or go private?',
-    f:u=>{ u.partner=true; u.nick='Arjun & Kavya'; u.me={age:31,income:7800,cit:'PR',oa:60000}; u.pt={age:30,income:6200,cit:'PR',oa:48000}; u.cash=110000; u.live='rent'; u.rentType='hdb'; }},
-  {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Medium', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
+  {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Medium', who:'31 & 30 · $14,000/mo · PRs for 1 year · renting',
+    b:'Good jobs but no Singapore Citizen in the household. No BTO and no CPF grants. A resale HDB only once both have been PRs for 3 years, and ABSD on every home. Wait, or go private now?',
+    f:u=>{ u.partner=true; u.nick='Arjun & Kavya'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
+  {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Hard', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
     b:'Only one of them has CPF, and the foreign spouse pays 60% ABSD on anything in their name. Whose name the home goes in decides everything.',
     f:u=>{ u.partner=true; u.nick='Ryan & Ana'; u.me={age:33,income:6500,cit:'SC',oa:85000}; u.pt={age:31,income:5200,cit:'FR',oa:0}; u.cash=90000; u.live='rent'; u.rentType='condo'; }},
   {k:'late', e:'🧓', t:'Late starter at 52', tag:'Hard', who:'52 · $3,800/mo · renting a room · no home yet',
     b:'Never owned a home, parents gone, 13 years to retirement. Shorter loans at this age mean more cash upfront. Is it too late to buy?',
     f:u=>{ u.partner=false; u.nick='Uncle Lim'; u.me={age:52,income:3800,cit:'SC',oa:130000}; u.cash=45000; u.parents='passed'; u.live='rent'; u.rentType='room'; }},
-  {k:'investor', e:'📈', t:'Two-property investors', tag:'Expert', who:'43 & 41 · $21,000/mo · own an HDB and a condo',
+  {k:'investor', e:'📈', t:'Two-property investors', tag:'Easy', who:'43 & 41 · $21,000/mo · own an HDB and a condo',
     b:'An HDB flat to live in and a condo in her name to rent out. Rates, ABSD and SSD make every next move expensive. Hold, sell, decouple or go for a third?',
     f:u=>{ u.partner=true; u.nick='Kelvin & Michelle'; u.me={age:43,income:12000,cit:'SC',oa:180000}; u.pt={age:41,income:9000,cit:'SC',oa:140000}; u.cash=200000; u.kidsNow=1;
       u.nProps=2; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'nm', town:'Sengkang', route:'BTO', year:2014, price:420000, loanMode:'auto'});
       Object.assign(u.props[1],{type:'CONDO', owner:'pt', dist:19, beds:'2-bed', tenure:99, year:2022, price:1250000, loanMode:'auto', builtKnown:false}); u.live='own0'; }}
 ];
-function presetSetup(k){ const P=PRESETS.find(x=>x.k===k)||PRESETS[0], u=defaultSetup(); u.kidsNow=0; u.parents='alive'; u.nProps=0; u.pastSubs=0; P.f(u); u.endAge=65; u.step=5; return u; }
+/* Story objectives. Each step is met by an age (age), by a moment (until), at the end (end), or must never happen (never). +10 if all are met, -5 if not. */
+const homeOf = s => s.living==='own' && s.props.find(p=>p.id===s.homeId);
+const hasKeys = (s,f) => s.props.some(p=>s.t>=p.readyT && f(p));
+function spendPM(s){ const f=monthlyFlow(s); return f.living+f.rent+f.hold+Math.max(0,f.mort-f.oaPays); }
+const kidsUni = s => (s.goalT.uni=s.goalT.uni||{});
+const GOALS={
+  lowinc:{t:'Get the keys to an HDB flat by 32, with 12 months of expenses saved in cash', steps:[{age:32, l:'HDB keys and 12 months of expenses in cash by 32', chk:s=>hasKeys(s,p=>isHDBk(p.kind)) && s.cash>=12*spendPM(s)}]},
+  grads:{t:'Collect the keys to an HDB flat by 30, then own private property by 45', steps:[{age:30, l:'HDB keys by 30', chk:s=>hasKeys(s,p=>isHDBk(p.kind))},{age:45, l:'Private property by 45', chk:s=>hasKeys(s,p=>isPrivK(p.kind))}]},
+  single35:{t:'Stop renting: live in a home you own by 37, with 12 months of expenses still in cash', steps:[{age:37, l:'Own home and 12 months of expenses in cash by 37', chk:s=>!!homeOf(s) && s.cash>=12*spendPM(s)}]},
+  singlemum:{t:'Before your eldest turns 10, live in your own home with a bedroom for each child and 12 months of expenses saved', steps:[{until:s=>Math.max(0,...(s.kidList||[]).map(k=>k.a))>=10 || !(s.kidList||[]).length, l:'Own home, a bedroom each, 12 months saved, before your eldest turns 10', chk:s=>{ const h=homeOf(s); return !!h && bedsOf(h)>=1+(s.kidList||[]).length && s.cash>=12*spendPM(s); }}]},
+  upgrader:{t:'Live in a private home with comfort of 75 or more by 45', steps:[{age:45, l:'Private home with comfort 75+ by 45', chk:s=>{ const h=homeOf(s); return !!h && isPrivK(h.kind) && comfort(s).score>=75; }}]},
+  sandwich:{t:'Send every child to university, end with family harmony of 65+, and never let cash go below zero', steps:[
+    {end:true, l:'Every child went to university', chk:s=>{ const u=kidsUni(s), v=Object.values(u); return v.length>0 && v.every(Boolean); }},
+    {end:true, l:'Family harmony 65+ at the end', chk:s=>(s.harm??0)>=65},
+    {never:s=>s.cash<0, l:'Cash never below zero'}]},
+  highinc:{t:'Own a landed home by 45', steps:[{age:45, l:'Landed home by 45', chk:s=>hasKeys(s,p=>p.kind==='LANDED')}]},
+  pr:{t:'Live in a 3-bedroom home you own by 34 with 6 months of expenses in cash, never paying more than 5% ABSD', steps:[{age:34, l:'Own 3-bedroom home and 6 months in cash by 34', chk:s=>{ const h=homeOf(s); return !!h && bedsOf(h)>=3 && s.cash>=6*spendPM(s); }},{never:s=>(s.stats.maxAbsdR||0)>.051, l:'Never paid more than 5% ABSD'}]},
+  mixed:{t:'Live in a private home you own by 36 with 6 months of expenses in cash, paying no ABSD at all', steps:[{age:36, l:'Own private home and 6 months in cash by 36', chk:s=>{ const h=homeOf(s); return !!h && isPrivK(h.kind) && s.cash>=6*spendPM(s); }},{never:s=>(s.stats.maxAbsdR||0)>0, l:'Never paid ABSD'}]},
+  late:{t:'Reach 65 living in a home you own, with no loan left on it', steps:[{end:true, l:'Own home, loan fully paid at 65', chk:s=>{ const h=homeOf(s); return !!h && (!h.loan || h.loan.bal<1); }}]},
+  investor:{t:'End with 3 homes or $7M net worth, never paying SSD or ABSD you don\'t get back', steps:[{end:true, l:'3 homes or $7M net worth at the end', chk:s=>s.props.length>=3 || netWorth(s)>=7e6},{never:s=>(s.stats.ssd||0)>0 || (s.stats.absd||0)-(s.stats.absdRefund||0)>1 && !s.pledges.some(pl=>!pl.done && pl.amt>0), l:'No SSD, no ABSD kept'}]}
+};
+function goalTick(s){
+  const G=s.story&&GOALS[s.story]; if(!G) return; const T=s.goalT=s.goalT||{}, st=T.st=T.st||[], age=s.people[0].age;
+  if(s.story==='sandwich') (s.kidList||[]).forEach(k=>{ if(k.uniAsked && k.boost!=null) kidsUni(s)[k.n]=k.boost>=1; });
+  G.steps.forEach((x,i)=>{ if(st[i]!=null) return;
+    if(x.never){ if(x.never(s)) st[i]=false; return; }
+    if(x.end) return;
+    if(x.chk(s)) st[i]=true; else if((x.age!=null && age>=x.age) || (x.until && x.until(s))) st[i]=false; });
+  if(T.ok==null){ if(st.some(v=>v===false)){ T.ok=false; log(s,'life','bad',`Objective missed: ${G.t}.`,true); note(s,'Objective','Objective missed',`${G.t}. That one is out of reach now, so your score takes −5 at the end. Your wealth, comfort and harmony still count.`); }
+    else if(G.steps.every((x,i)=>st[i]===true)){ T.ok=true; log(s,'life','good',`Objective complete: ${G.t}!`,true); note(s,'Objective','Objective complete! +10',`${G.t}. You'll get +10 on your final score.`); } }
+}
+function goalRes(s, final){
+  const G=s.story&&GOALS[s.story]; if(!G) return null; const T=s.goalT||{}, st=(T.st||[]).slice();
+  if(T.ok!=null) return {ok:T.ok, G, st};
+  if(!final) return {ok:null, G, st};
+  G.steps.forEach((x,i)=>{ if(st[i]==null) st[i] = x.never ? true : x.end ? !!x.chk(s) : false; });
+  return {ok:st.every(v=>v===true), G, st};
+}
+const goalPts = g => !g||g.ok==null ? 0 : g.ok ? 10 : -5;
+function presetSetup(k){ const P=PRESETS.find(x=>x.k===k)||PRESETS[0], u=defaultSetup(); u.kidsNow=0; u.parents='alive'; u.nProps=0; u.pastSubs=0; P.f(u); u.story=P.k; u.endAge=65; u.step=5; return u; }
 const TAGCOL={Easy:'good', Medium:'warn', Hard:'bad', Expert:'bad'};
 function storyHTML(){
   return `<div class="stack"><h2>Pick a Singapore story</h2><p class="lead">Real kinds of households, each with its own challenge. Same rules for everyone, very different starting points.</p>
-    <div class="tiles">${PRESETS.map(P=>`<button class="tile" data-a="pick-preset" data-v="${P.k}"><span class="t1"><span>${P.e} ${esc(P.t)}</span><span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><span class="tiny">${esc(P.who)}</span><span class="small">${esc(P.b)}</span></button>`).join('')}</div>
+    <div class="tiles">${PRESETS.map(P=>`<button class="tile" data-a="pick-preset" data-v="${P.k}"><span class="t1"><span>${P.e} ${esc(P.t)}</span><span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><span class="tiny">${esc(P.who)}</span><span class="small">${esc(P.b)}</span><span class="small"><b>🎯 ${esc(GOALS[P.k].t)}</b></span></button>`).join('')}</div>
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
 }
 function pickHTML(){
   const u=UI.setup;
   if(UI.pickRand && u) return `<div class="stack">
-    <div class="card stack">${(()=>{ const P=UI.presetK&&PRESETS.find(x=>x.k===UI.presetK); return P?`<span class="lbl">Singapore story · <span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><h2>${P.e} ${esc(P.t)}</h2><p class="lead">${esc(P.b)}</p>`:'<span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>'; })()}
+    <div class="card stack">${(()=>{ const P=UI.presetK&&PRESETS.find(x=>x.k===UI.presetK); return P?`<span class="lbl">Singapore story · <span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><h2>${P.e} ${esc(P.t)}</h2><p class="lead">${esc(P.b)}</p><div class="goalbox"><b>🎯 Objective · +10 if met, −5 if missed</b><span>${esc(GOALS[P.k].t)}</span></div>`:'<span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>'; })()}
     <label class="field" for="rand-nick"><span>Your player's name <em>shown on your score card</em></span><input id="rand-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick||'')}" placeholder="Type a name"></label>
     ${playerSummary(u)}</div>
     <button class="btn primary block" data-a="begin">Start the game</button>
@@ -2740,6 +2785,7 @@ function gameHTML(){
       <div class="agebox"><div class="lbl">Age</div><div class="pix big">${Math.floor(me.age)}</div></div>
     </div>
     ${journeyHTML(s.startAge, me.age, s.endAge)}
+    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; return `<div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>`; })()}
     <div class="stats3">
       <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
@@ -3394,6 +3440,7 @@ function endHTML(){
         <div><span>Wealth: net worth grew ${sm.ratio>=0?sm.ratio.toFixed(1)+'×':'less than'} what you earned (${sm.wealth}/100)</span><b>${Math.round(.8*sm.wealth)} / 80</b></div>
         <div><span>Comfort: how well your home fitted (${sm.avgC}/100)</span><b>${Math.round(.1*sm.avgC)} / 10</b></div>
         <div><span>Family harmony (${sm.hm}/100)</span><b>${Math.round(.1*sm.hm)} / 10</b></div>
+        ${sm.goal?`<div class="${sm.goal.ok?'plus':'minus'}"><span>🎯 Objective ${sm.goal.ok?'complete':'missed'}: ${esc(sm.goal.G.t)}</span><b>${sm.goal.ok?'+10':'−5'}</b></div>`:''}
         ${s.stats.forced?`<div class="minus"><span>Forced sale penalty</span><b>−8</b></div>`:''}
         <div class="tot"><span>Score</span><b>${sm.score}</b></div>
       </div>
@@ -3716,7 +3763,7 @@ function inviteHTML(s,title,body){
   return `<div class="fx-invite"><div class="iv-in"><span class="iv-xi" aria-hidden="true">囍</span><span class="lbl">You're invited</span><b>${esc(title)}</b><p>${esc(body)}</p></div></div>`; }
 /* Everything else gets a picture tile next to its title */
 const PIC={uni:'🎓',wed:'💍',moveout:'📦',reno:'🔨',pflat:'🏠',dog:'🐶',car:'🚗',coe:'🚗',helper:'🧹',holiday:'✈️',cruise:'🚢',lend:'💸',job:'💼',course:'📚',business:'☕',career:'🔀',hobby:'📷',emigrate:'🌏',gadget:'📱',gkgift:'🎁',gkcare:'🍼',pickleball:'🏓',luxury:'👜',fitness:'🏃',charity:'❤️',enbloc:'🏗️',renostyle:'🛋️',invest:'📈',dating:'💘',propose:'💍',retire:'🌅',forcedret:'📉'};
-const KPIC={'Family':'👨‍👩‍👧','Key collection':'🔑','MOP rule':'🏢','Reminder':'⏰','Last reminder':'⏰','Counter-offer':'💼','Investment result':'📈','Business':'☕','Career':'🎓','Money back':'💰','Money lent':'💸','Love life':'💕','Scam':'🚨','HDB rule':'🏢','Proximity Housing Grant':'👵','En bloc':'🏗️','Ballot':'🎟️','Senior concession':'🧾','Deadline missed':'⏰','Booking appointment':'🏢','Lottery':'🎟️','Breaking news':'📰','Vet bill':'🐾','Medical bill':'🏥','Bad news':'📉','The bank stepped in':'🏦','Citizenship approved':'🇸🇬','PR approved':'🇸🇬','Policy (game scenario)':'📰'};
+const KPIC={'Family':'👨‍👩‍👧','Key collection':'🔑','MOP rule':'🏢','Reminder':'⏰','Last reminder':'⏰','Counter-offer':'💼','Investment result':'📈','Business':'☕','Career':'🎓','Money back':'💰','Money lent':'💸','Love life':'💕','Scam':'🚨','HDB rule':'🏢','Proximity Housing Grant':'👵','En bloc':'🏗️','Ballot':'🎟️','Senior concession':'🧾','Deadline missed':'⏰','Booking appointment':'🏢','Lottery':'🎟️','Breaking news':'📰','Vet bill':'🐾','Objective':'🎯','Medical bill':'🏥','Bad news':'📉','The bank stepped in':'🏦','Citizenship approved':'🇸🇬','PR approved':'🇸🇬','Policy (game scenario)':'📰'};
 function picOf(pr){ if(pr.type==='choice') return (pr.act&&pr.act.e)||PIC[pr.id]||'🤔'; if(pr.kicker==='Update') return /scam/i.test(pr.title)?'🚨':'📞'; if(pr.kicker==='Family' && /grandparent/i.test(pr.title)) return '👶'; return KPIC[pr.kicker]||'📌'; }
 const picHead = (pic,kicker,title,red) => `<div class="fx-hd"><span class="fx-pic" aria-hidden="true">${pic}</span><div class="stack"><span class="big-t"${red?' style="color:var(--bad)"':''}>${esc(kicker)}</span><h2>${esc(title)}</h2></div></div>`;
 function drawTitleScene(cv){
