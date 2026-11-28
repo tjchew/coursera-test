@@ -2565,11 +2565,14 @@ function playerSummary(u){
     </div>`;
 }
 /* Quick start: a random but believable Singapore household */
+/* Quick start names: couples show both names, the way people introduce themselves */
+const QUICK_SINGLES=['Jia Hui','Wei Ming','Aisha','Ravi','Mei Ling','Darren','Siti','Kumar','Hui Min','Jun Jie','Priya','Ahmad','Peter','Nurul','Rachel','Kelvin','Farah','Arjun','Shu Ting','Bryan','Lakshmi','Hafiz','Clara','Marcus'];
+const QUICK_COUPLES=['Hui Min & Peter','Priya & Kumar','Wei Ming & Jia Hui','Siti & Hafiz','Jun Jie & Shu Ting','Aisha & Irfan','Ravi & Lakshmi','Darren & Mei Ling','Nurul & Faizal','Kelvin & Xin Yi','Sarah & Daniel','Arun & Divya','Marcus & Rachel','Farah & Imran','Ken & Ming Hui','Joanne & Ryan','Zul & Aishah','Melissa & Vikram','Bryan & Clara','Hannah & Isaac'];
 function randomSetup(){
   const u=defaultSetup(), R=Math.random, ri=(a,b)=>Math.floor(rnd(a,b+1)), r250=x=>Math.round(x/250)*250, r5k=x=>Math.round(x/5000)*5000;
   const cit=()=>{ const r=R(); return r<.85?'SC':r<.97?'PR':'FR'; };
   const mk=(age,c)=>({age, cit:c, oa:0, income:r250(clamp((2800+(age-22)*230)*Math.exp(randn()*.35),1800,20000))});
-  u.partner=R()<.6; u.nick=pick(['Jia Hui','Wei Ming','Aisha','Ravi','Mei Ling','Darren','Siti','Kumar','Hui Min','Jun Jie','Priya','Ahmad']);
+  u.partner=R()<.6; u.nick=pick(u.partner?QUICK_COUPLES:QUICK_SINGLES);
   u.me=mk(ri(24,45), R()<.92?'SC':cit());
   if(u.partner) u.pt=mk(clamp(u.me.age+ri(-4,4),22,60), cit());
   [u.me,u.pt].forEach(p=>{ p.oa = p.cit==='FR' ? 0 : clamp(r5k((p.age-23)*12*Math.min(p.income,CFG.owCeil)*.23*rnd(.35,.7)),5000,600000); });
