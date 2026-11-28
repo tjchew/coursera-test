@@ -2159,6 +2159,7 @@ function toast(msg){ const el=document.getElementById('toast'); el.textContent=m
 function render(){
   document.body.classList.toggle('in-game', UI.screen==='game');
   if(UI.screen==='title') app.innerHTML=titleHTML();
+  else if(UI.screen==='pick') app.innerHTML=pickHTML();
   else if(UI.screen==='setup') app.innerHTML=setupHTML();
   else if(UI.screen==='game') app.innerHTML=gameHTML();
   else if(UI.screen==='end') app.innerHTML=endHTML();
@@ -2167,55 +2168,53 @@ function render(){
   applyTut();
 }
 
-/* ---------- Tutorial ---------- */
+/* ---------- Tutorial: 4 short steps. Everything else is a one-time tip the first time it matters. ---------- */
 const TUT=[
-  {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Read the news, then decide: buy, sell, hold, rent or wait.</p><p class="small">Skip any time. The Tutorial button at the bottom brings it back.</p>`},
-  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>Your date, age, cash, CPF and net worth.</p>`},
+  {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Up top: your date, age, cash, CPF and net worth.</p><p class="small">We'll show a quick tip the first time you meet something new. Tap <b>Tutorial</b> at the bottom to see this again.</p>`},
   {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p><p class="small">Prices react over the next few quarters, so there's time to act.</p>`},
-  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This is your home right now.</p><div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built, e.g. a new launch or BTO.</span></div>`},
-  {t:'What a life choice looks like', b:()=>`<p>Every few quarters, life asks you to decide. Each option shows its cost and what it does to your family:</p>
-    <div class="tile" style="cursor:default"><span class="t1"><span>A week in Japan</span><span class="odds">$7,000</span></span><span class="small">For 4 people. Good food, good memories.</span><span class="fx"><b class="up">Harmony +4</b><b class="up">Comfort +3</b></span></div>
-    <div class="tile" style="cursor:default"><span class="t1"><span>Stick with MRT and Grab</span><span class="odds">$0</span></span><span class="small">Keep the money working for you.</span><span class="fx"><b>Harmony –</b><b class="down">Comfort −2</b></span></div>
-    <p class="small" style="margin-top:-2px"><b style="color:var(--good)">Green +</b> goes up · <b style="color:var(--bad)">Red −</b> goes down · <b>–</b> no change</p>
-    <ul><li><b>Harmony</b>: how close your family is.</li><li><b>Comfort</b>: how well your home and life suit you.</li><li>Both count towards your final score.</li></ul>`},
-  {sel:'#tut-fam', t:'Your household', b:()=>`<p>Who lives with you, and their ages.</p><p>Life brings choices, like a car or a holiday. Each one changes your cash, your <b>family harmony</b> and your <b>comfort</b> (does your home fit your family?).</p>`},
-  {sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> tags warn you about MOP, SSD and deadlines.</p>`},
-  {sel:'details.flow.money', t:'Monthly money', b:()=>`<p>Tap to see money coming in and going out.</p><p><b>Losing</b> means your cash shrinks every month.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a new HDB flat (BTO). You can see your odds before you apply.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="buy"]', t:'Buy', b:()=>`<p>Browse homes on PropertyGuni. Tap one to see the full cost.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="sell"]', t:'Sell', b:()=>`<p>Sell a home. If you live there, you can stay 3 more months, then pick where to go next.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Live in a home you own, with your parents, or rent.</p>`},
-  {sel:'.dock', btn:'.dock [data-a="next"], .dock [data-s="skip"]', t:'Move time forward', b:()=>`<p><b>Next quarter</b> moves 3 months ahead.</p><p><b>Skip ahead</b> jumps to your keys, the end of MOP, or a few years on. It stops early in the quarter anything happens, like a life choice, so you never miss one.</p>`},
-  {t:'Rules to remember', b:()=>`<ul>
-    <li>Already own an HDB flat? You can buy a resale flat, but must sell the old one within 6 months.</li>
-    <li>During the <b>MOP</b> you can't sell, rent out the whole flat, or buy private property.</li>
-    <li>Own private property? You can buy a resale HDB (no grants, no HDB loan), but must sell the private home within 6 months.</li>
-    <li>Sell private property within 4 years and you pay <b>SSD</b>.</li>
-    <li>If your debt passes 12 months of income, the bank sells your home.</li>
-  </ul><p class="small">Tap <b>Rules</b> any time for more, including a list of terms.</p>`},
+  {sel:'.dock', tgt:'.dock-actions', t:'Your moves', b:()=>`<ul><li><b>Ballot</b>: apply for a new HDB flat (BTO).</li><li><b>Buy</b>: browse resale and new homes.</li><li><b>Sell</b>: sell a home you own.</li><li><b>Living</b>: where you stay right now.</li></ul>`},
   {sel:'.dock', btn:'.dock [data-a="next"]', t:'Your turn!', b:()=>`<p>Press <b>Next quarter</b> and see what happens in the next 3 months.</p><p class="small">News, prices and life events change every quarter.</p>`}
 ];
+/* Tips: shown once each (remembered on this device), at most one per quarter, only when nothing else is on screen */
+const TIPS=[
+  {k:'crane', c:s=>s.props.some(p=>s.t<p.readyT && (p.kind==='BTO'||p.kind==='SBF'||p.kind==='NL'||p.kind==='EC')), sel:'.scene-wrap', t:'A crane means it\'s being built', b:()=>`<div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built, e.g. a new launch or BTO. Until the keys come, you live where you are now.</span></div>`},
+  {k:'debt', c:s=>s.cash<0, sel:'.hud', t:'Your cash is below zero', b:()=>`<p>You're borrowing to cover the gap, and that debt grows at 7% a year.</p><p>If it passes about <b>12 months of your income</b>, the bank sells your home for you. Cut costs, rent out a room, or sell before that happens.</p>`},
+  {k:'losing', c:s=>monthlyFlow(s).net<0, sel:'details.flow.money', t:'You\'re spending more than you earn', b:()=>`<p><b>Monthly money</b> says "losing", so your cash shrinks every month.</p><p class="small">Tap it to see where the money goes.</p>`},
+  {k:'props', c:s=>s.props.length>0, sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> and yellow tags warn you about MOP, SSD and deadlines.</p>`},
+  {k:'mop', c:s=>s.props.some(p=>p.mopT!=null && s.t<p.mopT && s.t>=p.readyT), sel:'#tut-props', t:'MOP: the minimum occupation period', b:()=>`<p>During the MOP you can't sell the flat, rent out the whole flat, or buy private property.</p><p class="small">The yellow tag shows when it ends. The game reminds you when it's up.</p>`},
+  {k:'ssd', c:s=>s.props.some(p=>ssdRate(p,s)>0), sel:'#tut-props', t:'SSD: seller\'s stamp duty', b:()=>`<p>Sell private property within 4 years of buying and you pay SSD: 16%, 12%, 8% then 4%.</p><p class="small">The red tag shows today's rate.</p>`},
+  {k:'fam', c:s=>s.t>=2, sel:'#tut-fam', t:'Your household', b:()=>`<p><b>Harmony</b> is how close your family is. <b>Comfort</b> is whether your home fits everyone.</p><p>Both count towards your final score, alongside your wealth.</p>`},
+  {k:'skip', c:s=>s.t>=3, sel:'.dock', btn:'.dock [data-s="skip"]', t:'Skip ahead', b:()=>`<p>Jump to your keys, the end of MOP, or a few years on.</p><p class="small">It stops early whenever something needs you, like a life choice, so you never miss one.</p>`},
+  {k:'rules', c:s=>s.t>=6, sel:'#app [data-s="help"]', t:'Rules and terms', b:()=>`<p>Forgot what ABSD or TDSR means? Tap <b>Rules</b> any time for the rules and a list of terms.</p>`}
+];
+const TIPK=CFG.key+'.tips';
+let TIPSEEN=(()=>{ try{ const L=JSON.parse(localStorage.getItem(TIPK)||'[]'); return Array.isArray(L)?L:[]; }catch(e){ return []; } })();
+const tipSeen = k => TIPSEEN.includes(k);
+function tipMark(k){ if(tipSeen(k)) return; TIPSEEN.push(k); try{ localStorage.setItem(TIPK,JSON.stringify(TIPSEEN)); }catch(e){} }
+function pickTip(){ if(S.t<1 || UI.tipT===S.t) return; const tp=TIPS.find(x=>!tipSeen(x.k) && x.c(S) && document.querySelector(x.sel)); if(tp){ UI.tip=tp; UI.tipT=S.t; tipMark(tp.k); } }
+const curTut = () => UI.screen!=='game' ? null : UI.tut!=null ? TUT[UI.tut] : UI.tip||null;
 function tutHTML(){
-  const i=UI.tut, st=TUT[i], n=TUT.length, last=i===n-1, pos=!st.sel?'mid':'float';
-  return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="Tutorial">
-    <div class="row" style="justify-content:space-between"><span class="big-t">Tutorial</span>${last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
+  const tip=UI.tut==null, i=UI.tut, st=curTut(), n=TUT.length, last=i===n-1, pos=!st.sel?'mid':'float';
+  return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="${tip?'Tip':'Tutorial'}">
+    <div class="row" style="justify-content:space-between"><span class="big-t">${tip?'💡 Tip':`Tutorial · ${i+1} of ${n}`}</span>${tip||last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
     <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
-    <div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Got it':'Next'}</button></div>
+    ${tip?'<button class="btn primary block" data-a="tip-ok">Got it</button>':`<div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Got it':'Next'}</button></div>`}
   </div>`;
 }
 function applyTut(){
-  document.body.classList.toggle('tut-on', UI.tut!=null && UI.screen==='game');
+  const st=curTut();
+  document.body.classList.toggle('tut-on', !!st);
   document.querySelectorAll('.tut-hl,.tut-btn').forEach(e=>e.classList.remove('tut-hl','tut-btn'));
-  if(UI.tut==null || UI.screen!=='game') return;
+  if(!st) return;
   const cc=document.getElementById('tutcrane'); if(cc){ const c=cc.getContext('2d'); c.imageSmoothingEnabled=false; px(c,0,0,60,70,'#c8ebff'); px(c,0,70,60,2,PAL.grass); drawCrane(c,30); }
-  const st=TUT[UI.tut]; if(!st || !st.sel) return;
+  if(!st.sel) return;
   const el=document.querySelector(st.sel); if(!el) return;
   el.classList.add('tut-hl');
   if(st.btn) document.querySelectorAll(st.btn).forEach(b=>b.classList.add('tut-btn'));
   if(st.sel!=='.dock') window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-16), behavior:'auto'});
   // Point at it, and hang the card off the arrow's tail so the eye goes target → arrow → text in one line
   const arrow=document.getElementById('tut-arrow'), card=layer.querySelector('.tut-card');
-  const target = (st.btn && document.querySelector(st.btn)) || el, r=target.getBoundingClientRect();
+  const target = (st.btn && document.querySelector(st.btn)) || (st.tgt && document.querySelector(st.tgt)) || el, r=target.getBoundingClientRect();
   if(!card || !arrow) return;
   const vh=window.innerHeight, AH=34, ch=card.getBoundingClientRect().height;
   let ay, cy, up=true;
@@ -2227,7 +2226,7 @@ function applyTut(){
   arrow.style.left=Math.round(clamp(r.left+r.width/2-17, 8, window.innerWidth-42))+'px';
   arrow.classList.toggle('down', !up);
 }
-window.addEventListener('resize', ()=>{ if(UI.tut!=null && UI.screen==='game') applyTut(); });
+window.addEventListener('resize', ()=>{ if(curTut()) applyTut(); });
 function tutGo(i){ UI.tut = (i<0||i>=TUT.length) ? null : i; renderLayer(); applyTut(); if(UI.tut==null) window.scrollTo(0,0); }
 function postRender(){
   const cv=document.getElementById('scene');
@@ -2331,6 +2330,64 @@ function estLine(i){
   return `Estimated value in ${CFG.startYear}: <b>${moneyFull(p.valBase)}</b>. ${esc(why)}`;
 }
 function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.loanMode==='inh') continue; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
+function playerSummary(u){
+  const inc=u.me.income+(u.partner?u.pt.income:0);
+  return `<div class="summary">
+      ${u.nick?`<div style="grid-column:1/-1"><span class="lbl">Name</span><b>${esc(u.nick)}</b></div>`:''}
+      <div><span class="lbl">Player</span><b>${u.partner?'Couple':'Single'}, age ${u.me.age}${u.partner?` and ${u.pt.age}`:''}</b></div>
+      <div><span class="lbl">Kids</span><b>${u.kidsNow?u.kidsNow:'None'}</b></div>
+      <div><span class="lbl">Citizenship</span><b>${CIT[u.me.cit]}${u.partner?' + '+CIT[u.pt.cit]:''}</b></div>
+      <div><span class="lbl">Household income</span><b>${moneyFull(inc)}/mo</b></div>
+      <div><span class="lbl">CPF OA</span><b>${moneyFull((u.me.cit!=='FR'?u.me.oa:0)+(u.partner&&u.pt.cit!=='FR'?u.pt.oa:0))}</b></div>
+      <div><span class="lbl">Cash</span><b>${moneyFull(u.cash)}</b></div>
+      <div style="grid-column:1/-1"><span class="lbl">HDB status</span><b>${['First-timer','Second-timer','Both subsidies used'][setupSubs(u)]}</b></div>
+      <div style="grid-column:1/-1"><span class="lbl">Now</span><b>${esc(homeText(u))}</b></div>
+      <div style="grid-column:1/-1"><span class="lbl">Game length</span><b>${Math.max(0,u.endAge-u.me.age)} years · starts ${CFG.startYear}</b></div>
+    </div>`;
+}
+/* Quick start: a random but believable Singapore household */
+function randomSetup(){
+  const u=defaultSetup(), R=Math.random, ri=(a,b)=>Math.floor(rnd(a,b+1)), r250=x=>Math.round(x/250)*250, r5k=x=>Math.round(x/5000)*5000;
+  const cit=()=>{ const r=R(); return r<.85?'SC':r<.97?'PR':'FR'; };
+  const mk=(age,c)=>({age, cit:c, oa:0, income:r250(clamp((2800+(age-22)*230)*Math.exp(randn()*.35),1800,20000))});
+  u.partner=R()<.6; u.nick=pick(['Jia Hui','Wei Ming','Aisha','Ravi','Mei Ling','Darren','Siti','Kumar','Hui Min','Jun Jie','Priya','Ahmad']);
+  u.me=mk(ri(24,45), R()<.92?'SC':cit());
+  if(u.partner) u.pt=mk(clamp(u.me.age+ri(-4,4),22,60), cit());
+  [u.me,u.pt].forEach(p=>{ p.oa = p.cit==='FR' ? 0 : clamp(r5k((p.age-23)*12*Math.min(p.income,CFG.owCeil)*.23*rnd(.35,.7)),5000,600000); });
+  u.cash=clamp(r5k((u.me.income+(u.partner?u.pt.income:0))*rnd(4,20)),5000,1500000);
+  u.kidsNow = u.partner && u.me.age>=28 ? pick([0,0,1,1,2,2,3]) : 0;
+  u.parents = R()<(u.me.age<40?.92:.75) ? 'alive' : 'passed';
+  u.nProps=0; u.pastSubs=0;
+  if(u.me.age>=28 && R()<(u.partner?.6:.35)){
+    u.nProps=1; const sp=u.props[0], k=R(); sp.owner=u.partner?'both':'me'; sp.loanMode='auto'; sp.builtKnown=false;
+    if(k<.7 && (u.partner || u.me.age>=35)){ sp.type='HDB'; sp.flat=pick(['3-room','4-room','4-room','5-room']); sp.tier=pick(['nm','nm','m','c']); sp.town=RESALE[sp.tier].eg[0]; sp.route=u.partner&&R()<.6?'BTO':pick(['grant','nogrant']); }
+    else if(k<.8 && u.partner){ sp.type='EC'; sp.ecBeds=pick(['3-bed','4-bed']); sp.town='Sengkang'; }
+    else if(k<.95 && u.me.income+(u.partner?u.pt.income:0)>=8000){ sp.type='CONDO'; sp.dist=pick([19,19,18,23,27,20,15,5]); sp.beds=pick(['2-bed','3-bed']); sp.tenure=99; }
+    else if(k>=.95){ sp.type='HDB'; sp.loanMode='inh'; sp.flat='4-room'; sp.tier='m'; sp.town='Bedok'; }
+    else u.nProps=0;   // can't afford a condo: starts without property
+    const young=Math.min(u.me.age, u.partner?u.pt.age:99), lo=Math.min(2025, Math.max(2008, CFG.startYear-1-(young-25)));
+    if(u.nProps){ sp.year=ri(lo,2025); sp.price=defPrice(sp); }
+  }
+  if(u.nProps) u.live='own0';
+  else if(u.parents==='alive' && (u.me.age<33 || R()<.3)) u.live='parents';
+  else { const hh=u.me.income+(u.partner?u.pt.income:0); u.live='rent'; u.rentType = hh>=12000 ? pick(['hdb','condo']) : hh>=7000 ? pick(['hdb','room']) : 'room'; }
+  u.endAge=70; u.step=5;
+  return u;
+}
+function pickHTML(){
+  const u=UI.setup;
+  if(UI.pickRand && u) return `<div class="stack">
+    <div class="card stack"><span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>${playerSummary(u)}</div>
+    <button class="btn primary block" data-a="begin">Start the game</button>
+    <div class="setup-nav"><button class="btn" data-a="pick-reroll">🎲 Another player</button><button class="btn" data-a="pick-edit">Customise this player</button></div>
+    <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
+  return `<div class="stack"><h2>How do you want to start?</h2>
+    <div class="tiles">
+      <button class="tile" data-a="pick-rand"><span class="t1"><span>🎲 Quick start</span><span class="odds">10 secs</span></span><span class="small">We make up a random player for you. Jump straight into the game.</span></button>
+      <button class="tile" data-a="pick-own"><span class="t1"><span>✏️ Build my own</span><span class="odds">2 mins</span></span><span class="small">Enter your own age, income, CPF and property. The closer to your real life, the more your result means.</span></button>
+    </div>
+    <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
+}
 function setupHTML(){
   const u=UI.setup, st=u.step, N=6;
   let body='';
@@ -2369,17 +2426,7 @@ function setupHTML(){
   if(st===5){
     const inc=u.me.income+(u.partner?u.pt.income:0), bad=u.endAge<u.me.age+5;
     u.endAge=70;
-    body=`<h2>Here's your player</h2><p class="lead">Everyone plays until age 70, so scores can be compared fairly.</p>
-    <div class="summary">
-      <div><span class="lbl">Player</span><b>${u.partner?'Couple':'Single'}, age ${u.me.age}</b></div>
-      <div><span class="lbl">Citizenship</span><b>${CIT[u.me.cit]}${u.partner?' + '+CIT[u.pt.cit]:''}</b></div>
-      <div><span class="lbl">Household income</span><b>${moneyFull(inc)}/mo</b></div>
-      <div><span class="lbl">HDB status</span><b>${['First-timer','Second-timer','Both subsidies used'][setupSubs(u)]}</b></div>
-      <div><span class="lbl">CPF OA</span><b>${moneyFull((u.me.cit!=='FR'?u.me.oa:0)+(u.partner&&u.pt.cit!=='FR'?u.pt.oa:0))}</b></div>
-      <div><span class="lbl">Cash</span><b>${moneyFull(u.cash)}</b></div>
-      <div style="grid-column:1/-1"><span class="lbl">Now</span><b>${esc(homeText(u))}</b></div>
-      <div style="grid-column:1/-1"><span class="lbl">Game length</span><b>${Math.max(0,u.endAge-u.me.age)} years · starts ${CFG.startYear}</b></div>
-    </div>`;
+    body=`<h2>Here's your player</h2><p class="lead">Everyone plays until age 70, so scores can be compared fairly.</p>${playerSummary(u)}`;
   }
   return `<div class="stack">
     <div class="steps">${Array.from({length:N},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>
@@ -2569,7 +2616,8 @@ function dockHTML(){
 function renderLayer(){
   const prevScroll = layer.querySelector('.sheet,.modal')?.scrollTop || 0;
   let h='';
-  if(UI.screen==='game' && S && UI.tut!=null) h=tutHTML();
+  if(UI.screen==='game' && S && UI.tut==null && !UI.tip && !UI.sumEv && !UI.bigImg && !UI.sheet && !S.prompts.length && !S.over) pickTip();
+  if(UI.screen==='game' && S && (UI.tut!=null || UI.tip)) h=tutHTML();
   else if(UI.screen==='game' && S && UI.sumEv) h=sumHTML(UI.sumEv);
   else if(UI.bigImg) h=`<div class="overlay center"><div class="modal"><span class="big-t">Your score card</span><p class="small">If it didn't save, press and hold the picture and choose "Save image".</p><img src="${UI.bigImg}" alt="Your score card" style="width:100%;border:2px solid var(--ink);border-radius:12px"><button class="btn primary" data-a="img-close">Done</button></div></div>`;
   else if(UI.screen==='game' && S && S.prompts.length) h=modalHTML(S.prompts[0]);
@@ -2580,6 +2628,7 @@ function renderLayer(){
   const rc=document.getElementById('roomcv'); if(rc && S){ const p=S.props.find(x=>x.id===UI.impId); if(p) drawRoom(rc,p,UI.impPrev); }
   const el=layer.querySelector('.sheet,.modal'); if(el && UI.keepScroll) el.scrollTop=prevScroll;
   UI.keepScroll=false;
+  if(UI.tip) applyTut();
 }
 const amtTag = e => e.amt ? ` <b class="amt ${e.amt<0?'out':'in'}">${e.amt<0?'−':'+'}${moneyFull(Math.abs(e.amt))}</b>` : '';
 function sumHTML(se){
@@ -2994,7 +3043,8 @@ function modalHTML(pr){
   if(pr.type==='choice'){ const C=CHOICES[pr.id]; if(!C) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`); const o=C.opts(s,pr);
     const ph=(pr.id==='ask'||pr.id==='scam'||pr.id==='lovescam')?phoneOf(s,pr):null, ttl=C.title(s,pr), bdy=C.body(s,pr);
     const head = ph ? `<h2 class="sr">${esc(ttl)}</h2>${phoneHTML(s,ph)}` : (pr.id==='angbao'||pr.id==='wed') ? `<h2 class="sr">${esc(ttl)}</h2>${inviteHTML(s,ttl,bdy)}` : `${picHead(picOf(pr),C.kicker,ttl)}<p>${esc(bdy)}</p>`;
-    return wrap(`${head}${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`).join('')}</div>`); }
+    const fxTip = !C.hideFx && !tipSeen('choicefx') ? '<p class="note small" style="margin:0">💡 <b>Harmony</b> is how close your family is. <b>Comfort</b> is how well your home and life suit you. Both count towards your final score. <b style="color:var(--good)">Green</b> goes up, <b style="color:var(--bad)">red</b> goes down.</p>' : '';
+    return wrap(`${head}${fxTip}${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`).join('')}</div>`); }
   if(pr.type==='inherit'){ const L=pr.L, V=L.price, n=pr.sib, share=V/(n+1);
     return wrap(`${tombHTML(s,pr)}<h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
@@ -3398,14 +3448,20 @@ function advance(target){
   UI.quarterEv=evs; UI.skipped=n; UI.sheet=null;
   const shown=evs.filter(e=>e.k!=='news'); UI.sumEv = shown.length && !S.over ? {evs:shown, skipped:n>1, from:S.t-n+1, to:S.t} : null;
   if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded) recordScore(); }
-  save(); render(); window.scrollTo(0,0);
+  save(); window.scrollTo(0,0); render();
 }
 document.addEventListener('click', e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id?Number(b.dataset.id):null;
+  if(UI.tip && a!=='tip-ok') UI.tip=null;   // using what the tip points at also closes it
   if(a==='close-bg'){ if(e.target!==b) return; UI.sheet=null; renderLayer(); return; }
   switch(a){
-    case 'start-setup': UI.setup=defaultSetup(); UI.screen='setup'; break;
+    case 'start-setup': UI.pickRand=false; UI.screen='pick'; break;
+    case 'pick-rand': case 'pick-reroll': UI.setup=randomSetup(); UI.pickRand=true; window.scrollTo(0,0); break;
+    case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-back': if(UI.pickRand) UI.pickRand=false; else UI.screen='title'; break;
+    case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); return;
     case 'resume': { const d=load(); if(d){ S=d.S; UI.screen=S.over?'end':'game'; UI.quarterEv=[]; UI.skipped=0; } break; }
     case 'set': { const k=b.dataset.k, u=UI.setup; setPath(u,k,JSON.parse(v));
       const m=k.match(/^props\.(\d)\.(type|flat|route|tier|beds|landed|ecBeds|tenure)$/); if(m){ const sp=u.props[+m[1]]; if(m[2]==='tier') sp.town=RESALE[sp.tier].eg[0]; if(m[2]==='type' && sp.type==='EC' && !EC_TOWNS.includes(sp.town)) sp.town='Sengkang'; if(m[2]==='type' && sp.type==='LANDED') sp.tenure='FH'; if(sp.type==='HDB' && sp.flat==='Executive'){ if(sp.route==='BTO') sp.route='grant'; sp.built=clamp(sp.built,1984,1997); } sp.price=defPrice(sp); }
@@ -3415,8 +3471,8 @@ document.addEventListener('click', e=>{
       if(k==='parents' && v==='"passed"' && u.live==='parents') u.live = u.nProps?'own0':'rent';
       UI.keepPos=true; break; }
     case 'setup-next': UI.setup.step=Math.min(5,UI.setup.step+1); window.scrollTo(0,0); break;
-    case 'setup-back': if(UI.setup.step===0) UI.screen='title'; else UI.setup.step--; window.scrollTo(0,0); break;
-    case 'begin': S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
+    case 'setup-back': if(UI.setup.step===0){ UI.screen='pick'; UI.pickRand=false; } else UI.setup.step--; window.scrollTo(0,0); break;
+    case 'begin': UI.pickRand=false; UI.tip=null; UI.tipT=null; S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
     case 'tut-open': UI.sheet=null; window.scrollTo(0,0); tutGo(0); return;
     case 'tut-next': tutGo(UI.tut+1); return;
     case 'tut-back': tutGo(Math.max(0,UI.tut-1)); return;
@@ -3489,7 +3545,7 @@ document.addEventListener('click', e=>{
     case 'upg-buy': { const p=S.props.find(x=>x.id===UI.impId), u=UPG.find(x=>x.k===UI.impPrev); if(!p||!u) return; const cost=P$(S,u.cost*upgF(p)); if(S.cash<cost||(p.upg&&p.upg[u.k])) return;
       S.cash-=cost; p.upg=p.upg||{}; p.upg[u.k]={c:u.c}; if(u.v) p.valBase*=1+u.v; if(u.h) harm(S,u.h); log(S,'deal','good',`${u.l} for ${p.label}.`,false,-cost); toast(`${u.l} added to your home`); UI.impPrev=null; save(); UI.keepScroll=true; render(); return; }
     case 'par-out': if(S.par && S.par.withYou){ parentsOut(S); harm(S,-6); save(); } break;
-    case 'p-ch': { const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
+    case 'p-ch': { tipMark('choicefx'); const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
       if(o){ const cash0=S.cash, f0=S.feed[0]; o.fx(S,pr); if(o.h) harm(S,o.h);
         if(o.c){ if(o.cl){ S.cmod[o.cl]=o.c; S.cexp=S.cexp||{}; if(o.dur) S.cexp[o.cl]=S.t+o.dur; else delete S.cexp[o.cl]; } else S.cboost=(S.cboost||0)+o.c; }
         const d=Math.round(S.cash-cash0); if(d && S.feed[0] && S.feed[0]!==f0) S.feed[0].amt=d; }
@@ -3524,7 +3580,7 @@ document.addEventListener('click', e=>{
     case 'copy-num': copyText(CFG.waShow,'Number copied'); return;
     case 'share-img': shareImage(); return;
     case 'copy-result': copyText(resultText(),'Result copied. Paste it in the comments!'); return;
-    case 'again': S=null; save(); UI.setup=defaultSetup(); UI.screen='setup'; break;
+    case 'again': S=null; save(); UI.pickRand=false; UI.screen='pick'; break;
     default: return;
   }
   const y=window.scrollY; render(); if(UI.keepPos){ window.scrollTo(0,y); UI.keepPos=false; }
@@ -3548,7 +3604,7 @@ document.addEventListener('input', e=>{
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
 document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='cpfdet') UI.cpfOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tip){ UI.tip=null; renderLayer(); applyTut(); return; } if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
 /* =========================================================
