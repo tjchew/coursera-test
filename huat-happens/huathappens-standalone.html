@@ -62,6 +62,7 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .badge{display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--card-2);border:1.5px solid var(--line);color:var(--ink-2);white-space:nowrap}
 .badge.warn{background:#fff1cc;border-color:#e7b93a;color:#6b4b00}
 .badge.good{background:var(--good-bg);border-color:#8fd3b2;color:var(--good)}
+.badge.expert{background:#7a1d12;border-color:#4d0f08;color:#fff}
 .badge.bad{background:var(--bad-bg);border-color:#f0a99c;color:var(--bad)}
 .badge.home{background:var(--ink);border-color:var(--ink);color:#fff}
 .note{background:#fff7dd;border:2px solid #e7b93a;border-radius:12px;padding:12px 14px;font-size:14px}
@@ -2718,10 +2719,10 @@ function goalRes(s, final){
 const ptsOf = ok => ok==null ? 0 : ok ? 10 : -5;
 const goalPts = g => !g ? 0 : ptsOf(g.ok) + (g.r ? ptsOf(g.r.ok) : 0);
 function presetSetup(k){ const P=PRESETS.find(x=>x.k===k)||PRESETS[0], u=defaultSetup(); u.kidsNow=0; u.parents='alive'; u.nProps=0; u.pastSubs=0; P.f(u); u.story=P.k; u.endAge=65; u.step=5; return u; }
-const TAGCOL={Easy:'good', Medium:'warn', Hard:'bad', Expert:'bad'};
+const TAGCOL={Easy:'good', Medium:'warn', Hard:'bad', Expert:'expert'}, TAGORD={Easy:0, Medium:1, Hard:2, Expert:3};
 function storyHTML(){
   return `<div class="stack"><h2>Pick a Singapore story</h2><p class="lead">Real kinds of households, each with its own challenge. Same rules for everyone, very different starting points.</p>
-    <div class="tiles">${PRESETS.map(P=>`<button class="tile" data-a="pick-preset" data-v="${P.k}"><span class="t1"><span>${P.e} ${esc(P.t)}</span><span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><span class="tiny">${esc(P.who)}</span><span class="small">${esc(P.b)}</span><span class="small"><b>🎯 ${esc(GOALS[P.k].t)}</b></span><span class="small"><b>🏁 ${esc(RETIRE[P.k].t)}</b></span></button>`).join('')}</div>
+    <div class="tiles">${PRESETS.slice().sort((a,b)=>TAGORD[a.tag]-TAGORD[b.tag]).map(P=>`<button class="tile" data-a="pick-preset" data-v="${P.k}"><span class="t1"><span>${P.e} ${esc(P.t)}</span><span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><span class="tiny">${esc(P.who)}</span><span class="small">${esc(P.b)}</span><span class="small"><b>🎯 ${esc(GOALS[P.k].t)}</b></span><span class="small"><b>🏁 ${esc(RETIRE[P.k].t)}</b></span></button>`).join('')}</div>
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
 }
 function pickHTML(){
