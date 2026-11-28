@@ -99,6 +99,19 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .lifebar{position:relative;height:12px;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
 .lifebar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,var(--ink-2) 6px 8px)}
 .lifebar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-6px}
+/* Journey: a race track from your start age to the 🏁 at 70 */
+.journey{display:flex;flex-direction:column;gap:2px}
+.jtrack{position:relative;height:16px;border:2px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(90deg,var(--card) 0 10px,var(--card-2) 10px 20px);margin:20px 26px 16px 0}
+.jtrack > i{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:repeating-linear-gradient(135deg,var(--sun) 0 6px,#ffb81c 6px 12px)}
+.jtick{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgba(23,32,47,.35)}
+.jtick b{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:500;color:var(--muted);margin-top:3px;white-space:nowrap}
+.jme{position:absolute;top:-23px;transform:translateX(-50%);font-size:18px;line-height:1}
+.jflag{position:absolute;right:-28px;top:-14px;font-size:24px;line-height:1}
+.jflag b{position:absolute;top:30px;left:4px;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+.jline{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
+.jline b{color:var(--ink)}
+.scorebox{text-align:center}
+.scorebox .big{font-size:26px;line-height:1}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats3 > div{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:7px 9px;min-width:0}
 .stats3 b{display:block;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1324,6 +1337,8 @@ function tick(){
   if(s.cash < -Math.max(25000,3*gross(s)) && s.t>=s.crisisCool && !s.prompts.some(p=>p.type==='crisis')){ s.prompts.push({type:'crisis'}); s.crisisCool=s.t+4; }
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
   s.hist.push({t:s.t, nw:netWorth(s), age:s.people[0].age});
+  { const ag=s.people[0].age, d0=Math.floor((ag-.25)/10+1e-9), d1=Math.floor(ag/10+1e-9);
+    if(d1>d0 && ag<s.endAge-.5) note(s,'Checkpoint',`You're ${d1*10}!`,'',{fmt:'chapter', ch:{age:d1*10, score:scoreOf(s), nw:netWorth(s), left:Math.round(s.endAge-ag), start:s.startAge, end:s.endAge}}); }
   if(s.people[0].age>=s.endAge-1e-9) s.over=true;
   const ev=s._ev; delete s._ev; return ev;
 }
@@ -2170,7 +2185,7 @@ function render(){
 
 /* ---------- Tutorial: 4 short steps. Everything else is a one-time tip the first time it matters. ---------- */
 const TUT=[
-  {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Up top: your date, age, cash, CPF and net worth.</p><p class="small">We'll show a quick tip the first time you meet something new. Tap <b>Tutorial</b> at the bottom to see this again.</p>`},
+  {sel:'.hud', tgt:'.journey', t:'Welcome! Here\'s the finish line', b:()=>`<p>Each turn is 3 months. The game ends at age ${S.endAge}, the 🏁. You're the 🚶 on the track.</p><p>Your <b>score so far</b> shows at the top after year 1. Your final score is set when you cross the finish.</p><p class="small">We'll show a quick tip the first time you meet something new. Tap <b>Tutorial</b> at the bottom to see this again.</p>`},
   {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p><p class="small">Prices react over the next few quarters, so there's time to act.</p>`},
   {sel:'.dock', tgt:'.dock-actions', t:'Your moves', b:()=>`<ul><li><b>Ballot</b>: apply for a new HDB flat (BTO).</li><li><b>Buy</b>: browse resale and new homes.</li><li><b>Sell</b>: sell a home you own.</li><li><b>Living</b>: where you stay right now.</li></ul>`},
   {sel:'.dock', btn:'.dock [data-a="next"]', t:'Your turn!', b:()=>`<p>Press <b>Next quarter</b> and see what happens in the next 3 months.</p><p class="small">News, prices and life events change every quarter.</p>`}
@@ -2330,6 +2345,15 @@ function estLine(i){
   return `Estimated value in ${CFG.startYear}: <b>${moneyFull(p.valBase)}</b>. ${esc(why)}`;
 }
 function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.loanMode==='inh') continue; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
+/* Live score: the same formula as the end screen */
+function scoreOf(s){ const ratio=(netWorth(s)-s.startNW)/Math.max(1,s.stats.income), wealth=clamp(Math.round(100*(1-Math.exp(-ratio*1.2))),0,100);
+  const avgC=s.comfortN?s.comfortSum/s.comfortN:comfort(s).score; let sc=Math.round(.8*wealth+.1*avgC+.1*Math.round(s.harm??70)); if(s.stats.forced) sc-=8; sc=clamp(sc,1,99); return s.bankrupt?Math.min(sc,5):sc; }
+function journeyHTML(start, age, end){
+  const span=Math.max(1,end-start), p=clamp((age-start)/span,0,1), left=Math.max(0,end-age), ticks=[];
+  for(let d=Math.ceil((start+1)/10)*10; d<end; d+=10) ticks.push(d);
+  return `<div class="journey" role="progressbar" aria-label="Progress to the finish at age ${end}" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100">
+    <div class="jtrack"><i style="width:${p*100}%"></i>${ticks.map(d=>`<span class="jtick" style="left:${(d-start)/span*100}%"><b>${d}</b></span>`).join('')}<span class="jme" style="left:max(10px,${p*100}%)" aria-hidden="true">🚶</span><span class="jflag" aria-hidden="true">🏁<b>${end}</b></span></div>
+    <div class="jline"><span>Started at ${start}</span><span><b>${yrsTxt(left*4)}</b> to the finish · ${Math.round(p*100)}% done</span></div></div>`; }
 function playerSummary(u){
   const inc=u.me.income+(u.partner?u.pt.income:0);
   return `<div class="summary">
@@ -2458,10 +2482,10 @@ function gameHTML(){
   return `<header class="hud">
     <div class="hud-row">
       <div><div class="pix date">${qName(s.t)}</div><div class="tiny">BTO launch this quarter (${BTO_MONTH[qOf(s.t)]})${qOf(s.t)===CFG.sbfQ?' + SBF':''}</div></div>
+      <div class="scorebox"><div class="lbl">Score so far</div>${s.t<4?'<div class="pix big" style="color:var(--muted)">–</div><div class="tiny">after year 1</div>':`<div class="pix big" style="color:${scoreCol(scoreOf(s))==='#ffcd3c'?'var(--ink)':scoreCol(scoreOf(s))}">${scoreOf(s)}</div>`}</div>
       <div class="agebox"><div class="lbl">Age</div><div class="pix big">${Math.floor(me.age)}</div></div>
     </div>
-    <div class="lifebar" role="progressbar" aria-label="Game progress" aria-valuenow="${Math.round(prog*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog*100}%"></i></div>
-    <div class="lifebar-labels"><span>Age ${s.startAge}</span><span>${yrsTxt((s.endAge-me.age)*4)} to go</span><span>Age ${s.endAge}</span></div>
+    ${journeyHTML(s.startAge, me.age, s.endAge)}
     <div class="stats3">
       <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
@@ -2674,6 +2698,7 @@ function helpHTML(){
   <details class="flow"><summary><span>HDB ownership</span></summary><p style="margin-top:8px">If you already own an HDB flat, you can buy a resale flat but must sell the old one within 6 months of completing the purchase. Or sell first: you can stay on for 3 months while you buy the next one. Singles can buy resale from 35, or from 21 if orphaned (at least one late parent was a citizen or PR). New 2-room Flexi flats need singles to be 35. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If you or your spouse owns private property, you can still buy a resale HDB flat without a grant or HDB loan (no wait since July 2026), but the private home must be sold within 6 months of the flat's completion. If it isn't, it is sold for you at 5% below market. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></details>
   <details class="flow"><summary><span>Selling and moving</span></summary><p style="margin-top:8px">When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></details>
   <details class="flow"><summary><span>Family, comfort and debt</span></summary><p style="margin-top:8px">Comfort compares the bedrooms you have with what your household needs: one for you, one per two kids, and one for parents living with you. In their 70s your parents may ask to move in. When they pass on, you inherit their home with no stamp duty, but it counts for ABSD on your next purchase, and a household can still only keep one HDB flat. Banks lend up to about 12 months of your income. Past that, a home is sold for you, and with nothing left you're bankrupt.</p></details>
+  ${S&&UI.screen==='game'?'<button class="btn" data-a="tips-reset">💡 Show tips again</button>':''}
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
 }
 function chip2(a,v,label,on,dis){ return `<button type="button" class="opt" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${dis?'disabled':''}>${label}</button>`; }
@@ -3007,6 +3032,10 @@ function modalHTML(pr){
   const s=S;
   const wrap=inner=>`<div class="overlay center"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
   if(pr.type==='note'){ const f=pr.fmt, foot=`${pr.foot?`<p class="small" style="color:var(--muted,#6b7280)">* ${esc(pr.foot)}</p>`:''}<button class="btn primary" data-a="p-ok">OK</button>`, T=`<h2 class="sr">${esc(pr.title)}</h2>`;
+    if(f==='chapter'){ const c=pr.ch; return wrap(`<span class="big-t">🏁 Checkpoint</span><h2>${esc(pr.title)}</h2>${journeyHTML(c.start,c.age,c.end)}
+      <div class="grid2"><div><span class="lbl">Score so far</span><b>${c.score} / 100</b></div><div><span class="lbl">Net worth</span><b>${money(c.nw)}</b></div></div>
+      <p><b>${c.left} more years</b> to the finish at ${c.end}. Your final score is set when you cross the 🏁.</p>
+      <p class="small">In a hurry? <b>Skip ahead</b> jumps years at a time and stops whenever something needs you.</p><button class="btn primary" data-a="p-ok">Keep going</button>`); }
     if(f==='letter') return wrap(`${T}${letterHTML(s,pr)}${pr.letter?`<p>${esc(pr.body)}</p>`:''}${foot}`);
     if(f==='news') return wrap(`${T}${newsHTML(s,pr)}${foot}`);
     if(f==='bill') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2>${billHTML(s,pr)}<p>${esc(pr.body)}</p>${foot}`);
@@ -3462,6 +3491,7 @@ document.addEventListener('click', e=>{
     case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
     case 'pick-back': if(UI.pickRand) UI.pickRand=false; else UI.screen='title'; break;
     case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); return;
+    case 'tips-reset': TIPSEEN=[]; try{ localStorage.removeItem(TIPK); }catch(e){} UI.tipT=null; UI.sheet=null; renderLayer(); toast('Tips will show again as you play'); return;
     case 'resume': { const d=load(); if(d){ S=d.S; UI.screen=S.over?'end':'game'; UI.quarterEv=[]; UI.skipped=0; } break; }
     case 'set': { const k=b.dataset.k, u=UI.setup; setPath(u,k,JSON.parse(v));
       const m=k.match(/^props\.(\d)\.(type|flat|route|tier|beds|landed|ecBeds|tenure)$/); if(m){ const sp=u.props[+m[1]]; if(m[2]==='tier') sp.town=RESALE[sp.tier].eg[0]; if(m[2]==='type' && sp.type==='EC' && !EC_TOWNS.includes(sp.town)) sp.town='Sengkang'; if(m[2]==='type' && sp.type==='LANDED') sp.tenure='FH'; if(sp.type==='HDB' && sp.flat==='Executive'){ if(sp.route==='BTO') sp.route='grant'; sp.built=clamp(sp.built,1984,1997); } sp.price=defPrice(sp); }
