@@ -513,7 +513,7 @@ const CFG = {
     loanAge: ['Age plus loan tenure over 65 drops your LTV to 55%.']
   },
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,5,38,51,55,59,62,64,67,68,70,71,73,74,76,78,80,83,86,91,98], distN: 400
+  dist: [5,5,51,56,60,63,64,66,66,67,68,69,69,70,70,71,72,73,73,74,85], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -1478,8 +1478,8 @@ function lifeEvents(s){
   s.cexp=s.cexp||{}; for(const k of Object.keys(s.cexp)){ if(s.t>=s.cexp[k]){ delete s.cexp[k]; delete s.cmod[k]; if(k==='fit') log(s,'life','neutral','A year has passed. The gym-pass glow has worn off.'); } }
   s.grandkids=s.grandkids||[];
   for(const k of s.kidsGone){ if(!k.married || k.abroad) continue; k.gkN=k.gkN||0; if(k.wedT==null) k.wedT=s.t; if(k.gkN<2 && s.t-(k.gkT??k.wedT)>=4 && Math.random()<.06){ const g={n:pick(['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Olivia','Kai','Zoe']), of:k.n, t:s.t}; k.gkN++; k.gkT=s.t; s.grandkids.push(g); harm(s,4); log(s,'life','good',`${k.n} had a baby! Say hello to your grandchild, ${g.n}.`,true); } }
-  if(s.nextEv==null) s.nextEv=s.t+4;
-  if(s.t>=s.nextEv && !s.prompts.some(x=>x.type==='choice')){ if(randomChoice(s)) s.nextEv=s.t+16+Math.floor(Math.random()*9); }   // a life choice about every 5 years
+  if(s.nextEv==null || s.nextEv-s.t>10) s.nextEv=s.t+3;
+  if(s.t>=s.nextEv && !s.prompts.some(x=>x.type==='choice')){ if(randomChoice(s)) s.nextEv=s.t+3+Math.floor(Math.random()*8); }   // a life choice every 3 to 10 quarters
   if(q===1 && s.dating && !s.dating.life && !couple(s) && s.t-s.dating.t>=8 && Math.random()<.5) pushChoice(s,'propose');
   if(q===0) elderEvents(s);
 }
