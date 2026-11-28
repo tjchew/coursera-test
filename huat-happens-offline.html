@@ -106,7 +106,7 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .jtrack > i{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:repeating-linear-gradient(135deg,var(--sun) 0 6px,#ffb81c 6px 12px)}
 .jtick{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgba(23,32,47,.35)}
 .jtick b{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:500;color:var(--muted);margin-top:3px;white-space:nowrap}
-.jme{position:absolute;top:-23px;transform:translateX(-50%);font-size:18px;line-height:1}
+.jme{position:absolute;top:-23px;transform:translateX(-50%) scaleX(-1);font-size:18px;line-height:1}
 .jflag{position:absolute;right:-28px;top:-14px;font-size:24px;line-height:1}
 .jflag b{position:absolute;top:30px;left:4px;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
 .jline{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
@@ -1474,7 +1474,7 @@ function lifeEvents(s){
   { const c=capsAt(s); if(s.capN==null) s.capN=c.n; if(s.ec27==null) s.ec27=yearOf(s.t)>=2028;
     if(!s.ec27 && yearOf(s.t)>=2028){ s.ec27=true; log(s,'news','neutral','EC household income ceiling rises from $16,000 to $18,000, starting with the first EC launches under the new rules.',true); }
     if(c.n>s.capN){ s.capN=c.n; log(s,'news','neutral',`Income ceilings raised: BTO ${moneyFull(c.bto)}, singles ${moneyFull(c.single)}, EC ${moneyFull(c.ec)}. (Game scenario, not an actual policy.)`,true);
-      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, fmt:'news', tag:'Game scenario', foot:'This is a game scenario for long games. It is not an announced policy.'}); } }
+      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, fmt:'news', tag:'Game scenario', foot:'This is a scenario for the game. It is not an announced policy.'}); } }
   s.cexp=s.cexp||{}; for(const k of Object.keys(s.cexp)){ if(s.t>=s.cexp[k]){ delete s.cexp[k]; delete s.cmod[k]; if(k==='fit') log(s,'life','neutral','A year has passed. The gym-pass glow has worn off.'); } }
   s.grandkids=s.grandkids||[];
   for(const k of s.kidsGone){ if(!k.married || k.abroad) continue; k.gkN=k.gkN||0; if(k.wedT==null) k.wedT=s.t; if(k.gkN<2 && s.t-(k.gkT??k.wedT)>=4 && Math.random()<.06){ const g={n:pick(['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Olivia','Kai','Zoe']), of:k.n, t:s.t}; k.gkN++; k.gkT=s.t; s.grandkids.push(g); harm(s,4); log(s,'life','good',`${k.n} had a baby! Say hello to your grandchild, ${g.n}.`,true); } }
@@ -2328,13 +2328,13 @@ const TIPK=CFG.key+'.tips';
 let TIPSEEN=(()=>{ try{ const L=JSON.parse(localStorage.getItem(TIPK)||'[]'); return Array.isArray(L)?L:[]; }catch(e){ return []; } })();
 const tipSeen = k => TIPSEEN.includes(k);
 function tipMark(k){ if(tipSeen(k)) return; TIPSEEN.push(k); try{ localStorage.setItem(TIPK,JSON.stringify(TIPSEEN)); }catch(e){} }
-function pickTip(){ if(S.t<1 || UI.tipT===S.t) return; const tp=TIPS.find(x=>!tipSeen(x.k) && x.c(S) && document.querySelector(x.sel)); if(tp){ UI.tip=tp; UI.tipT=S.t; tipMark(tp.k); } }
+function pickTip(){ if(S.t<1 || (UI.tipT!=null && S.t-UI.tipT<2)) return; const first=!TIPSEEN.length; const tp=TIPS.find(x=>!tipSeen(x.k) && x.c(S) && document.querySelector(x.sel)); if(tp){ UI.tip=tp; UI.tipFirst=first; UI.tipT=S.t; tipMark(tp.k); } }
 const curTut = () => UI.screen!=='game' ? null : UI.tut!=null ? TUT[UI.tut] : UI.tip||null;
 function tutHTML(){
   const tip=UI.tut==null, i=UI.tut, st=curTut(), n=TUT.length, last=i===n-1, pos=!st.sel?'mid':'float';
   return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="${tip?'Tip':'Tutorial'}">
     <div class="row" style="justify-content:space-between"><span class="big-t">${tip?'💡 Tip':`Tutorial · ${i+1} of ${n}`}</span>${tip||last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
-    <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
+    <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}${tip&&UI.tipFirst?'<p class="note small" style="margin:0">💡 Tips like this will keep popping up as you play, to help you discover the game. Each one shows only once.</p>':''}</div>
     ${tip?'<button class="btn primary block" data-a="tip-ok">Got it</button>':`<div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Got it':'Next'}</button></div>`}
   </div>`;
 }
@@ -2525,7 +2525,9 @@ function randomSetup(){
 function pickHTML(){
   const u=UI.setup;
   if(UI.pickRand && u) return `<div class="stack">
-    <div class="card stack"><span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>${playerSummary(u)}</div>
+    <div class="card stack"><span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>
+    <label class="field" for="rand-nick"><span>Your player's name <em>shown on your score card</em></span><input id="rand-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick||'')}" placeholder="Type a name"></label>
+    ${playerSummary(u)}</div>
     <button class="btn primary block" data-a="begin">Start the game</button>
     <div class="setup-nav"><button class="btn" data-a="pick-reroll">🎲 Another player</button><button class="btn" data-a="pick-edit">Customise this player</button></div>
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
@@ -2785,8 +2787,8 @@ function stopBar(){ const st=UI.stopped; return st?`<div class="stopbar" role="s
    If the decision took the player into a screen (Buy, Sell…), the skip ends there. */
 function maybeContinue(){
   const st=UI.stopped; if(!st || !S || S.over || UI.screen!=='game') return;
-  if(UI.sheet || UI.bigImg){ UI.stopped=null; renderLayer(); return; }
-  if(S.prompts.length || UI.sumEv || UI.tut!=null) return;
+  if(UI.sheet || UI.bigImg) return;   // a decision took the player into a screen: ask once they close it
+  if(S.prompts.length || UI.sumEv || UI.tut!=null || UI.tip) return;
   UI.askGo={...st, game:S}; UI.stopped=null; renderLayer();
 }
 function askGoHTML(st){
@@ -2992,7 +2994,8 @@ function buyView(){
       ${cashLeft<0?`<div class="redbox">You're <b>${moneyFull(-cashLeft)}</b> short in cash.</div>`:cashLeft<6*q.monthly?`<div class="warnbox">That leaves less than 6 months of mortgage in cash.</div>`:''}
       <span class="small">Most you can pay for this type now: <b>${mb?moneyFull(mb):'not enough cash yet'}</b></span>
     </div>
-    ${q.canPledge?`<label class="toggle"><input type="checkbox" id="u-pledge" ${u.pledge?'checked':''}><span>${pledgeTxt}</span></label>`:''}
+    ${q.canPledge?`<div class="note small" style="margin:0">💡 <b>ABSD refund available.</b> As a married couple buying jointly, you get the ${moneyFull(q.absd)} ABSD back if you sell your current home within 6 months of ${L.kind==='NL'||L.kind==='EC'?'TOP':'completion'}. Tick below to take this route.</div><label class="toggle"><input type="checkbox" id="u-pledge" ${u.pledge?'checked':''}><span>${pledgeTxt}</span></label>`:''}
+    ${!q.canPledge && q.absd>0 && couple(s) && u.owners!=='both' && quote(L,s,{...opt,owners:keyOwners('both'),pledge:false}).canPledge?`<div class="note small" style="margin:0">💡 Buying in <b>joint names</b> could get this ABSD refunded, if you sell your current home within 6 months of ${L.kind==='NL'||L.kind==='EC'?'TOP':'completion'}. Switch "Buying as" to Joint names to see it.</div>`:''}
     ${q.seniorNote?`<p class="small">${esc(q.seniorNote)}</p>`:''}
     ${q.secondLoan?`<p class="small">You still have a home loan, so this one is capped at 45% with 25% in cash.</p>`:''}
     ${s.living==='ext'?`<p class="small">You're staying on in your sold home until ${qName(s.extUntil)}. ${buc?'This one takes years to build, so you\'ll need somewhere to stay after that.':'A resale completes next quarter, so you move straight in.'}</p>`:''}
@@ -3220,7 +3223,7 @@ function modalHTML(pr){
     return wrap(`${tombHTML(s,pr)}<h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
       ${tile('p-inh','keep',n?'Buy out my siblings and keep it':'Keep it',n?`Pay ${moneyFull(V-share)}`:'Free','Live in it, rent it out or sell it later.')}
-      ${tile('p-inh','sell','Sell it and split the money',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
+      ${tile('p-inh','sell',n?'Sell it and split the money':'Sell it',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
       ${n?tile('p-inh','sib','Let a sibling keep it',`${moneyFull(share)} to you`,'They pay you your share. Good for family harmony.'):''}
     </div>`); }
   if(pr.type==='kidwed') return wrap(`<span class="big-t">Family</span><h2>${esc(pr.who)} is getting married!</h2><p>They're applying for their own BTO and asked if you can help with the wedding and the downpayment.</p><p class="small">Cash you have: ${moneyFull(s.cash)}. Helping your kids is common, but it shouldn't leave you short for your own retirement.</p><div class="tiles">${tile('p-wed','30000','Give $30,000','Generous','Covers most of their downpayment and the wedding.')}${tile('p-wed','10000','Give $10,000','A good start','Helps with the wedding banquet.')}${tile('p-wed','0','Wish them well','$0','They\'ll manage with their own CPF and grants.')}</div>`);
@@ -3653,14 +3656,14 @@ document.addEventListener('click', e=>{
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id?Number(b.dataset.id):null;
   if(UI.tip && a!=='tip-ok') UI.tip=null;   // using what the tip points at also closes it
   if(UI.tut!=null && b.closest('.dock')){ UI.tut=null; applyTut(); }   // pressing the dock button the tutorial points at ends it
-  if(a==='close-bg'){ if(e.target!==b) return; UI.sheet=null; renderLayer(); return; }
+  if(a==='close-bg'){ if(e.target!==b) return; UI.sheet=null; renderLayer(); maybeContinue(); return; }
   switch(a){
     case 'start-setup': UI.pickRand=false; UI.screen='pick'; break;
-    case 'pick-rand': case 'pick-reroll': UI.setup=randomSetup(); UI.pickRand=true; window.scrollTo(0,0); break;
-    case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
-    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-rand': case 'pick-reroll': { const nk=UI.setup&&UI.pickRand&&UI.nickTyped?UI.setup.nick:null; UI.setup=randomSetup(); if(nk) UI.setup.nick=nk; } UI.pickRand=true; UI.fromRand=true; window.scrollTo(0,0); break;
+    case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.fromRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.fromRand=true; UI.screen='setup'; window.scrollTo(0,0); break;
     case 'pick-back': if(UI.pickRand) UI.pickRand=false; else UI.screen='title'; break;
-    case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); return;
+    case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); maybeContinue(); return;
     case 'tips-reset': TIPSEEN=[]; try{ localStorage.removeItem(TIPK); }catch(e){} UI.tipT=null; UI.sheet=null; renderLayer(); toast('Tips will show again as you play'); return;
     case 'resume': { const d=load(); if(d){ S=d.S; UI.screen=S.over?'end':'game'; UI.quarterEv=[]; UI.skipped=0; } break; }
     case 'set': { const k=b.dataset.k, u=UI.setup; setPath(u,k,JSON.parse(v));
@@ -3671,7 +3674,7 @@ document.addEventListener('click', e=>{
       if(k==='parents' && v==='"passed"' && u.live==='parents') u.live = u.nProps?'own0':'rent';
       UI.keepPos=true; break; }
     case 'setup-next': UI.setup.step=Math.min(5,UI.setup.step+1); window.scrollTo(0,0); break;
-    case 'setup-back': if(UI.setup.step===0){ UI.screen='pick'; UI.pickRand=false; } else UI.setup.step--; window.scrollTo(0,0); break;
+    case 'setup-back': if(UI.setup.step===0){ UI.screen='pick'; UI.pickRand=!!UI.fromRand; } else UI.setup.step--; window.scrollTo(0,0); break;
     case 'begin': UI.pickRand=false; UI.tip=null; UI.tipT=null; S=newGame(UI.setup); api('/hello',{pid:PID, ev:'start'}).catch(()=>{}); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
     case 'tut-open': UI.sheet=null; window.scrollTo(0,0); tutGo(0); return;
     case 'tut-next': tutGo(UI.tut+1); return;
@@ -3683,7 +3686,7 @@ document.addEventListener('click', e=>{
     case 'lb-retry': submitScore(); updateEndRank(); return;
     case 'lb-name': { const el=document.getElementById('lb-name'); if(!el||!S) return; const nm=el.value.replace(/\s+/g,' ').trim().slice(0,20);
       S.lbName=nm; save(); submitScore(); toast(nm?`Saved. You're "${nm}" on the leaderboard`:'Saved. You\'re "Anonymous" on the leaderboard'); updateEndRank(); return; }
-    case 'close': UI.sheet=null; renderLayer(); return;
+    case 'close': UI.sheet=null; renderLayer(); maybeContinue(); return;
     case 'quit': UI.sheet=null; S=null; save(); UI.screen='title'; break;
     case 'b-kind': UI.ballot.kind=v; UI.keepScroll=true; renderLayer(); return;
     case 'b-tier': UI.ballot.tier=v; UI.keepScroll=true; renderLayer(); return;
@@ -3762,7 +3765,7 @@ document.addEventListener('click', e=>{
     case 'movein': case 'live-own': { const p=S.props.find(x=>x.id===id); if(p && S.t>=p.readyT){ moveIn(S,p); UI.sheet=null; save(); } break; }
     case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); UI.sheet=null; save(); break;
     case 'p-ok': S.prompts.shift(); save(); break;
-    case 'img-close': UI.bigImg=null; renderLayer(); return;
+    case 'img-close': UI.bigImg=null; renderLayer(); maybeContinue(); return;
     case 'music': { if(MUSIC.on){ musicSetPref(false); musicStop(); } else { musicSetPref(true); musicStart(); } return; }
     case 'sum-ok': UI.sumEv=null; renderLayer(); maybeContinue(); return;
     case 'skip-go': { const st=UI.askGo; UI.askGo=null; if(!st||!S||S.over||st.game!==S){ renderLayer(); return; } advance(st.target); if(!UI.stopped && !S.over && S.t>=st.target) toast(`Skipped to ${qName(S.t)}`); return; }
@@ -3789,7 +3792,7 @@ document.addEventListener('click', e=>{
     default: return;
   }
   const y=window.scrollY; render(); if(UI.keepPos){ window.scrollTo(0,y); UI.keepPos=false; }
-  if(a.startsWith('p-')) maybeContinue();
+  if(UI.stopped) maybeContinue();
 });
 document.addEventListener('change', e=>{
   const t=e.target;
@@ -3804,6 +3807,7 @@ document.addEventListener('change', e=>{
 document.addEventListener('input', e=>{
   const t=e.target;
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
+  if(t.id==='rand-nick'){ UI.setup.nick=t.value; UI.nickTyped=true; return; }
   if(t.id==='u-loanAmt'){ const el=document.getElementById('loanAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.id==='wd-amt'){ const el=document.getElementById('wdAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.id==='pay-amt'){ const el=document.getElementById('payAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
