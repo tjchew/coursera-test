@@ -416,6 +416,11 @@ canvas.av{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .iv-in b{font-family:var(--f-head);font-size:19px;line-height:1.2;color:#fff}
 .iv-in p{font-size:13.5px}
 .iv-in .lbl{color:#ffd77a}
+.fx-baby{border:2px solid var(--ink);border-radius:12px;padding:14px;box-shadow:0 3px 0 var(--ink);background:linear-gradient(180deg,#ffe3ee,#fff 70%);display:flex;flex-direction:column;gap:8px}
+.fx-baby.boy{background:linear-gradient(180deg,#dcefff,#fff 70%)}
+.bb-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.bb-top .bb-e{font-size:46px;line-height:1.1}
+.bb-top b{font-family:var(--f-head);font-size:26px;line-height:1.1}
 .fx-news{background:#f7f3ea;border:2px solid var(--ink);padding:12px 14px;box-shadow:0 3px 0 var(--ink)}
 .nw-mast{font-family:var(--f-head);font-weight:800;font-size:24px;text-align:center;border-bottom:3px double var(--ink);line-height:1.2}
 .nw-date{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;border-bottom:1px solid var(--ink);padding:3px 0;margin-bottom:8px}
@@ -1506,13 +1511,13 @@ function migrate(s){
 function addKid(s,a,surprise){
   const used=s.kidList.map(k=>k.n).concat(s.kidsGone.map(k=>k.n)), n=pick(KID_NAMES.filter(x=>!used.includes(x)));
   s.born=(s.born||0)+1; s.kidList.push({n,a,ord:s.born,job:0}); s.kids=s.kidList.length;
-  if(a===0){
+  if(a===0 && s.t>0){   // a baby entered at setup is already born: no bill on turn 0
     const bill=r50(P$(s,rnd(4000,12000))), mum=s.people.find(p=>(p.ma||0)>0)||s.people[0], ms=Math.min(Math.max(0,mum.ma||0), r50(bill*.35)); mum.ma=(mum.ma||0)-ms;
     const cash=bill-ms; s.cash-=cash;
     const sc=s.people.some(p=>p.cit==='SC'), bonus=sc?(s.born>=3?13000:11000):0;
     if(bonus){ s.cash+=3000; s.bbonus=(s.bbonus||0)+bonus-3000; }
     log(s,'life','good',`${surprise?'Surprise! ':''}Baby ${n} was born!`,true,-cash+(bonus?3000:0));
-    note(s,'Family',`Welcome, baby ${n}!`,`${surprise?'A surprise addition to the family! ':''}${n} has arrived. The delivery and hospital stay came to ${moneyFull(bill)}${ms?`, with ${moneyFull(ms)} paid from MediSave`:''}, so ${moneyFull(cash)} came from cash.${bonus?` As a Singapore Citizen, ${n} gets the Baby Bonus cash gift of ${moneyFull(bonus)}: ${moneyFull(3000)} now and the rest over the next two years.`:''} Expect about ${moneyFull(P$(s,900))} a month more in costs from now on.`);
+    note(s,'Family',`Welcome, baby ${n}!`,`${surprise?'A surprise addition to the family! ':''}${n} has arrived. The delivery and hospital stay came to ${moneyFull(bill)}${ms?`, with ${moneyFull(ms)} paid from MediSave`:''}, so ${moneyFull(cash)} came from cash.${bonus?` As a Singapore Citizen, ${n} gets the Baby Bonus cash gift of ${moneyFull(bonus)}: ${moneyFull(3000)} now and the rest over the next two years.`:''} Expect about ${moneyFull(P$(s,900))} a month more in costs from now on.`,{fmt:'baby', baby:{n, bill, ms, cash, bonus, nth:s.born, son:SONS.includes(n), surprise:!!surprise, monthly:P$(s,900)}});
   }
 }
 function harm(s,d){ s.harm=clamp((s.harm??70)+d,0,100); }
@@ -3196,6 +3201,9 @@ function modalHTML(pr){
       <div class="grid2"><div><span class="lbl">Score so far</span><b>${c.score} / 100</b></div><div><span class="lbl">Net worth</span><b>${money(c.nw)}</b></div></div>
       <p><b>${c.left} more years</b> to the finish at ${c.end}. Your final score is set when you cross the 🏁.</p>
       <p class="small">In a hurry? <b>Skip ahead</b> jumps years at a time and stops whenever something needs you.</p><button class="btn primary" data-a="p-ok">Keep going</button>`); }
+    if(f==='baby'){ const k=pr.baby; return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2 class="sr">${esc(pr.title)}</h2><div class="fx-baby${k.son?' boy':''}"><div class="bb-top"><span class="bb-e" aria-hidden="true">👶</span><span class="lbl">${k.surprise?'Surprise! ':''}It's a ${k.son?'boy':'girl'}</span><b>${esc(k.n)}</b><span class="small">Born ${qName(s.t)} · child no. ${k.nth}</span></div>
+      <div class="rows" style="margin-top:0"><div><span>Hospital and delivery</span><b>${moneyFull(k.bill)}</b></div>${k.ms?`<div class="plus"><span>Paid by MediSave</span><b>−${moneyFull(k.ms)}</b></div>`:''}<div class="tot"><span>From your cash</span><b>${moneyFull(k.cash)}</b></div>${k.bonus?`<div class="plus"><span>Baby Bonus cash gift</span><b>+${moneyFull(k.bonus)}</b></div><div><span class="small">${moneyFull(3000)} now, the rest over 2 years</span><b></b></div>`:''}</div></div>
+      <p>Expect about <b>${moneyFull(k.monthly)}</b> a month more in costs from now on.</p><button class="btn primary" data-a="p-ok">OK</button>`); }
     if(f==='letter') return wrap(`${T}${letterHTML(s,pr)}${pr.letter?`<p>${esc(pr.body)}</p>`:''}${foot}`);
     if(f==='news') return wrap(`${T}${newsHTML(s,pr)}${foot}`);
     if(f==='bill') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2>${billHTML(s,pr)}<p>${esc(pr.body)}</p>${foot}`);
