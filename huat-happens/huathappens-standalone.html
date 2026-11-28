@@ -413,6 +413,11 @@ canvas.av{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .iv-in b{font-family:var(--f-head);font-size:19px;line-height:1.2;color:#fff}
 .iv-in p{font-size:13.5px}
 .iv-in .lbl{color:#ffd77a}
+.fx-baby{border:2px solid var(--ink);border-radius:12px;padding:14px;box-shadow:0 3px 0 var(--ink);background:linear-gradient(180deg,#ffe3ee,#fff 70%);display:flex;flex-direction:column;gap:8px}
+.fx-baby.boy{background:linear-gradient(180deg,#dcefff,#fff 70%)}
+.bb-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.bb-top .bb-e{font-size:46px;line-height:1.1}
+.bb-top b{font-family:var(--f-head);font-size:26px;line-height:1.1}
 .fx-news{background:#f7f3ea;border:2px solid var(--ink);padding:12px 14px;box-shadow:0 3px 0 var(--ink)}
 .nw-mast{font-family:var(--f-head);font-weight:800;font-size:24px;text-align:center;border-bottom:3px double var(--ink);line-height:1.2}
 .nw-date{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;border-bottom:1px solid var(--ink);padding:3px 0;margin-bottom:8px}
@@ -1335,6 +1340,7 @@ function tick(){
     if(sel.length){ const p=sel[0]; log(s,'warn','bad',`Debt passed the bank's limit of ${moneyFull(lim)}. The bank forced the sale of ${p.label} at 10% below market.`,true);
       sellProp(p.id,.10,true);
       note(s,'The bank stepped in','Forced sale',`Your debt passed ${moneyFull(lim)}, about 12 months of your household income. Banks won't lend past that, so ${p.label} was sold at 10% below market to pay it down.`,{fmt:'letter', org:'Your bank', dept:'Credit Control', logo:'🏦', re:`Mortgagee sale: ${p.label}`, letter:`Your outstanding debts have passed ${moneyFull(lim)}, the most we can extend to your household. As mortgagee, the bank has sold ${p.label} at 10% below market value to reduce the amount owed. Any balance has been credited to your account.`, sign:'Recoveries Manager'}); }
+    if(s.cash < -lim){ let got=0; for(const p of s.people){ if(s.cash+got >= -lim) break; got+=cpfWithdraw(p, -lim-(s.cash+got)+1000); } if(got){ s.cash+=got; log(s,'warn','bad',`To stay under the bank's limit, ${moneyFull(got)} of CPF savings (allowed from 55) was withdrawn to pay down debt.`,true,got); } }
     if(s.cash < -lim){ s.over=true; s.bankrupt=true; log(s,'warn','bad',`Bankrupt: ${moneyFull(-s.cash)} owed and nothing left to sell.`,true); }
   }
   if(s.cash < -Math.max(25000,3*gross(s)) && s.t>=s.crisisCool && !s.prompts.some(p=>p.type==='crisis')){ s.prompts.push({type:'crisis'}); s.crisisCool=s.t+4; }
@@ -1437,7 +1443,14 @@ function migrate(s){
 function addKid(s,a,surprise){
   const used=s.kidList.map(k=>k.n).concat(s.kidsGone.map(k=>k.n)), n=pick(KID_NAMES.filter(x=>!used.includes(x)));
   s.born=(s.born||0)+1; s.kidList.push({n,a,ord:s.born,job:0}); s.kids=s.kidList.length;
-  if(a===0) log(s,'life','good',surprise?`Surprise! Baby ${n} is on the way.`:`Baby ${n} is on the way!`,true);
+  if(a===0 && s.t>0){
+    // Hospital and delivery: MediSave covers part, the rest is cash
+    const bill=r50(INF(s)*rnd(4000,12000)); let ms=Math.min(sum(s.people.map(p=>Math.max(0,p.ma||0))), Math.round(bill*.35)), left=ms;
+    s.people.forEach(p=>{ const x=Math.min(left,Math.max(0,p.ma||0)); p.ma=(p.ma||0)-x; left-=x; });
+    const cash=bill-ms; s.cash-=cash; harm(s,4);
+    log(s,'life','good',`${surprise?'Surprise! ':''}Baby ${n} was born! Hospital and delivery: ${moneyFull(bill)}${ms?`, ${moneyFull(ms)} of it from MediSave`:''}.`,true,-cash);
+    note(s,'Family',`${surprise?'Surprise! ':''}Welcome, baby ${n}!`,`Kids cost about ${moneyFull(P$(s,900))} a month while they're small, and more once school starts. Check your monthly money.`,{fmt:'baby', baby:{n, bill, ms, cash, nth:s.born, son:SONS.includes(n)}});
+  } else if(a===0) log(s,'life','good',`Baby ${n} is part of the family.`);
 }
 function harm(s,d){ s.harm=clamp((s.harm??70)+d,0,100); }
 const harmLabel = h => h>=70?'Close':h>=40?'OK':'Strained';
@@ -3039,6 +3052,9 @@ function modalHTML(pr){
       <div class="grid2"><div><span class="lbl">Score so far</span><b>${c.score} / 100</b></div><div><span class="lbl">Net worth</span><b>${money(c.nw)}</b></div></div>
       <p><b>${c.left} more years</b> to the finish at ${c.end}. Your final score is set when you cross the 🏁.</p>
       <p class="small">In a hurry? <b>Skip ahead</b> jumps years at a time and stops whenever something needs you.</p><button class="btn primary" data-a="p-ok">Keep going</button>`); }
+    if(f==='baby'){ const k=pr.baby; return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2 class="sr">${esc(pr.title)}</h2><div class="fx-baby${k.son?' boy':''}"><div class="bb-top"><span class="bb-e" aria-hidden="true">👶</span><span class="lbl">${esc(pr.title.startsWith('Surprise')?'Surprise! ':'')}It's a ${k.son?'boy':'girl'}</span><b>${esc(k.n)}</b><span class="small">Born ${qName(s.t)} · child no. ${k.nth}</span></div>
+      <div class="rows" style="margin-top:0"><div><span>Hospital and delivery</span><b>${moneyFull(k.bill)}</b></div>${k.ms?`<div class="plus"><span>Paid by MediSave</span><b>−${moneyFull(k.ms)}</b></div>`:''}<div class="tot"><span>From your cash</span><b>${moneyFull(k.cash)}</b></div></div></div>
+      <p>${esc(pr.body)}</p><button class="btn primary" data-a="p-ok">OK</button>`); }
     if(f==='letter') return wrap(`${T}${letterHTML(s,pr)}${pr.letter?`<p>${esc(pr.body)}</p>`:''}${foot}`);
     if(f==='news') return wrap(`${T}${newsHTML(s,pr)}${foot}`);
     if(f==='bill') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2>${billHTML(s,pr)}<p>${esc(pr.body)}</p>${foot}`);
@@ -3114,7 +3130,7 @@ function endHTML(){
       </div>
       <p class="small">Wealth is measured against your own income, so a high earner and a low earner both have to grow their money to score well. Growing it 1× scores 70, 2× scores 91, and it levels off after that.</p></div>
     <div class="grid2">
-      <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span></div>
+      <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span>${s.bankrupt?(()=>{ const cpf=oaAll(s)+saAll(s)+raAll(s); return `<div class="redbox" style="margin-top:8px"><b>Why bankrupt with ${money(sm.nw)} net worth?</b> ${moneyFull(cpf)} of it is CPF. CPF can't be withdrawn before 55 and can't be used to pay off debts, so it couldn't save you. Your cash debt reached ${moneyFull(-s.cash)}, past the bank's limit, with no home left to sell.</div>`; })():''}</div>
       <div><span class="lbl">Property equity</span><b>${moneyFull(sum(s.props.map(p=>equity(p,s))))}</b></div>
       <div><span class="lbl">CPF (OA, SA, RA)</span><b>${moneyFull(oaAll(s)+saAll(s)+raAll(s))}</b></div>
       <div><span class="lbl">Cash</span><b>${moneyFull(s.cash)}</b></div>
