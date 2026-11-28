@@ -130,6 +130,15 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .recap{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px}
 .recap b{font-variant-numeric:tabular-nums}
 .ask{font-size:14px;color:var(--ink-2)}
+/* The quarter's news as a grey newspaper front page */
+.news.paper{background:#e8e6e0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px);border:2px solid #3a3a3a;box-shadow:0 3px 0 #3a3a3a;padding:12px 14px;gap:6px;color:#1f1f1f}
+.np-mast{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:26px;text-align:center;line-height:1.15;border-bottom:3px double #3a3a3a;padding-bottom:4px}
+.np-date{display:flex;justify-content:space-between;gap:8px;font:11px Georgia,'Times New Roman',serif;color:#4a4a4a;border-bottom:1px solid #3a3a3a;padding-bottom:4px}
+.news.paper .cat{color:#fff;background:#3a3a3a;border-radius:3px;padding:1px 6px;font-size:11px}
+.news.paper .headline{font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.15}
+.news.paper .ask{font:14px/1.5 Georgia,'Times New Roman',serif;color:#333}
+.news.paper .recap{border-top:1px solid #3a3a3a;border-top-style:solid;color:#333}
+.news.paper .recap b{color:#1f1f1f}
 
 /* Events */
 .events{display:flex;flex-direction:column;gap:6px}
@@ -2620,7 +2629,7 @@ const PRESETS=[
   {k:'singlemum', e:'👩‍👧', t:'Single mum of two', tag:'Expert', who:'32 · $4,500/mo · 2 kids · with parents',
     b:'One income, two kids and a crowded flat at her parents\' place. Single-parent HDB rules let her buy, but every dollar has a job.',
     f:u=>{ u.partner=false; u.nick='Priya'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
-  {k:'upgrader', e:'🏠', t:'HDB upgrader family', tag:'Medium', who:'38 & 36 · $14,800/mo · 2 kids · own 4-room BTO',
+  {k:'upgrader', e:'🏠', t:'HDB upgrader family', tag:'Hard', who:'38 & 36 · $14,800/mo · 2 kids · own 4-room BTO',
     b:'MOP is done on their Punggol BTO and the kids need more room. Sell and upgrade to a condo, keep the flat, or stay put and pay it down?',
     f:u=>{ u.partner=true; u.nick='Daniel & Grace'; u.me={age:38,income:8200,cit:'SC',oa:140000}; u.pt={age:36,income:6600,cit:'SC',oa:105000}; u.cash=110000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'4-room', tier:'nm', town:'Punggol', route:'BTO', year:2020, price:380000, loanMode:'auto'}); u.live='own0'; }},
@@ -2635,7 +2644,7 @@ const PRESETS=[
   {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Medium', who:'31 & 30 · $14,000/mo · PRs for 1 year · renting',
     b:'Good jobs but no Singapore Citizen in the household. No BTO and no CPF grants. A resale HDB only once both have been PRs for 3 years, and ABSD on every home. Wait, or go private now?',
     f:u=>{ u.partner=true; u.nick='Arjun & Kavya'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
-  {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Hard', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
+  {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Medium', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
     b:'Only one of them has CPF, and the foreign spouse pays 60% ABSD on anything in their name. Whose name the home goes in decides everything.',
     f:u=>{ u.partner=true; u.nick='Ryan & Ana'; u.me={age:33,income:6500,cit:'SC',oa:85000}; u.pt={age:31,income:5200,cit:'FR',oa:0}; u.cash=90000; u.live='rent'; u.rentType='condo'; }},
   {k:'late', e:'🧓', t:'Late starter at 52', tag:'Hard', who:'52 · $3,800/mo · renting a room · no home yet',
@@ -2675,8 +2684,11 @@ function goalTick(s){
     if(x.never){ if(x.never(s)) st[i]=false; return; }
     if(x.end) return;
     if(x.chk(s)) st[i]=true; else if((x.age!=null && age>=x.age) || (x.until && x.until(s))) st[i]=false; });
-  if(T.ok==null){ if(st.some(v=>v===false)){ T.ok=false; log(s,'life','bad',`Objective missed: ${G.t}.`,true); note(s,'Objective','Objective missed',`${G.t}. That one is out of reach now, so your score takes −5 at the end. Your wealth, comfort and harmony still count.`); }
-    else if(G.steps.every((x,i)=>st[i]===true)){ T.ok=true; log(s,'life','good',`Objective complete: ${G.t}!`,true); note(s,'Objective','Objective complete! +10',`${G.t}. You'll get +10 on your final score.`); } }
+  if(T.ok==null){ const bad=G.steps.findIndex((x,i)=>st[i]===false);
+    if(bad>=0){ T.ok=false; const x=G.steps[bad], why = x.never ? 'it happened' : x.age!=null ? `you reached ${x.age} without it` : 'the deadline passed';
+      log(s,'life','bad',`Objective missed: ${x.l} (${why}).`,true);
+      note(s,'Objective','Objective missed: −5',`Your objective was: ${G.t}. You missed "${x.l}" because ${why}. Your final score will take −5. The game carries on to 65, and your wealth, comfort and harmony still count.`); }
+    else if(G.steps.every((x,i)=>st[i]===true)){ T.ok=true; log(s,'life','good',`Objective complete: ${G.t}!`,true); note(s,'Objective','Objective complete! +10',`${G.t}. You'll get +10 on your final score. The game carries on to 65: keep growing your wealth, comfort and harmony.`); } }
 }
 function goalRes(s, final){
   const G=s.story&&GOALS[s.story]; if(!G) return null; const T=s.goalT||{}, st=(T.st||[]).slice();
@@ -2794,11 +2806,13 @@ function gameHTML(){
   </header>
   ${dockHTML()}</aside>
   <div class="stack g-main">
-    <div class="g-top"><section class="card news" aria-live="polite">
-      <div class="news-top"><span class="cat">${ICON[n.c]||''}${n.c}</span><span class="when">${qName(s.t)} news</span></div>
+    <div class="g-top"><section class="card news paper" aria-live="polite">
+      <div class="np-mast">The Kopi Times</div>
+      <div class="np-date"><span>${qName(s.t)}</span><span>Singapore edition</span><span>No. ${s.t+1}</span></div>
+      <div class="news-top"><span class="cat">${ICON[n.c]||''}${n.c}</span></div>
       <p class="headline">${esc(n.text)}</p>
       ${n.sum?`<p class="ask">${esc(n.sum)}</p>`:''}
-      <div class="recap"><span>This quarter: HDB resale <b>${signPct(s.mk.dh)}</b></span><span>Private <b>${signPct(s.mk.dp)}</b></span><span>Home loans <b>${R(s)}</b></span></div>
+      <div class="recap"><span>Markets this quarter: HDB resale <b>${signPct(s.mk.dh)}</b></span><span>Private <b>${signPct(s.mk.dp)}</b></span><span>Home loans <b>${R(s)}</b></span></div>
     </section>
     <div class="scene-wrap"><canvas id="scene" width="192" height="90" aria-label="Your home: ${esc(sc.label)}"></canvas><div class="scene-cap">${esc(sc.label)} <span>· ${esc(sc.sub)}</span></div></div></div>
     ${famHTML(s)}
