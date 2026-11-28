@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Huat Happens?</title><meta name="description" content="A Singapore property life game by @ASKTJCHEW. Buy, sell, hold or rent your way from today to retirement, with real HDB, CPF, ABSD and SSD rules."><meta property="og:title" content="Huat Happens?"><meta property="og:description" content="A Singapore property life game by @ASKTJCHEW. Buy, sell, hold or rent your way to retirement with real HDB, CPF, ABSD and SSD rules."><meta property="og:url" content="https://newlaunch.rsvp/huathappens"><meta property="og:type" content="website"><link rel="canonical" href="https://newlaunch.rsvp/huathappens"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Huat Happens?</title>
@@ -105,7 +106,7 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .jtrack > i{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:repeating-linear-gradient(135deg,var(--sun) 0 6px,#ffb81c 6px 12px)}
 .jtick{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgba(23,32,47,.35)}
 .jtick b{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:500;color:var(--muted);margin-top:3px;white-space:nowrap}
-.jme{position:absolute;top:-23px;transform:translateX(-50%);font-size:18px;line-height:1}
+.jme{position:absolute;top:-23px;transform:translateX(-50%) scaleX(-1);font-size:18px;line-height:1}
 .jflag{position:absolute;right:-28px;top:-14px;font-size:24px;line-height:1}
 .jflag b{position:absolute;top:30px;left:4px;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
 .jline{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
@@ -250,6 +251,10 @@ canvas.chart{width:100%;height:auto;display:block}
 .cbar i{display:block;height:100%}
 .hi{display:flex;flex-direction:column;gap:6px}
 .hi > div{display:grid;grid-template-columns:22px 44px 1fr;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--card-2);font-size:14px}
+.hi.lb > div{grid-template-columns:30px 44px 1fr}
+.hi.lb .pix{text-align:center;font-size:13px}
+.hi.lb .medal{text-align:center;font-size:22px;line-height:1}
+.rank.lbrank{background:var(--sun);color:var(--ink);border:2px solid var(--ink)}
 .hi > div.me{background:var(--sun-2);outline:2px solid var(--ink)}
 .hi .sc{font-family:var(--f-pix);font-size:16px;text-align:center;border:2px solid var(--ink);border-radius:8px;padding:2px 0}
 .stats3 .tiny{display:block;line-height:1.2}
@@ -422,6 +427,49 @@ canvas.av{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .nw-tag{display:inline-block;background:var(--bad);color:#fff;font-family:var(--f-pix);font-size:10px;padding:1px 6px;border-radius:3px;margin-bottom:4px}
 .nw-hl{font-family:var(--f-head);font-weight:800;font-size:22px;line-height:1.1;text-wrap:balance}
 .nw-body{font:13.5px/1.45 Georgia,'Times New Roman',serif;margin-top:6px;columns:2 140px;column-gap:14px;column-rule:1px solid var(--line)}
+/* Skip stopped early */
+.stopbar{background:#fff1cc;border:2px solid #e7b93a;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}
+.stopbar .linkbtn{margin-left:0;white-space:nowrap}
+/* Phone layout: the side panel and columns just stack */
+.g-top,.t-main,.t-side,.e-side{display:flex;flex-direction:column;gap:12px}
+.t-main,.t-side{gap:16px}
+.end-wrap{display:flex;flex-direction:column;gap:12px}
+.g-main{margin-top:12px}
+/* Computer layout: two columns, the controls stay in view on the right */
+@media (min-width: 980px){
+  #app{max-width:1180px;padding-left:28px;padding-right:28px;padding-block:24px 40px}
+  body.in-game #app{padding-bottom:40px}
+  .g-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+  .g-side{grid-column:2;grid-row:1;position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
+  .g-main{grid-column:1;grid-row:1;margin-top:0}
+  .g-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+  .g-top .news{justify-content:center}
+  .g-top .scene-wrap{display:flex;align-items:center;background:#bfe3fa}
+  .hud{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px}
+  .dock{position:static;border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--card)}
+  .dock-in{max-width:none}
+  .dock-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dock-actions .btn{min-height:52px;font-size:14px}
+  .dock-actions .btn small{font-size:11px}
+  .dock-main{grid-template-columns:1fr;gap:8px}
+  .dock-main .btn{min-height:50px}
+  .dock.tut-hl{position:relative;z-index:45;border-top-color:var(--ink);outline:3px solid var(--sun);outline-offset:3px}
+  body.tut-on #app{padding-bottom:40px}
+  body.tut-on .g-side{position:static;max-height:none;overflow:visible}   /* lets the tutorial lift the highlighted panel above its dimmed backdrop */
+  .title-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:20px}
+  .title-hero h1{font-size:76px}
+  .t-side{position:sticky;top:20px}
+  .end-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+  .e-side{position:sticky;top:16px}
+  .share img{max-width:340px;margin:0 auto}
+  #app:has(.setup-nav){max-width:760px}
+  .summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .overlay{align-items:center}
+  .sheet{max-width:680px;max-height:88vh;border-bottom:2px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink)}
+  .sheet-foot{padding-bottom:12px}
+  .modal{max-width:500px}
+  .tut-card.bot{bottom:24px}
+}
 @media (prefers-reduced-motion: reduce){ .glow{animation:none} .btn{transition:none} .ph-av{animation:none} }
 </style>
 
@@ -437,7 +485,10 @@ canvas.av{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 const CFG = {
   name: 'Huat Happens?',  // game name shown everywhere
   wa: '6591805759', waShow: '+65 9180 5759', handle: '@ASKTJCHEW', agent: 'TJ Chew',
-  gameUrl: 'https://newlaunch.rsvp/huathappens',   // public link, used in shared results
+  gameUrl: 'https://newlaunch.rsvp/huathappens',          // put the public link here once hosted
+  siteShow: 'newlaunch.rsvp/huathappens',                 // printed on the score image
+  /* Shared online leaderboard: only on the hosted site (and local testing) */
+  api: /(^|\.)newlaunch\.rsvp$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '/huathappens/api' : '',
   startYear: 2027,        // game starts Q1 2027
   sbfQ: 0,                // SBF once a year, with the Feb (Q1) launch
   owCeil: 8000,           // CPF Ordinary Wage ceiling (2026)
@@ -450,8 +501,24 @@ const CFG = {
   key: 'sellorhold.v2',
   /* Hall of Fame: top scores players sent to TJ on WhatsApp. Everyone sees these, offline too. {name, score, title, nw, date} */
   hall: [],
+  /* TJ's one-liners, grouped by topic. A tip about that topic opens with one of these, picked at random each game. */
+  sayings: {
+    rent:    ["Every month you rent, you pay down someone else's loan.", 'Rent pays the interest, growth pays you.'],
+    growth:  ['Rent pays the interest, growth pays you.', 'You make your money when you buy, not when you sell.'],
+    wait:    ['Waiting is also a decision, and it has a price.'],
+    absd:    ["Whose name it's in can save more than any discount."],
+    exit:    ['Plan your exit before you sign the OTP.'],
+    cash:    ['Keep 6 months of instalments in cash.', 'Cash is oxygen. Never run out.'],
+    borrow:  ["The bank doesn't care about your story, only your TDSR.", 'Buy the home you can still hold through a bad year.'],
+    upgrade: ['Sell high, buy high is still a win if you move up a class.'],
+    lease:   ['Price is what you pay. Land, lease and location are what you get.', 'Big land, deep exit.', 'The best unit in the wrong project is still the wrong buy.', "Sell to the next buyer's bank."],
+    price:   ["Don't pay more than the neighbours.", 'You make your money when you buy, not when you sell.'],
+    news:    ['Headlines shout, prices whisper.'],
+    mop:     ['MOP is a countdown, not a finish line.'],
+    loanAge: ['Age plus loan tenure over 65 drops your LTV to 55%.']
+  },
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,5,38,51,55,59,62,64,67,68,70,71,73,74,76,78,80,83,86,91,98], distN: 400
+  dist: [5,44,50,54,60,63,65,66,67,67,68,69,69,70,70,71,71,72,74,75,83], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -1338,8 +1405,10 @@ function tick(){
     if(sel.length){ const p=sel[0]; log(s,'warn','bad',`Debt passed the bank's limit of ${moneyFull(lim)}. The bank forced the sale of ${p.label} at 10% below market.`,true);
       sellProp(p.id,.10,true);
       note(s,'The bank stepped in','Forced sale',`Your debt passed ${moneyFull(lim)}, about 12 months of your household income. Banks won't lend past that, so ${p.label} was sold at 10% below market to pay it down.`,{fmt:'letter', org:'Your bank', dept:'Credit Control', logo:'🏦', re:`Mortgagee sale: ${p.label}`, letter:`Your outstanding debts have passed ${moneyFull(lim)}, the most we can extend to your household. As mortgagee, the bank has sold ${p.label} at 10% below market value to reduce the amount owed. Any balance has been credited to your account.`, sign:'Recoveries Manager'}); }
-    if(s.cash < -lim){ let got=0; for(const p of s.people){ if(s.cash+got >= -lim) break; got+=cpfWithdraw(p, -lim-(s.cash+got)+1000); } if(got){ s.cash+=got; log(s,'warn','bad',`To stay under the bank's limit, ${moneyFull(got)} of CPF savings (allowed from 55) was withdrawn to pay down debt.`,true,got); } }
-    if(s.cash < -lim){ s.over=true; s.bankrupt=true; log(s,'warn','bad',`Bankrupt: ${moneyFull(-s.cash)} owed and nothing left to sell.`,true); }
+    if(s.cash < -lim){ let got=0; for(const p of s.people){ if(s.cash+got>=-lim) break; got+=cpfWithdraw(p, -lim-(s.cash+got)+1); }
+      if(got>0){ s.cash+=got; log(s,'warn','bad',`To stay within the bank's limit, ${moneyFull(got)} of CPF savings above your retirement sum was withdrawn to pay down the debt.`,true); } }
+    if(s.cash < -lim){ s.over=true; s.bankrupt=true; const cpf=oaAll(s)+saAll(s)+raAll(s);
+      log(s,'warn','bad',`Bankrupt: ${moneyFull(-s.cash)} owed and nothing left to sell.${cpf>1000?` Your ${moneyFull(cpf)} in CPF is protected from creditors, so it still counts in your net worth, but it couldn't be used to clear this debt.`:''}`,true); }
   }
   if(s.cash < -Math.max(25000,3*gross(s)) && s.t>=s.crisisCool && !s.prompts.some(p=>p.type==='crisis')){ s.prompts.push({type:'crisis'}); s.crisisCool=s.t+4; }
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
@@ -1378,7 +1447,7 @@ function lifeEvents(s){
       note(s,'Bad news',`${nm==='You'?'You were':'Your partner was'} retrenched`,`${moneyFull(sev)} severance paid. No salary for a while, so your mortgage now comes from CPF and savings. Check your monthly money before your next move.`,{fmt:'letter', org:'Your employer', dept:'Human Resources', logo:'🏢', re:'Notice of retrenchment', to:nm==='You'?null:'Partner', letter:`We regret to inform you that, following a restructuring of the company, your position has been made redundant with immediate effect. A severance payment of ${moneyFull(sev)} will be credited to your bank account. Thank you for your contributions.`, sign:'Head of HR'}); return; }
     if(q===0 && p.age>=55 && p.age<s.endAge-.5){ const i=s.people.indexOf(p);
       if(!p.partTime && Math.random()<.05) pushChoice(s,'forcedret',{who:i});
-      else if(Math.random()<.3 && s.t-(p.retAskT??-99)>=8){ p.retAskT=s.t; pushChoice(s,'retire',{who:i}); } }
+      else if(p.age>=60 && Math.random()<.3 && s.t-(p.retAskT??-99)>=20){ p.retAskT=s.t; pushChoice(s,'retire',{who:i}); } }
     if(q===0){
       const months=clamp(1.4+s.mk.mood*.9+randn()*.5,0,4), b=p.income*months, cpf=p.cit!=='FR';
       // Bonus: CPF only on the part that fits under the $102,000 yearly cap after 12 months of capped salary
@@ -1413,12 +1482,13 @@ function lifeEvents(s){
   { const c=capsAt(s); if(s.capN==null) s.capN=c.n; if(s.ec27==null) s.ec27=yearOf(s.t)>=2028;
     if(!s.ec27 && yearOf(s.t)>=2028){ s.ec27=true; log(s,'news','neutral','EC household income ceiling rises from $16,000 to $18,000, starting with the first EC launches under the new rules.',true); }
     if(c.n>s.capN){ s.capN=c.n; log(s,'news','neutral',`Income ceilings raised: BTO ${moneyFull(c.bto)}, singles ${moneyFull(c.single)}, EC ${moneyFull(c.ec)}. (Game scenario, not an actual policy.)`,true);
-      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, fmt:'news', tag:'Game scenario', foot:'This is a game scenario for long games. It is not an announced policy.'}); } }
+      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, fmt:'news', tag:'Game scenario', foot:'This is a scenario for the game. It is not an announced policy.'}); } }
+  if(s.bbonus>0){ const pay=Math.min(1000,s.bbonus); s.bbonus-=pay; s.cash+=pay; }
   s.cexp=s.cexp||{}; for(const k of Object.keys(s.cexp)){ if(s.t>=s.cexp[k]){ delete s.cexp[k]; delete s.cmod[k]; if(k==='fit') log(s,'life','neutral','A year has passed. The gym-pass glow has worn off.'); } }
   s.grandkids=s.grandkids||[];
-  for(const k of s.kidsGone){ if(!k.married || k.abroad) continue; k.gkN=k.gkN||0; if(k.wedT==null) k.wedT=s.t; if(k.gkN<2 && s.t-(k.gkT??k.wedT)>=4 && Math.random()<.06){ const g={n:pick(['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Olivia','Kai','Zoe']), of:k.n, t:s.t}; k.gkN++; k.gkT=s.t; s.grandkids.push(g); harm(s,4); log(s,'life','good',`${k.n} had a baby! Say hello to your grandchild, ${g.n}.`,true); note(s,'Family','You\'re a grandparent!',`${k.n} had a baby, ${g.n}. Expect birthday parties, red packets and the occasional babysitting request.`); } }
-  if(s.nextEv==null) s.nextEv=s.t+3;
-  if(s.t>=s.nextEv && !s.prompts.some(x=>x.type==='choice')){ if(randomChoice(s)) s.nextEv=s.t+3+Math.floor(Math.random()*8); }
+  for(const k of s.kidsGone){ if(!k.married || k.abroad) continue; k.gkN=k.gkN||0; if(k.wedT==null) k.wedT=s.t; if(k.gkN<2 && s.t-(k.gkT??k.wedT)>=4 && Math.random()<.06){ const g={n:pick(['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Olivia','Kai','Zoe']), of:k.n, t:s.t}; k.gkN++; k.gkT=s.t; s.grandkids.push(g); harm(s,4); log(s,'life','good',`${k.n} had a baby! Say hello to your grandchild, ${g.n}.`,true); } }
+  if(s.nextEv==null || s.nextEv-s.t>10) s.nextEv=s.t+3;
+  if(s.t>=s.nextEv && !s.prompts.some(x=>x.type==='choice')){ if(randomChoice(s)) s.nextEv=s.t+3+Math.floor(Math.random()*8); }   // a life choice every 3 to 10 quarters
   if(q===1 && s.dating && !s.dating.life && !couple(s) && s.t-s.dating.t>=8 && Math.random()<.5) pushChoice(s,'propose');
   if(q===0) elderEvents(s);
 }
@@ -1441,14 +1511,14 @@ function migrate(s){
 function addKid(s,a,surprise){
   const used=s.kidList.map(k=>k.n).concat(s.kidsGone.map(k=>k.n)), n=pick(KID_NAMES.filter(x=>!used.includes(x)));
   s.born=(s.born||0)+1; s.kidList.push({n,a,ord:s.born,job:0}); s.kids=s.kidList.length;
-  if(a===0 && s.t>0){
-    // Hospital and delivery: MediSave covers part, the rest is cash
-    const bill=r50(INF(s)*rnd(4000,12000)); let ms=Math.min(sum(s.people.map(p=>Math.max(0,p.ma||0))), Math.round(bill*.35)), left=ms;
-    s.people.forEach(p=>{ const x=Math.min(left,Math.max(0,p.ma||0)); p.ma=(p.ma||0)-x; left-=x; });
-    const cash=bill-ms; s.cash-=cash; harm(s,4);
-    log(s,'life','good',`${surprise?'Surprise! ':''}Baby ${n} was born! Hospital and delivery: ${moneyFull(bill)}${ms?`, ${moneyFull(ms)} of it from MediSave`:''}.`,true,-cash);
-    note(s,'Family',`${surprise?'Surprise! ':''}Welcome, baby ${n}!`,`Kids cost about ${moneyFull(P$(s,900))} a month while they're small, and more once school starts. Check your monthly money.`,{fmt:'baby', baby:{n, bill, ms, cash, nth:s.born, son:SONS.includes(n)}});
-  } else if(a===0) log(s,'life','good',`Baby ${n} is part of the family.`);
+  if(a===0 && s.t>0){   // a baby entered at setup is already born: no bill on turn 0
+    const bill=r50(P$(s,rnd(4000,12000))), mum=s.people.find(p=>(p.ma||0)>0)||s.people[0], ms=Math.min(Math.max(0,mum.ma||0), r50(bill*.35)); mum.ma=(mum.ma||0)-ms;
+    const cash=bill-ms; s.cash-=cash;
+    const sc=s.people.some(p=>p.cit==='SC'), bonus=sc?(s.born>=3?13000:11000):0;
+    if(bonus){ s.cash+=3000; s.bbonus=(s.bbonus||0)+bonus-3000; }
+    log(s,'life','good',`${surprise?'Surprise! ':''}Baby ${n} was born!`,true,-cash+(bonus?3000:0));
+    note(s,'Family',`Welcome, baby ${n}!`,`${surprise?'A surprise addition to the family! ':''}${n} has arrived. The delivery and hospital stay came to ${moneyFull(bill)}${ms?`, with ${moneyFull(ms)} paid from MediSave`:''}, so ${moneyFull(cash)} came from cash.${bonus?` As a Singapore Citizen, ${n} gets the Baby Bonus cash gift of ${moneyFull(bonus)}: ${moneyFull(3000)} now and the rest over the next two years.`:''} Expect about ${moneyFull(P$(s,900))} a month more in costs from now on.`,{fmt:'baby', baby:{n, bill, ms, cash, bonus, nth:s.born, son:SONS.includes(n), surprise:!!surprise, monthly:P$(s,900)}});
+  }
 }
 function harm(s,d){ s.harm=clamp((s.harm??70)+d,0,100); }
 const harmLabel = h => h>=70?'Close':h>=40?'OK':'Strained';
@@ -1459,14 +1529,13 @@ function kidEvents(s,q){
   s.kidList.forEach(k=>{
     k.a+=.25;
     if(k.a>=7 && k.a-.25<7) log(s,'life','neutral',`${k.n} started Primary 1.`);
-    if(isSon(k) && k.a>=18 && k.a-.25<18){ k.ns=true; log(s,'life','neutral',`${k.n} enlisted for National Service.`,true); note(s,'Family',`${k.n} is off to NS`,`${k.n} is serving two years of National Service. University or work will have to wait until he's 20.`); }
+    if(isSon(k) && k.a>=18 && k.a-.25<18){ k.ns=true; log(s,'life','neutral',`${k.n} enlisted for National Service. University or work waits until he's 20.`,true); }
     if(isSon(k) && k.a>=20 && k.a-.25<20){ harm(s,2); log(s,'life','good',`Proud moment: ${k.n} finished National Service.`,true); }
     if(k.a>=(isSon(k)?20:18) && !k.uniAsked){ k.uniAsked=true; pushChoice(s,'uni',{kid:k.n}); }
     if(k.start && !k.job && k.a>=k.start){
       const pay=r50(rnd(2800,4500)*(k.boost||1)*Math.pow(1.025,Math.max(0,yearOf(s.t)-CFG.startYear)));
       k.pay=pay; k.job=r50(pay*rnd(.12,.2));
       log(s,'life','good',`${k.n} started work at ${moneyFull(pay)}/mo and gives you ${moneyFull(k.job)}/mo.`,true);
-      note(s,'Family',`${k.n} started work!`,`${k.n} now earns ${moneyFull(pay)} a month and chips in ${moneyFull(k.job)} a month for the household. One less mouth to feed, and a little help every month.`);
     }
   });
   if(q!==3) return;
@@ -1490,9 +1559,9 @@ function otherEvents(s){
   if(s.extras.car && s.carT!=null && s.t>=s.carT) pushChoice(s,'coe');
   if(s.extras.car){ const r=Math.random();
     if(r<.08){ const c=P$(s,300); s.cash-=c; harm(s,-1); log(s,'life','bad','Speeding ticket! A fine and demerit points.',false,-c); }
-    else if(r<.14){ const c=r1k(INF(s)*rnd(1500,3000)); s.cash-=c; log(s,'life','bad','A minor accident in a car park. The bumper needed fixing.',true,-c); }
+    else if(r<.14){ const c=r1k(INF(s)*rnd(1500,3000)); s.cash-=c; log(s,'life','bad','A minor accident in a car park. The bumper needed fixing.',false,-c); }
     else if(r<.17){ const c=r1k(INF(s)*rnd(3000,6000)); s.cash-=c; s.cboost=(s.cboost||0)-3; log(s,'life','bad','A serious car accident. Everyone is okay, but you paid the insurance excess and were without a car for weeks.',true,-c); }
-    else if(r<.27){ const c=r1k(INF(s)*rnd(800,2500)); s.cash-=c; log(s,'life','bad','Your car broke down and needed repairs.',true,-c); } }
+    else if(r<.27){ const c=r1k(INF(s)*rnd(800,2500)); s.cash-=c; log(s,'life','bad','Your car broke down and needed repairs.',false,-c); } }
   if(Math.random()<.025){ const land=home&&home.kind==='LANDED';
     if(land){ const c=r1k(INF(s)*rnd(10000,30000)); s.cash-=c; log(s,'life','bad','A flash flood swept through your street and water got into your house.',true,-c); }
     else if(s.extras.car){ const c=r1k(INF(s)*rnd(3000,8000)); s.cash-=c; log(s,'life','bad','A flash flood damaged your car in a basement car park.',true,-c); }
@@ -1502,7 +1571,7 @@ function otherEvents(s){
   if(Math.random()<.10){ const r=Math.random(), prize = r<.60?50 : r<.80?200 : r<.90?1000 : r<.96?10000 : r<.9975?100000 : 2000000;  // jackpot: about 1 game in 100
     s.cash+=prize; if(prize>=10000) harm(s,prize>=100000?6:2); if(prize>=2000000) s.stats.jackpot=1;
     log(s,'life','good',prize>=100000?'You hit a big lottery prize!':'You won a small lottery prize.',prize>=10000,prize);
-    if(prize>=10000) note(s,'Lottery',prize>=2000000?'JACKPOT!':'Lucky ticket!',`Your ticket won ${moneyFull(prize)}. ${prize>=2000000?'Life-changing money. Will you pay off the home, upgrade, or invest it?':'A nice boost. What will you do with it?'}`,{fmt:'ticket', tk:{lotto:true, lbl:prize>=2000000?'Jackpot · winning ticket':'Lucky draw · winning ticket', num:moneyFull(prize), balls:Array.from({length:6},()=>1+Math.floor(Math.random()*49)).sort((a,b)=>a-b), stub:'WINNER'}}); }
+    if(prize>=100000) note(s,'Lottery',prize>=2000000?'JACKPOT!':'Lucky ticket!',`Your ticket won ${moneyFull(prize)}. ${prize>=2000000?'Life-changing money. Will you pay off the home, upgrade, or invest it?':'A nice boost. What will you do with it?'}`,{fmt:'ticket', tk:{lotto:true, lbl:prize>=2000000?'Jackpot · winning ticket':'Lucky draw · winning ticket', num:moneyFull(prize), balls:Array.from({length:6},()=>1+Math.floor(Math.random()*49)).sort((a,b)=>a-b), stub:'WINNER'}}); }
   if(s.kidList.some(k=>k.a>=7&&k.a<18) && Math.random()<.06){ const k=pick(s.kidList.filter(k=>k.a>=7&&k.a<18)); harm(s,3); log(s,'life','good',`${k.n} won ${pick(['a science competition','a school art prize','a national chess tournament','a sports medal','a writing award'])}!`,true); }
   if(s.biz && !s.biz.done && s.t>=s.biz.t){ const b=s.biz, r=Math.random(); b.done=true;
     if(r<b.win){ s.bizInc=r50(P$(s,b.inc)); log(s,'life','good',`Your ${b.name} is a success! It now pays you about ${moneyFull(s.bizInc)} a month.`,true); note(s,'Business',`Your ${b.name} took off`,`It now brings in about ${moneyFull(s.bizInc)} a month on top of your salary.`); }
@@ -1517,10 +1586,10 @@ function otherEvents(s){
       log(s,'life','bad',major?`${pet.name} needed surgery.`:`${pet.name} had a trip to the vet.`,major,-c);
       if(major) note(s,'Vet bill',`${pet.name} needed surgery`,`The vet bill came to ${moneyFull(c)}. Older pets get more expensive to care for.`,{fmt:'bill', pet:{kind:pet.kind,name:pet.name,age:pet.age}, amt:c}); } }
   s.iou=s.iou.filter(o=>{ if(s.t<o.t) return true;
-    if(Math.random()<.6){ s.cash+=o.amt; log(s,'life','good','Your relative paid back what you lent them.',true,o.amt); harm(s,2); note(s,'Money back','Your relative paid you back',`The ${moneyFull(o.amt)} you lent came back in full.`); }
-    else { log(s,'life','bad',`Your relative couldn't repay the ${moneyFull(o.amt)} you lent them.`,true); note(s,'Money lent',"They couldn't pay you back",`Your relative couldn't repay the ${moneyFull(o.amt)}. You may never see it again.`); }
+    if(Math.random()<.6){ s.cash+=o.amt; log(s,'life','good','Your relative paid back what you lent them.',true,o.amt); harm(s,2); }
+    else { log(s,'life','bad',`Your relative couldn't repay the ${moneyFull(o.amt)} you lent them. You may never see it again.`,true); }
     return false; });
-  s.people.forEach(p=>{ if(p.degT && s.t>=p.degT){ p.degT=null; if(p.emp){ const r=p.degR??.2; p.income=r50(p.income*(1+r)); note(s,'Career',`${p.who==='You'?'You':'Your partner'} graduated!`,`The part-time degree is done. Pay went up ${pct(r)} to ${moneyFull(p.income)} a month.`); log(s,'life','good',`${p.who==='You'?'You':'Your partner'} finished a part-time degree. Pay up ${pct(r)} to ${moneyFull(p.income)}/mo.`,true); } } });
+  s.people.forEach(p=>{ if(p.degT && s.t>=p.degT){ p.degT=null; if(p.emp){ const r=p.degR??.2; p.income=r50(p.income*(1+r)); log(s,'life','good',`${p.who==='You'?'You':'Your partner'} finished a part-time degree. Pay up ${pct(r)} to ${moneyFull(p.income)}/mo.`,true); } } });
 }
 function elderEvents(s){
   s.harm += (60-s.harm)*.1;
@@ -1845,8 +1914,11 @@ const CHOICES={
 /* ---------- Inheritance ---------- */
 function inheritListing(s){
   const r=Math.random(); let L;
-  if(r<.55) L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
-  else if(r<.85){ L=genListing({kind:'CONDO', dist:String(pick([5,10,11,15,16,19,20,21])), beds:pick(['2-bed','3-bed','3-bed'])},s); L.leaseAge=Math.floor(rnd(20,35)); if(L.tenure===99) L.price=r1k(L.price*leaseF(L.leaseAge,'CONDO')/leaseF(12,'CONDO')); }
+  // Parents' homes are old: an HDB flat is usually 55-80 years into its lease by now, and worth much less than a younger flat
+  if(r<.75){ L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
+    const a0=L.leaseAge||45, age=Math.floor(rnd(55,80)); L.price=r1k(L.price*leaseF(age,'HDB')/leaseF(a0,'HDB')); L.leaseAge=age;
+    L.sub=`${L.flat} · ${age} yrs old · ${99-age} yrs lease left`; }
+  else if(r<.95){ L=genListing({kind:'CONDO', dist:String(pick([5,10,11,15,16,19,20,21])), beds:pick(['2-bed','3-bed','3-bed'])},s); L.leaseAge=Math.floor(rnd(30,45)); if(L.tenure===99) L.price=r1k(L.price*leaseF(L.leaseAge,'CONDO')/leaseF(12,'CONDO')); }
   else L=genListing({kind:'LANDED', landed:pick(['terrace','terrace','semid']), lDist:pick(LANDED_D)},s);
   return L;
 }
@@ -1862,7 +1934,7 @@ function parentsPass(s){
   const pa=s.par; pa.alive=false; pa.passY=yearOf(s.t); const wasWith=pa.withYou; pa.withYou=false; pa.chip=0; harm(s, wasWith?-6:-3);
   const sib = pa.sib ?? (Math.random()<.65 ? 1+Math.floor(Math.random()*3) : 0);
   log(s,'life','bad','Your parents passed away.',true);
-  if(pa.flat==='sold' || Math.random()<.15){
+  if(pa.flat==='sold' || Math.random()<.30){
     const tot=r1k(pa.flat==='sold'?rnd(60000,200000):rnd(15000,90000)), mine=r1k(tot/(sib+1)); s.cash+=mine; harm(s,-2);
     note(s,'Family','Your parents have passed on',`${wasWith?'They had been living with you. ':''}${pa.flat==='sold'?'They had already sold their flat, and most of the money went on their retirement and medical bills.':'Their flat was nearly at the end of its lease and their savings went on medical bills.'} ${sib?`Split with your ${sib} sibling${sib>1?'s':''}, your`:'Your'} share is ${moneyFull(mine)} in cash.`,{fmt:'tomb', par:{y:pa.passY}});
     if(s.living==='parents' && !s.prompts.some(x=>x.type==='living')) s.prompts.push({type:'living', why:'Your parents\' flat has been returned.'});
@@ -2127,36 +2199,40 @@ function summary(s=S){
   else { title='Cautious Climber'; blurb='Careful steps up the property ladder.'; }
   const tips=[];
   const waitY=(s.stats.rentQ+s.stats.parentsQ)/4;
-  if(s.stats.rent>60000) tips.push(`You spent about ${moneyFull(s.stats.rent)} on rent and allowances over ${waitY.toFixed(1)} years without your own home. Timing the sale and purchase together (with an extension of stay) saves most of this.`);
-  if(s.stats.bto+s.stats.sbf>=4) tips.push(`You tried ${s.stats.bto+s.stats.sbf} ballots. The market kept moving while you waited. Resale, SBF or a shorter-wait project can get you keys years earlier.`);
+  if(s.stats.rent>60000) tips.push({k:'rent', t:`You spent about ${moneyFull(s.stats.rent)} on rent and allowances over ${waitY.toFixed(1)} years without your own home. Timing the sale and purchase together (with an extension of stay) saves most of this.`});
+  if(s.stats.bto+s.stats.sbf>=4) tips.push({k:'wait', t:`You tried ${s.stats.bto+s.stats.sbf} ballots. The market kept moving while you waited. Resale, SBF or a shorter-wait project can get you keys years earlier.`});
   const absdNet=s.stats.absd-s.stats.absdRefund;
-  if(absdNet>0) tips.push(`You paid ${moneyFull(absdNet)} in ABSD that you never got back. Whose name a property is in, and the order you buy and sell in, matter more than the price you negotiate.`);
-  if(s.stats.ssd>0) tips.push(`SSD cost you ${moneyFull(s.stats.ssd)}. Selling within 4 years of buying private property is expensive. Plan your exit before you buy.`);
-  if(s.stats.maxRefund && s.stats.maxRefund.amt>50000) tips.push(`When you sold ${s.stats.maxRefund.label}, ${moneyFull(s.stats.maxRefund.amt)} went back to your CPF OA: the CPF you'd put in plus 2.5% accrued interest. It isn't lost. It's the downpayment for your next home.`);
-  if(s.stats.retrench>0) tips.push(`A retrenchment hit your household. Keeping 6 months of mortgage in cash stops a bad quarter becoming a forced sale.`);
-  if(!everOwned) tips.push(`You never owned a home. Even one well-timed purchase usually beats renting for decades.`);
-  if(hm<40) tips.push(`Family harmony ended at ${hm}/100. Money decisions are family decisions too: the help you give (or don't) comes back later.`);
-  if(avgC<60) tips.push(`Your home was cramped for much of your life (average comfort ${Math.round(avgC)}/100). The right size of home matters as much as the price, especially with kids or parents living with you.`);
-  const RULES=[`Buy for the next 10 years, not just today. Kids, parents and where you work all change what home you need.`,
-    `Know your exit before you buy. MOP, SSD and ABSD decide when you can sell, not just the price.`,
-    `Keep 6 months of expenses in cash. Most forced sales start with a cash crunch, not a bad market.`,
-    `Location and lease drive long-term value. Older leasehold homes lose value faster as the lease runs down.`,
-    `Borrow with room to spare. Your monthly payment, not the price, decides how comfortable you live.`,
-    `CPF used for a home comes back with interest when you sell. It's retirement money, so plan for it.`,
-    `Every household's numbers are different: CPF, income, MOP dates, whose name it's in and loan tenure all change what you can afford. That's what a proper plan is for.`];
-  const M=mantras(s).sort(()=>Math.random()-.5); if(tips.length<3) tips.push(M[0]);
+  if(absdNet>0) tips.push({k:'absd', t:`You paid ${moneyFull(absdNet)} in ABSD that you never got back. Planning the order you buy and sell in, and which of you owns what, matters more than the price you negotiate.`});
+  if(s.stats.ssd>0) tips.push({k:'exit', t:`SSD cost you ${moneyFull(s.stats.ssd)}. Selling within 4 years of buying private property is expensive.`});
+  if(s.stats.maxRefund && s.stats.maxRefund.amt>50000) tips.push({k:'upgrade', t:`When you sold ${s.stats.maxRefund.label}, ${moneyFull(s.stats.maxRefund.amt)} went back to your CPF OA: the CPF you'd put in plus 2.5% accrued interest. It isn't lost. It's the downpayment for your next home.`});
+  if(s.stats.retrench>0) tips.push({k:'cash', t:`A retrenchment hit your household. A cash buffer is what stops one bad quarter from becoming a forced sale.`});
+  if(!everOwned) tips.push({k:'rent', t:`You never owned a home. Even one well-timed purchase usually beats renting for decades.`});
+  if(hm<40) tips.push({k:'family', t:`Family harmony ended at ${hm}/100. Money decisions are family decisions too: the help you give (or don't) comes back later.`});
+  if(avgC<60) tips.push({k:'size', t:`Your home was cramped for much of your life (average comfort ${Math.round(avgC)}/100). The right size of home matters as much as the price, especially with kids or parents living with you.`});
+  const RULES=[{k:'size', t:`Buy for the next 10 years, not just today. Kids, parents and where you work all change what home you need.`},
+    {k:'exit', t:`MOP, SSD and ABSD decide when you can sell and what it costs you, not just the price.`},
+    {k:'cash', t:`Most forced sales start with a cash crunch, not a bad market. A buffer lets you ride out a job loss or a rate hike without selling.`},
+    {k:'lease', t:`Location and lease drive long-term value. Older leasehold homes lose value faster as the lease runs down, and the next buyer's bank lends less on them.`},
+    {k:'borrow', t:`Borrow with room to spare. Your monthly payment, not the price, decides how comfortable you live.`},
+    {k:'cpf', t:`CPF used for a home comes back with interest when you sell. It's retirement money, so plan for it.`},
+    {k:'plan', t:`Every household's numbers are different: CPF, income, MOP dates, whose name it's in and loan tenure all change what you can afford. That's what a proper plan is for.`},
+    {k:'price', t:`Before you make an offer, check what the same type of unit sold for nearby in the last few months.`},
+    {k:'news', t:`One headline moves sentiment for a quarter. Prices move over years, so don't buy or sell on a single piece of news.`},
+    {k:'mop', t:`Start planning your next move a year before your MOP ends, so you're ready to sell, rent out or upgrade on time.`},
+    {k:'loanAge', t:`Bank loans that run past age 65 get a lower limit. Buying earlier, or taking a shorter loan, keeps more of the loan available to you.`}];
+  const M=mantras(s).map((t,i)=>({k:['wait','size','upgrade'][i], t})).sort(()=>Math.random()-.5); if(tips.length<3) tips.push(M[0]);
   for(const r of [...M.slice(1),...RULES].sort(()=>Math.random()-.5)){ if(tips.length>=3) break; tips.push(r); }
   return {nw, score, title, blurb, tips:tips.slice(0,3), ratio, wealth, avgC:Math.round(avgC), hm, lessons:lessons(s)};
 }
 function lessons(s){
   const L=[], yrs=Math.max(1,Math.round(s.t/4)), inc0=Math.max(1,s.profile.inc), inc1=Math.max(1,sum(s.people.map(p=>p.income)));
   const incG=inc1/inc0-1, hG=s.mk.hdb-1, pG=s.mk.pvt-1, home=1000000, gain=home*pG, save=.2*inc1*12, yrsSave=save>0?gain/save:99;
-  L.push(`<b>Income can't replace property growth.</b> Over ${yrs} years your household pay went ${incG>=0?'up':'down'} ${pct(Math.abs(incG))}, while HDB prices rose ${pct(hG)} and private prices ${pct(pG)}. On a $1M home, that rise is ${moneyFull(gain)}. Saving 20% of your final salary, that would take about ${Math.max(1,Math.round(yrsSave))} year${Math.round(yrsSave)>1?'s':''}. Owning puts the growth on your side.`);
-  L.push(`<b>Leverage works both ways.</b> With 25% down, a 10% rise in price is a 40% return on your cash, and a 10% fall wipes out 40%. Borrow what you can still pay if rates hit 4% or you lose your job for six months.`);
+  L.push({k:'growth', h:`Income can't replace property growth.`, t:`Over ${yrs} years your household pay went ${incG>=0?'up':'down'} ${pct(Math.abs(incG))}, while HDB prices rose ${pct(hG)} and private prices ${pct(pG)}. On a $1M home, that rise is ${moneyFull(gain)}. Saving 20% of your final salary, that would take about ${Math.max(1,Math.round(yrsSave))} year${Math.round(yrsSave)>1?'s':''}. Owning puts the growth on your side.`});
+  L.push({k:'borrow', h:`Leverage works both ways.`, t:`With 25% down, a 10% rise in price is a 40% return on your cash, and a 10% fall wipes out 40%. Borrow what you can still pay if rates hit 4% or you lose your job for six months.`});
   const oldHDB=s.props.find(p=>isHDBk(p.kind) && ageAt(p,s.t)>=40);
-  if(oldHDB) L.push(`<b>Leases run down.</b> ${oldHDB.label} is ${Math.floor(ageAt(oldHDB,s.t))} years into its 99-year lease. Older flats get harder to finance and sell, so plan your exit before the lease is short.`);
-  else if(s.firstBuyT==null || s.firstBuyT>=12) L.push(`<b>Time in the market beats timing the market.</b> ${s.firstBuyT==null?'You never bought.':`You waited ${yrsTxt(s.firstBuyT)} for your first home.`} Every year of waiting, prices move further from your savings.`);
-  else L.push(`<b>Your CPF is your downpayment.</b> Using your OA for the mortgage keeps cash free for emergencies and your next move. When you sell, it goes back to your OA with interest, ready for the next home.`);
+  if(oldHDB) L.push({k:'lease', h:`Leases run down.`, t:`${oldHDB.label} is ${Math.floor(ageAt(oldHDB,s.t))} years into its 99-year lease. Older flats get harder to finance and sell, so plan your exit before the lease is short.`});
+  else if(s.firstBuyT==null || s.firstBuyT>=12) L.push({k:'wait', h:`Time in the market beats timing the market.`, t:`${s.firstBuyT==null?'You never bought.':`You waited ${yrsTxt(s.firstBuyT)} for your first home.`} Every year of waiting, prices move further from your savings.`});
+  else L.push({k:'upgrade', h:`Your CPF is your downpayment.`, t:`Using your OA for the mortgage keeps cash free for emergencies and your next move. When you sell, it goes back to your OA with interest, ready for the next home.`});
   return L;
 }
 
@@ -2181,6 +2257,57 @@ function hiHTML(cur){
 function hallHTML(){
   const L=[...CFG.hall].sort((a,b)=>b.score-a.score||b.nw-a.nw).slice(0,3), MEDAL=['🥇','🥈','🥉'];
   return `<div class="card stack"><h3>Hall of Fame · Top 3</h3>${L.length?`<p class="small">The three best scores players have sent ${esc(CFG.agent.split(' ')[0])}. Beat one to take its place.</p><div class="hi">${L.map((e,i)=>`<div><span style="font-size:20px;line-height:1">${MEDAL[i]}</span><span class="sc" style="background:${scoreCol(e.score)}">${e.score}</span><span><b>${esc(e.name)}</b> · ${esc(e.title)}<br><span class="tiny">${money(e.nw)}${e.date?' · '+esc(e.date):''}</span></span></div>`).join('')}</div>`:`<div class="hi">${MEDAL.map(m=>`<div><span style="font-size:20px;line-height:1">${m}</span><span class="sc" style="background:#eef0f4">?</span><span class="small">This spot is open</span></div>`).join('')}</div><p class="small">Finish a game and send your score to ${esc(CFG.agent.split(' ')[0])} on WhatsApp to claim a spot.</p>`}</div>`;
+}
+/* ---------- Online leaderboard (shared across every device that plays on the site) ---------- */
+function uid(){ try{ if(crypto.randomUUID) return crypto.randomUUID(); }catch(e){} return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12); }
+const PID=(()=>{ const k=CFG.key+'.pid'; try{ let p=localStorage.getItem(k); if(!p){ p=uid(); localStorage.setItem(k,p); } return p; }catch(e){ return uid(); } })();
+const BOARD={data:null, loading:false, again:false, err:false, t:0};
+function api(path, body){
+  if(!CFG.api) return Promise.reject(new Error('offline'));
+  const opt=body?{method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body), keepalive:true}:{cache:'no-store'};
+  return fetch(CFG.api+path, opt).then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status)));
+}
+function loadBoard(){
+  if(!CFG.api) return; if(BOARD.loading){ BOARD.again=true; return; }
+  BOARD.loading=true;
+  api(`/scores?limit=100&pid=${encodeURIComponent(PID)}`).then(d=>{ BOARD.data=d; BOARD.err=false; }).catch(()=>{ BOARD.err=true; })
+    .finally(()=>{ BOARD.loading=false; BOARD.t=Date.now(); refreshBoard(); if(BOARD.again){ BOARD.again=false; loadBoard(); } });
+}
+function refreshBoard(){ document.querySelectorAll('[data-board]').forEach(el=>{ el.outerHTML=boardHTML(el.dataset.board); }); }
+const lbName = s => ((s.lbName ?? s.nick) || '').trim();
+function submitScore(){
+  if(!CFG.api || !S || !S.over) return;
+  const s=S, sm=summary(); s.gid=s.gid||uid(); s.lb={status:'sending'};
+  api('/scores',{pid:PID, gid:s.gid, name:lbName(s)||'Anonymous', score:sm.score, title:sm.title, nw:Math.round(sm.nw), age:Math.floor(s.people[0].age), buys:s.stats.buys, bankrupt:!!s.bankrupt})
+    .then(r=>{ s.lb=r&&r.ok?{status:'ok', rank:r.rank, ranked:r.ranked, pb:r.personalBest, best:r.best}:{status:'err'}; })
+    .catch(()=>{ s.lb={status:'err'}; })
+    .finally(()=>{ if(S===s){ save(); updateEndRank(); } loadBoard(); });
+}
+function endRankHTML(){
+  const lb=S&&S.lb; if(!CFG.api) return '';
+  if(!lb || lb.status==='sending') return `<span class="tiny">Posting your score to the leaderboard…</span>`;
+  if(lb.status==='err') return `<span class="tiny">Couldn't reach the leaderboard. <button class="linkbtn" data-a="lb-retry">Try again</button></span>`;
+  return `<span class="rank lbrank">#${lb.rank} of ${lb.ranked} player${lb.ranked===1?'':'s'} on the leaderboard</span>${lb.pb===false&&lb.best!=null?`<span class="tiny">Ranked by your best score so far: ${lb.best}</span>`:''}`;
+}
+function updateEndRank(){
+  const el=document.getElementById('endrank'); if(el) el.innerHTML=endRankHTML();
+  const sh=document.getElementById('shareimg'); if(sh && UI.screen==='end') makeShareImage().then(u=>{ if(u){ sh.src=u; sh.hidden=false; } });
+}
+function boardHTML(mode){
+  if(!CFG.api) return '';
+  const d=BOARD.data, n=mode==='sheet'?100:10, MEDAL=['🥇','🥈','🥉'];
+  let body;
+  if(!d) body=BOARD.err?`<p class="small">Couldn't load the leaderboard. Check your connection and try again later.</p>`:`<p class="small">Loading the leaderboard…</p>`;
+  else if(!d.top.length) body=`<p class="small">No scores yet. Finish a game to take the top spot!</p>`;
+  else body=`<div class="hi lb">${d.top.slice(0,n).map(e=>`<div class="${e.me?'me':''}">${e.rank<=3?`<span class="medal">${MEDAL[e.rank-1]}</span>`:`<span class="pix">${e.rank}</span>`}<span class="sc" style="background:${scoreCol(e.score)}">${e.score}</span><span><b>${esc(e.name)}</b>${e.me?' (you)':''} · ${esc(e.title)}<br><span class="tiny">${money(e.nw)} at ${e.age} · ${esc(e.date)}</span></span></div>`).join('')}</div>`;
+  const stats=d?`<p class="small">${d.players.toLocaleString('en-SG')} player${d.players===1?'':'s'} so far · ${d.games.toLocaleString('en-SG')} game${d.games===1?'':'s'} finished${d.me?` · Your best: <b>#${d.me.rank}</b>`:''}</p>`:'';
+  const more=mode!=='sheet' && d && d.ranked>n ? `<button class="btn block" data-a="sheet" data-s="board">See the full leaderboard (top 100)</button>`:'';
+  if(mode==='sheet') return `<div class="stack" data-board="sheet">${stats}${body}</div>`;
+  return `<div class="card stack" data-board="${mode}"><h3>🏆 Leaderboard</h3>${stats}${body}${more}</div>`;
+}
+function nameCardHTML(){
+  if(!CFG.api) return '';
+  return `<div class="card stack"><label class="qlabel" for="lb-name">Your name on the leaderboard</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="lb-name" maxlength="20" autocomplete="nickname" value="${esc(lbName(S))}" placeholder="Name or nickname" style="flex:1;min-width:0"><button class="btn sm" data-a="lb-name">Save</button></div><p class="tiny">Everyone who plays can see this name. A nickname is fine.</p></div>`;
 }
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,2400); }
@@ -2220,13 +2347,13 @@ const TIPK=CFG.key+'.tips';
 let TIPSEEN=(()=>{ try{ const L=JSON.parse(localStorage.getItem(TIPK)||'[]'); return Array.isArray(L)?L:[]; }catch(e){ return []; } })();
 const tipSeen = k => TIPSEEN.includes(k);
 function tipMark(k){ if(tipSeen(k)) return; TIPSEEN.push(k); try{ localStorage.setItem(TIPK,JSON.stringify(TIPSEEN)); }catch(e){} }
-function pickTip(){ if(S.t<1 || UI.tipT===S.t) return; const tp=TIPS.find(x=>!tipSeen(x.k) && x.c(S) && document.querySelector(x.sel)); if(tp){ UI.tip=tp; UI.tipT=S.t; tipMark(tp.k); } }
+function pickTip(){ if(S.t<1 || (UI.tipT!=null && S.t-UI.tipT<2)) return; const first=!TIPSEEN.length; const tp=TIPS.find(x=>!tipSeen(x.k) && x.c(S) && document.querySelector(x.sel)); if(tp){ UI.tip=tp; UI.tipFirst=first; UI.tipT=S.t; tipMark(tp.k); } }
 const curTut = () => UI.screen!=='game' ? null : UI.tut!=null ? TUT[UI.tut] : UI.tip||null;
 function tutHTML(){
   const tip=UI.tut==null, i=UI.tut, st=curTut(), n=TUT.length, last=i===n-1, pos=!st.sel?'mid':'float';
   return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="${tip?'Tip':'Tutorial'}">
     <div class="row" style="justify-content:space-between"><span class="big-t">${tip?'💡 Tip':`Tutorial · ${i+1} of ${n}`}</span>${tip||last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
-    <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
+    <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}${tip&&UI.tipFirst?'<p class="note small" style="margin:0">💡 Tips like this will keep popping up as you play, to help you discover the game. Each one shows only once.</p>':''}</div>
     ${tip?'<button class="btn primary block" data-a="tip-ok">Got it</button>':`<div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Got it':'Next'}</button></div>`}
   </div>`;
 }
@@ -2263,12 +2390,13 @@ function postRender(){
   const ch=document.getElementById('nwchart'); if(ch) drawChart(ch);
   const pc=document.getElementById('portrait'); if(pc && S) drawPortrait(pc,S);
   const sh=document.getElementById('shareimg'); if(sh && !sh.dataset.done){ sh.dataset.done='1'; makeShareImage().then(u=>{ if(u){ sh.src=u; sh.hidden=false; } }); }
+  if(CFG.api && (UI.screen==='title'||UI.screen==='end') && Date.now()-BOARD.t>60000) loadBoard();
 }
 
 /* ---------- Title ---------- */
 function titleHTML(){
   const saved=load();
-  return `<div class="title-hero">
+  return `<div class="title-hero"><div class="t-main">
     <div class="row" style="justify-content:space-between"><span class="chip">A Singapore property life game</span>${musicBtn()}</div>
     <h1><span>Huat</span> Happens?</h1>
     <p class="headline" style="margin-top:-6px">Sell or hold? Buy or wait? You decide.</p>
@@ -2283,7 +2411,8 @@ function titleHTML(){
       <button class="btn primary block" data-a="start-setup">Create my player</button>
       ${saved && !saved.S.over ? `<button class="btn block" data-a="resume">Continue my game (${qName(saved.S.t)}, age ${Math.floor(saved.S.people[0].age)})</button>`:''}
       <button class="btn block" data-a="sheet" data-s="help">How the rules work</button>
-    </div>
+    </div></div><div class="t-side">
+    ${boardHTML('title')}
     ${hiHTML()}
     <div class="byline"><span>Made by ${esc(CFG.agent)} · <a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">${esc(CFG.waShow)}</a> · ${esc(CFG.handle)}</span><span>A game, not financial advice</span></div>
   </div>`;
@@ -2415,7 +2544,9 @@ function randomSetup(){
 function pickHTML(){
   const u=UI.setup;
   if(UI.pickRand && u) return `<div class="stack">
-    <div class="card stack"><span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>${playerSummary(u)}</div>
+    <div class="card stack"><span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>
+    <label class="field" for="rand-nick"><span>Your player's name <em>shown on your score card</em></span><input id="rand-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick||'')}" placeholder="Type a name"></label>
+    ${playerSummary(u)}</div>
     <button class="btn primary block" data-a="begin">Start the game</button>
     <div class="setup-nav"><button class="btn" data-a="pick-reroll">🎲 Another player</button><button class="btn" data-a="pick-edit">Customise this player</button></div>
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
@@ -2493,7 +2624,7 @@ function gameHTML(){
   const prog=clamp((me.age-s.startAge)/Math.max(1,s.endAge-s.startAge),0,1);
   const n=s.news, evs=UI.quarterEv.filter(e=>e.k!=='news'), skipped=UI.skipped>1, cf=comfort(s);
   const nGood=evs.filter(e=>e.tone==='good').length, nBad=evs.filter(e=>e.tone==='bad').length;
-  return `<header class="hud">
+  return `<div class="g-wrap"><aside class="g-side"><header class="hud">
     <div class="hud-row">
       <div><div class="pix date">${qName(s.t)}</div><div class="tiny">BTO launch this quarter (${BTO_MONTH[qOf(s.t)]})${qOf(s.t)===CFG.sbfQ?' + SBF':''}</div></div>
       <div class="scorebox"><div class="lbl">Score so far</div>${s.t<4?'<div class="pix big" style="color:var(--muted)">–</div><div class="tiny">after year 1</div>':`<div class="pix big" style="color:${scoreCol(scoreOf(s))==='#ffcd3c'?'var(--ink)':scoreCol(scoreOf(s))}">${scoreOf(s)}</div>`}</div>
@@ -2506,14 +2637,15 @@ function gameHTML(){
       <div><span class="lbl">Net worth</span><b class="${nw<0?'neg':''}">${money(nw)}</b></div>
     </div>
   </header>
-  <div class="stack" style="margin-top:12px">
-    <section class="card news" aria-live="polite">
+  ${dockHTML()}</aside>
+  <div class="stack g-main">
+    <div class="g-top"><section class="card news" aria-live="polite">
       <div class="news-top"><span class="cat">${ICON[n.c]||''}${n.c}</span><span class="when">${qName(s.t)} news</span></div>
       <p class="headline">${esc(n.text)}</p>
       ${n.sum?`<p class="ask">${esc(n.sum)}</p>`:''}
       <div class="recap"><span>This quarter: HDB resale <b>${signPct(s.mk.dh)}</b></span><span>Private <b>${signPct(s.mk.dp)}</b></span><span>Home loans <b>${R(s)}</b></span></div>
     </section>
-    <div class="scene-wrap"><canvas id="scene" width="192" height="90" aria-label="Your home: ${esc(sc.label)}"></canvas><div class="scene-cap">${esc(sc.label)} <span>· ${esc(sc.sub)}</span></div></div>
+    <div class="scene-wrap"><canvas id="scene" width="192" height="90" aria-label="Your home: ${esc(sc.label)}"></canvas><div class="scene-cap">${esc(sc.label)} <span>· ${esc(sc.sub)}</span></div></div></div>
     ${famHTML(s)}
     ${evs.length?`<details class="flow" id="evdet" ${UI.evOpen?'open':''}><summary><span>${skipped?`Skipped ${yrsTxt(UI.skipped)}`:'This quarter'} · ${evs.length} update${evs.length===1?'':'s'}${nGood||nBad?` <span class="small">(${nGood} good, ${nBad} bad)</span>`:''}</span></summary>
       <div class="events" style="margin-top:8px">${evs.slice(0,14).map(e=>`<div class="ev ${e.tone} ${e.big?'big':''}"><span class="dot"></span><div>${skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}${amtTag(e)}</div></div>`).join('')}</div></details>`:''}
@@ -2525,8 +2657,7 @@ function gameHTML(){
     ${flowHTML()}
     <details class="flow" id="tldet" ${UI.tlOpen?'open':''}><summary><span>Timeline · everything so far</span></summary><div class="feed" style="margin-top:8px">${s.feed.slice(0,60).map(e=>`<div><span class="q">${qName(e.t)}</span><span class="${e.tone}">${esc(e.x)}${amtTag(e)}</span></div>`).join('')}</div></details>
     <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-a="sheet" data-s="help">Rules</button><button class="btn sm" data-a="tut-open">Tutorial</button>${musicBtn()}</div><button class="btn sm" data-a="quit">New game</button></div>
-  </div>
-  ${dockHTML()}`;
+  </div></div>`;
 }
 function famWallet(s){ const cf=comfort(s); return `<div class="wallet"><span>Cash <b class="${s.cash<0?'neg':''}">${moneyFull(s.cash)}</b></span><span>Harmony <b style="color:${harmCol(s.harm)}">${Math.round(s.harm)} · ${harmLabel(s.harm)}</b></span><span>Comfort <b style="color:${comfortCol(cf.score)}">${cf.score} · ${cf.label}</b></span></div>`; }
 function famHTML(s){
@@ -2659,6 +2790,7 @@ function renderLayer(){
   else if(UI.screen==='game' && S && UI.sumEv) h=sumHTML(UI.sumEv);
   else if(UI.bigImg) h=`<div class="overlay center"><div class="modal"><span class="big-t">Your score card</span><p class="small">If it didn't save, press and hold the picture and choose "Save image".</p><img src="${UI.bigImg}" alt="Your score card" style="width:100%;border:2px solid var(--ink);border-radius:12px"><button class="btn primary" data-a="img-close">Done</button></div></div>`;
   else if(UI.screen==='game' && S && S.prompts.length) h=modalHTML(S.prompts[0]);
+  else if(UI.screen==='game' && S && UI.askGo && UI.askGo.game===S && !S.over) h=askGoHTML(UI.askGo);
   else if(UI.sheet) h=sheetHTML();
   layer.innerHTML=h;
   layer.querySelectorAll('canvas[data-sc]').forEach(cv=>{ try{ drawScene(cv, JSON.parse(cv.dataset.sc)); }catch(e){} });
@@ -2669,10 +2801,26 @@ function renderLayer(){
   if(UI.tip) applyTut();
 }
 const amtTag = e => e.amt ? ` <b class="amt ${e.amt<0?'out':'in'}">${e.amt<0?'−':'+'}${moneyFull(Math.abs(e.amt))}</b>` : '';
+function stopBar(){ const st=UI.stopped; return st?`<div class="stopbar" role="status"><span>⏸️ Paused at <b>${qName(st.at)}</b> for this. Your skip was heading to ${qName(st.target)}.</span></div>`:''; }
+/* A skip that paused for a decision: once nothing needs the player, ask whether to carry on to the original date.
+   If the decision took the player into a screen (Buy, Sell…), the skip ends there. */
+function maybeContinue(){
+  const st=UI.stopped; if(!st || !S || S.over || UI.screen!=='game') return;
+  if(UI.sheet || UI.bigImg) return;   // a decision took the player into a screen: ask once they close it
+  if(S.prompts.length || UI.sumEv || UI.tut!=null || UI.tip) return;
+  UI.askGo={...st, game:S}; UI.stopped=null; renderLayer();
+}
+function askGoHTML(st){
+  return `<div class="overlay center"><div class="modal" role="dialog" aria-modal="true" aria-label="Carry on skipping?">
+    <span class="big-t">Skip ahead</span><h2>Carry on to ${qName(st.target)}?</h2>
+    <p>You're at ${qName(S.t)}, ${yrsTxt(st.target-S.t)} short of where you were skipping to. Anything else that needs you will stop the skip again.</p>
+    <div class="stack" style="gap:8px"><button class="btn primary block" data-a="skip-go">Yes, continue to ${qName(st.target)}</button>
+    <button class="btn block" data-a="skip-no">No, I need to make some major decisions</button></div></div></div>`;
+}
 function sumHTML(se){
   const ic=e=> se.skipped ? (e.tone==='good'?'😊':e.tone==='bad'?'⚠️':'•') : (e.tone==='good'?'✓':e.tone==='bad'?'✕':'•');
   const list=se.evs.slice(0,14), more=se.evs.length-list.length;
-  return `<div class="overlay center"><div class="modal" role="dialog" aria-modal="true" aria-label="What happened">
+  return `<div class="overlay center"><div class="modal" role="dialog" aria-modal="true" aria-label="What happened">${stopBar()}
     <span class="big-t">${se.skipped?`${qName(se.from)} to ${qName(se.to)}`:qName(se.to)}</span><h2>What happened</h2>
     <div class="sumlist">${list.map(e=>`<div class="${e.tone}"><span class="si">${ic(e)}</span><span>${se.skipped?`<span class="when">${qName(e.t)}</span>`:''}${esc(e.x)}${amtTag(e)}</span></div>`).join('')}</div>
     ${more>0?`<p class="small">And ${more} more in your timeline.</p>`:''}
@@ -2685,6 +2833,7 @@ function checksHTML(cs){ return `<div class="checks">${cs.map(c=>`<div class="${
 function sheetHTML(){
   const t=UI.sheet;
   if(t==='help') return sheetWrap('How the rules work', helpHTML());
+  if(t==='board') return sheetWrap('🏆 Leaderboard', boardHTML('sheet'));
   if(!S) return '';
   if(t==='ballot') return ballotSheet();
   if(t==='buy') return buySheet();
@@ -2864,7 +3013,8 @@ function buyView(){
       ${cashLeft<0?`<div class="redbox">You're <b>${moneyFull(-cashLeft)}</b> short in cash.</div>`:cashLeft<6*q.monthly?`<div class="warnbox">That leaves less than 6 months of mortgage in cash.</div>`:''}
       <span class="small">Most you can pay for this type now: <b>${mb?moneyFull(mb):'not enough cash yet'}</b></span>
     </div>
-    ${q.canPledge?`<label class="toggle"><input type="checkbox" id="u-pledge" ${u.pledge?'checked':''}><span>${pledgeTxt}</span></label>`:''}
+    ${q.canPledge?`<div class="note small" style="margin:0">💡 <b>ABSD refund available.</b> As a married couple buying jointly, you get the ${moneyFull(q.absd)} ABSD back if you sell your current home within 6 months of ${L.kind==='NL'||L.kind==='EC'?'TOP':'completion'}. Tick below to take this route.</div><label class="toggle"><input type="checkbox" id="u-pledge" ${u.pledge?'checked':''}><span>${pledgeTxt}</span></label>`:''}
+    ${!q.canPledge && q.absd>0 && couple(s) && u.owners!=='both' && quote(L,s,{...opt,owners:keyOwners('both'),pledge:false}).canPledge?`<div class="note small" style="margin:0">💡 Buying in <b>joint names</b> could get this ABSD refunded, if you sell your current home within 6 months of ${L.kind==='NL'||L.kind==='EC'?'TOP':'completion'}. Switch "Buying as" to Joint names to see it.</div>`:''}
     ${q.seniorNote?`<p class="small">${esc(q.seniorNote)}</p>`:''}
     ${q.secondLoan?`<p class="small">You still have a home loan, so this one is capped at 45% with 25% in cash.</p>`:''}
     ${s.living==='ext'?`<p class="small">You're staying on in your sold home until ${qName(s.extUntil)}. ${buc?'This one takes years to build, so you\'ll need somewhere to stay after that.':'A resale completes next quarter, so you move straight in.'}</p>`:''}
@@ -3022,6 +3172,7 @@ function skipTargets(){
   return T.filter(x=>x.t>s.t && x.t<=endT);
 }
 function skipHTML(){
+  if(!skipTargets().length) return `<p class="note" style="margin:0">⏳ Less than a year to go, so there's nothing left to skip to. Tap <b>Next quarter</b> to play out your last few quarters, 3 months at a time.</p><button class="btn primary block" data-a="next">Next quarter <span class="pix" style="font-size:11px">${qName(S.t+1)}</span></button>`;
   return `<p class="note" style="margin:0">Skipping stops early for anything that needs you: ballot results, keys, MOP, life choices and deadlines.</p><div class="tiles">${skipTargets().map(x=>`<button class="tile" data-a="skipto" data-v="${x.t}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${x.d}</span></span><span class="small">${yrsTxt(x.t-S.t)} from now</span></button>`).join('')}</div>
 `;
 }
@@ -3044,15 +3195,15 @@ function decoupleHTML(){
 }
 function modalHTML(pr){
   const s=S;
-  const wrap=inner=>`<div class="overlay center"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
+  const wrap=inner=>`<div class="overlay center"><div class="modal" role="dialog" aria-modal="true">${stopBar()}${inner}</div></div>`;
   if(pr.type==='note'){ const f=pr.fmt, foot=`${pr.foot?`<p class="small" style="color:var(--muted,#6b7280)">* ${esc(pr.foot)}</p>`:''}<button class="btn primary" data-a="p-ok">OK</button>`, T=`<h2 class="sr">${esc(pr.title)}</h2>`;
     if(f==='chapter'){ const c=pr.ch; return wrap(`<span class="big-t">🏁 Checkpoint</span><h2>${esc(pr.title)}</h2>${journeyHTML(c.start,c.age,c.end)}
       <div class="grid2"><div><span class="lbl">Score so far</span><b>${c.score} / 100</b></div><div><span class="lbl">Net worth</span><b>${money(c.nw)}</b></div></div>
       <p><b>${c.left} more years</b> to the finish at ${c.end}. Your final score is set when you cross the 🏁.</p>
       <p class="small">In a hurry? <b>Skip ahead</b> jumps years at a time and stops whenever something needs you.</p><button class="btn primary" data-a="p-ok">Keep going</button>`); }
-    if(f==='baby'){ const k=pr.baby; return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2 class="sr">${esc(pr.title)}</h2><div class="fx-baby${k.son?' boy':''}"><div class="bb-top"><span class="bb-e" aria-hidden="true">👶</span><span class="lbl">${esc(pr.title.startsWith('Surprise')?'Surprise! ':'')}It's a ${k.son?'boy':'girl'}</span><b>${esc(k.n)}</b><span class="small">Born ${qName(s.t)} · child no. ${k.nth}</span></div>
-      <div class="rows" style="margin-top:0"><div><span>Hospital and delivery</span><b>${moneyFull(k.bill)}</b></div>${k.ms?`<div class="plus"><span>Paid by MediSave</span><b>−${moneyFull(k.ms)}</b></div>`:''}<div class="tot"><span>From your cash</span><b>${moneyFull(k.cash)}</b></div></div></div>
-      <p>${esc(pr.body)}</p><button class="btn primary" data-a="p-ok">OK</button>`); }
+    if(f==='baby'){ const k=pr.baby; return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2 class="sr">${esc(pr.title)}</h2><div class="fx-baby${k.son?' boy':''}"><div class="bb-top"><span class="bb-e" aria-hidden="true">👶</span><span class="lbl">${k.surprise?'Surprise! ':''}It's a ${k.son?'boy':'girl'}</span><b>${esc(k.n)}</b><span class="small">Born ${qName(s.t)} · child no. ${k.nth}</span></div>
+      <div class="rows" style="margin-top:0"><div><span>Hospital and delivery</span><b>${moneyFull(k.bill)}</b></div>${k.ms?`<div class="plus"><span>Paid by MediSave</span><b>−${moneyFull(k.ms)}</b></div>`:''}<div class="tot"><span>From your cash</span><b>${moneyFull(k.cash)}</b></div>${k.bonus?`<div class="plus"><span>Baby Bonus cash gift</span><b>+${moneyFull(k.bonus)}</b></div><div><span class="small">${moneyFull(3000)} now, the rest over 2 years</span><b></b></div>`:''}</div></div>
+      <p>Expect about <b>${moneyFull(k.monthly)}</b> a month more in costs from now on.</p><button class="btn primary" data-a="p-ok">OK</button>`); }
     if(f==='letter') return wrap(`${T}${letterHTML(s,pr)}${pr.letter?`<p>${esc(pr.body)}</p>`:''}${foot}`);
     if(f==='news') return wrap(`${T}${newsHTML(s,pr)}${foot}`);
     if(f==='bill') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2>${billHTML(s,pr)}<p>${esc(pr.body)}</p>${foot}`);
@@ -3095,7 +3246,7 @@ function modalHTML(pr){
     return wrap(`${tombHTML(s,pr)}<h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
       ${tile('p-inh','keep',n?'Buy out my siblings and keep it':'Keep it',n?`Pay ${moneyFull(V-share)}`:'Free','Live in it, rent it out or sell it later.')}
-      ${tile('p-inh','sell','Sell it and split the money',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
+      ${tile('p-inh','sell',n?'Sell it and split the money':'Sell it',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
       ${n?tile('p-inh','sib','Let a sibling keep it',`${moneyFull(share)} to you`,'They pay you your share. Good for family harmony.'):''}
     </div>`); }
   if(pr.type==='kidwed') return wrap(`<span class="big-t">Family</span><h2>${esc(pr.who)} is getting married!</h2><p>They're applying for their own BTO and asked if you can help with the wedding and the downpayment.</p><p class="small">Cash you have: ${moneyFull(s.cash)}. Helping your kids is common, but it shouldn't leave you short for your own retirement.</p><div class="tiles">${tile('p-wed','30000','Give $30,000','Generous','Covers most of their downpayment and the wedding.')}${tile('p-wed','10000','Give $10,000','A good start','Helps with the wedding banquet.')}${tile('p-wed','0','Wish them well','$0','They\'ll manage with their own CPF and grants.')}</div>`);
@@ -3114,10 +3265,10 @@ function modalHTML(pr){
 function endHTML(){
   const s=S, sm=summary(), me=s.people[0];
   UI.sum=sm;
-  return `<div class="stack">
+  return `<div class="end-wrap"><div class="stack e-main">
     <span class="chip" style="align-self:flex-start">${s.bankrupt?'Bankrupt':'Game over'} · ${qName(s.t)} · age ${Math.floor(me.age)}</span>
     <div class="card score"><div class="dial" style="--p:${sm.score};--c:${scoreCol(sm.score)}"><div>${sm.score}</div></div>
-      <div class="stack" style="gap:4px;min-width:0"><span class="lbl">${s.nick?esc(s.nick)+' is a':'You are a'}</span><span class="arche">${sm.title}</span><span class="small">${sm.blurb}</span>${rankHTML(sm.score)}</div></div>
+      <div class="stack" style="gap:4px;min-width:0"><span class="lbl">${s.nick?esc(s.nick)+' is a':'You are a'}</span><span class="arche">${sm.title}</span><span class="small">${sm.blurb}</span>${rankHTML(sm.score)}<span id="endrank">${endRankHTML()}</span></div></div>
     <div class="card stack"><span class="lbl">How your score adds up</span>
       <div class="rows" style="margin-top:0">
         <div><span>Wealth: net worth grew ${sm.ratio>=0?sm.ratio.toFixed(1)+'×':'less than'} what you earned (${sm.wealth}/100)</span><b>${Math.round(.8*sm.wealth)} / 80</b></div>
@@ -3128,7 +3279,7 @@ function endHTML(){
       </div>
       <p class="small">Wealth is measured against your own income, so a high earner and a low earner both have to grow their money to score well. Growing it 1× scores 70, 2× scores 91, and it levels off after that.</p></div>
     <div class="grid2">
-      <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span>${s.bankrupt?(()=>{ const cpf=oaAll(s)+saAll(s)+raAll(s); return `<div class="redbox" style="margin-top:8px"><b>Why bankrupt with ${money(sm.nw)} net worth?</b> ${moneyFull(cpf)} of it is CPF. CPF can't be withdrawn before 55 and can't be used to pay off debts, so it couldn't save you. Your cash debt reached ${moneyFull(-s.cash)}, past the bank's limit, with no home left to sell.</div>`; })():''}</div>
+      <div style="grid-column:1/-1"><span class="lbl">Net worth at ${Math.floor(me.age)}</span><b style="font-size:28px">${moneyFull(sm.nw)}</b><span class="small">Started at ${moneyFull(s.startNW)}</span>${s.bankrupt&&(oaAll(s)+saAll(s)+raAll(s))>1000?`<span class="small">Includes ${moneyFull(oaAll(s)+saAll(s)+raAll(s))} in CPF. CPF is protected from creditors, so you can be bankrupt and still have CPF savings, but it couldn't pay your debts.</span>`:''}</div>
       <div><span class="lbl">Property equity</span><b>${moneyFull(sum(s.props.map(p=>equity(p,s))))}</b></div>
       <div><span class="lbl">CPF (OA, SA, RA)</span><b>${moneyFull(oaAll(s)+saAll(s)+raAll(s))}</b></div>
       <div><span class="lbl">Cash</span><b>${moneyFull(s.cash)}</b></div>
@@ -3139,7 +3290,8 @@ function endHTML(){
       <div><span class="lbl">Kids raised</span><b>${(s.kidList||[]).length+(s.kidsGone||[]).length}</b></div>
     </div>
     <div class="card stack"><h3>Net worth over your life</h3><canvas id="nwchart" class="chart" width="900" height="380" aria-label="Net worth chart"></canvas></div>
-    <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would say</h3>${(()=>{ const pool=[...sm.lessons, ...sm.tips.map(esc)]; if(!s.tjPick || s.tjPick.n!==pool.length){ const idx=pool.map((_,i)=>i); for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; } s.tjPick={n:pool.length, idx:idx.slice(0,3)}; } return s.tjPick.idx.map(i=>pool[i]); })().map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
+    <div class="card stack"><h3>What ${esc(CFG.agent.split(' ')[0])} would say</h3>${tjTips(s,sm).map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
+    </div><div class="stack e-side">
     <div class="card cta stack">
       <h3 style="color:#fff">Want ${esc(CFG.agent.split(' ')[0])} to run your real numbers?</h3>
       <p class="small">Tap below to open WhatsApp with your score and player details already typed. Just press send.</p>
@@ -3148,15 +3300,28 @@ function endHTML(){
       <a class="btn green block" href="${waLink()}" target="_blank" rel="noopener">Message ${esc(CFG.agent.split(' ')[0])} on WhatsApp</a>
       <div class="numline"><span>${esc(CFG.waShow)}</span><button class="btn sm" data-a="copy-num">Copy number</button><span style="font-family:var(--f-body);font-size:13px;color:#c4cde0">${esc(CFG.handle)}</span></div>
     </div>
-    <div class="card stack share"><h3>Share your result</h3><p class="small">Press and hold the image to save it, then post it with your score in the comments.</p>
+    <div class="card stack share"><h3>Share your result</h3><p class="small">Download your score card${touchDevice()?' (or press and hold it to save to Photos)':''}, then post it with your score in the comments.</p>
       <img id="shareimg" alt="Your ${esc(CFG.name)} score card" hidden>
-      <div class="row"><button class="btn primary" data-a="share-img" style="flex:1">Save or share image</button><button class="btn" data-a="copy-result" style="flex:1">Copy my result</button></div></div>
+      <div class="row"><button class="btn primary" data-a="share-img" data-v="download" style="flex:1">Download image</button>${canShareFiles()?`<button class="btn" data-a="share-img" data-v="share" style="flex:1">Share</button>`:''}</div>
+      <button class="btn block" data-a="copy-result">Copy my result as text</button></div>
+    ${nameCardHTML()}
+    ${boardHTML('end')}
     ${hiHTML(s.recorded)}
     <button class="btn primary block" data-a="again">Play again</button>
     <p class="tiny">A game, not financial advice. Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules.</p>
-  </div>`;
+  </div></div>`;
 }
 /* Rank against simulated players (CFG.dist: score at each 5th percentile) */
+/* "What TJ would say": 3 tips about this game. Each opens with one of TJ's lines on the same topic, when there is one. */
+function tjTips(s,sm){
+  const pool=[...sm.lessons, ...sm.tips];
+  if(!s.tjPick || s.tjPick.n!==pool.length || !s.tjPick.say){ const idx=pool.map((_,i)=>i); for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; } s.tjPick={n:pool.length, idx:idx.slice(0,3), say:[0,1,2].map(()=>Math.floor(Math.random()*100))}; }
+  const used=new Set();
+  return s.tjPick.idx.map((pi,n)=>{ const it=pool[pi]; if(!it) return '';
+    const L=(CFG.sayings[it.k]||[]).filter(x=>!used.has(x)); const say=L.length?L[s.tjPick.say[n]%L.length]:null; if(say) used.add(say);
+    const body=it.h?it.t:esc(it.t);   // lessons carry their own markup; tips are plain text
+    return say?`<b>“${esc(say)}”</b> ${body}`:(it.h?`<b>${esc(it.h)}</b> ${body}`:body); });
+}
 function rankHTML(score){
   const D=CFG.dist; if(!D||!D.length) return '';
   let below=0; for(let i=0;i<D.length;i++) if(score>D[i]) below=i*5;
@@ -3164,19 +3329,23 @@ function rankHTML(score){
   return `<span class="rank">${below>=50?`Top ${top}% of players`:below>0?`Better than ${below}% of players`:'Keep practising!'}</span><span class="tiny">Compared with ${CFG.distN} simulated games</span>`;
 }
 function dataURLtoBlob(u){ const [h,d]=u.split(','), bin=atob(d), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new Blob([arr],{type:(h.match(/:(.*?);/)||[])[1]||'image/png'}); }
-async function shareImage(){
+const canShareFiles = () => { try{ return !!(navigator.canShare && navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})]})); }catch(e){ return false; } };
+const touchDevice = () => { try{ return matchMedia('(pointer:coarse)').matches; }catch(e){ return false; } };
+/* mode 'download': save the PNG file. mode 'share': the phone's share sheet (WhatsApp, Instagram, Save to Photos). */
+async function shareImage(mode){
   const img=document.getElementById('shareimg'); if(!img || !img.src){ toast('Image still loading. Try again in a moment.'); return; }
-  const blob=dataURLtoBlob(img.src), name='huat-happens-score.png';
+  const blob=dataURLtoBlob(img.src), name=`huat-happens-score-${(summary().score)}.png`;
   // Inside Claude: the platform's save dialog
   if(window.claude && window.claude.use){ try{ const dl=await window.claude.use('downloads'); if(dl){ await dl.save({filename:name, data:blob}); toast('Image saved'); return; } }catch(e){ if(e && e.code==='declined') return; } }
-  // Phones: the share sheet (WhatsApp, Instagram, Photos)
-  try{ const file=new File([blob],name,{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text:resultText()}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
-  // Browsers: a normal download
-  try{ const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); }catch(e){}
-  // Always leave a way: open the picture to press and hold
+  if(mode==='share'){ try{ const file=new File([blob],name,{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text:resultText()}); return; } }catch(e){ if(e && e.name==='AbortError') return; } }
+  // A normal download
+  let ok=false; try{ const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); ok=true; }catch(e){}
+  if(ok && !touchDevice()){ toast('Image downloaded'); return; }
+  // Phones: also open the picture so it can be pressed and held to save to Photos
+  if(ok) toast('Downloading. You can also press and hold the picture to save it.');
   UI.bigImg=img.src; renderLayer();
 }
-function resultText(){ const s=S, sm=UI.sum||summary(); return `I scored ${sm.score}/100 on ${CFG.name} "${sm.title}". Net worth at ${Math.floor(s.people[0].age)}: ${money(sm.nw)} after ${s.stats.buys} home${s.stats.buys===1?'':'s'} bought.${CFG.gameUrl?' Play: '+CFG.gameUrl:''} ${CFG.handle}`; }
+function resultText(){ const s=S, sm=UI.sum||summary(); return `I scored ${sm.score}/100 on ${CFG.name} "${sm.title}". Net worth at ${Math.floor(s.people[0].age)}: ${money(sm.nw)} after ${s.stats.buys} home${s.stats.buys===1?'':'s'} bought.${s.lb&&s.lb.status==='ok'?` #${s.lb.rank} of ${s.lb.ranked} on the leaderboard.`:''}${CFG.gameUrl?' Play: '+CFG.gameUrl:''} ${CFG.handle}`; }
 function waLink(){
   const s=S, sm=UI.sum||summary(), pf=s.profile;
   const who = pf.partner ? `age ${pf.ages[0]} (${CIT[pf.cits[0]]}) with spouse/partner age ${pf.ages[1]} (${CIT[pf.cits[1]]})` : `age ${pf.ages[0]} (${CIT[pf.cits[0]]}), single`;
@@ -3464,18 +3633,23 @@ async function makeShareImage(){
     const top=Math.round(W*90/192);
     c.fillStyle='#17202f'; c.fillRect(0,top,W,6);
     c.fillStyle='#17202f'; c.font='800 72px "Bricolage Grotesque", sans-serif'; c.textAlign='left'; c.fillText(CFG.name,64,top+96);
-    c.font='700 30px "DM Sans", sans-serif'; c.fillStyle='#3a4558'; c.fillText((s.nick?s.nick+"'s":'My')+' score',64,top+146);
-    c.fillStyle=scoreCol(sm.score); c.strokeStyle='#17202f'; c.lineWidth=6; c.beginPath(); c.roundRect(64,top+170,300,176,24); c.fill(); c.stroke();
+    const who=lbName(s); c.font='700 30px "DM Sans", sans-serif'; c.fillStyle='#3a4558'; c.fillText((who?who+"'s":'My')+' score',64,top+146);
+    c.fillStyle=scoreCol(sm.score); c.strokeStyle='#17202f'; c.lineWidth=6; c.beginPath(); rrect(c,64,top+170,300,176,24); c.fill(); c.stroke();
     c.fillStyle='#17202f'; c.font='400 116px "Silkscreen", monospace'; c.textAlign='center'; c.fillText(String(sm.score),214,top+302);
     c.textAlign='left'; c.font='800 56px "Bricolage Grotesque", sans-serif'; const ty=wrapText(c,sm.title,400,top+228,620,60);
     c.font='500 28px "DM Sans", sans-serif'; c.fillStyle='#3a4558'; wrapText(c,sm.blurb,400,ty+50,620,36);
     const rows=[['Net worth at '+Math.floor(s.people[0].age),moneyFull(sm.nw)],['Homes bought',String(s.stats.buys)],['Homes owned at the end',String(s.props.length)],['Rent paid',moneyFull(s.stats.rent)]];
-    let y=top+440; rows.forEach(([k,v])=>{ c.fillStyle='#ffffff'; c.strokeStyle='#17202f'; c.lineWidth=4; c.beginPath(); c.roundRect(64,y-48,W-128,70,16); c.fill(); c.stroke(); c.fillStyle='#3a4558'; c.font='500 30px "DM Sans", sans-serif'; c.textAlign='left'; c.fillText(k,92,y); c.fillStyle='#17202f'; c.font='700 34px "DM Sans", sans-serif'; c.textAlign='right'; c.fillText(v,W-92,y); y+=84; });
-    c.textAlign='left'; c.fillStyle='#17202f'; c.font='700 32px "DM Sans", sans-serif'; c.fillText('Can you beat my score?',64,H-44);
-    c.textAlign='right'; c.font='400 30px "Silkscreen", monospace'; c.fillText(CFG.handle,W-64,H-44);
+    let y=top+430; rows.forEach(([k,v])=>{ c.fillStyle='#ffffff'; c.strokeStyle='#17202f'; c.lineWidth=4; c.beginPath(); rrect(c,64,y-48,W-128,70,16); c.fill(); c.stroke(); c.fillStyle='#3a4558'; c.font='500 30px "DM Sans", sans-serif'; c.textAlign='left'; c.fillText(k,92,y); c.fillStyle='#17202f'; c.font='700 34px "DM Sans", sans-serif'; c.textAlign='right'; c.fillText(v,W-92,y); y+=80; });
+    const lb=s.lb&&s.lb.status==='ok'?s.lb:null;
+    c.textAlign='left'; c.fillStyle='#17202f'; c.font='800 34px "DM Sans", sans-serif';
+    c.fillText(lb?`#${lb.rank} of ${lb.ranked} player${lb.ranked===1?'':'s'} on the leaderboard. Can you beat me?`:'Can you beat my score?',64,H-96,W-128);
+    c.font='700 28px "DM Sans", sans-serif'; c.fillStyle='#3a4558'; c.fillText('Play free: '+CFG.siteShow,64,H-40);
+    c.textAlign='right'; c.fillStyle='#17202f'; c.font='400 28px "Silkscreen", monospace'; c.fillText(CFG.handle,W-64,H-40);
     return cv.toDataURL('image/png');
   }catch(e){ return null; }
 }
+/* Rounded rectangle that also works on older phones without ctx.roundRect */
+function rrect(c,x,y,w,h,r){ if(c.roundRect){ c.roundRect(x,y,w,h,r); return; } c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 function wrapText(c,text,x,y,maxW,lh){ const words=text.split(' '); let line=''; for(const w of words){ const t=line?line+' '+w:w; if(c.measureText(t).width>maxW && line){ c.fillText(line,x,y); y+=lh; line=w; } else line=t; } if(line) c.fillText(line,x,y); return y; }
 
 /* =========================================================
@@ -3487,13 +3661,17 @@ function openSheet(t){
   if((t==='buy'||t==='swap') && !UI.buy) UI.buy={kind:'HDB', town:'any', hTown:'', flat:'4-room', lease:'any', cAge:'any', region:'any', dist:'any', lDist:'any', budget:0, sort:'low', beds:'3-bed', ecBeds:'3-bed', landed:'terrace', loan:'HDB', pledge:false, phg:'none', owners:'both', listing:null};
   if(t==='buy'||t==='swap'){ UI.buy.listings=null; UI.buy.sel=null; }
 }
+/* Only these stop play with a "What happened" pop-up. Everything else (bonuses, pay rises, windfalls) waits quietly in "This quarter" updates. */
+const notable = e => e.k==='deal' || e.k==='warn' || e.k==='ballot' || (e.big && e.tone==='bad');
 function advance(target){
   if(!S || S.over || S.prompts.length) return;
+  const t0=S.t; UI.stopped=null; UI.askGo=null;
   let evs=[], n=0;
   do { const ev=tick(); n++; evs.push(...ev); if(S.over || S.prompts.length) break; } while(S.t<target && n<200);
   UI.quarterEv=evs; UI.skipped=n; UI.sheet=null;
-  const shown=evs.filter(e=>e.k!=='news'); UI.sumEv = shown.length && !S.over ? {evs:shown, skipped:n>1, from:S.t-n+1, to:S.t} : null;
-  if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded) recordScore(); }
+  if(target-t0>1 && S.t<target && !S.over) UI.stopped={at:S.t, target};   // a skip that stopped early for something that needs you
+  const shown=evs.filter(e=>e.k!=='news'); UI.sumEv = shown.some(notable) && !S.over ? {evs:shown, skipped:n>1, from:S.t-n+1, to:S.t} : null;
+  if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded){ recordScore(); submitScore(); } }
   save(); window.scrollTo(0,0); render();
 }
 document.addEventListener('click', e=>{
@@ -3501,14 +3679,14 @@ document.addEventListener('click', e=>{
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id?Number(b.dataset.id):null;
   if(UI.tip && a!=='tip-ok') UI.tip=null;   // using what the tip points at also closes it
   if(UI.tut!=null && b.closest('.dock')){ UI.tut=null; applyTut(); }   // pressing the dock button the tutorial points at ends it
-  if(a==='close-bg'){ if(e.target!==b) return; UI.sheet=null; renderLayer(); return; }
+  if(a==='close-bg'){ if(e.target!==b) return; UI.sheet=null; renderLayer(); maybeContinue(); return; }
   switch(a){
     case 'start-setup': UI.pickRand=false; UI.screen='pick'; break;
-    case 'pick-rand': case 'pick-reroll': UI.setup=randomSetup(); UI.pickRand=true; window.scrollTo(0,0); break;
-    case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
-    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-rand': case 'pick-reroll': { const nk=UI.setup&&UI.pickRand&&UI.nickTyped?UI.setup.nick:null; UI.setup=randomSetup(); if(nk) UI.setup.nick=nk; } UI.pickRand=true; UI.fromRand=true; window.scrollTo(0,0); break;
+    case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.fromRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.fromRand=true; UI.screen='setup'; window.scrollTo(0,0); break;
     case 'pick-back': if(UI.pickRand) UI.pickRand=false; else UI.screen='title'; break;
-    case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); return;
+    case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); maybeContinue(); return;
     case 'tips-reset': TIPSEEN=[]; try{ localStorage.removeItem(TIPK); }catch(e){} UI.tipT=null; UI.sheet=null; renderLayer(); toast('Tips will show again as you play'); return;
     case 'resume': { const d=load(); if(d){ S=d.S; UI.screen=S.over?'end':'game'; UI.quarterEv=[]; UI.skipped=0; } break; }
     case 'set': { const k=b.dataset.k, u=UI.setup; setPath(u,k,JSON.parse(v));
@@ -3519,16 +3697,19 @@ document.addEventListener('click', e=>{
       if(k==='parents' && v==='"passed"' && u.live==='parents') u.live = u.nProps?'own0':'rent';
       UI.keepPos=true; break; }
     case 'setup-next': UI.setup.step=Math.min(5,UI.setup.step+1); window.scrollTo(0,0); break;
-    case 'setup-back': if(UI.setup.step===0){ UI.screen='pick'; UI.pickRand=false; } else UI.setup.step--; window.scrollTo(0,0); break;
-    case 'begin': UI.pickRand=false; UI.tip=null; UI.tipT=null; S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
+    case 'setup-back': if(UI.setup.step===0){ UI.screen='pick'; UI.pickRand=!!UI.fromRand; } else UI.setup.step--; window.scrollTo(0,0); break;
+    case 'begin': UI.pickRand=false; UI.tip=null; UI.tipT=null; S=newGame(UI.setup); api('/hello',{pid:PID, ev:'start'}).catch(()=>{}); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
     case 'tut-open': UI.sheet=null; window.scrollTo(0,0); tutGo(0); return;
     case 'tut-next': tutGo(UI.tut+1); return;
     case 'tut-back': tutGo(Math.max(0,UI.tut-1)); return;
     case 'tut-skip': tutGo(-1); return;
-    case 'next': if(UI.tut!=null){ UI.tut=null; applyTut(); } advance(S.t+1); return;
+    case 'next': UI.sheet=null; if(UI.tut!=null){ UI.tut=null; applyTut(); } advance(S.t+1); return;
     case 'skipto': advance(Number(v)); return;
-    case 'sheet': openSheet(b.dataset.s); renderLayer(); return;
-    case 'close': UI.sheet=null; renderLayer(); return;
+    case 'sheet': openSheet(b.dataset.s); if(b.dataset.s==='board') loadBoard(); renderLayer(); return;
+    case 'lb-retry': submitScore(); updateEndRank(); return;
+    case 'lb-name': { const el=document.getElementById('lb-name'); if(!el||!S) return; const nm=el.value.replace(/\s+/g,' ').trim().slice(0,20);
+      S.lbName=nm; save(); submitScore(); toast(nm?`Saved. You're "${nm}" on the leaderboard`:'Saved. You\'re "Anonymous" on the leaderboard'); updateEndRank(); return; }
+    case 'close': UI.sheet=null; renderLayer(); maybeContinue(); return;
     case 'quit': UI.sheet=null; S=null; save(); UI.screen='title'; break;
     case 'b-kind': UI.ballot.kind=v; UI.keepScroll=true; renderLayer(); return;
     case 'b-tier': UI.ballot.tier=v; UI.keepScroll=true; renderLayer(); return;
@@ -3607,9 +3788,11 @@ document.addEventListener('click', e=>{
     case 'movein': case 'live-own': { const p=S.props.find(x=>x.id===id); if(p && S.t>=p.readyT){ moveIn(S,p); UI.sheet=null; save(); } break; }
     case 'live': parentsOut(S); S.living=v; S.homeId=null; S.extUntil=null; S.extScene=null; log(S,'deal','neutral',`You now ${LIVING[v].name.toLowerCase()}.`); mopEmptyCheck(S); UI.sheet=null; save(); break;
     case 'p-ok': S.prompts.shift(); save(); break;
-    case 'img-close': UI.bigImg=null; renderLayer(); return;
+    case 'img-close': UI.bigImg=null; renderLayer(); maybeContinue(); return;
     case 'music': { if(MUSIC.on){ musicSetPref(false); musicStop(); } else { musicSetPref(true); musicStart(); } return; }
-    case 'sum-ok': UI.sumEv=null; renderLayer(); return;
+    case 'sum-ok': UI.sumEv=null; renderLayer(); maybeContinue(); return;
+    case 'skip-go': { const st=UI.askGo; UI.askGo=null; if(!st||!S||S.over||st.game!==S){ renderLayer(); return; } advance(st.target); if(!UI.stopped && !S.over && S.t>=st.target) toast(`Skipped to ${qName(S.t)}`); return; }
+    case 'skip-no': UI.askGo=null; renderLayer(); toast(`Stopped at ${qName(S.t)}. Take your time.`); return;
     case 'p-next': { S.prompts.shift();
       if(v==='buy') openSheet('buy');
       else if(v==='stay'){}
@@ -3626,12 +3809,13 @@ document.addEventListener('click', e=>{
     case 'p-forced': S.prompts.shift(); sellProp(id,.07,true); save(); break;
     case 'real': UI.real=v; break;
     case 'copy-num': copyText(CFG.waShow,'Number copied'); return;
-    case 'share-img': shareImage(); return;
+    case 'share-img': shareImage(v); return;
     case 'copy-result': copyText(resultText(),'Result copied. Paste it in the comments!'); return;
     case 'again': S=null; save(); UI.pickRand=false; UI.screen='pick'; break;
     default: return;
   }
   const y=window.scrollY; render(); if(UI.keepPos){ window.scrollTo(0,y); UI.keepPos=false; }
+  if(UI.stopped) maybeContinue();
 });
 document.addEventListener('change', e=>{
   const t=e.target;
@@ -3646,28 +3830,58 @@ document.addEventListener('change', e=>{
 document.addEventListener('input', e=>{
   const t=e.target;
   if(t.id==='in-nick'){ UI.setup.nick=t.value; return; }
+  if(t.id==='rand-nick'){ UI.setup.nick=t.value; UI.nickTyped=true; return; }
   if(t.id==='u-loanAmt'){ const el=document.getElementById('loanAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.id==='wd-amt'){ const el=document.getElementById('wdAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.id==='pay-amt'){ const el=document.getElementById('payAmtV'); if(el) el.textContent=moneyFull(+t.value); return; }
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
 document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='cpfdet') UI.cpfOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tip){ UI.tip=null; renderLayer(); applyTut(); return; } if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.id==='lb-name'){ e.preventDefault(); const b=document.querySelector('[data-a=lb-name]'); if(b) b.click(); return; } if(e.key==='Escape' && UI.tip){ UI.tip=null; renderLayer(); applyTut(); return; } if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
 /* =========================================================
-   MUSIC: a soft chiptune loop made in the browser, no files
+   MUSIC: a happy, upbeat chiptune loop made in the browser, no files
    ========================================================= */
 const MUSIC={on:false, ctx:null, timer:null, step:0, next:0};
 function musicPref(){ try{ return localStorage.getItem(CFG.key+'.music')!=='off'; }catch(e){ return true; } }
 function musicSetPref(on){ try{ localStorage.setItem(CFG.key+'.music', on?'on':'off'); }catch(e){} }
-const MEL=[0,4,7,9, 7,4,2,4, 0,2,4,7, 9,7,4,null, 2,4,7,12, 9,7,4,2, 4,2,0,2, 4,null,0,null];
-const BASS=[0,-5,-3,-7];
+/* A happy, bouncy loop in C major: C – G – Am – F, twice, with a second melody the second time.
+   Each bar is 8 steps (eighth notes). Numbers are semitones from middle C; null is a rest. */
+const CHORDS=[[0,4,7],[-5,-1,2],[-3,0,4],[-7,-3,0]];   // C, G, Am, F
+const ROOTS=[-24,-17,-15,-19];                           // bass roots
+const MEL=[
+  12,null,16,19, 24,null,19,16,   14,null,11,14, 19,null,17,14,   12,null,16,21, 19,16,12,null,   17,16,14,12, 14,null,7,null,
+  19,19,21,19, 16,null,12,16,     14,16,17,19, 17,null,14,11,     16,19,21,24, 21,19,16,19,       17,null,21,null, 19,17,16,14
+];
+const BOUNCE=[0,null,12,null,7,null,12,7];               // skipping bass: root, octave, fifth
 function musicNote(t,semi,len,type,vol){
   const c=MUSIC.ctx, o=c.createOscillator(), g=c.createGain();
   o.type=type; o.frequency.value=261.63*Math.pow(2,semi/12);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+len);
   o.connect(g); g.connect(MUSIC.master); o.start(t); o.stop(t+len+.05);
+}
+function musicNoise(t,len,vol,hp){
+  const c=MUSIC.ctx; if(!MUSIC.noise){ const b=c.createBuffer(1,Math.floor(c.sampleRate*.3),c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; MUSIC.noise=b; }
+  const src=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(); src.buffer=MUSIC.noise; f.type='highpass'; f.frequency.value=hp;
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  src.connect(f); f.connect(g); g.connect(MUSIC.master); src.start(t); src.stop(t+len+.02);
+}
+function musicKick(t){
+  const c=MUSIC.ctx, o=c.createOscillator(), g=c.createGain(); o.type='sine';
+  o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(45,t+.12);
+  g.gain.setValueAtTime(.9,t); g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+  o.connect(g); g.connect(MUSIC.master); o.start(t); o.stop(t+.2);
+}
+/* One eighth-note step of the song */
+function musicStep(i,t,beat){
+  const bar=Math.floor(i/8)%8, ch=bar%4, k=i%8, n=MEL[(bar*8+k)%MEL.length];
+  if(n!=null) musicNote(t,n,beat*(MEL[(bar*8+k+1)%MEL.length]==null?1.7:.85),'square',.26);   // melody
+  const bn=BOUNCE[k]; if(bn!=null) musicNote(t,ROOTS[ch]+bn,beat*.9,'triangle',.7);           // bass
+  if(k===2||k===6) CHORDS[ch].forEach(x=>musicNote(t,x,beat*.6,'square',.07));               // off-beat chord stabs
+  if(k===0||k===4) musicKick(t);                                                              // kick on 1 and 3
+  if(k===2||k===6) musicNoise(t,.12,.22,1800);                                                // snare on 2 and 4
+  musicNoise(t,.035,k%2?.09:.05,7000);                                                        // hi-hat every step
 }
 function musicStart(){
   if(MUSIC.on) return;
@@ -3675,12 +3889,9 @@ function musicStart(){
   const c=MUSIC.ctx; if(!MUSIC.master){ MUSIC.master=c.createGain(); MUSIC.master.connect(c.destination);
     try{ const b=c.createBuffer(1,1,22050), src=c.createBufferSource(); src.buffer=b; src.connect(c.destination); src.start(0); }catch(e){} } // unlocks audio on iPhones
   MUSIC.master.gain.cancelScheduledValues(c.currentTime); MUSIC.master.gain.setValueAtTime(.16,c.currentTime); MUSIC.on=true; MUSIC.next=c.currentTime+.1; musicLabels();
-  const beat=.28;
-  MUSIC.timer=setInterval(()=>{ if(!MUSIC.on) return; while(MUSIC.next<c.currentTime+.5){ const i=MUSIC.step++, n=MEL[i%MEL.length];
-    if(n!=null) musicNote(MUSIC.next,n,beat*.9,'square',.5);
-    if(i%8===0) musicNote(MUSIC.next,BASS[Math.floor(i/8)%BASS.length]-12,beat*7.5,'triangle',.8);
-    if(i%2===1) musicNote(MUSIC.next,BASS[Math.floor(i/8)%BASS.length]+7-12,beat*.5,'triangle',.25);
-    MUSIC.next+=beat; } },120);
+  const beat=.19;   // about 158 beats a minute: bright and bouncy
+  MUSIC.timer=setInterval(()=>{ if(!MUSIC.on) return; if(MUSIC.next<c.currentTime) MUSIC.next=c.currentTime+.05;
+    while(MUSIC.next<c.currentTime+.4){ musicStep(MUSIC.step++, MUSIC.next, beat); MUSIC.next+=beat; } },100);
 }
 function musicStop(){ MUSIC.on=false; clearInterval(MUSIC.timer); MUSIC.timer=null; if(MUSIC.master && MUSIC.ctx){ MUSIC.master.gain.cancelScheduledValues(MUSIC.ctx.currentTime); MUSIC.master.gain.setTargetAtTime(0,MUSIC.ctx.currentTime,.05); } musicLabels(); }
 /* The button shows what you can actually hear */
@@ -3696,6 +3907,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden) musicSto
    BOOT
    ========================================================= */
 function start(data){
+  if(CFG.api){ let seen=false; try{ seen=!!sessionStorage.getItem(CFG.key+'.seen'); sessionStorage.setItem(CFG.key+'.seen','1'); }catch(e){} if(!seen) api('/hello',{pid:PID, ev:'visit'}).catch(()=>{}); }
   if(data && data.S){ S=data.S; UI.screen=data.screen||'game'; }
   else { const d=load(); if(d && d.S && !d.S.over){ S=d.S; UI.screen='title'; } }
   if(UI.screen==='game' && !S) UI.screen='title';
@@ -3705,3 +3917,5 @@ function start(data){
 window.__game = {get S(){return S;}, tick, newGame, summary, quote, setS:x=>{S=x;}, render, UI, sellProp, buyProp, genListing, maxBudget, canSell, value, netWorth, btoListing, decouple, decoupleCalc, canDecouple, locks, defaultSetup, absdCalc};
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
+
+</body></html>
