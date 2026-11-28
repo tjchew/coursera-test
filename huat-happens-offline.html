@@ -513,7 +513,7 @@ const CFG = {
     loanAge: ['Age plus loan tenure over 65 drops your LTV to 55%.']
   },
   /* Score at every 5th percentile, from 400 simulated players (renters, HDB owners, upgraders). Used for "Top X%". */
-  dist: [5,5,51,56,60,63,64,66,66,67,68,69,69,70,70,71,72,73,73,74,85], distN: 400
+  dist: [5,44,50,54,60,63,65,66,67,67,68,69,69,70,70,71,71,72,74,75,83], distN: 400
 };
 const BTO_MONTH = ['Feb','May','Aug','Nov'];
 const CIT = {SC:'Singapore Citizen', PR:'PR', FR:'Foreigner'};
@@ -1898,8 +1898,11 @@ const CHOICES={
 /* ---------- Inheritance ---------- */
 function inheritListing(s){
   const r=Math.random(); let L;
-  if(r<.55) L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
-  else if(r<.85){ L=genListing({kind:'CONDO', dist:String(pick([5,10,11,15,16,19,20,21])), beds:pick(['2-bed','3-bed','3-bed'])},s); L.leaseAge=Math.floor(rnd(20,35)); if(L.tenure===99) L.price=r1k(L.price*leaseF(L.leaseAge,'CONDO')/leaseF(12,'CONDO')); }
+  // Parents' homes are old: an HDB flat is usually 55-80 years into its lease by now, and worth much less than a younger flat
+  if(r<.75){ L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
+    const a0=L.leaseAge||45, age=Math.floor(rnd(55,80)); L.price=r1k(L.price*leaseF(age,'HDB')/leaseF(a0,'HDB')); L.leaseAge=age;
+    L.sub=`${L.flat} · ${age} yrs old · ${99-age} yrs lease left`; }
+  else if(r<.95){ L=genListing({kind:'CONDO', dist:String(pick([5,10,11,15,16,19,20,21])), beds:pick(['2-bed','3-bed','3-bed'])},s); L.leaseAge=Math.floor(rnd(30,45)); if(L.tenure===99) L.price=r1k(L.price*leaseF(L.leaseAge,'CONDO')/leaseF(12,'CONDO')); }
   else L=genListing({kind:'LANDED', landed:pick(['terrace','terrace','semid']), lDist:pick(LANDED_D)},s);
   return L;
 }
@@ -1915,7 +1918,7 @@ function parentsPass(s){
   const pa=s.par; pa.alive=false; pa.passY=yearOf(s.t); const wasWith=pa.withYou; pa.withYou=false; pa.chip=0; harm(s, wasWith?-6:-3);
   const sib = pa.sib ?? (Math.random()<.65 ? 1+Math.floor(Math.random()*3) : 0);
   log(s,'life','bad','Your parents passed away.',true);
-  if(pa.flat==='sold' || Math.random()<.15){
+  if(pa.flat==='sold' || Math.random()<.30){
     const tot=r1k(pa.flat==='sold'?rnd(60000,200000):rnd(15000,90000)), mine=r1k(tot/(sib+1)); s.cash+=mine; harm(s,-2);
     note(s,'Family','Your parents have passed on',`${wasWith?'They had been living with you. ':''}${pa.flat==='sold'?'They had already sold their flat, and most of the money went on their retirement and medical bills.':'Their flat was nearly at the end of its lease and their savings went on medical bills.'} ${sib?`Split with your ${sib} sibling${sib>1?'s':''}, your`:'Your'} share is ${moneyFull(mine)} in cash.`,{fmt:'tomb', par:{y:pa.passY}});
     if(s.living==='parents' && !s.prompts.some(x=>x.type==='living')) s.prompts.push({type:'living', why:'Your parents\' flat has been returned.'});
@@ -3153,6 +3156,7 @@ function skipTargets(){
   return T.filter(x=>x.t>s.t && x.t<=endT);
 }
 function skipHTML(){
+  if(!skipTargets().length) return `<p class="note" style="margin:0">⏳ Less than a year to go, so there's nothing left to skip to. Tap <b>Next quarter</b> to play out your last few quarters, 3 months at a time.</p><button class="btn primary block" data-a="next">Next quarter <span class="pix" style="font-size:11px">${qName(S.t+1)}</span></button>`;
   return `<p class="note" style="margin:0">Skipping stops early for anything that needs you: ballot results, keys, MOP, life choices and deadlines.</p><div class="tiles">${skipTargets().map(x=>`<button class="tile" data-a="skipto" data-v="${x.t}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${x.d}</span></span><span class="small">${yrsTxt(x.t-S.t)} from now</span></button>`).join('')}</div>
 `;
 }
@@ -3680,7 +3684,7 @@ document.addEventListener('click', e=>{
     case 'tut-next': tutGo(UI.tut+1); return;
     case 'tut-back': tutGo(Math.max(0,UI.tut-1)); return;
     case 'tut-skip': tutGo(-1); return;
-    case 'next': if(UI.tut!=null){ UI.tut=null; applyTut(); } advance(S.t+1); return;
+    case 'next': UI.sheet=null; if(UI.tut!=null){ UI.tut=null; applyTut(); } advance(S.t+1); return;
     case 'skipto': advance(Number(v)); return;
     case 'sheet': openSheet(b.dataset.s); if(b.dataset.s==='board') loadBoard(); renderLayer(); return;
     case 'lb-retry': submitScore(); updateEndRank(); return;
