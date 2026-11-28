@@ -2621,7 +2621,7 @@ function randomSetup(){
 const PRESETS=[
   {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Hard', who:'27 & 26 · $4,200/mo together · with parents',
     b:'A delivery rider and a retail assistant with little cash saved. Grants are generous at their income, but the cash for the downpayment is tight. Can they get their first HDB flat?',
-    f:u=>{ u.partner=true; u.nick='Hafiz & Nur'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
+    f:u=>{ u.partner=true; u.nick='Eric & Poh Suan'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
   {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Hard', who:'25 & 25 · $8,900/mo · with parents',
     b:'Just started work, just got engaged. First-timer odds on their side. Do they wait for a BTO, buy resale, or aim higher from day one?',
     f:u=>{ u.partner=true; u.nick='Wei Jie & Shan'; u.me={age:25,income:4600,cit:'SC',oa:28000}; u.pt={age:25,income:4300,cit:'SC',oa:24000}; u.cash=35000; u.live='parents'; }},
@@ -2630,7 +2630,7 @@ const PRESETS=[
     f:u=>{ u.partner=false; u.nick='Mei Ling'; u.me={age:35,income:5800,cit:'SC',oa:95000}; u.cash=70000; u.live='rent'; u.rentType='room'; }},
   {k:'singlemum', e:'👩‍👧', t:'Single mum of two', tag:'Expert', who:'32 · $4,500/mo · 2 kids · with parents',
     b:'One income, two kids and a crowded flat at her parents\' place. Single-parent HDB rules let her buy, but every dollar has a job.',
-    f:u=>{ u.partner=false; u.nick='Priya'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
+    f:u=>{ u.partner=false; u.nick='Pearlyn'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
   {k:'upgrader', e:'🏠', t:'HDB upgrader family', tag:'Hard', who:'38 & 36 · $14,800/mo · 2 kids · own 4-room BTO',
     b:'MOP is done on their Punggol BTO and the kids need more room. Sell and upgrade to a condo, keep the flat, or stay put and pay it down?',
     f:u=>{ u.partner=true; u.nick='Daniel & Grace'; u.me={age:38,income:8200,cit:'SC',oa:140000}; u.pt={age:36,income:6600,cit:'SC',oa:105000}; u.cash=110000; u.kidsNow=2;
@@ -2641,11 +2641,11 @@ const PRESETS=[
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'m', town:'Tampines', route:'grant', year:2012, price:520000, loanMode:'auto'}); u.live='own0'; }},
   {k:'highinc', e:'💼', t:'High-income family', tag:'Easy', who:'41 & 39 · $32,000/mo · 2 kids · own a condo',
     b:'Big salaries, a big mortgage and expensive tastes. A helper, a car and international school fees can drain even a top income. Can they reach landed, or will ABSD and TDSR stop them?',
-    f:u=>{ u.partner=true; u.nick='Marcus & Joanne'; u.me={age:41,income:19000,cit:'SC',oa:220000}; u.pt={age:39,income:13000,cit:'SC',oa:170000}; u.cash=350000; u.kidsNow=2;
+    f:u=>{ u.partner=true; u.nick='Larsen & Susan'; u.me={age:41,income:19000,cit:'SC',oa:220000}; u.pt={age:39,income:13000,cit:'SC',oa:170000}; u.cash=350000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'CONDO', owner:'both', dist:15, beds:'3-bed', tenure:99, year:2019, price:1850000, loanMode:'auto', builtKnown:false}); u.live='own0'; }},
   {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Easy', who:'31 & 30 · $14,000/mo · PRs for 1 year · renting',
     b:'Good jobs but no Singapore Citizen in the household. No BTO and no CPF grants. A resale HDB only once both have been PRs for 3 years, and ABSD on every home. Wait, or go private now?',
-    f:u=>{ u.partner=true; u.nick='Arjun & Kavya'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
+    f:u=>{ u.partner=true; u.nick='Hafiz & Nur'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
   {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Medium', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
     b:'Only one of them has CPF, and the foreign spouse pays 60% ABSD on anything in their name. Whose name the home goes in decides everything.',
     f:u=>{ u.partner=true; u.nick='Ryan & Ana'; u.me={age:33,income:6500,cit:'SC',oa:85000}; u.pt={age:31,income:5200,cit:'FR',oa:0}; u.cash=90000; u.live='rent'; u.rentType='condo'; }},
