@@ -1231,7 +1231,7 @@ function newGame(u){
   s.startAge=u.me.age;
   s.par={age:Math.round(u.me.age+rnd(26,32)), alive:u.parents!=='passed', withYou:false, askT:0};
   s.pandT = Math.random()<.05 ? 6+Math.floor(Math.random()*100) : null;  // about 1 game in 20 has a pandemic
-  s.kidList=[]; s.kidsGone=[]; s.born=0; s.harm=70; s.saveR=rnd(.28,.34); s.extras={}; s.flags={}; s.chT={}; s.iou=[];
+  s.kidList=[]; s.kidsGone=[]; s.born=0; s.harm=70; s.saveR=rnd(.28,.34); s.medRisk=!!u.medRisk; s.extras={}; s.flags={}; s.chT={}; s.iou=[];
   for(let i=0;i<(u.kidsNow||0);i++) addKid(s, Math.floor(rnd(0, Math.max(1,Math.min(12,u.me.age-24)))), false);
   s.kidList.sort((a,b)=>b.a-a.a).forEach((k,i)=>k.ord=i+1);
   const r=Math.random(); s.wantKids=Math.max(u.kidsNow||0, r<.2?0:r<.45?1:r<.78?2:r<.93?3:4);
@@ -1569,6 +1569,10 @@ function kidEvents(s,q){
 function otherEvents(s){
   const emp=s.people.filter(p=>p.emp);
   s.people.forEach(p=>{ if(Math.random()<.02){ const c=r1k(INF(s)*rnd(3000,25000)), ms=Math.min(Math.max(0,p.ma||0), Math.round(c*.6)), cash=c-ms; p.ma=(p.ma||0)-ms; s.cash-=cash; log(s,'life','bad',`${p.who==='You'?'You were':'Your partner was'} in hospital. ${ms?`MediSave paid ${moneyFull(ms)}, the rest came from cash.`:'Bills not covered by MediShield and insurance.'}`,true,-cash); } });
+  // Sandwich generation: medical bills come round most years
+  if(s.medRisk && Math.random()<.35){ const par=s.par&&s.par.alive&&Math.random()<.7, who=par?'your parents':pick(couple(s)?['you','your partner']:['you']), what=pick(['a hospital stay','specialist visits and medicine','a fall and physiotherapy','a heart procedure','cataract surgery','dialysis sessions']), c=r1k(INF(s)*rnd(3000,15000));
+    s.cash-=c; log(s,'life','bad',`Medical bills for ${who}: ${what}.`,true,-c);
+    note(s,'Medical bill',`Medical bills for ${who}`,`${what[0].toUpperCase()+what.slice(1)} cost ${moneyFull(c)} after MediShield and insurance. It came out of your savings. ${par?'With your parents getting older, bills like this keep coming.':'Health costs rise as you get older.'}`); }
   if(s.par && s.par.alive && s.par.age>=70 && Math.random()<.06){ const c=r1k(INF(s)*rnd(5000,20000)); s.cash-=c; log(s,'life','bad','Your parents needed medical care.',true,-c); }
   if(emp.length && Math.random()<.03){ const c=r1k(INF(s)*rnd(5000,30000)); s.cash+=c; log(s,'life','good','A side project paid off this year.',true,c); }
   const home=s.props.find(p=>p.id===s.homeId);
@@ -2607,7 +2611,7 @@ const PRESETS=[
   {k:'single35', e:'🧍', t:'Single at 35', tag:'Medium', who:'35 · $5,800/mo · renting a room',
     b:'Old enough for a 2-room Flexi BTO or a resale flat as a single, but with lower ballot odds and smaller grants. Rent keeps eating into savings.',
     f:u=>{ u.partner=false; u.nick='Mei Ling'; u.me={age:35,income:5800,cit:'SC',oa:95000}; u.cash=70000; u.live='rent'; u.rentType='room'; }},
-  {k:'singlemum', e:'👩‍👧', t:'Single mum of two', tag:'Hard', who:'32 · $4,500/mo · 2 kids · with parents',
+  {k:'singlemum', e:'👩‍👧', t:'Single mum of two', tag:'Expert', who:'32 · $4,500/mo · 2 kids · with parents',
     b:'One income, two kids and a crowded flat at her parents\' place. Single-parent HDB rules let her buy, but every dollar has a job.',
     f:u=>{ u.partner=false; u.nick='Priya'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
   {k:'upgrader', e:'🏠', t:'HDB upgrader family', tag:'Medium', who:'38 & 36 · $14,800/mo · 2 kids · own 4-room BTO',
@@ -2615,8 +2619,8 @@ const PRESETS=[
     f:u=>{ u.partner=true; u.nick='Daniel & Grace'; u.me={age:38,income:8200,cit:'SC',oa:140000}; u.pt={age:36,income:6600,cit:'SC',oa:105000}; u.cash=110000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'4-room', tier:'nm', town:'Punggol', route:'BTO', year:2020, price:380000, loanMode:'auto'}); u.live='own0'; }},
   {k:'sandwich', e:'👨‍👩‍👧‍👦', t:'Sandwich generation', tag:'Hard', who:'46 & 44 · $15,800/mo · 3 kids · ageing parents',
-    b:'Three kids heading to university and parents in their 70s who may need to move in. One 5-room flat, a lot of people, and retirement getting closer.',
-    f:u=>{ u.partner=true; u.nick='Kumar & Devi'; u.me={age:46,income:9000,cit:'SC',oa:160000}; u.pt={age:44,income:6800,cit:'SC',oa:120000}; u.cash=70000; u.kidsNow=3;
+    b:'Three kids heading to university, parents in their 70s who may need to move in, and medical bills that keep coming. One 5-room flat, a lot of people, and retirement getting closer.',
+    f:u=>{ u.partner=true; u.nick='Kumar & Devi'; u.medRisk=true; u.me={age:46,income:9000,cit:'SC',oa:160000}; u.pt={age:44,income:6800,cit:'SC',oa:120000}; u.cash=70000; u.kidsNow=3;
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'m', town:'Tampines', route:'grant', year:2012, price:520000, loanMode:'auto'}); u.live='own0'; }},
   {k:'highinc', e:'💼', t:'High-income family', tag:'Medium', who:'41 & 39 · $32,000/mo · 2 kids · own a condo',
     b:'Big salaries, a big mortgage and expensive tastes. A helper, a car and international school fees can drain even a top income. Can they reach landed, or will ABSD and TDSR stop them?',
@@ -2657,7 +2661,7 @@ function pickHTML(){
   return `<div class="stack"><h2>How do you want to start?</h2>
     <div class="tiles">
       <button class="tile" data-a="pick-rand"><span class="t1"><span>🎲 Quick start</span><span class="odds">10 secs</span></span><span class="small">We make up a random player for you. Jump straight into the game.</span></button>
-      <button class="tile" data-a="pick-story"><span class="t1"><span>🇸🇬 Pick a Singapore story</span><span class="odds">${PRESETS.length} players</span></span><span class="small">Play a low-income couple chasing their first HDB, a single mum, a PR couple, a sandwich-generation family, a high earner and more. Each has its own challenge.</span></button>
+      <button class="tile" data-a="pick-story"><span class="t1"><span><svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true" style="vertical-align:-2px;border:1px solid #17202f;border-radius:2px;flex:none"><rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7.6" cy="5" r="3.6" fill="#fff"/><circle cx="9" cy="5" r="3.6" fill="#EF3340"/><g fill="#fff"><circle cx="11.2" cy="3" r=".6"/><circle cx="12.9" cy="4.3" r=".6"/><circle cx="12.3" cy="6.3" r=".6"/><circle cx="10.1" cy="6.3" r=".6"/><circle cx="9.5" cy="4.3" r=".6"/></g></svg> Pick a Singapore story</span><span class="odds">${PRESETS.length} players</span></span><span class="small">Play a low-income couple chasing their first HDB, a single mum, a PR couple, a sandwich-generation family, a high earner and more. Each has its own challenge.</span></button>
       <button class="tile" data-a="pick-own"><span class="t1"><span>✏️ Build my own</span><span class="odds">2 mins</span></span><span class="small">Enter your own age, income, CPF and property. The closer to your real life, the more your result means.</span></button>
     </div>
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
@@ -3712,7 +3716,7 @@ function inviteHTML(s,title,body){
   return `<div class="fx-invite"><div class="iv-in"><span class="iv-xi" aria-hidden="true">囍</span><span class="lbl">You're invited</span><b>${esc(title)}</b><p>${esc(body)}</p></div></div>`; }
 /* Everything else gets a picture tile next to its title */
 const PIC={uni:'🎓',wed:'💍',moveout:'📦',reno:'🔨',pflat:'🏠',dog:'🐶',car:'🚗',coe:'🚗',helper:'🧹',holiday:'✈️',cruise:'🚢',lend:'💸',job:'💼',course:'📚',business:'☕',career:'🔀',hobby:'📷',emigrate:'🌏',gadget:'📱',gkgift:'🎁',gkcare:'🍼',pickleball:'🏓',luxury:'👜',fitness:'🏃',charity:'❤️',enbloc:'🏗️',renostyle:'🛋️',invest:'📈',dating:'💘',propose:'💍',retire:'🌅',forcedret:'📉'};
-const KPIC={'Family':'👨‍👩‍👧','Key collection':'🔑','MOP rule':'🏢','Reminder':'⏰','Last reminder':'⏰','Counter-offer':'💼','Investment result':'📈','Business':'☕','Career':'🎓','Money back':'💰','Money lent':'💸','Love life':'💕','Scam':'🚨','HDB rule':'🏢','Proximity Housing Grant':'👵','En bloc':'🏗️','Ballot':'🎟️','Senior concession':'🧾','Deadline missed':'⏰','Booking appointment':'🏢','Lottery':'🎟️','Breaking news':'📰','Vet bill':'🐾','Bad news':'📉','The bank stepped in':'🏦','Citizenship approved':'🇸🇬','PR approved':'🇸🇬','Policy (game scenario)':'📰'};
+const KPIC={'Family':'👨‍👩‍👧','Key collection':'🔑','MOP rule':'🏢','Reminder':'⏰','Last reminder':'⏰','Counter-offer':'💼','Investment result':'📈','Business':'☕','Career':'🎓','Money back':'💰','Money lent':'💸','Love life':'💕','Scam':'🚨','HDB rule':'🏢','Proximity Housing Grant':'👵','En bloc':'🏗️','Ballot':'🎟️','Senior concession':'🧾','Deadline missed':'⏰','Booking appointment':'🏢','Lottery':'🎟️','Breaking news':'📰','Vet bill':'🐾','Medical bill':'🏥','Bad news':'📉','The bank stepped in':'🏦','Citizenship approved':'🇸🇬','PR approved':'🇸🇬','Policy (game scenario)':'📰'};
 function picOf(pr){ if(pr.type==='choice') return (pr.act&&pr.act.e)||PIC[pr.id]||'🤔'; if(pr.kicker==='Update') return /scam/i.test(pr.title)?'🚨':'📞'; if(pr.kicker==='Family' && /grandparent/i.test(pr.title)) return '👶'; return KPIC[pr.kicker]||'📌'; }
 const picHead = (pic,kicker,title,red) => `<div class="fx-hd"><span class="fx-pic" aria-hidden="true">${pic}</span><div class="stack"><span class="big-t"${red?' style="color:var(--bad)"':''}>${esc(kicker)}</span><h2>${esc(title)}</h2></div></div>`;
 function drawTitleScene(cv){
