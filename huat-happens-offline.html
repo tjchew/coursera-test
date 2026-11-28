@@ -217,6 +217,7 @@ details.cpfd .rows > div{font-size:13px}
 .goalbox{display:flex;flex-direction:column;gap:2px;background:#fff7dd;border:2px solid #e7b93a;border-radius:10px;padding:8px 10px;font-size:14px}
 .goalbox.ok{background:var(--good-bg);border-color:#8fd3b2}
 .goalbox.no{background:var(--bad-bg);border-color:#f0a99c}
+.goalbox.next{border-width:3px;border-color:var(--ink)}
 .impcash{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .impcash b{font-family:var(--f-head);font-size:26px;font-variant-numeric:tabular-nums}
 .impcalc{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -2687,28 +2688,46 @@ function goalTick(s){
   if(T.ok==null){ const bad=G.steps.findIndex((x,i)=>st[i]===false);
     if(bad>=0){ T.ok=false; const x=G.steps[bad], why = x.never ? 'it happened' : x.age!=null ? `you reached ${x.age} without it` : 'the deadline passed';
       log(s,'life','bad',`Objective missed: ${x.l} (${why}).`,true);
-      note(s,'Objective','Objective missed: −5',`Your objective was: ${G.t}. You missed "${x.l}" because ${why}. Your final score will take −5. The game carries on to 65, and your wealth, comfort and harmony still count.`); }
-    else if(G.steps.every((x,i)=>st[i]===true)){ T.ok=true; log(s,'life','good',`Objective complete: ${G.t}!`,true); note(s,'Objective','Objective complete! +10',`${G.t}. You'll get +10 on your final score. The game carries on to 65: keep growing your wealth, comfort and harmony.`); } }
+      note(s,'Objective','Objective missed: −5',`Your objective was: ${G.t}. You missed "${x.l}" because ${why}. Your final score will take −5. The game carries on: your next goal is ${RETIRE[s.story]?RETIRE[s.story].t.replace('At 65: ','to reach 65 and ')+' (+10 if met, −5 if not)':'to finish strong'}, and your wealth, comfort and harmony still count.`); }
+    else if(G.steps.every((x,i)=>st[i]===true)){ T.ok=true; log(s,'life','good',`Objective complete: ${G.t}!`,true); note(s,'Objective','Objective complete! +10',`${G.t}. You'll get +10 on your final score. Your next goal: ${RETIRE[s.story]?RETIRE[s.story].t+' (+10 if met, −5 if not)':'keep growing your wealth, comfort and harmony'}.`); } }
 }
+/* Retirement goals: a second goal for every story, checked at 65, so there is always something to play for. Amounts are in the future dollars of the year you turn 65. */
+const paidHome = s => { const h=homeOf(s); return !!h && (!h.loan || h.loan.bal<1); };
+const cpfTot = s => sum(s.people.map(p=>Math.max(0,p.oa)+(p.sa||0)+(p.ra||0)));
+const RETIRE={
+  lowinc:{t:'At 65: live in a fully paid home, with $3M net worth', chk:s=>paidHome(s) && netWorth(s)>=3e6},
+  grads:{t:'At 65: reach $8M net worth', chk:s=>netWorth(s)>=8e6},
+  single35:{t:'At 65: live in a fully paid home, with $2.5M net worth', chk:s=>paidHome(s) && netWorth(s)>=2.5e6},
+  singlemum:{t:'At 65: live in a fully paid home, with $1.5M net worth', chk:s=>paidHome(s) && netWorth(s)>=1.5e6},
+  upgrader:{t:'At 65: reach $7M net worth', chk:s=>netWorth(s)>=7e6},
+  sandwich:{t:'At 65: live in a fully paid home, with $4.2M net worth', chk:s=>paidHome(s) && netWorth(s)>=4.2e6},
+  highinc:{t:'At 65: reach $13M net worth', chk:s=>netWorth(s)>=13e6},
+  pr:{t:'At 65: live in a fully paid home, with $6.5M net worth', chk:s=>paidHome(s) && netWorth(s)>=6.5e6},
+  mixed:{t:'At 65: live in a fully paid home, with $4.5M net worth', chk:s=>paidHome(s) && netWorth(s)>=4.5e6},
+  late:{t:'At 65: have $300k or more in CPF', chk:s=>cpfTot(s)>=3e5},
+  investor:{t:'At 65: reach $8M net worth', chk:s=>netWorth(s)>=8e6}
+};
 function goalRes(s, final){
-  const G=s.story&&GOALS[s.story]; if(!G) return null; const T=s.goalT||{}, st=(T.st||[]).slice();
-  if(T.ok!=null) return {ok:T.ok, G, st};
-  if(!final) return {ok:null, G, st};
+  const G=s.story&&GOALS[s.story]; if(!G) return null; const T=s.goalT||{}, st=(T.st||[]).slice(), RG=RETIRE[s.story];
+  const r = RG ? {G:RG, ok: final ? !!RG.chk(s) : null} : null;
+  if(T.ok!=null) return {ok:T.ok, G, st, r};
+  if(!final) return {ok:null, G, st, r};
   G.steps.forEach((x,i)=>{ if(st[i]==null) st[i] = x.never ? true : x.end ? !!x.chk(s) : false; });
-  return {ok:st.every(v=>v===true), G, st};
+  return {ok:st.every(v=>v===true), G, st, r};
 }
-const goalPts = g => !g||g.ok==null ? 0 : g.ok ? 10 : -5;
+const ptsOf = ok => ok==null ? 0 : ok ? 10 : -5;
+const goalPts = g => !g ? 0 : ptsOf(g.ok) + (g.r ? ptsOf(g.r.ok) : 0);
 function presetSetup(k){ const P=PRESETS.find(x=>x.k===k)||PRESETS[0], u=defaultSetup(); u.kidsNow=0; u.parents='alive'; u.nProps=0; u.pastSubs=0; P.f(u); u.story=P.k; u.endAge=65; u.step=5; return u; }
 const TAGCOL={Easy:'good', Medium:'warn', Hard:'bad', Expert:'bad'};
 function storyHTML(){
   return `<div class="stack"><h2>Pick a Singapore story</h2><p class="lead">Real kinds of households, each with its own challenge. Same rules for everyone, very different starting points.</p>
-    <div class="tiles">${PRESETS.map(P=>`<button class="tile" data-a="pick-preset" data-v="${P.k}"><span class="t1"><span>${P.e} ${esc(P.t)}</span><span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><span class="tiny">${esc(P.who)}</span><span class="small">${esc(P.b)}</span><span class="small"><b>🎯 ${esc(GOALS[P.k].t)}</b></span></button>`).join('')}</div>
+    <div class="tiles">${PRESETS.map(P=>`<button class="tile" data-a="pick-preset" data-v="${P.k}"><span class="t1"><span>${P.e} ${esc(P.t)}</span><span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><span class="tiny">${esc(P.who)}</span><span class="small">${esc(P.b)}</span><span class="small"><b>🎯 ${esc(GOALS[P.k].t)}</b></span><span class="small"><b>🏁 ${esc(RETIRE[P.k].t)}</b></span></button>`).join('')}</div>
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
 }
 function pickHTML(){
   const u=UI.setup;
   if(UI.pickRand && u) return `<div class="stack">
-    <div class="card stack">${(()=>{ const P=UI.presetK&&PRESETS.find(x=>x.k===UI.presetK); return P?`<span class="lbl">Singapore story · <span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><h2>${P.e} ${esc(P.t)}</h2><p class="lead">${esc(P.b)}</p><div class="goalbox"><b>🎯 Objective · +10 if met, −5 if missed</b><span>${esc(GOALS[P.k].t)}</span></div>`:'<span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>'; })()}
+    <div class="card stack">${(()=>{ const P=UI.presetK&&PRESETS.find(x=>x.k===UI.presetK); return P?`<span class="lbl">Singapore story · <span class="badge ${TAGCOL[P.tag]}">${P.tag}</span></span><h2>${P.e} ${esc(P.t)}</h2><p class="lead">${esc(P.b)}</p><div class="goalbox"><b>🎯 Objective · +10 if met, −5 if missed</b><span>${esc(GOALS[P.k].t)}</span></div><div class="goalbox"><b>🏁 Retirement goal · +10 if met, −5 if missed</b><span>${esc(RETIRE[P.k].t)}</span></div>`:'<span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>'; })()}
     <label class="field" for="rand-nick"><span>Your player's name <em>shown on your score card</em></span><input id="rand-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick||'')}" placeholder="Type a name"></label>
     ${playerSummary(u)}</div>
     <button class="btn primary block" data-a="begin">Start the game</button>
@@ -2797,7 +2816,7 @@ function gameHTML(){
       <div class="agebox"><div class="lbl">Age</div><div class="pix big">${Math.floor(me.age)}</div></div>
     </div>
     ${journeyHTML(s.startAge, me.age, s.endAge)}
-    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; return `<div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>`; })()}
+    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; return `<div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>${g.r?`<div class="goalbox ${g.ok!=null?'next':''}"><b>🏁 Retirement goal · +10 if met, −5 if missed</b><span>${esc(g.r.G.t)}</span>${g.ok!=null?'<span class="tiny">Your goal now: checked when you reach 65.</span>':''}</div>`:''}`; })()}
     <div class="stats3">
       <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
@@ -3455,6 +3474,7 @@ function endHTML(){
         <div><span>Comfort: how well your home fitted (${sm.avgC}/100)</span><b>${Math.round(.1*sm.avgC)} / 10</b></div>
         <div><span>Family harmony (${sm.hm}/100)</span><b>${Math.round(.1*sm.hm)} / 10</b></div>
         ${sm.goal?`<div class="${sm.goal.ok?'plus':'minus'}"><span>🎯 Objective ${sm.goal.ok?'complete':'missed'}: ${esc(sm.goal.G.t)}</span><b>${sm.goal.ok?'+10':'−5'}</b></div>`:''}
+        ${sm.goal&&sm.goal.r?`<div class="${sm.goal.r.ok?'plus':'minus'}"><span>🏁 Retirement goal ${sm.goal.r.ok?'met':'missed'}: ${esc(sm.goal.r.G.t)}</span><b>${sm.goal.r.ok?'+10':'−5'}</b></div>`:''}
         ${s.stats.forced?`<div class="minus"><span>Forced sale penalty</span><b>−8</b></div>`:''}
         <div class="tot"><span>Score</span><b>${sm.score}</b></div>
       </div>
