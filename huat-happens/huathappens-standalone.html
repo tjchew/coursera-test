@@ -216,7 +216,7 @@ details.cpfd .rows > div{font-size:13px}
 .wallet b{color:var(--ink);font-variant-numeric:tabular-nums}
 .sheet-pad{height:16px}
 .goalbox{display:flex;flex-direction:column;gap:2px;background:#fff7dd;border:2px solid #e7b93a;border-radius:10px;padding:8px 10px;font-size:14px}
-.goalbox.ok{background:var(--good-bg);border-color:#8fd3b2}
+.goalbox.ok{background:var(--good-bg);border-color:var(--good);color:#0b4a30}
 .goalbox.no{background:var(--bad-bg);border-color:#f0a99c}
 .goalbox.next{border-width:3px;border-color:var(--ink)}
 .impcash{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -2619,7 +2619,7 @@ function randomSetup(){
 }
 /* Singapore stories: fixed players that cover the range of households today, each with its own challenge */
 const PRESETS=[
-  {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Expert', who:'27 & 26 · $4,200/mo together · with parents',
+  {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Hard', who:'27 & 26 · $4,200/mo together · with parents',
     b:'A delivery rider and a retail assistant with little cash saved. Grants are generous at their income, but the cash for the downpayment is tight. Can they get their first HDB flat?',
     f:u=>{ u.partner=true; u.nick='Hafiz & Nur'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
   {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Hard', who:'25 & 25 · $8,900/mo · with parents',
@@ -2639,17 +2639,17 @@ const PRESETS=[
     b:'Three kids heading to university, parents in their 70s who may need to move in, and medical bills that keep coming. One 5-room flat, a lot of people, and retirement getting closer.',
     f:u=>{ u.partner=true; u.nick='Kumar & Devi'; u.medRisk=true; u.me={age:46,income:9000,cit:'SC',oa:160000}; u.pt={age:44,income:6800,cit:'SC',oa:120000}; u.cash=70000; u.kidsNow=3;
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'m', town:'Tampines', route:'grant', year:2012, price:520000, loanMode:'auto'}); u.live='own0'; }},
-  {k:'highinc', e:'💼', t:'High-income family', tag:'Medium', who:'41 & 39 · $32,000/mo · 2 kids · own a condo',
+  {k:'highinc', e:'💼', t:'High-income family', tag:'Easy', who:'41 & 39 · $32,000/mo · 2 kids · own a condo',
     b:'Big salaries, a big mortgage and expensive tastes. A helper, a car and international school fees can drain even a top income. Can they reach landed, or will ABSD and TDSR stop them?',
     f:u=>{ u.partner=true; u.nick='Marcus & Joanne'; u.me={age:41,income:19000,cit:'SC',oa:220000}; u.pt={age:39,income:13000,cit:'SC',oa:170000}; u.cash=350000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'CONDO', owner:'both', dist:15, beds:'3-bed', tenure:99, year:2019, price:1850000, loanMode:'auto', builtKnown:false}); u.live='own0'; }},
-  {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Medium', who:'31 & 30 · $14,000/mo · PRs for 1 year · renting',
+  {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Easy', who:'31 & 30 · $14,000/mo · PRs for 1 year · renting',
     b:'Good jobs but no Singapore Citizen in the household. No BTO and no CPF grants. A resale HDB only once both have been PRs for 3 years, and ABSD on every home. Wait, or go private now?',
     f:u=>{ u.partner=true; u.nick='Arjun & Kavya'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
   {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Medium', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
     b:'Only one of them has CPF, and the foreign spouse pays 60% ABSD on anything in their name. Whose name the home goes in decides everything.',
     f:u=>{ u.partner=true; u.nick='Ryan & Ana'; u.me={age:33,income:6500,cit:'SC',oa:85000}; u.pt={age:31,income:5200,cit:'FR',oa:0}; u.cash=90000; u.live='rent'; u.rentType='condo'; }},
-  {k:'late', e:'🧓', t:'Late starter at 52', tag:'Hard', who:'52 · $3,800/mo · renting a room · no home yet',
+  {k:'late', e:'🧓', t:'Late starter at 52', tag:'Expert', who:'52 · $3,800/mo · renting a room · no home yet',
     b:'Never owned a home, parents gone, 13 years to retirement. Shorter loans at this age mean more cash upfront. Is it too late to buy?',
     f:u=>{ u.partner=false; u.nick='Uncle Lim'; u.me={age:52,income:3800,cit:'SC',oa:130000}; u.cash=45000; u.parents='passed'; u.live='rent'; u.rentType='room'; }},
   {k:'investor', e:'📈', t:'Two-property investors', tag:'Easy', who:'43 & 41 · $21,000/mo · own an HDB and a condo',
@@ -2817,7 +2817,7 @@ function gameHTML(){
       <div class="agebox"><div class="lbl">Age</div><div class="pix big">${Math.floor(me.age)}</div></div>
     </div>
     ${journeyHTML(s.startAge, me.age, s.endAge)}
-    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; return `<div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>${g.r?`<div class="goalbox ${g.ok!=null?'next':''}"><b>🏁 Retirement goal · +10 if met, −5 if missed</b><span>${esc(g.r.G.t)}</span>${g.ok!=null?'<span class="tiny">Your goal now: checked when you reach 65.</span>':''}</div>`:''}`; })()}
+    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; return `<div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>${g.r?(()=>{ const now=!!g.r.G.chk(s); return `<div class="goalbox ${now?'ok':''} ${g.ok!=null?'next':''}"><b>🏁 ${now?'Retirement goal met for now ✓':'Retirement goal · +10 if met, −5 if missed'}</b><span>${esc(g.r.G.t)}</span><span class="tiny">${now?'Keep it this way until 65 to collect the +10.':g.ok!=null?'Your goal now: checked when you reach 65.':'Checked when you reach 65.'}</span></div>`; })():''}`; })()}
     <div class="stats3">
       <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
