@@ -317,6 +317,8 @@ body.tut-on #app{padding-bottom:85vh}
 .dock.tut-hl{position:fixed;z-index:45;outline:none;border-top-color:var(--sun)}
 .tut-btn{outline:3px solid var(--focus);outline-offset:2px;background:var(--sun)!important}
 .tut-card.float{top:12px;max-height:52vh}
+.kh{display:inline-flex;gap:1px;vertical-align:middle;line-height:0}
+.opt .kh svg{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Event formats: each popup looks like the thing it is */
 .fx-hd{display:flex;gap:12px;align-items:center}
@@ -1597,6 +1599,13 @@ function retireInfo(s,i){
 const V=(p,arr)=>arr[((p&&p.v)||0)%arr.length];
 const whoTxt=(s,i)=>s.people[i].who==='You'?'You':'Your partner';
 const ppl=(s,i)=>s.people[i].who==='You'?'you':'your partner';
+/* Wedding invites: from 40, it's more often a friend's or relative's child getting married */
+function wedWho(s,p){ const v=(p&&p.v)||0, older=(s.people[0].age>=40) && (v%10)<(s.people[0].age>=50?8:6);
+  return older ? ['Your colleague\'s daughter','An old schoolmate\'s son','Your cousin\'s son','A good friend\'s daughter','Your neighbour\'s son','Your army buddy\'s daughter','Your niece','Your nephew'][(v>>3)%8]
+    : ['A colleague','An old schoolmate','Your cousin','A good friend','Your neighbour\'s son','Your army buddy'][v%6]; }
+/* Setup: kids shown as little heads */
+function kidHeads(n){ const H=['#2b2018','#5a3a22','#3a2a1a','#7a4a2a'], S=['#f1c7a0','#d9a47a','#e8b890','#c68e62'];
+  return `<span class="kh" aria-hidden="true">${Array.from({length:n},(_,i)=>`<svg viewBox="0 0 12 12" width="18" height="18"><circle cx="6" cy="7" r="4.6" fill="${S[i%4]}" stroke="#17202f" stroke-width="1"/><path d="M1.6 6.2C1.8 2.6 4 1.6 6 1.6s4.2 1 4.4 4.6c-1.4-1.6-3-2.2-4.4-2.2S3 4.6 1.6 6.2z" fill="${H[i%4]}"/><circle cx="4.5" cy="7.4" r=".7" fill="#17202f"/><circle cx="7.5" cy="7.4" r=".7" fill="#17202f"/>${i%2?'<path d="M9.8 3.4l1.4-1 .3 1.6z" fill="#e06666"/>':''}</svg>`).join('')}</span><span class="sr">${n} kid${n>1?'s':''}</span>`; }
 const CHOICES={
   uni:{kicker:'Family', title:(s,p)=>`${p.kid} ${kidOf(s,p.kid)&&kidOf(s,p.kid).ns?'just finished NS':'just finished school'}. What next?`, body:(s,p)=>`${p.kid} is ${Math.floor((kidOf(s,p.kid)||{a:18}).a)}. University costs money now, but usually means better pay later.`,
     opts:(s,p)=>{ const k=kidOf(s,p.kid); return [
@@ -1688,7 +1697,7 @@ const CHOICES={
       {l:'Support them', odds:money(P$(s,10000)), sub:'A send-off gift to help them settle in.', h:4, fx:s=>{ s.cash-=P$(s,10000); if(k) k.abroad=true; log(s,'life','neutral',`${k?k.n:'Your child'} moved overseas with your blessing.`,true); }},
       {l:'Give your blessing', odds:'$0', sub:'Video calls every Sunday.', h:1, fx:s=>{ if(k) k.abroad=true; log(s,'life','neutral',`${k?k.n:'Your child'} moved overseas.`,true); }},
       {l:'Ask them to stay', odds:'$0', sub:'They might listen. They might not.', h:-6, fx:s=>{ if(!k) return; k.stayAsked=true; if(Math.random()<.5) log(s,'life','neutral',`${k.n} decided to stay in Singapore.`,true); else { k.abroad=true; harm(s,-2); log(s,'life','bad',`${k.n} moved overseas anyway.`,true); } }} ]; }},
-  angbao:{kicker:'Friends', title:(s,p)=>V(p,['A wedding invitation','Another wedding dinner','Save the date!']), body:(s,p)=>`${V(p,['A colleague','An old schoolmate','Your cousin','A good friend','Your neighbour\'s son','Your army buddy'])} is getting married at a ${V({v:(p.v||0)>>2},['hotel banquet','Chinese restaurant','garden wedding','beach resort'])}.`,
+  angbao:{kicker:'Friends', title:(s,p)=>V(p,['A wedding invitation','Another wedding dinner','Save the date!']), body:(s,p)=>`${wedWho(s,p)} is getting married at a ${V({v:(p.v||0)>>2},['hotel banquet','Chinese restaurant','garden wedding','beach resort'])}.`,
     opts:s=>{ const n=couple(s)?2:1, hi=P$(s,200*n), mid=P$(s,130*n); return [
       {l:'Go and give a generous ang bao', odds:moneyFull(hi), sub:'A good night out with old friends.', h:2, c:1, fx:s=>{ s.cash-=hi; log(s,'life','good','You went to the wedding dinner.'); }},
       {l:'Go and give a standard ang bao', odds:moneyFull(mid), sub:'Enough to cover your seat.', h:1, fx:s=>{ s.cash-=mid; log(s,'life','neutral','You went to the wedding dinner.'); }},
@@ -2163,7 +2172,7 @@ const TUT=[
   {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Read the news, then decide: buy, sell, hold, rent or wait.</p><p class="small">Skip any time. The Tutorial button at the bottom brings it back.</p>`},
   {sel:'.hud', t:'Your scoreboard', b:()=>`<p>Your date, age, cash, CPF and net worth.</p>`},
   {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p><p class="small">Prices react over the next few quarters, so there's time to act.</p>`},
-  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This is your home right now.</p><div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built.</span></div>`},
+  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This is your home right now.</p><div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built, e.g. a new launch or BTO.</span></div>`},
   {t:'What a life choice looks like', b:()=>`<p>Every few quarters, life asks you to decide. Each option shows its cost and what it does to your family:</p>
     <div class="tile" style="cursor:default"><span class="t1"><span>A week in Japan</span><span class="odds">$7,000</span></span><span class="small">For 4 people. Good food, good memories.</span><span class="fx"><b class="up">Harmony +4</b><b class="up">Comfort +3</b></span></div>
     <div class="tile" style="cursor:default"><span class="t1"><span>Stick with MRT and Grab</span><span class="odds">$0</span></span><span class="small">Keep the money working for you.</span><span class="fx"><b>Harmony –</b><b class="down">Comfort −2</b></span></div>
@@ -2183,14 +2192,15 @@ const TUT=[
     <li>Own private property? You can buy a resale HDB (no grants, no HDB loan), but must sell the private home within 6 months.</li>
     <li>Sell private property within 4 years and you pay <b>SSD</b>.</li>
     <li>If your debt passes 12 months of income, the bank sells your home.</li>
-  </ul><p class="small">Tap <b>Rules</b> any time for more, including a list of terms.</p>`}
+  </ul><p class="small">Tap <b>Rules</b> any time for more, including a list of terms.</p>`},
+  {sel:'.dock', btn:'.dock [data-a="next"]', t:'Your turn!', b:()=>`<p>Press <b>Next quarter</b> and see what happens in the next 3 months.</p><p class="small">News, prices and life events change every quarter.</p>`}
 ];
 function tutHTML(){
   const i=UI.tut, st=TUT[i], n=TUT.length, last=i===n-1, pos=!st.sel?'mid':'float';
   return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="Tutorial">
     <div class="row" style="justify-content:space-between"><span class="big-t">Tutorial</span>${last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
     <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
-    <div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Start playing':'Next'}</button></div>
+    <div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Got it':'Next'}</button></div>
   </div>`;
 }
 function applyTut(){
@@ -2210,7 +2220,7 @@ function applyTut(){
   const vh=window.innerHeight, AH=34, ch=card.getBoundingClientRect().height;
   let ay, cy, up=true;
   if(r.bottom+AH+ch+8 <= vh){ ay=r.bottom+2; cy=ay+AH-4; }                 // room below: card under the target
-  else if(r.top-AH-ch-8 >= 0){ ay=r.top-AH-2; cy=ay-ch+4; up=false; }       // room above (the dock): card over it
+  else if(r.top-AH-ch-8 >= 0){ ay=r.top-AH-2; cy=ay-ch+4; up=false; if(st.sel==='.dock'){ const dt=document.querySelector('.dock').getBoundingClientRect().top; cy=Math.min(cy, dt-ch-2); } }       // room above (the dock): card sits above the whole dock so no button is hidden
   else { cy=Math.max(8, vh-ch-8); ay=Math.max(r.top+4, cy-AH+4); cy=ay+AH-4; }  // tall target: point into its visible part
   card.style.top=Math.round(cy)+'px';
   arrow.hidden=false; arrow.style.top=Math.round(ay)+'px';
@@ -2327,7 +2337,7 @@ function setupHTML(){
   if(st===0) body=`<h2>Who's buying?</h2><p class="lead">Play as yourself or invent a player. Rough numbers are fine.</p>
     <div class="opts">${chip('partner',false,'Just me',!u.partner)}${chip('partner',true,'Me and my spouse or partner',u.partner)}</div>
     <label class="field" for="in-nick"><span>Player name <em>optional, shown on your score card</em></span><input id="in-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick)}" placeholder="e.g. Jia Hui"></label>
-    <span class="qlabel">Kids now</span><div class="opts">${[0,1,2,3,4].map(n=>chip('kidsNow',n,n===0?'None':String(n),u.kidsNow===n)).join('')}</div>
+    <span class="qlabel">Kids now</span><div class="opts">${[0,1,2,3,4].map(n=>chip('kidsNow',n,n===0?'None':kidHeads(n),u.kidsNow===n)).join('')}</div>
     <span class="qlabel">Your parents</span><div class="opts">${chip('parents','alive','Still with us',u.parents!=='passed')}${chip('parents','passed','Passed on',u.parents==='passed')}</div>
     <div class="note">Treat this like your real property journey. The closer your player is to you, the more the result means.</div>`;
   if(st===1) body=`<h2>Income and citizenship</h2><p class="lead">Gross monthly salary. CPF and bonuses are worked out for you. Citizenship decides your ABSD and which homes you can buy.</p>
@@ -3411,7 +3421,7 @@ document.addEventListener('click', e=>{
     case 'tut-next': tutGo(UI.tut+1); return;
     case 'tut-back': tutGo(Math.max(0,UI.tut-1)); return;
     case 'tut-skip': tutGo(-1); return;
-    case 'next': advance(S.t+1); return;
+    case 'next': if(UI.tut!=null){ UI.tut=null; applyTut(); } advance(S.t+1); return;
     case 'skipto': advance(Number(v)); return;
     case 'sheet': openSheet(b.dataset.s); renderLayer(); return;
     case 'close': UI.sheet=null; renderLayer(); return;
