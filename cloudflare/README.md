@@ -1,0 +1,8 @@
+# newlaunch.rsvp/huathappens
+
+- `huathappens-page` Worker (this folder, `huathappens-page.js`) is routed to exactly `newlaunch.rsvp/huathappens`.
+  It serves the game from GitHub Pages: `https://tjchew.github.io/coursera-test/huathappens/` (this repo, branch
+  `claude/interactive-game-link-m6mbl5`, file `huathappens/index.html`). Pushing that file updates the live game within ~2 minutes.
+- `huathappens` Worker (deployed separately with wrangler) still serves the homepage, `/tj/*`, the leaderboard API
+  `/huathappens/api/*` (D1 database `huathappens-db`) and `/tj/api/stats`. It is not changed by this setup.
+- Rollback: delete the `newlaunch.rsvp/huathappens` route of `huathappens-page`; the old stored copy is served again.
