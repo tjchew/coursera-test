@@ -100,6 +100,19 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .lifebar{position:relative;height:12px;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
 .lifebar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,var(--ink-2) 6px 8px)}
 .lifebar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-6px}
+/* Journey: a race track from your start age to the 🏁 at 70 */
+.journey{display:flex;flex-direction:column;gap:2px}
+.jtrack{position:relative;height:16px;border:2px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(90deg,var(--card) 0 10px,var(--card-2) 10px 20px);margin:20px 26px 16px 0}
+.jtrack > i{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:repeating-linear-gradient(135deg,var(--sun) 0 6px,#ffb81c 6px 12px)}
+.jtick{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgba(23,32,47,.35)}
+.jtick b{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:500;color:var(--muted);margin-top:3px;white-space:nowrap}
+.jme{position:absolute;top:-23px;transform:translateX(-50%);font-size:18px;line-height:1}
+.jflag{position:absolute;right:-28px;top:-14px;font-size:24px;line-height:1}
+.jflag b{position:absolute;top:30px;left:4px;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+.jline{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
+.jline b{color:var(--ink)}
+.scorebox{text-align:center}
+.scorebox .big{font-size:26px;line-height:1}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats3 > div{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:7px 9px;min-width:0}
 .stats3 b{display:block;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -177,6 +190,7 @@ details.cpfd .rows > div{font-size:13px}
 .dock-actions .btn{min-height:40px;padding:6px 2px;font-size:12.5px;box-shadow:0 2px 0 var(--ink);flex-direction:column;gap:0;line-height:1.1}
 .dock-actions .btn small{font-size:10px;font-weight:500;color:var(--ink-2)}
 .dock-main{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+.dock-main .btn small{font-size:11px;font-weight:500;color:var(--ink-2)}
 .dock-note{font-size:12px;color:var(--bad);font-weight:700;text-align:center;line-height:1.3;background:var(--bad-bg);border-radius:8px;padding:4px 8px}
 .glow{background:var(--sun-2)!important;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{background:var(--sun)}}
@@ -317,7 +331,94 @@ body.tut-on #app{padding-bottom:85vh}
 .hud.tut-hl,#tut-props.tut-hl{background:var(--paper);box-shadow:0 0 0 8px var(--paper)}
 .dock.tut-hl{position:fixed;z-index:45;outline:none;border-top-color:var(--sun)}
 .tut-btn{outline:3px solid var(--focus);outline-offset:2px;background:var(--sun)!important}
-@media (prefers-reduced-motion: reduce){ .glow{animation:none} .btn{transition:none} }
+.tut-card.float{top:12px;max-height:52vh}
+.kh{display:inline-flex;gap:1px;vertical-align:middle;line-height:0}
+.opt .kh svg{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Event formats: each popup looks like the thing it is */
+.fx-hd{display:flex;gap:12px;align-items:center}
+.fx-pic{flex:none;width:56px;height:56px;border:2px solid var(--ink);border-radius:12px;background:var(--sun-2);display:grid;place-items:center;font-size:30px;line-height:1;box-shadow:0 2px 0 var(--ink)}
+.fx-hd .stack{gap:2px;min-width:0}
+canvas.av{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.fx-phone{align-self:center;width:min(258px,100%);background:#111827;border:2px solid var(--ink);border-radius:32px;padding:8px;box-shadow:0 4px 0 var(--ink)}
+.ph-scr{position:relative;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.ph-notch{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:64px;height:16px;border-radius:999px;background:#111827;z-index:2}
+.ph-stat{display:flex;justify-content:space-between;font-size:11px;font-weight:700;padding:7px 18px 4px}
+.fx-phone.call .ph-scr{background:linear-gradient(180deg,#34476a,#0f1626);color:#fff}
+.ph-call{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 14px 12px;text-align:center}
+.ph-lbl{font-size:12px;opacity:.8;letter-spacing:.04em}
+.ph-av{width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.9);animation:phring 1.4s ease-out infinite;background:#fff}
+.ph-av canvas{width:100%;height:100%}
+@keyframes phring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.ph-name{font-family:var(--f-head);font-size:20px;line-height:1.15}
+.ph-num{font-size:12px;opacity:.75}
+.ph-say{font-size:13px;line-height:1.45;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;margin-top:4px;text-align:left}
+.ph-btns{display:flex;justify-content:space-around;width:100%;padding-top:8px}
+.ph-btns span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px}
+.ph-btns .dec{background:#e5533d;transform:rotate(135deg)} .ph-btns .acc{background:#2fb36f}
+.fx-phone.chat .ph-scr{background:#e9e1d6;color:var(--ink)}
+.fx-phone.chat .ph-stat{background:#174f42;color:#fff}
+.ph-head{display:flex;align-items:center;gap:8px;background:#1f6f5c;color:#fff;padding:6px 10px 8px}
+.ph-head .back{font-size:20px;line-height:1}
+.ph-head canvas{width:36px;height:36px;border-radius:50%;background:#fff;flex:none}
+.ph-head b{display:block;font-size:14px;line-height:1.15}
+.ph-head span{font-size:11px;opacity:.85}
+.ph-msgs{padding:12px 10px 4px;display:flex;flex-direction:column;gap:6px}
+.ph-sys{align-self:center;font-size:10.5px;background:#fff3c4;color:#6b4b00;border-radius:6px;padding:3px 8px;text-align:center;line-height:1.35}
+.bub{align-self:flex-start;max-width:90%;background:#fff;border-radius:4px 12px 12px 12px;padding:8px 10px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.14)}
+.bub small{display:block;text-align:right;font-size:10px;color:#8a93a3;margin-top:2px}
+.ph-input{margin:8px 8px 10px;background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;color:#9aa2ae}
+.fx-bill{position:relative;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:14px;font-size:13px;box-shadow:0 3px 0 var(--ink)}
+.bl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.bl-head b{font-family:var(--f-head);font-size:15px;color:#0f6c7a;display:block}
+.bl-head span{font-size:11px;color:var(--muted)}
+.bl-pt{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;margin:10px 0 4px}
+.bl-photo{background:#fff;border:2px solid var(--ink);padding:4px 4px 12px;box-shadow:0 2px 0 var(--ink);transform:rotate(-2deg)}
+.bl-photo canvas{width:100%;height:auto;background:#cfe3f5}
+.bl-pt dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:12.5px}
+.bl-pt dt{color:var(--muted)} .bl-pt dd{margin:0;font-weight:700}
+.bl-stamp{position:absolute;right:12px;top:58px;transform:rotate(-14deg);border:3px solid var(--bad);color:var(--bad);font-family:var(--f-pix);font-size:15px;padding:1px 8px;border-radius:6px;opacity:.85;background:rgba(255,255,255,.7)}
+.fx-tomb{display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.tb-stone{width:min(250px,92%);background:linear-gradient(160deg,#aeb4be,#7a818d);border:3px solid var(--ink);border-bottom:0;border-radius:125px 125px 6px 6px;padding:26px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#f6f8fb;text-align:center;box-shadow:inset 0 0 0 6px rgba(255,255,255,.16);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.tb-photos{display:flex;gap:8px;margin-bottom:4px}
+.tb-photos canvas{width:46px;height:56px;border-radius:50%;border:3px solid #e9d8a6;background:#efe7da}
+.tb-rip{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.tb-stone b{font-family:var(--f-head);font-size:22px;line-height:1.1}
+.tb-yrs{font-family:var(--f-pix);font-size:12px}
+.tb-ep{font-style:italic;font-size:12px;opacity:.92}
+.tb-base{width:min(290px,100%);display:flex;justify-content:space-between;align-items:flex-end;background:#6b717c;border:3px solid var(--ink);border-radius:3px;padding:0 10px;height:18px;font-size:18px;line-height:0}
+.tb-grass{width:min(330px,100%);height:8px;background:repeating-linear-gradient(90deg,#2fb36f 0 4px,#137a50 4px 8px);border-radius:0 0 6px 6px}
+.fx-letter{background:#fffdf7;border:2px solid var(--ink);border-radius:4px;padding:16px;font:13.5px/1.5 Georgia,'Times New Roman',serif;box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;gap:8px}
+.lt-head{display:flex;gap:10px;align-items:center;border-bottom:2px solid #2b3a55;padding-bottom:8px}
+.lt-logo{flex:none;width:38px;height:38px;border-radius:8px;background:#2b3a55;color:#fff;display:grid;place-items:center;font-size:19px}
+.lt-head b{display:block;font-family:var(--f-head);font-size:15px;line-height:1.2}
+.lt-head span{font:11px var(--f-body);color:var(--muted)}
+.lt-meta{display:flex;justify-content:space-between;gap:8px;font:11px var(--f-body);color:var(--muted)}
+.lt-re{font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:.03em}
+.lt-sign i{display:block;font-family:'Brush Script MT','Segoe Script',cursive;font-size:22px;color:#1d3b8f;line-height:1.1}
+.fx-ticket{position:relative;display:grid;grid-template-columns:1fr 64px;background:var(--sun);border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink)}
+.fx-ticket::before,.fx-ticket::after{content:'';position:absolute;right:55px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.fx-ticket::before{top:-9px} .fx-ticket::after{bottom:-9px}
+.tk-main{padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-right:2px dashed var(--ink);min-width:0}
+.tk-lbl{font-family:var(--f-pix);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.tk-num{font-family:var(--f-pix);font-size:34px;line-height:1.1;word-break:break-word}
+.tk-stub{display:grid;place-items:center;writing-mode:vertical-rl;font-family:var(--f-pix);font-size:12px;letter-spacing:.12em;background:rgba(255,255,255,.35);border-radius:0 8px 8px 0}
+.fx-ticket.lotto{background:#bfeed7}
+.tk-balls{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tk-balls i{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.fx-invite{background:#c8102e;border:2px solid var(--ink);border-radius:10px;padding:7px;box-shadow:0 3px 0 var(--ink)}
+.iv-in{border:2px solid #ffd77a;border-radius:6px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#ffe9b8}
+.iv-xi{font-size:46px;line-height:1;font-family:'Songti SC','Noto Serif SC',serif;font-weight:700;color:#ffd77a}
+.iv-in b{font-family:var(--f-head);font-size:19px;line-height:1.2;color:#fff}
+.iv-in p{font-size:13.5px}
+.iv-in .lbl{color:#ffd77a}
+.fx-news{background:#f7f3ea;border:2px solid var(--ink);padding:12px 14px;box-shadow:0 3px 0 var(--ink)}
+.nw-mast{font-family:var(--f-head);font-weight:800;font-size:24px;text-align:center;border-bottom:3px double var(--ink);line-height:1.2}
+.nw-date{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;border-bottom:1px solid var(--ink);padding:3px 0;margin-bottom:8px}
+.nw-tag{display:inline-block;background:var(--bad);color:#fff;font-family:var(--f-pix);font-size:10px;padding:1px 6px;border-radius:3px;margin-bottom:4px}
+.nw-hl{font-family:var(--f-head);font-weight:800;font-size:22px;line-height:1.1;text-wrap:balance}
+.nw-body{font:13.5px/1.45 Georgia,'Times New Roman',serif;margin-top:6px;columns:2 140px;column-gap:14px;column-rule:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){ .glow{animation:none} .btn{transition:none} .ph-av{animation:none} }
 </style>
 
 <div id="app"></div>
@@ -332,7 +433,7 @@ body.tut-on #app{padding-bottom:85vh}
 const CFG = {
   name: 'Huat Happens?',  // game name shown everywhere
   wa: '6591805759', waShow: '+65 9180 5759', handle: '@ASKTJCHEW', agent: 'TJ Chew',
-  gameUrl: '',            // put the public link here once hosted
+  gameUrl: 'https://newlaunch.rsvp/huathappens',   // public link, used in shared results
   startYear: 2027,        // game starts Q1 2027
   sbfQ: 0,                // SBF once a year, with the Feb (Q1) launch
   owCeil: 8000,           // CPF Ordinary Wage ceiling (2026)
@@ -1020,7 +1121,7 @@ function defProp(i){ return i===0 ? {loanMode:'auto', loanAmt:200000, type:'HDB'
   : {loanMode:'auto', loanAmt:600000, type:'CONDO', owner:'pt', flat:'4-room', tier:'nm', town:'Sengkang', route:'grant', year:2024, price:1500000, dist:19, tenure:99, beds:'2-bed', ecBeds:'3-bed', landed:'terrace', builtKnown:false, built:2015}; }
 function defaultSetup(){
   return {step:0, partner:true, nick:'', kidsNow:0, parents:'alive', me:{age:29,income:5500,cit:'SC',oa:50000}, pt:{age:28,income:5000,cit:'SC',oa:40000}, cash:60000,
-    nProps:0, props:[defProp(0), defProp(1)], live:'parents', rentType:'room', pastSubs:0, endAge:70};
+    nProps:0, props:[defProp(0), defProp(1)], live:'parents', rentType:'room', pastSubs:0, endAge:65};
 }
 function defPrice(sp){
   if(sp.type==='HDB') return r10k(sp.route==='BTO' ? (BTO_PRICE.std[sp.flat]||BTO_PRICE.std['4-room'])*.82 : (RESALE[sp.tier].p[sp.flat]||640000)*.85);
@@ -1061,7 +1162,11 @@ function newGame(u){
   s.firstBuyT = s.props.length ? 0 : null;
   return s;
 }
+/* An inherited home: no purchase year or route. Treat it as valued at today's prices, with a typical age if the TOP year isn't known. */
+const INH_AGE={HDB:35, EC:20, CONDO:25, LANDED:35};
 function buildExisting(sp, s, u){
+  const inh=sp.loanMode==='inh';
+  if(inh){ sp={...sp, year:CFG.startYear-1, route:'nogrant'}; if(!sp.builtKnown){ sp.builtKnown=true; sp.built=CFG.startYear-(INH_AGE[sp.type]||30); if(sp.type==='HDB'&&sp.flat==='Executive') sp.built=clamp(sp.built,1984,1997); } }
   let owners = !u.partner ? [0] : keyOwners(sp.owner);
   if((sp.type==='HDB'||sp.type==='EC') && owners.some(i=>s.people[i].cit==='FR')) owners=owners.filter(i=>s.people[i].cit!=='FR'); if(!owners.length) owners=[0];
   const yrs=Math.max(0,CFG.startYear-sp.year), buyT=-yrs*4, ageNow=Math.max(...owners.map(i=>s.people[i].age)), age0=ageNow-yrs;
@@ -1071,11 +1176,11 @@ function buildExisting(sp, s, u){
     let T=RESALE[sp.tier], town=T.eg.includes(sp.town)?sp.town:T.eg[0], flatAge=sp.route==='BTO'?yrs:(sp.builtKnown?Math.max(0,CFG.startYear-sp.built):yrs+15), base=T.p[sp.flat]||T.p['4-room'];
     if(sp.flat==='Executive') flatAge=clamp(flatAge, CFG.startYear-1997, CFG.startYear-1984);
     Object.assign(p,{kind:'HDB', flat:sp.flat, tier:sp.tier, town, dist:distOf(town), label:`${sp.flat} HDB in ${town}`, mkt:'hdb', valBase:base*(flatAge<=12?1.05:flatAge<=30?.93:.75), builtT:-flatAge*4, rent0:HDB_RENT[sp.flat]||3300, mopT:buyT+20});
-    total=.8*sp.price; rate=.026; ten=25; type='HDB'; s.hdbLoans=1;
+    total=.8*sp.price; rate=.026; ten=25; type='HDB'; if(!inh) s.hdbLoans=1;
     if(sp.route!=='nogrant' && sp.loanMode!=='inh'){ s.subs++; s.firstSub=s.firstSub||sp.flat; }
   } else if(sp.type==='EC'){
     const sq=EC_BEDS[sp.ecBeds], town=EC_TOWNS.includes(sp.town)?sp.town:'Sengkang', d=distOf(town);
-    Object.assign(p,{kind:'EC', flat:sp.ecBeds, sqft:sq, town, dist:d, label:`${sp.ecBeds} EC in ${town}`, mkt:'pvt', valBase:DIST[d][3]*sq*(yrs<10?.95:1.02), builtT:-yrs*4, rent0:sq*4.3, mopT:buyT+20});
+    Object.assign(p,{kind:'EC', flat:sp.ecBeds, sqft:sq, town, dist:d, label:`${sp.ecBeds} EC in ${town}`, mkt:'pvt', valBase:DIST[d][3]*sq*(yrs<10?.95:1.02), builtT:-(inh?Math.max(0,CFG.startYear-sp.built):yrs)*4, rent0:sq*4.3, mopT:buyT+20});
     total=.75*sp.price; rate=.024; ten=Math.max(5,Math.min(30,65-age0)); type='BANK';
     s.subs++; s.firstSub=s.firstSub||'EC';
   } else if(sp.type==='CONDO'){
@@ -1107,6 +1212,7 @@ function buildExisting(sp, s, u){
 }
 function propText(sp, u){
   const own = !u.partner ? '' : sp.owner==='both'?' (joint)':sp.owner==='me'?' (my name)':' (partner\'s name)';
+  if(sp.loanMode==='inh'){ const what = sp.type==='HDB'?`${sp.flat} HDB`:sp.type==='EC'?`${sp.ecBeds} EC`:sp.type==='CONDO'?`${sp.beds} condo in D${sp.dist}`:`${LANDED[sp.landed].name} in D${sp.dist}`; return `${what}${own}, inherited`; }
   if(sp.type==='HDB') return `${sp.flat} HDB${own}, ${sp.route==='BTO'?'BTO':'resale'} keys ${sp.year}`;
   if(sp.type==='EC') return `${sp.ecBeds} EC${own}, keys ${sp.year}`;
   if(sp.type==='CONDO') return `${sp.beds} condo in D${sp.dist} (${tenureName(sp.tenure)}${sp.builtKnown?`, built ${sp.built}`:''})${own}, bought ${sp.year}`;
@@ -1190,7 +1296,7 @@ function startPandemic(s){
     {at:t+6, n:up ? N({c:'Market', s:2, hdb:.08, pvt:.06, t:'Home prices hit new highs as building delays cut supply', d:'Construction stopped during lockdown, so fewer new homes are coming. Buyers are competing hard.'}) : N({c:'Market', s:0, t:'The market finds a floor as the economy reopens', d:'Prices have stopped falling. Bargain hunters are back at showflats.'})},
     {at:t+8, n:up ? N({c:'Market', s:1, hdb:.06, pvt:.04, t:'Prices up sharply since the pandemic began', d:'Those who held on, or bought during the dip, are sitting on big gains.'}) : N({c:'Market', s:1, hdb:.01, pvt:.01, t:'A slow recovery begins', d:'Prices are edging back up, but it will take time to regain the lost ground.'})}
   ];
-  note(s,'Breaking news','A pandemic has hit',`Borders are closing, offices are shutting and home sales have frozen. Prices are already falling. Nobody knows what happens next. Do you sell, hold on, or go bargain hunting?`);
+  note(s,'Breaking news','A pandemic has hit',`Borders are closing, offices are shutting and home sales have frozen. Prices are already falling. Nobody knows what happens next. Do you sell, hold on, or go bargain hunting?`,{fmt:'news', tag:'Breaking'});
 }
 /* Record headlines follow the top prices that PropertyGuni can list, so news and listings agree */
 function recordNews(s){
@@ -1227,12 +1333,14 @@ function tick(){
     const sel=s.props.filter(p=>s.t>=p.readyT).sort((a,b)=>equity(b,s)-equity(a,s));
     if(sel.length){ const p=sel[0]; log(s,'warn','bad',`Debt passed the bank's limit of ${moneyFull(lim)}. The bank forced the sale of ${p.label} at 10% below market.`,true);
       sellProp(p.id,.10,true);
-      note(s,'The bank stepped in','Forced sale',`Your debt passed ${moneyFull(lim)}, about 12 months of your household income. Banks won't lend past that, so ${p.label} was sold at 10% below market to pay it down.`); }
+      note(s,'The bank stepped in','Forced sale',`Your debt passed ${moneyFull(lim)}, about 12 months of your household income. Banks won't lend past that, so ${p.label} was sold at 10% below market to pay it down.`,{fmt:'letter', org:'Your bank', dept:'Credit Control', logo:'🏦', re:`Mortgagee sale: ${p.label}`, letter:`Your outstanding debts have passed ${moneyFull(lim)}, the most we can extend to your household. As mortgagee, the bank has sold ${p.label} at 10% below market value to reduce the amount owed. Any balance has been credited to your account.`, sign:'Recoveries Manager'}); }
     if(s.cash < -lim){ s.over=true; s.bankrupt=true; log(s,'warn','bad',`Bankrupt: ${moneyFull(-s.cash)} owed and nothing left to sell.`,true); }
   }
   if(s.cash < -Math.max(25000,3*gross(s)) && s.t>=s.crisisCool && !s.prompts.some(p=>p.type==='crisis')){ s.prompts.push({type:'crisis'}); s.crisisCool=s.t+4; }
   s.stats.maxProps=Math.max(s.stats.maxProps,s.props.length);
   s.hist.push({t:s.t, nw:netWorth(s), age:s.people[0].age});
+  { const ag=s.people[0].age, d0=Math.floor((ag-.25)/10+1e-9), d1=Math.floor(ag/10+1e-9);
+    if(d1>d0 && ag<s.endAge-.5) note(s,'Checkpoint',`You're ${d1*10}!`,'',{fmt:'chapter', ch:{age:d1*10, score:scoreOf(s), nw:netWorth(s), left:Math.round(s.endAge-ag), start:s.startAge, end:s.endAge}}); }
   if(s.people[0].age>=s.endAge-1e-9) s.over=true;
   const ev=s._ev; delete s._ev; return ev;
 }
@@ -1247,22 +1355,22 @@ function lifeEvents(s){
       const counted=Math.min(pledged, FRS/2, Math.max(0,FRS-p.ra)); p.pledged=counted;   // home pledge only covers the shortfall, up to half the FRS; nothing leaves the home
       const need=Math.max(0,FRS-counted-p.ra), fromOA=Math.min(Math.max(0,p.oa),need); p.oa-=fromOA; p.ra+=fromOA;
       const extra=Math.max(0,sa-toRA);
-      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)} for CPF LIFE payouts from 65${extra?`, and the ${moneyFull(extra)} above the ${moneyFull(FRS)} Full Retirement Sum went to OA`:''}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}.${counted?` The home is pledged for the remaining ${moneyFull(counted)} of the ${moneyFull(FRS)} Full Retirement Sum. The CPF used on the home stays in it and is only refunded when it is sold.`:''} CPF above this can now be withdrawn as cash (Monthly money › CPF contributions).`); }
+      log(s,'life','neutral',`${nm} turned 55. The Special Account closed into a Retirement Account of ${moneyFull(p.ra)}${extra?`, and the ${moneyFull(extra)} above the ${moneyFull(FRS)} Full Retirement Sum went to OA`:''}${fromOA?`, with ${moneyFull(fromOA)} topped up from OA`:''}.${counted?` The home is pledged for the remaining ${moneyFull(counted)} of the ${moneyFull(FRS)} Full Retirement Sum. The CPF used on the home stays in it and is only refunded when it is sold.`:''} CPF above this can now be withdrawn as cash (Monthly money › CPF contributions).`); }
     if(q===1 && p.cit==='PR'){
       const spouseSC=couple(s) && s.people.some(o=>o!==p && o.cit==='SC');
       if(Math.random()<(spouseSC?.10:.05)){ p.cit='SC'; s.stats.citizen=(s.stats.citizen||0)+1;
         log(s,'life','good',`${nm==='You'?'You are':'Your partner is'} now a Singapore Citizen!`,true);
-        note(s,'Citizenship approved',`${nm==='You'?'You\'re':'Your partner is'} now a Singapore Citizen`,`From now on ABSD is 0% on a first home, 20% on a second and 30% on a third (PRs pay 5%, 30% and 35%).${couple(s)?' As a citizen household you also qualify for more HDB schemes and grants.':' You can now apply for HDB schemes as a citizen.'}`); }
+        note(s,'Citizenship approved',`${nm==='You'?'You\'re':'Your partner is'} now a Singapore Citizen`,`From now on ABSD is 0% on a first home, 20% on a second and 30% on a third (PRs pay 5%, 30% and 35%).${couple(s)?' As a citizen household you also qualify for more HDB schemes and grants.':' You can now apply for HDB schemes as a citizen.'}`,{fmt:'letter', org:'Immigration Office', dept:'Citizenship Services', logo:'🇸🇬', re:'Application for citizenship: approved', to:nm==='You'?null:'Partner', letter:'We are pleased to inform you that your application for Singapore citizenship has been approved. Please attend the citizenship ceremony on the date in your appointment letter. Congratulations, and welcome!', sign:'Citizenship Officer'}); }
     } else if(q===1 && p.cit==='FR' && p.emp && Math.random()<.04){
       p.cit='PR'; p.oa=p.oa||0; log(s,'life','good',`${nm==='You'?'You are':'Your partner is'} now a Singapore PR.`,true);
-      note(s,'PR approved',`${nm==='You'?'You\'re':'Your partner is'} now a Singapore PR`,'You now get CPF contributions, and ABSD drops from 60% to 5% on a first home. Many HDB purchases still need at least one Singapore Citizen.');
+      note(s,'PR approved',`${nm==='You'?'You\'re':'Your partner is'} now a Singapore PR`,'You now get CPF contributions, and ABSD drops from 60% to 5% on a first home. Many HDB purchases still need at least one Singapore Citizen.',{fmt:'letter', org:'Immigration Office', dept:'Permanent Residence Services', logo:'🇸🇬', re:'Application for permanent residence: approved', to:nm==='You'?null:'Partner', letter:'We are pleased to inform you that your application for Singapore permanent residence has been approved. Please complete the formalities within two months of this letter.', sign:'PR Officer'});
     }
     if(p.retired) return;
     if(!p.emp){ p.out--; if(p.out<=0){ p.emp=true; const f=rnd(.85,1.05); p.income=r50(p.income*f); log(s,'life',f>=1?'good':'neutral',`${nm} found a new job at ${moneyFull(p.income)}/mo${f<.99?' (a pay cut)':''}.`,true); } return; }
     const risk=(.005+s.mk.job*.012)*(p.age>50?1.6:1)*((p.risky||0)>s.t?2:1);
     if(p.age<s.endAge-1 && Math.random()<risk){ p.emp=false; p.out=1+Math.floor(Math.random()*3); const sev=p.income*2; s.cash+=sev; s.stats.retrench++;
       log(s,'life','bad',`${nm} got retrenched. Severance paid, no salary until a new job comes.`,true,sev);
-      note(s,'Bad news',`${nm==='You'?'You were':'Your partner was'} retrenched`,`${moneyFull(sev)} severance paid. No salary for a while, so your mortgage now comes from CPF and savings. Check your monthly money before your next move.`); return; }
+      note(s,'Bad news',`${nm==='You'?'You were':'Your partner was'} retrenched`,`${moneyFull(sev)} severance paid. No salary for a while, so your mortgage now comes from CPF and savings. Check your monthly money before your next move.`,{fmt:'letter', org:'Your employer', dept:'Human Resources', logo:'🏢', re:'Notice of retrenchment', to:nm==='You'?null:'Partner', letter:`We regret to inform you that, following a restructuring of the company, your position has been made redundant with immediate effect. A severance payment of ${moneyFull(sev)} will be credited to your bank account. Thank you for your contributions.`, sign:'Head of HR'}); return; }
     if(q===0 && p.age>=55 && p.age<s.endAge-.5){ const i=s.people.indexOf(p);
       if(!p.partTime && Math.random()<.05) pushChoice(s,'forcedret',{who:i});
       else if(Math.random()<.3 && s.t-(p.retAskT??-99)>=8){ p.retAskT=s.t; pushChoice(s,'retire',{who:i}); } }
@@ -1300,7 +1408,7 @@ function lifeEvents(s){
   { const c=capsAt(s); if(s.capN==null) s.capN=c.n; if(s.ec27==null) s.ec27=yearOf(s.t)>=2028;
     if(!s.ec27 && yearOf(s.t)>=2028){ s.ec27=true; log(s,'news','neutral','EC household income ceiling rises from $16,000 to $18,000, starting with the first EC launches under the new rules.',true); }
     if(c.n>s.capN){ s.capN=c.n; log(s,'news','neutral',`Income ceilings raised: BTO ${moneyFull(c.bto)}, singles ${moneyFull(c.single)}, EC ${moneyFull(c.ec)}. (Game scenario, not an actual policy.)`,true);
-      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, foot:'This is a game scenario for long games. It is not an announced policy.'}); } }
+      note(s,'Policy (game scenario)','Income ceilings raised*',`HDB raised the income ceilings: BTO ${moneyFull(c.bto)} for families, ${moneyFull(c.single)} for singles, and EC ${moneyFull(c.ec)}.`,{game:true, fmt:'news', tag:'Game scenario', foot:'This is a game scenario for long games. It is not an announced policy.'}); } }
   s.cexp=s.cexp||{}; for(const k of Object.keys(s.cexp)){ if(s.t>=s.cexp[k]){ delete s.cexp[k]; delete s.cmod[k]; if(k==='fit') log(s,'life','neutral','A year has passed. The gym-pass glow has worn off.'); } }
   s.grandkids=s.grandkids||[];
   for(const k of s.kidsGone){ if(!k.married || k.abroad) continue; k.gkN=k.gkN||0; if(k.wedT==null) k.wedT=s.t; if(k.gkN<2 && s.t-(k.gkT??k.wedT)>=4 && Math.random()<.06){ const g={n:pick(['Ethan','Chloe','Ryan','Sophie','Jayden','Emma','Lucas','Olivia','Kai','Zoe']), of:k.n, t:s.t}; k.gkN++; k.gkT=s.t; s.grandkids.push(g); harm(s,4); log(s,'life','good',`${k.n} had a baby! Say hello to your grandchild, ${g.n}.`,true); note(s,'Family','You\'re a grandparent!',`${k.n} had a baby, ${g.n}. Expect birthday parties, red packets and the occasional babysitting request.`); } }
@@ -1382,7 +1490,7 @@ function otherEvents(s){
   if(Math.random()<.10){ const r=Math.random(), prize = r<.60?50 : r<.80?200 : r<.90?1000 : r<.96?10000 : r<.9975?100000 : 2000000;  // jackpot: about 1 game in 100
     s.cash+=prize; if(prize>=10000) harm(s,prize>=100000?6:2); if(prize>=2000000) s.stats.jackpot=1;
     log(s,'life','good',prize>=100000?'You hit a big lottery prize!':'You won a small lottery prize.',prize>=10000,prize);
-    if(prize>=10000) note(s,'Lottery',prize>=2000000?'JACKPOT!':'Lucky ticket!',`Your ticket won ${moneyFull(prize)}. ${prize>=2000000?'Life-changing money. Will you pay off the home, upgrade, or invest it?':'A nice boost. What will you do with it?'}`); }
+    if(prize>=10000) note(s,'Lottery',prize>=2000000?'JACKPOT!':'Lucky ticket!',`Your ticket won ${moneyFull(prize)}. ${prize>=2000000?'Life-changing money. Will you pay off the home, upgrade, or invest it?':'A nice boost. What will you do with it?'}`,{fmt:'ticket', tk:{lotto:true, lbl:prize>=2000000?'Jackpot · winning ticket':'Lucky draw · winning ticket', num:moneyFull(prize), balls:Array.from({length:6},()=>1+Math.floor(Math.random()*49)).sort((a,b)=>a-b), stub:'WINNER'}}); }
   if(s.kidList.some(k=>k.a>=7&&k.a<18) && Math.random()<.06){ const k=pick(s.kidList.filter(k=>k.a>=7&&k.a<18)); harm(s,3); log(s,'life','good',`${k.n} won ${pick(['a science competition','a school art prize','a national chess tournament','a sports medal','a writing award'])}!`,true); }
   if(s.biz && !s.biz.done && s.t>=s.biz.t){ const b=s.biz, r=Math.random(); b.done=true;
     if(r<b.win){ s.bizInc=r50(P$(s,b.inc)); log(s,'life','good',`Your ${b.name} is a success! It now pays you about ${moneyFull(s.bizInc)} a month.`,true); note(s,'Business',`Your ${b.name} took off`,`It now brings in about ${moneyFull(s.bizInc)} a month on top of your salary.`); }
@@ -1392,10 +1500,10 @@ function otherEvents(s){
   if(s.extras.cleaner) s.extras.cleaner=Math.round(s.extras.cleaner*1.10);
   const pet=s.pet;
   if(pet){ pet.age++;
-    if(pet.age>=pet.life){ s.pet=null; delete s.extras.pet; delete s.cmod.pet; harm(s,-4); log(s,'life','bad',`${pet.name} the ${pet.kind} passed away, aged ${pet.age}.`,true); note(s,'Family',`Goodbye, ${pet.name}`,`${pet.name} lived a good ${pet.age} years with your family. The house feels quiet.`); }
+    if(pet.age>=pet.life){ s.pet=null; delete s.extras.pet; delete s.cmod.pet; harm(s,-4); log(s,'life','bad',`${pet.name} the ${pet.kind} passed away, aged ${pet.age}.`,true); note(s,'Family',`Goodbye, ${pet.name}`,`${pet.name} lived a good ${pet.age} years with your family. The house feels quiet.`,{fmt:'tomb', pet:{kind:pet.kind,name:pet.name,age:pet.age,y:yearOf(s.t)}}); }
     else if(Math.random()<.15){ const major=Math.random()<(pet.age>=9?.45:.25), c=r50(INF(s)*(major?rnd(2500,9000):rnd(200,1200))); s.cash-=c;
       log(s,'life','bad',major?`${pet.name} needed surgery.`:`${pet.name} had a trip to the vet.`,major,-c);
-      if(major) note(s,'Vet bill',`${pet.name} needed surgery`,`The vet bill came to ${moneyFull(c)}. Older pets get more expensive to care for.`); } }
+      if(major) note(s,'Vet bill',`${pet.name} needed surgery`,`The vet bill came to ${moneyFull(c)}. Older pets get more expensive to care for.`,{fmt:'bill', pet:{kind:pet.kind,name:pet.name,age:pet.age}, amt:c}); } }
   s.iou=s.iou.filter(o=>{ if(s.t<o.t) return true;
     if(Math.random()<.6){ s.cash+=o.amt; log(s,'life','good','Your relative paid back what you lent them.',true,o.amt); harm(s,2); note(s,'Money back','Your relative paid you back',`The ${moneyFull(o.amt)} you lent came back in full.`); }
     else { log(s,'life','bad',`Your relative couldn't repay the ${moneyFull(o.amt)} you lent them.`,true); note(s,'Money lent',"They couldn't pay you back",`Your relative couldn't repay the ${moneyFull(o.amt)}. You may never see it again.`); }
@@ -1483,8 +1591,9 @@ const CH_INIT={
     if(couple(s)) S.push({k:'partner', real:.5, amt:cap(P$(s,rnd(1200,2000))), title:'Your partner calls, crying', body:a=>`They're overseas for work and have lost access to their bank account. They need ${moneyFull(a)} to get home.`, who:'your partner'});
     if(P.some(p=>p.emp)) S.push({k:'boss', real:.25, amt:cap(P$(s,rnd(3000,9000))), title:'Your boss messages you', body:a=>`"There's an urgent, confidential payment of ${moneyFull(a)} to a supplier that must go out before the end of the day. Can you cover it? I'll pay you back."`, who:'your boss'});
     if((s.kidsGone||[]).length || s.kidList.some(k=>k.a>=18)) S.push({k:'kid', real:.3, amt:cap(P$(s,rnd(800,3000))), title:'A message from your child\'s new number', body:a=>`"Hi, I lost my phone, this is my new number. Can you send ${moneyFull(a)} for rent? I'll explain later."`, who:'your child'});
-    if(!couple(s)) S.push({k:'love', real:.2, amt:cap(P$(s,rnd(3000,20000))), title:'Someone special online', body:a=>`You've been chatting for weeks with ${pick(['"Daniel", an engineer on an oil rig','"Sophia", a doctor working overseas','"Kevin", a soldier on a peacekeeping mission'])}. They need ${moneyFull(a)} for a flight to finally meet you.`, who:'them'});
-    const x=pick(S); return {k:x.k, real:Math.random()<x.real, amt:x.amt, title:x.title, body:x.body(x.amt), who:x.who}; },
+    const lv=pick(['"Daniel", an engineer on an oil rig','"Sophia", a doctor working overseas','"Kevin", a soldier on a peacekeeping mission']);
+    if(!couple(s)) S.push({k:'love', real:.2, amt:cap(P$(s,rnd(3000,20000))), title:'Someone special online', body:a=>`You've been chatting for weeks with ${lv}. They need ${moneyFull(a)} for a flight to finally meet you.`, who:'them', nm:lv});
+    const x=pick(S); return {k:x.k, real:Math.random()<x.real, amt:x.amt, title:x.title, body:x.body(x.amt), who:x.who, nm:x.nm}; },
   scam:s=>({c:Math.max(1000,Math.min(Math.round(s.cash*.3/100)*100,P$(s,50000))), how:pick(['says they\'re from your bank: your account is "under investigation" and you must move your savings to a safe account','says they\'re from the police: your bank account was used for money laundering','says your parcel is stuck at customs and you need to pay a "release fee" with your bank details'])}),
   lovescam:s=>({c:Math.max(2000,Math.min(Math.round(s.cash*.25/100)*100,P$(s,40000))), name:pick(['"Daniel", an engineer on an oil rig','"Sophia", a doctor working overseas','"Kevin", a soldier on a peacekeeping mission'])}),
   retire:()=>({}), forcedret:()=>({}), dating:()=>({}), propose:s=>({c:P$(s,rnd(25000,40000))})
@@ -1493,10 +1602,10 @@ const CH_INIT={
 function retireInfo(s,i){
   const P=s.people[i], f=monthlyFlow(s), salary=P.emp?P.income-(P.cit!=='FR'?Math.min(P.income,CFG.owCeil)*empRate(P.age):0):0;
   const passive=f.rentIn+f.fam+f.cpfLife, otherPay=f.take-f.cpfLife-salary, spend=f.living+f.rent+f.hold+Math.max(0,f.mort-f.oaPays);
-  const after=f.net-salary, lifeEst=P.age<65 && P.ra>0 ? P.ra*.0058 : 0;
+  const after=f.net-salary, lifeEst=0;
   return `<div class="card"><div class="rows" style="margin-top:0">
     <div><span>Cash now</span><b class="${s.cash<0?'neg':''}">${moneyFull(s.cash)}</b></div>
-    <div class="plus"><span>Passive income (rent, family, CPF LIFE)</span><b>+${moneyFull(passive)}/mo</b></div>
+    <div class="plus"><span>Passive income (rent, family)</span><b>+${moneyFull(passive)}/mo</b></div>
     ${otherPay>1?`<div class="plus"><span>${s.people.length>1?(i===0?'Partner\'s':'Your'):'Other'} take-home pay</span><b>+${moneyFull(otherPay)}/mo</b></div>`:''}
     <div class="plus"><span>${i===0?'Your':'Partner\'s'} take-home pay (stops)</span><b>+${moneyFull(salary)}/mo</b></div>
     <div class="minus"><span>Current expenses</span><b>−${moneyFull(spend)}/mo</b></div>
@@ -1507,6 +1616,13 @@ function retireInfo(s,i){
 const V=(p,arr)=>arr[((p&&p.v)||0)%arr.length];
 const whoTxt=(s,i)=>s.people[i].who==='You'?'You':'Your partner';
 const ppl=(s,i)=>s.people[i].who==='You'?'you':'your partner';
+/* Wedding invites: from 40, it's more often a friend's or relative's child getting married */
+function wedWho(s,p){ const v=(p&&p.v)||0, older=(s.people[0].age>=40) && (v%10)<(s.people[0].age>=50?8:6);
+  return older ? ['Your colleague\'s daughter','An old schoolmate\'s son','Your cousin\'s son','A good friend\'s daughter','Your neighbour\'s son','Your army buddy\'s daughter','Your niece','Your nephew'][(v>>3)%8]
+    : ['A colleague','An old schoolmate','Your cousin','A good friend','Your neighbour\'s son','Your army buddy'][v%6]; }
+/* Setup: kids shown as little heads */
+function kidHeads(n){ const H=['#2b2018','#5a3a22','#3a2a1a','#7a4a2a'], S=['#f1c7a0','#d9a47a','#e8b890','#c68e62'];
+  return `<span class="kh" aria-hidden="true">${Array.from({length:n},(_,i)=>`<svg viewBox="0 0 12 12" width="18" height="18"><circle cx="6" cy="7" r="4.6" fill="${S[i%4]}" stroke="#17202f" stroke-width="1"/><path d="M1.6 6.2C1.8 2.6 4 1.6 6 1.6s4.2 1 4.4 4.6c-1.4-1.6-3-2.2-4.4-2.2S3 4.6 1.6 6.2z" fill="${H[i%4]}"/><circle cx="4.5" cy="7.4" r=".7" fill="#17202f"/><circle cx="7.5" cy="7.4" r=".7" fill="#17202f"/>${i%2?'<path d="M9.8 3.4l1.4-1 .3 1.6z" fill="#e06666"/>':''}</svg>`).join('')}</span><span class="sr">${n} kid${n>1?'s':''}</span>`; }
 const CHOICES={
   uni:{kicker:'Family', title:(s,p)=>`${p.kid} ${kidOf(s,p.kid)&&kidOf(s,p.kid).ns?'just finished NS':'just finished school'}. What next?`, body:(s,p)=>`${p.kid} is ${Math.floor((kidOf(s,p.kid)||{a:18}).a)}. University costs money now, but usually means better pay later.`,
     opts:(s,p)=>{ const k=kidOf(s,p.kid); return [
@@ -1598,7 +1714,7 @@ const CHOICES={
       {l:'Support them', odds:money(P$(s,10000)), sub:'A send-off gift to help them settle in.', h:4, fx:s=>{ s.cash-=P$(s,10000); if(k) k.abroad=true; log(s,'life','neutral',`${k?k.n:'Your child'} moved overseas with your blessing.`,true); }},
       {l:'Give your blessing', odds:'$0', sub:'Video calls every Sunday.', h:1, fx:s=>{ if(k) k.abroad=true; log(s,'life','neutral',`${k?k.n:'Your child'} moved overseas.`,true); }},
       {l:'Ask them to stay', odds:'$0', sub:'They might listen. They might not.', h:-6, fx:s=>{ if(!k) return; k.stayAsked=true; if(Math.random()<.5) log(s,'life','neutral',`${k.n} decided to stay in Singapore.`,true); else { k.abroad=true; harm(s,-2); log(s,'life','bad',`${k.n} moved overseas anyway.`,true); } }} ]; }},
-  angbao:{kicker:'Friends', title:(s,p)=>V(p,['A wedding invitation','Another wedding dinner','Save the date!']), body:(s,p)=>`${V(p,['A colleague','An old schoolmate','Your cousin','A good friend','Your neighbour\'s son','Your army buddy'])} is getting married at a ${V({v:(p.v||0)>>2},['hotel banquet','Chinese restaurant','garden wedding','beach resort'])}.`,
+  angbao:{kicker:'Friends', title:(s,p)=>V(p,['A wedding invitation','Another wedding dinner','Save the date!']), body:(s,p)=>`${wedWho(s,p)} is getting married at a ${V({v:(p.v||0)>>2},['hotel banquet','Chinese restaurant','garden wedding','beach resort'])}.`,
     opts:s=>{ const n=couple(s)?2:1, hi=P$(s,200*n), mid=P$(s,130*n); return [
       {l:'Go and give a generous ang bao', odds:moneyFull(hi), sub:'A good night out with old friends.', h:2, c:1, fx:s=>{ s.cash-=hi; log(s,'life','good','You went to the wedding dinner.'); }},
       {l:'Go and give a standard ang bao', odds:moneyFull(mid), sub:'Enough to cover your seat.', h:1, fx:s=>{ s.cash-=mid; log(s,'life','neutral','You went to the wedding dinner.'); }},
@@ -1736,11 +1852,11 @@ function parentsPass(s){
   log(s,'life','bad','Your parents passed away.',true);
   if(pa.flat==='sold' || Math.random()<.15){
     const tot=r1k(pa.flat==='sold'?rnd(60000,200000):rnd(15000,90000)), mine=r1k(tot/(sib+1)); s.cash+=mine; harm(s,-2);
-    note(s,'Family','Your parents have passed on',`${wasWith?'They had been living with you. ':''}${pa.flat==='sold'?'They had already sold their flat, and most of the money went on their retirement and medical bills.':'Their flat was nearly at the end of its lease and their savings went on medical bills.'} ${sib?`Split with your ${sib} sibling${sib>1?'s':''}, your`:'Your'} share is ${moneyFull(mine)} in cash.`);
+    note(s,'Family','Your parents have passed on',`${wasWith?'They had been living with you. ':''}${pa.flat==='sold'?'They had already sold their flat, and most of the money went on their retirement and medical bills.':'Their flat was nearly at the end of its lease and their savings went on medical bills.'} ${sib?`Split with your ${sib} sibling${sib>1?'s':''}, your`:'Your'} share is ${moneyFull(mine)} in cash.`,{fmt:'tomb', par:{y:pa.passY}});
     if(s.living==='parents' && !s.prompts.some(x=>x.type==='living')) s.prompts.push({type:'living', why:'Your parents\' flat has been returned.'});
     return;
   }
-  s.prompts.push({type:'inherit', L:inheritListing(s), sib, wasWith});
+  s.prompts.push({type:'inherit', L:inheritListing(s), sib, wasWith, par:{y:pa.passY}});
 }
 function mopEmptyCheck(s){
   const p=s.props.find(p=>s.t>=p.readyT && p.mopT!=null && s.t<p.mopT && s.homeId!==p.id && !p.rented);
@@ -1754,7 +1870,7 @@ function monthLoop(s){
     let take=0, g=0;
     for(const p of s.people){ if(!p.emp) continue; const w=Math.min(p.income,CFG.owCeil), cpf=p.cit!=='FR'; g+=p.income; take+=p.income-(cpf?w*empRate(p.age):0);
       if(cpf) cpfAdd(p,w,s); }
-    s.people.forEach(p=>{ if(p.oa>0) p.oa*=1+.025/12; if(p.age>=65 && p.ra>0){ if(!p.raPay) p.raPay=p.ra*.0058; const pay=Math.min(p.ra,p.raPay); p.ra-=pay; take+=pay; } });
+    s.people.forEach(p=>{ if(p.oa>0) p.oa*=1+.025/12; });
     s.stats.income+=g;
     let cf=take-livingCost(s,take,infl)+famIn(s);
     if(LIVING[s.living]){ const r=rentCost(s.living,s); cf-=r; s.stats.rent+=r; if(s.living==='parents') s.stats.parentsQ+=1/3; else s.stats.rentQ+=1/3; }
@@ -1827,7 +1943,7 @@ function resolveApp(s){
     const qn=Math.floor(rnd(80,900)), appt=s.t+(Math.random()<.5?1:2);
     s.queue={a, apptT:appt, qn};
     log(s,'ballot','good',`${ex}: queue number #${qn}, within the flat supply. Booking appointment around ${qName(appt)}.`,true);
-    note(s,'Ballot result','You got a queue number!',`${ex}, ${HDB_TIERS[a.tier].name} ${a.flat}: queue number #${qn}. Your booking appointment is around ${qName(appt)}. Until then you can't apply in other launches.`);
+    note(s,'Ballot result','You got a queue number!',`${ex}, ${HDB_TIERS[a.tier].name} ${a.flat}: queue number #${qn}. Your booking appointment is around ${qName(appt)}. Until then you can't apply in other launches.`,{fmt:'ticket', tk:{lbl:`${ex} · ${HDB_TIERS[a.tier].name} ${a.flat}`, num:String(qn), sub:`Booking appointment around ${qName(appt)}`, stub:'QUEUE NO.'}});
     return;
   }
   if(a.tier==='std') s.streak.stdFails++;
@@ -1838,11 +1954,11 @@ function resolveQueue(s){
   const {a,qn}=s.queue; s.queue=null;
   const ranOut = (a.flat==='4-room'||a.flat==='5-room') && Math.random()<.15;
   const L=btoListing(a,s), q=quote(L,s,{loan:a.loan});
-  if(ranOut){ log(s,'ballot','bad',`Booking appointment: every ${a.flat} was taken before queue #${qn}. You can apply again.`,true); note(s,'Booking appointment','Flats ran out',`By the time queue #${qn} was called, every ${a.flat} in ${a.town} was taken. You can apply in the next launch.${s.auto?' Auto-apply will carry on.':''}`); return; }
-  if(!q.ok){ const f=q.checks.find(c=>!c.ok); s.auto=null; log(s,'ballot','bad',`Booking appointment: couldn't book (${f?f.t:'not eligible'}).`,true); note(s,'Booking appointment','You couldn\'t book',`${f?f.t:'You no longer qualify'}. The flat went to the next person.`); return; }
+  if(ranOut){ log(s,'ballot','bad',`Booking appointment: every ${a.flat} was taken before queue #${qn}. You can apply again.`,true); note(s,'Booking appointment','Flats ran out',`By the time queue #${qn} was called, every ${a.flat} in ${a.town} was taken. You can apply in the next launch.${s.auto?' Auto-apply will carry on.':''}`,{fmt:'letter', org:'Housing Office', dept:'Flat Bookings', logo:'🏢', re:`Booking appointment, queue #${qn}`, sign:'Sales Officer'}); return; }
+  if(!q.ok){ const f=q.checks.find(c=>!c.ok); s.auto=null; log(s,'ballot','bad',`Booking appointment: couldn't book (${f?f.t:'not eligible'}).`,true); note(s,'Booking appointment','You couldn\'t book',`${f?f.t:'You no longer qualify'}. The flat went to the next person.`,{fmt:'letter', org:'Housing Office', dept:'Flat Bookings', logo:'🏢', re:`Booking appointment, queue #${qn}`, sign:'Sales Officer'}); return; }
   const id=bookFlat(s,L,q,a); s.auto=null;
   const p=s.props.find(x=>x.id===id);
-  note(s,'Booking appointment','You booked a flat!',`${p.label} for ${moneyFull(p.price)}${q.grant?` with ${moneyFull(q.grant)} in grants`:''}${q.levy?`, after a ${moneyFull(q.levy)} resale levy`:''}. Keys ${qName(p.readyT)} (${yrsTxt(p.readyT-s.t)}). MOP ends ${qName(p.mopT)}. You'll pay about ${moneyFull(p.atKeys)} at key collection.`);
+  note(s,'Booking appointment','You booked a flat!',`${p.label} for ${moneyFull(p.price)}${q.grant?` with ${moneyFull(q.grant)} in grants`:''}${q.levy?`, after a ${moneyFull(q.levy)} resale levy`:''}. Keys ${qName(p.readyT)} (${yrsTxt(p.readyT-s.t)}). MOP ends ${qName(p.mopT)}. You'll pay about ${moneyFull(p.atKeys)} at key collection.`,{fmt:'letter', org:'Housing Office', dept:'Flat Bookings', logo:'🏢', re:`Flat booking confirmed: ${p.label}`, sign:'Sales Officer'});
 }
 function resetStreak(s){ s.streak={n:0,startT:null,stdFails:0}; }
 function bookFlat(s,L,q,a){
@@ -2060,6 +2176,7 @@ function toast(msg){ const el=document.getElementById('toast'); el.textContent=m
 function render(){
   document.body.classList.toggle('in-game', UI.screen==='game');
   if(UI.screen==='title') app.innerHTML=titleHTML();
+  else if(UI.screen==='pick') app.innerHTML=pickHTML();
   else if(UI.screen==='setup') app.innerHTML=setupHTML();
   else if(UI.screen==='game') app.innerHTML=gameHTML();
   else if(UI.screen==='end') app.innerHTML=endHTML();
@@ -2068,60 +2185,65 @@ function render(){
   applyTut();
 }
 
-/* ---------- Tutorial ---------- */
+/* ---------- Tutorial: 4 short steps. Everything else is a one-time tip the first time it matters. ---------- */
 const TUT=[
-  {t:'Welcome!', b:()=>`<p>Each turn is 3 months. You play from ${CFG.startYear} until age ${S.endAge}.</p><p>Read the news, then decide: buy, sell, hold, rent or wait.</p><p class="small">Skip any time. The Tutorial button at the bottom brings it back.</p>`},
-  {sel:'.hud', t:'Your scoreboard', b:()=>`<p>Your date, age, cash, CPF and net worth.</p>`},
+  {sel:'.hud', tgt:'.journey', t:'Welcome! Here\'s the finish line', b:()=>`<p>Each turn is 3 months. The game ends at age ${S.endAge}, the 🏁. You're the 🚶 on the track.</p><p>Your <b>score so far</b> shows at the top after year 1. Your final score is set when you cross the finish.</p><p class="small">We'll show a quick tip the first time you meet something new. Tap <b>Tutorial</b> at the bottom to see this again.</p>`},
   {sel:'.news', t:'The news', b:()=>`<p>One headline per quarter. It hints at where prices and loan rates are going, you interpret how it will impact you.</p><p class="small">Prices react over the next few quarters, so there's time to act.</p>`},
-  {sel:'.scene-wrap', t:'Where you live', b:()=>`<p>This is your home right now.</p><div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built.</span></div>`},
-  {t:'What a life choice looks like', b:()=>`<p>Every few quarters, life asks you to decide. Each option shows its cost and what it does to your family:</p>
-    <div class="tile" style="cursor:default"><span class="t1"><span>A week in Japan</span><span class="odds">$7,000</span></span><span class="small">For 4 people. Good food, good memories.</span><span class="fx"><b class="up">Harmony +4</b><b class="up">Comfort +3</b></span></div>
-    <div class="tile" style="cursor:default"><span class="t1"><span>Stick with MRT and Grab</span><span class="odds">$0</span></span><span class="small">Keep the money working for you.</span><span class="fx"><b>Harmony –</b><b class="down">Comfort −2</b></span></div>
-    <p class="small" style="margin-top:-2px"><b style="color:var(--good)">Green +</b> goes up · <b style="color:var(--bad)">Red −</b> goes down · <b>–</b> no change</p>
-    <ul><li><b>Harmony</b>: how close your family is.</li><li><b>Comfort</b>: how well your home and life suit you.</li><li>Both count towards your final score.</li></ul>`},
-  {sel:'#tut-fam', t:'Your household', b:()=>`<p>Who lives with you, and their ages.</p><p>Life brings choices, like a car or a holiday. Each one changes your cash, your <b>family harmony</b> and your <b>comfort</b> (does your home fit your family?).</p>`},
-  {sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> tags warn you about MOP, SSD and deadlines.</p>`},
-  {sel:'details.flow.money', t:'Monthly money', b:()=>`<p>Tap to see money coming in and going out.</p><p><b>Losing</b> means your cash shrinks every month.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="ballot"]', t:'Ballot', b:()=>`<p>Apply for a new HDB flat (BTO). You can see your odds before you apply.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="buy"]', t:'Buy', b:()=>`<p>Browse homes on PropertyGuni. Tap one to see the full cost.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="sell"]', t:'Sell', b:()=>`<p>Sell a home. If you live there, you can stay 3 more months, then pick where to go next.</p>`},
-  {sel:'.dock', btn:'.dock [data-s="home"]', t:'Living', b:()=>`<p>Live in a home you own, with your parents, or rent.</p>`},
-  {sel:'.dock', btn:'.dock [data-a="next"], .dock [data-s="skip"]', t:'Move time forward', b:()=>`<p><b>Next quarter</b> moves 3 months ahead.</p><p><b>Skip ahead</b> jumps to your keys, the end of MOP, or a few years on. It stops early in the quarter anything happens, like a life choice, so you never miss one.</p>`},
-  {t:'Rules to remember', b:()=>`<ul>
-    <li>Already own an HDB flat? You can buy a resale flat, but must sell the old one within 6 months.</li>
-    <li>During the <b>MOP</b> you can't sell, rent out the whole flat, or buy private property.</li>
-    <li>Own private property? You can buy a resale HDB (no grants, no HDB loan), but must sell the private home within 6 months.</li>
-    <li>Sell private property within 4 years and you pay <b>SSD</b>.</li>
-    <li>If your debt passes 12 months of income, the bank sells your home.</li>
-  </ul><p class="small">Tap <b>Rules</b> any time for more, including a list of terms.</p>`}
+  {sel:'.dock', tgt:'.dock-actions', t:'Your moves', b:()=>`<ul><li><b>Ballot</b>: apply for a new HDB flat (BTO).</li><li><b>Buy</b>: browse resale and new homes.</li><li><b>Sell</b>: sell a home you own.</li><li><b>Living</b>: where you stay right now.</li></ul>`},
+  {sel:'.dock', btn:'.dock [data-s="skip"]', t:'Your turn!', b:()=>`<p>Press <b>Skip ahead</b> to jump forward: a year, a few years, or straight to your keys. It stops whenever something needs you.</p><p class="small">Want to go slower? <b>Next quarter</b> moves just 3 months.</p>`}
 ];
+/* Tips: shown once each (remembered on this device), at most one per quarter, only when nothing else is on screen */
+const TIPS=[
+  {k:'crane', c:s=>s.props.some(p=>s.t<p.readyT && (p.kind==='BTO'||p.kind==='SBF'||p.kind==='NL'||p.kind==='EC')), sel:'.scene-wrap', t:'A crane means it\'s being built', b:()=>`<div class="tut-pic"><canvas id="tutcrane" width="60" height="72"></canvas><span>When you see this crane, a home you bought is still being built, e.g. a new launch or BTO. Until the keys come, you live where you are now.</span></div>`},
+  {k:'debt', c:s=>s.cash<0, sel:'.hud', t:'Your cash is below zero', b:()=>`<p>You're borrowing to cover the gap, and that debt grows at 7% a year.</p><p>If it passes about <b>12 months of your income</b>, the bank sells your home for you. Cut costs, rent out a room, or sell before that happens.</p>`},
+  {k:'losing', c:s=>monthlyFlow(s).net<0, sel:'details.flow.money', t:'You\'re spending more than you earn', b:()=>`<p><b>Monthly money</b> says "losing", so your cash shrinks every month.</p><p class="small">Tap it to see where the money goes.</p>`},
+  {k:'props', c:s=>s.props.length>0, sel:'#tut-props', t:'Your properties', b:()=>`<p>Your homes, with their value, loan and equity.</p><p><b class="neg">Red</b> and yellow tags warn you about MOP, SSD and deadlines.</p>`},
+  {k:'mop', c:s=>s.props.some(p=>p.mopT!=null && s.t<p.mopT && s.t>=p.readyT), sel:'#tut-props', t:'MOP: the minimum occupation period', b:()=>`<p>During the MOP you can't sell the flat, rent out the whole flat, or buy private property.</p><p class="small">The yellow tag shows when it ends. The game reminds you when it's up.</p>`},
+  {k:'ssd', c:s=>s.props.some(p=>ssdRate(p,s)>0), sel:'#tut-props', t:'SSD: seller\'s stamp duty', b:()=>`<p>Sell private property within 4 years of buying and you pay SSD: 16%, 12%, 8% then 4%.</p><p class="small">The red tag shows today's rate.</p>`},
+  {k:'fam', c:s=>s.t>=2, sel:'#tut-fam', t:'Your household', b:()=>`<p><b>Harmony</b> is how close your family is. <b>Comfort</b> is whether your home fits everyone.</p><p>Both count towards your final score, alongside your wealth.</p>`},
+  {k:'nextq', c:s=>s.t>=3, sel:'.dock', btn:'.dock [data-a="next"]', t:'Need to time it closely?', b:()=>`<p><b>Next quarter</b> moves just 3 months, for when timing matters, like selling right after your MOP or waiting for a rate cut.</p>`},
+  {k:'rules', c:s=>s.t>=6, sel:'#app [data-s="help"]', t:'Rules and terms', b:()=>`<p>Forgot what ABSD or TDSR means? Tap <b>Rules</b> any time for the rules and a list of terms.</p>`}
+];
+const TIPK=CFG.key+'.tips';
+let TIPSEEN=(()=>{ try{ const L=JSON.parse(localStorage.getItem(TIPK)||'[]'); return Array.isArray(L)?L:[]; }catch(e){ return []; } })();
+const tipSeen = k => TIPSEEN.includes(k);
+function tipMark(k){ if(tipSeen(k)) return; TIPSEEN.push(k); try{ localStorage.setItem(TIPK,JSON.stringify(TIPSEEN)); }catch(e){} }
+function pickTip(){ if(S.t<1 || UI.tipT===S.t) return; const tp=TIPS.find(x=>!tipSeen(x.k) && x.c(S) && document.querySelector(x.sel)); if(tp){ UI.tip=tp; UI.tipT=S.t; tipMark(tp.k); } }
+const curTut = () => UI.screen!=='game' ? null : UI.tut!=null ? TUT[UI.tut] : UI.tip||null;
 function tutHTML(){
-  const i=UI.tut, st=TUT[i], n=TUT.length, last=i===n-1, pos=!st.sel?'mid':st.sel==='.dock'?'top':'bot';
-  return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="Tutorial">
-    <div class="row" style="justify-content:space-between"><span class="big-t">Tutorial</span>${last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
+  const tip=UI.tut==null, i=UI.tut, st=curTut(), n=TUT.length, last=i===n-1, pos=!st.sel?'mid':'float';
+  return `<div class="tut-dim"></div><div class="tut-arrow" id="tut-arrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2 3 13h6v9h6v-9h6z" fill="#ffcd3c" stroke="#17202f" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="tut-card ${pos}" role="dialog" aria-modal="true" aria-label="${tip?'Tip':'Tutorial'}">
+    <div class="row" style="justify-content:space-between"><span class="big-t">${tip?'💡 Tip':`Tutorial · ${i+1} of ${n}`}</span>${tip||last?'':'<button class="btn sm" data-a="tut-skip">Skip</button>'}</div>
     <h2>${st.t}</h2><div class="stack" style="gap:8px">${st.b()}</div>
-    <div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Start playing':'Next'}</button></div>
+    ${tip?'<button class="btn primary block" data-a="tip-ok">Got it</button>':`<div class="setup-nav"><button class="btn" data-a="tut-back" ${i===0?'disabled':''}>Back</button><button class="btn primary" data-a="tut-next">${last?'Got it':'Next'}</button></div>`}
   </div>`;
 }
 function applyTut(){
-  document.body.classList.toggle('tut-on', UI.tut!=null && UI.screen==='game');
+  const st=curTut();
+  document.body.classList.toggle('tut-on', !!st);
   document.querySelectorAll('.tut-hl,.tut-btn').forEach(e=>e.classList.remove('tut-hl','tut-btn'));
-  if(UI.tut==null || UI.screen!=='game') return;
+  if(!st) return;
   const cc=document.getElementById('tutcrane'); if(cc){ const c=cc.getContext('2d'); c.imageSmoothingEnabled=false; px(c,0,0,60,70,'#c8ebff'); px(c,0,70,60,2,PAL.grass); drawCrane(c,30); }
-  const st=TUT[UI.tut]; if(!st || !st.sel) return;
+  if(!st.sel) return;
   const el=document.querySelector(st.sel); if(!el) return;
   el.classList.add('tut-hl');
   if(st.btn) document.querySelectorAll(st.btn).forEach(b=>b.classList.add('tut-btn'));
   if(st.sel!=='.dock') window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-16), behavior:'auto'});
-  // Point at it. The card keeps its full height; the arrow stays clear of it.
+  // Point at it, and hang the card off the arrow's tail so the eye goes target → arrow → text in one line
   const arrow=document.getElementById('tut-arrow'), card=layer.querySelector('.tut-card');
-  const target = st.btn ? document.querySelector(st.btn) : el, r=target.getBoundingClientRect();
-  if(card){ card.style.maxHeight=''; card.style.top='';
-    if(st.sel==='.dock'){ const dt=document.querySelector('.dock').getBoundingClientRect().top; card.style.top=Math.max(12, Math.round(dt-card.getBoundingClientRect().height-52))+'px'; } }
-  if(arrow){ arrow.hidden=false; arrow.style.left=Math.round(r.left+r.width/2-17)+'px';
-    if(st.sel==='.dock'){ arrow.style.top=Math.round(r.top-40)+'px'; arrow.classList.add('down'); }
-    else { const cardTop=card?card.getBoundingClientRect().top:window.innerHeight; let y=r.bottom+4; if(y+40>cardTop) y=Math.max(r.top+6, Math.min(r.top+52, cardTop-44)); arrow.style.top=Math.round(y)+'px'; arrow.classList.remove('down'); } }
+  const target = (st.btn && document.querySelector(st.btn)) || (st.tgt && document.querySelector(st.tgt)) || el, r=target.getBoundingClientRect();
+  if(!card || !arrow) return;
+  const vh=window.innerHeight, AH=34, ch=card.getBoundingClientRect().height;
+  let ay, cy, up=true;
+  if(r.bottom+AH+ch+8 <= vh){ ay=r.bottom+2; cy=ay+AH-4; }                 // room below: card under the target
+  else if(r.top-AH-ch-8 >= 0){ ay=r.top-AH-2; cy=ay-ch+4; up=false; if(st.sel==='.dock'){ const dt=document.querySelector('.dock').getBoundingClientRect().top; cy=Math.min(cy, dt-ch-2); } }       // room above (the dock): card sits above the whole dock so no button is hidden
+  else { cy=Math.max(8, vh-ch-8); ay=Math.max(r.top+4, cy-AH+4); cy=ay+AH-4; }  // tall target: point into its visible part
+  card.style.top=Math.round(cy)+'px';
+  arrow.hidden=false; arrow.style.top=Math.round(ay)+'px';
+  arrow.style.left=Math.round(clamp(r.left+r.width/2-17, 8, window.innerWidth-42))+'px';
+  arrow.classList.toggle('down', !up);
 }
+window.addEventListener('resize', ()=>{ if(curTut()) applyTut(); });
 function tutGo(i){ UI.tut = (i<0||i>=TUT.length) ? null : i; renderLayer(); applyTut(); if(UI.tut==null) window.scrollTo(0,0); }
 function postRender(){
   const cv=document.getElementById('scene');
@@ -2174,37 +2296,39 @@ function propBlock(i){
   const frOwner = o => u.partner && (sp.type==='HDB'||sp.type==='EC') && keyOwners(o).some(j=>(j===0?u.me:u.pt).cit==='FR');
   const sel=(key,opts,val,label)=>`<label class="field" for="sel-${key.replace(/\./g,'-')}"><span>${label}</span><select class="sel" id="sel-${key.replace(/\./g,'-')}" data-k="${key}">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
   const distOpts=Object.keys(DIST).map(d=>[d,`D${d} · ${DIST[d][0]} (${DIST[d][1]})`]);
-  const builtBlk = `<span class="qlabel">When was it built (TOP year)?</span><div class="opts">${chip(k+'.builtKnown',false,'Not sure',!sp.builtKnown)}${chip(k+'.builtKnown',true,'I know the year',sp.builtKnown)}</div>${sp.builtKnown?(sp.type==='HDB'&&sp.flat==='Executive'?slider(k+'.built','Year built',1984,1997,1,'year'):slider(k+'.built','Year built',1970,2026,1,'year')):'<p class="small">We\'ll estimate its age from when you bought it. Knowing the real year makes the value and lease more accurate.</p>'}`;
+  const builtBlk = `<span class="qlabel">When was it built (TOP year)?</span><div class="opts">${chip(k+'.builtKnown',false,'Not sure',!sp.builtKnown)}${chip(k+'.builtKnown',true,'I know the year',sp.builtKnown)}</div>${sp.builtKnown?(sp.type==='HDB'&&sp.flat==='Executive'?slider(k+'.built','Year built',1984,1997,1,'year'):slider(k+'.built','Year built',1970,2026,1,'year')):`<p class="small">${sp.loanMode==='inh'?`We'll assume it's about ${INH_AGE[sp.type]||30} years old, like most homes parents pass on.`:'We\'ll estimate its age from when you bought it.'} Knowing the real year makes the value and lease more accurate.</p>`}`;
   let h=`<div class="person"><h3>Property ${i+1}</h3>`;
   if(u.partner) h+=`<span class="qlabel">Whose name is it in?</span><div class="opts">${[['me','Mine'],['pt','My spouse\'s'],['both','Both of us']].map(([o,l])=>chip(k+'.owner',o,l,sp.owner===o,frOwner(o))).join('')}</div>`;
   h+=`<span class="qlabel">What kind of home?</span><div class="opts">${[['HDB','HDB flat'],['EC','EC'],['CONDO','Condo'],['LANDED','Landed']].map(([t,l])=>chip(k+'.type',t,l,sp.type===t, otherPublic&&(t==='HDB'||t==='EC'))).join('')}</div>`;
+  // Loan comes right after the kind of home: an inherited home skips the purchase questions below
+  const lm=sp.loanMode||'auto', inh=lm==='inh';
+  h+=`<span class="qlabel">Loan still owed</span><div class="opts">${chip(k+'.loanMode','auto','Estimate it',lm==='auto')}${chip(k+'.loanMode','custom','I know the amount',lm==='custom')}${chip(k+'.loanMode','none','Fully paid',lm==='none')}${chip(k+'.loanMode','inh','Inherited it',inh)}</div>
+    ${lm==='custom'?slider(k+'.loanAmt','Loan left',0,Math.max(100000,sp.price),10000,'money'):inh?'<p class="small">No loan, no CPF used, and it doesn\'t count as a subsidised purchase. It still counts as a home you own for ABSD.</p>':lm==='none'?'<p class="small">All equity. The CPF you used still goes back to your OA when you sell.</p>':''}`;
+  const priceL = inh ? 'What it\'s worth today (rough guess)' : 'Price paid';
   if(sp.type==='HDB') h+=`<div class="opts">${['3-room','4-room','5-room','Executive'].map(f=>chip(k+'.flat',f,f,sp.flat===f)).join('')}</div>
       <div class="opts">${Object.entries(RESALE).map(([t,v])=>chip(k+'.tier',t,v.name,sp.tier===t)).join('')}</div>
       ${sel(k+'.town',RESALE[sp.tier].eg.map(x=>[x,x]),RESALE[sp.tier].eg.includes(sp.town)?sp.town:RESALE[sp.tier].eg[0],'Town')}
-      <div class="opts">${[['BTO','Bought as BTO'],['grant','Resale, with a CPF grant'],['nogrant','Resale, no grant']].map(([r,l])=>chip(k+'.route',r,l,sp.route===r,sp.flat==='Executive'&&r==='BTO')).join('')}</div>
+      ${inh?'':`<div class="opts">${[['BTO','Bought as BTO'],['grant','Resale, with a CPF grant'],['nogrant','Resale, no grant']].map(([r,l])=>chip(k+'.route',r,l,sp.route===r,sp.flat==='Executive'&&r==='BTO')).join('')}</div>
       ${sp.flat==='Executive'?'<p class="small">Executive flats were built from the mid-1980s to the mid-1990s, so yours was bought resale.</p>':''}
-      ${slider(k+'.year','Year you got the keys',1995,2026,1,'year')}
-      ${sp.route!=='BTO'?builtBlk:''}
-      ${slider(k+'.price','Price paid',100000,1300000,10000,'money')}`;
+      ${slider(k+'.year','Year you got the keys',1995,2026,1,'year')}`}
+      ${sp.route!=='BTO'||inh?builtBlk:''}
+      ${slider(k+'.price',priceL,100000,1300000,10000,'money')}`;
   if(sp.type==='EC') h+=`<div class="opts">${Object.keys(EC_BEDS).map(b=>chip(k+'.ecBeds',b,b,sp.ecBeds===b)).join('')}</div>
       ${sel(k+'.town',EC_TOWNS.map(x=>[x,x]),EC_TOWNS.includes(sp.town)?sp.town:'Sengkang','Town')}
-      ${slider(k+'.year','Year you got the keys',2005,2026,1,'year')}
-      ${slider(k+'.price','Price paid',500000,2500000,10000,'money')}`;
+      ${inh?'':slider(k+'.year','Year you got the keys',2005,2026,1,'year')}
+      ${slider(k+'.price',priceL,500000,2500000,10000,'money')}`;
   if(sp.type==='CONDO') h+=`${sel(k+'.dist',distOpts,sp.dist,'District')}
       <div class="opts">${Object.keys(BEDS).map(b=>chip(k+'.beds',b,b,sp.beds===b)).join('')}</div>
       <div class="opts">${[[99,'99-yr lease'],['999','999-yr'],['FH','Freehold']].map(([t,l])=>chip(k+'.tenure',t,l,sp.tenure===t)).join('')}</div>
-      ${slider(k+'.year','Year bought',2000,2026,1,'year')}
+      ${inh?'':slider(k+'.year','Year bought',2000,2026,1,'year')}
       ${builtBlk}
-      ${slider(k+'.price','Price paid',400000,6000000,50000,'money')}`;
+      ${slider(k+'.price',priceL,400000,6000000,50000,'money')}`;
   if(sp.type==='LANDED') h+=`<div class="opts">${Object.entries(LANDED).map(([t,v])=>chip(k+'.landed',t,v.name,sp.landed===t)).join('')}</div>
       ${sel(k+'.dist',distOpts,sp.dist,'District')}
       <div class="opts">${[[99,'99-yr lease'],['999','999-yr'],['FH','Freehold']].map(([t,l])=>chip(k+'.tenure',t,l,sp.tenure===t)).join('')}</div>
-      ${slider(k+'.year','Year bought',1990,2026,1,'year')}
+      ${inh?'':slider(k+'.year','Year bought',1990,2026,1,'year')}
       ${builtBlk}
-      ${slider(k+'.price','Price paid',1500000,20000000,100000,'money')}`;
-  const lm=sp.loanMode||'auto';
-  h+=`<span class="qlabel">Loan still owed</span><div class="opts">${chip(k+'.loanMode','auto','Estimate it',lm==='auto')}${chip(k+'.loanMode','custom','I know the amount',lm==='custom')}${chip(k+'.loanMode','none','Fully paid',lm==='none')}${chip(k+'.loanMode','inh','Inherited, no loan',lm==='inh')}</div>
-    ${lm==='custom'?slider(k+'.loanAmt','Loan left',0,Math.max(100000,sp.price),10000,'money'):lm==='inh'?'<p class="small">No loan, no CPF used, and it doesn\'t count as a subsidised purchase. It still counts as a home you own for ABSD.</p>':lm==='none'?'<p class="small">All equity. The CPF you used still goes back to your OA when you sell.</p>':''}`;
+      ${slider(k+'.price',priceL,1500000,20000000,100000,'money')}`;
   return h+`<p class="small" id="est-${i}">${estLine(i)}</p></div>`;
 }
 function previewProp(sp,u){
@@ -2215,6 +2339,7 @@ function previewProp(sp,u){
 function estLine(i){
   const u=UI.setup, sp=u.props[i], p=previewProp(sp,u); if(!p||!p.est) return '';
   const e=p.est, idxN=p.kind==='HDB'?'HDB resale prices':'private home prices', ch=(e.g-1)*100;
+  if(sp.loanMode==='inh') return `Estimated value in ${CFG.startYear}: <b>${moneyFull(p.valBase)}</b>. ${e.mode==='high'?'Your guess is well above typical prices for this kind of home, so the game caps it.':e.mode==='low'?'Your guess is well below typical prices for this kind of home, so the game raises it.':'Based on your guess of what it\'s worth.'}`;
   let why=`You paid ${moneyFull(sp.price)} in ${sp.year}. ${idxN[0].toUpperCase()+idxN.slice(1)} are ${ch>=0?'up':'down'} about ${Math.abs(ch).toFixed(0)}% since then${e.lr<.995?`, and the shorter lease takes off about ${((1-e.lr)*100).toFixed(0)}%`:''}.`;
   if(e.mode==='bto') why=`BTO flats are valued at today's resale prices for a similar flat, not the subsidised price you paid (${moneyFull(sp.price)}).`;
   else if(e.mode==='high') why+=` That comes to ${moneyFull(e.paidV)}, well above typical prices for this kind of home, so the game caps it. Check the town type, flat size or district.`;
@@ -2222,13 +2347,80 @@ function estLine(i){
   return `Estimated value in ${CFG.startYear}: <b>${moneyFull(p.valBase)}</b>. ${esc(why)}`;
 }
 function setupSubs(u){ let n=u.pastSubs; for(let i=0;i<u.nProps;i++){ const sp=u.props[i]; if(sp.loanMode==='inh') continue; if(sp.type==='EC' || (sp.type==='HDB'&&sp.route!=='nogrant')) n++; } return Math.min(2,n); }
+/* Live score: the same formula as the end screen */
+function scoreOf(s){ const ratio=(netWorth(s)-s.startNW)/Math.max(1,s.stats.income), wealth=clamp(Math.round(100*(1-Math.exp(-ratio*1.2))),0,100);
+  const avgC=s.comfortN?s.comfortSum/s.comfortN:comfort(s).score; let sc=Math.round(.8*wealth+.1*avgC+.1*Math.round(s.harm??70)); if(s.stats.forced) sc-=8; sc=clamp(sc,1,99); return s.bankrupt?Math.min(sc,5):sc; }
+function journeyHTML(start, age, end){
+  const span=Math.max(1,end-start), p=clamp((age-start)/span,0,1), left=Math.max(0,end-age), ticks=[];
+  for(let d=Math.ceil((start+1)/10)*10; d<end; d+=10) ticks.push(d);
+  return `<div class="journey" role="progressbar" aria-label="Progress to the finish at age ${end}" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100">
+    <div class="jtrack"><i style="width:${p*100}%"></i>${ticks.map(d=>`<span class="jtick" style="left:${(d-start)/span*100}%"><b>${d}</b></span>`).join('')}<span class="jme" style="left:max(10px,${p*100}%)" aria-hidden="true">🚶</span><span class="jflag" aria-hidden="true">🏁<b>${end}</b></span></div>
+    <div class="jline"><span>Started at ${start}</span><span><b>${yrsTxt(left*4)}</b> to the finish · ${Math.round(p*100)}% done</span></div></div>`; }
+function playerSummary(u){
+  const inc=u.me.income+(u.partner?u.pt.income:0);
+  return `<div class="summary">
+      ${u.nick?`<div style="grid-column:1/-1"><span class="lbl">Name</span><b>${esc(u.nick)}</b></div>`:''}
+      <div><span class="lbl">Player</span><b>${u.partner?'Couple':'Single'}, age ${u.me.age}${u.partner?` and ${u.pt.age}`:''}</b></div>
+      <div><span class="lbl">Kids</span><b>${u.kidsNow?u.kidsNow:'None'}</b></div>
+      <div><span class="lbl">Citizenship</span><b>${CIT[u.me.cit]}${u.partner?' + '+CIT[u.pt.cit]:''}</b></div>
+      <div><span class="lbl">Household income</span><b>${moneyFull(inc)}/mo</b></div>
+      <div><span class="lbl">CPF OA</span><b>${moneyFull((u.me.cit!=='FR'?u.me.oa:0)+(u.partner&&u.pt.cit!=='FR'?u.pt.oa:0))}</b></div>
+      <div><span class="lbl">Cash</span><b>${moneyFull(u.cash)}</b></div>
+      <div style="grid-column:1/-1"><span class="lbl">HDB status</span><b>${['First-timer','Second-timer','Both subsidies used'][setupSubs(u)]}</b></div>
+      <div style="grid-column:1/-1"><span class="lbl">Now</span><b>${esc(homeText(u))}</b></div>
+      <div style="grid-column:1/-1"><span class="lbl">Game length</span><b>${Math.max(0,u.endAge-u.me.age)} years · starts ${CFG.startYear}</b></div>
+    </div>`;
+}
+/* Quick start: a random but believable Singapore household */
+function randomSetup(){
+  const u=defaultSetup(), R=Math.random, ri=(a,b)=>Math.floor(rnd(a,b+1)), r250=x=>Math.round(x/250)*250, r5k=x=>Math.round(x/5000)*5000;
+  const cit=()=>{ const r=R(); return r<.85?'SC':r<.97?'PR':'FR'; };
+  const mk=(age,c)=>({age, cit:c, oa:0, income:r250(clamp((2800+(age-22)*230)*Math.exp(randn()*.35),1800,20000))});
+  u.partner=R()<.6; u.nick=pick(['Jia Hui','Wei Ming','Aisha','Ravi','Mei Ling','Darren','Siti','Kumar','Hui Min','Jun Jie','Priya','Ahmad']);
+  u.me=mk(ri(24,45), R()<.92?'SC':cit());
+  if(u.partner) u.pt=mk(clamp(u.me.age+ri(-4,4),22,60), cit());
+  [u.me,u.pt].forEach(p=>{ p.oa = p.cit==='FR' ? 0 : clamp(r5k((p.age-23)*12*Math.min(p.income,CFG.owCeil)*.23*rnd(.35,.7)),5000,600000); });
+  u.cash=clamp(r5k((u.me.income+(u.partner?u.pt.income:0))*rnd(4,20)),5000,1500000);
+  u.kidsNow = u.partner && u.me.age>=28 ? pick([0,0,1,1,2,2,3]) : 0;
+  u.parents = R()<(u.me.age<40?.92:.75) ? 'alive' : 'passed';
+  u.nProps=0; u.pastSubs=0;
+  if(u.me.age>=28 && R()<(u.partner?.6:.35)){
+    u.nProps=1; const sp=u.props[0], k=R(); sp.owner=u.partner?'both':'me'; sp.loanMode='auto'; sp.builtKnown=false;
+    if(k<.7 && (u.partner || u.me.age>=35)){ sp.type='HDB'; sp.flat=pick(['3-room','4-room','4-room','5-room']); sp.tier=pick(['nm','nm','m','c']); sp.town=RESALE[sp.tier].eg[0]; sp.route=u.partner&&R()<.6?'BTO':pick(['grant','nogrant']); }
+    else if(k<.8 && u.partner){ sp.type='EC'; sp.ecBeds=pick(['3-bed','4-bed']); sp.town='Sengkang'; }
+    else if(k<.95 && u.me.income+(u.partner?u.pt.income:0)>=8000){ sp.type='CONDO'; sp.dist=pick([19,19,18,23,27,20,15,5]); sp.beds=pick(['2-bed','3-bed']); sp.tenure=99; }
+    else if(k>=.95){ sp.type='HDB'; sp.loanMode='inh'; sp.flat='4-room'; sp.tier='m'; sp.town='Bedok'; }
+    else u.nProps=0;   // can't afford a condo: starts without property
+    const young=Math.min(u.me.age, u.partner?u.pt.age:99), lo=Math.min(2025, Math.max(2008, CFG.startYear-1-(young-25)));
+    if(u.nProps){ sp.year=ri(lo,2025); sp.price=defPrice(sp); }
+  }
+  if(u.nProps) u.live='own0';
+  else if(u.parents==='alive' && (u.me.age<33 || R()<.3)) u.live='parents';
+  else { const hh=u.me.income+(u.partner?u.pt.income:0); u.live='rent'; u.rentType = hh>=12000 ? pick(['hdb','condo']) : hh>=7000 ? pick(['hdb','room']) : 'room'; }
+  u.endAge=65; u.step=5;
+  return u;
+}
+function pickHTML(){
+  const u=UI.setup;
+  if(UI.pickRand && u) return `<div class="stack">
+    <div class="card stack"><span class="lbl">Quick start</span><h2>Meet your player</h2><p class="lead">A random Singapore household. Play as them, roll another, or change the details.</p>${playerSummary(u)}</div>
+    <button class="btn primary block" data-a="begin">Start the game</button>
+    <div class="setup-nav"><button class="btn" data-a="pick-reroll">🎲 Another player</button><button class="btn" data-a="pick-edit">Customise this player</button></div>
+    <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
+  return `<div class="stack"><h2>How do you want to start?</h2>
+    <div class="tiles">
+      <button class="tile" data-a="pick-rand"><span class="t1"><span>🎲 Quick start</span><span class="odds">10 secs</span></span><span class="small">We make up a random player for you. Jump straight into the game.</span></button>
+      <button class="tile" data-a="pick-own"><span class="t1"><span>✏️ Build my own</span><span class="odds">2 mins</span></span><span class="small">Enter your own age, income, CPF and property. The closer to your real life, the more your result means.</span></button>
+    </div>
+    <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
+}
 function setupHTML(){
   const u=UI.setup, st=u.step, N=6;
   let body='';
   if(st===0) body=`<h2>Who's buying?</h2><p class="lead">Play as yourself or invent a player. Rough numbers are fine.</p>
     <div class="opts">${chip('partner',false,'Just me',!u.partner)}${chip('partner',true,'Me and my spouse or partner',u.partner)}</div>
     <label class="field" for="in-nick"><span>Player name <em>optional, shown on your score card</em></span><input id="in-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick)}" placeholder="e.g. Jia Hui"></label>
-    <span class="qlabel">Kids now</span><div class="opts">${[0,1,2,3,4].map(n=>chip('kidsNow',n,n===0?'None':String(n),u.kidsNow===n)).join('')}</div>
+    <span class="qlabel">Kids now</span><div class="opts">${[0,1,2,3,4].map(n=>chip('kidsNow',n,n===0?'None':kidHeads(n),u.kidsNow===n)).join('')}</div>
     <span class="qlabel">Your parents</span><div class="opts">${chip('parents','alive','Still with us',u.parents!=='passed')}${chip('parents','passed','Passed on',u.parents==='passed')}</div>
     <div class="note">Treat this like your real property journey. The closer your player is to you, the more the result means.</div>`;
   if(st===1) body=`<h2>Income and citizenship</h2><p class="lead">Gross monthly salary. CPF and bonuses are worked out for you. Citizenship decides your ABSD and which homes you can buy.</p>
@@ -2244,7 +2436,7 @@ function setupHTML(){
       ${u.nProps>0?propBlock(0):''}${u.nProps>1?propBlock(1):''}
       <span class="qlabel">Before this, did you buy (and later sell) a BTO, EC or a flat with a CPF grant?</span>
       <div class="opts">${[[0,'No'],[1,'Once'],[2,'Twice']].map(([n,l])=>chip('pastSubs',n,l,u.pastSubs===n)).join('')}</div>
-      ${u.nProps===2 && u.props.some(sp=>(sp.type==='HDB'||sp.type==='EC') && sp.year>CFG.startYear-5) && u.props.some(sp=>sp.type==='CONDO'||sp.type==='LANDED')?`<div class="warnbox">In real life, nobody in an HDB or EC household can buy private property during the MOP, even in a spouse's name. The game will let you start like this, but check your dates.</div>`:''}
+      ${u.nProps===2 && u.props.slice(0,2).some(sp=>(sp.type==='HDB'||sp.type==='EC') && sp.loanMode!=='inh' && sp.year>CFG.startYear-5) && u.props.some(sp=>sp.type==='CONDO'||sp.type==='LANDED')?`<div class="warnbox">In real life, nobody in an HDB or EC household can buy private property during the MOP, even in a spouse's name. The game will let you start like this, but check your dates.</div>`:''}
       <div class="status">HDB status: <span class="badge ${subs>=2?'bad':subs===1?'warn':'good'}">${subs>=2?'Both subsidies used':subs===1?'Second-timer':'First-timer'}</span></div>
       <p class="small">Each household gets two subsidised purchases (BTO, SBF, new EC or a resale flat with grants). Second-timers get lower ballot odds and pay a resale levy.</p>`;
   }
@@ -2259,18 +2451,8 @@ function setupHTML(){
   }
   if(st===5){
     const inc=u.me.income+(u.partner?u.pt.income:0), bad=u.endAge<u.me.age+5;
-    u.endAge=70;
-    body=`<h2>Here's your player</h2><p class="lead">Everyone plays until age 70, so scores can be compared fairly.</p>
-    <div class="summary">
-      <div><span class="lbl">Player</span><b>${u.partner?'Couple':'Single'}, age ${u.me.age}</b></div>
-      <div><span class="lbl">Citizenship</span><b>${CIT[u.me.cit]}${u.partner?' + '+CIT[u.pt.cit]:''}</b></div>
-      <div><span class="lbl">Household income</span><b>${moneyFull(inc)}/mo</b></div>
-      <div><span class="lbl">HDB status</span><b>${['First-timer','Second-timer','Both subsidies used'][setupSubs(u)]}</b></div>
-      <div><span class="lbl">CPF OA</span><b>${moneyFull((u.me.cit!=='FR'?u.me.oa:0)+(u.partner&&u.pt.cit!=='FR'?u.pt.oa:0))}</b></div>
-      <div><span class="lbl">Cash</span><b>${moneyFull(u.cash)}</b></div>
-      <div style="grid-column:1/-1"><span class="lbl">Now</span><b>${esc(homeText(u))}</b></div>
-      <div style="grid-column:1/-1"><span class="lbl">Game length</span><b>${Math.max(0,u.endAge-u.me.age)} years · starts ${CFG.startYear}</b></div>
-    </div>`;
+    u.endAge=65;
+    body=`<h2>Here's your player</h2><p class="lead">Everyone plays until age 65, so scores can be compared fairly.</p>${playerSummary(u)}`;
   }
   return `<div class="stack">
     <div class="steps">${Array.from({length:N},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>
@@ -2302,10 +2484,10 @@ function gameHTML(){
   return `<header class="hud">
     <div class="hud-row">
       <div><div class="pix date">${qName(s.t)}</div><div class="tiny">BTO launch this quarter (${BTO_MONTH[qOf(s.t)]})${qOf(s.t)===CFG.sbfQ?' + SBF':''}</div></div>
+      <div class="scorebox"><div class="lbl">Score so far</div>${s.t<4?'<div class="pix big" style="color:var(--muted)">–</div><div class="tiny">after year 1</div>':`<div class="pix big" style="color:${scoreCol(scoreOf(s))==='#ffcd3c'?'var(--ink)':scoreCol(scoreOf(s))}">${scoreOf(s)}</div>`}</div>
       <div class="agebox"><div class="lbl">Age</div><div class="pix big">${Math.floor(me.age)}</div></div>
     </div>
-    <div class="lifebar" role="progressbar" aria-label="Game progress" aria-valuenow="${Math.round(prog*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog*100}%"></i></div>
-    <div class="lifebar-labels"><span>Age ${s.startAge}</span><span>${yrsTxt((s.endAge-me.age)*4)} to go</span><span>Age ${s.endAge}</span></div>
+    ${journeyHTML(s.startAge, me.age, s.endAge)}
     <div class="stats3">
       <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
@@ -2399,7 +2581,7 @@ function propCard(p){
 }
 function monthlyFlow(st=S){
   let take=0, oaIn=0, saIn=0, raIn=0, maIn=0, g=0; st.people.forEach(p=>{ if(!p.emp) return; const w=Math.min(p.income,CFG.owCeil), cpf=p.cit!=='FR'; g+=p.income; take+=p.income-(cpf?w*empRate(p.age):0); if(cpf){ oaIn+=w*oaRate(p.age); saIn+=w*saRate(p.age); raIn+=w*raRate(p.age); maIn+=w*maRate(p.age); } });
-  let cpfLife=0; st.people.forEach(p=>{ if(p.age>=65 && p.ra>0) cpfLife+=Math.min(p.ra, p.raPay||p.ra*.0058); }); take+=cpfLife;
+  const cpfLife=0;   // CPF LIFE starts at 65, when the game ends, so it isn't modelled
   const infl=Math.pow(1.02,st.t/4), living=livingCost(st,take,infl);
   const rent=LIVING[st.living]?rentCost(st.living,st):0;
   let mort=0,hold=0,rentIn=0;
@@ -2450,8 +2632,8 @@ function dockHTML(){
       <button class="btn" data-a="sheet" data-s="home">Living<small>where to stay</small></button>
     </div>
     <div class="dock-main">
-      <button class="btn primary" data-a="next" ${blocked?'disabled':''}>Next quarter <span class="pix" style="font-size:11px">${qName(s.t+1)}</span></button>
-      <button class="btn" data-a="sheet" data-s="skip" ${blocked?'disabled':''}>Skip ahead</button>
+      <button class="btn primary" data-a="sheet" data-s="skip" ${blocked?'disabled':''}>Skip ahead ⏩</button>
+      <button class="btn" data-a="next" ${blocked?'disabled':''} style="flex-direction:column;gap:0;line-height:1.1">Next quarter<small>${qName(s.t+1)}</small></button>
     </div>
   </div></nav>`;
 }
@@ -2460,16 +2642,19 @@ function dockHTML(){
 function renderLayer(){
   const prevScroll = layer.querySelector('.sheet,.modal')?.scrollTop || 0;
   let h='';
-  if(UI.screen==='game' && S && UI.tut!=null) h=tutHTML();
+  if(UI.screen==='game' && S && UI.tut==null && !UI.tip && !UI.sumEv && !UI.bigImg && !UI.sheet && !S.prompts.length && !S.over) pickTip();
+  if(UI.screen==='game' && S && (UI.tut!=null || UI.tip)) h=tutHTML();
   else if(UI.screen==='game' && S && UI.sumEv) h=sumHTML(UI.sumEv);
   else if(UI.bigImg) h=`<div class="overlay center"><div class="modal"><span class="big-t">Your score card</span><p class="small">If it didn't save, press and hold the picture and choose "Save image".</p><img src="${UI.bigImg}" alt="Your score card" style="width:100%;border:2px solid var(--ink);border-radius:12px"><button class="btn primary" data-a="img-close">Done</button></div></div>`;
   else if(UI.screen==='game' && S && S.prompts.length) h=modalHTML(S.prompts[0]);
   else if(UI.sheet) h=sheetHTML();
   layer.innerHTML=h;
   layer.querySelectorAll('canvas[data-sc]').forEach(cv=>{ try{ drawScene(cv, JSON.parse(cv.dataset.sc)); }catch(e){} });
+  layer.querySelectorAll('canvas[data-av]').forEach(cv=>{ try{ drawAvatar(cv, cv.dataset.av); }catch(e){} });
   const rc=document.getElementById('roomcv'); if(rc && S){ const p=S.props.find(x=>x.id===UI.impId); if(p) drawRoom(rc,p,UI.impPrev); }
   const el=layer.querySelector('.sheet,.modal'); if(el && UI.keepScroll) el.scrollTop=prevScroll;
   UI.keepScroll=false;
+  if(UI.tip) applyTut();
 }
 const amtTag = e => e.amt ? ` <b class="amt ${e.amt<0?'out':'in'}">${e.amt<0?'−':'+'}${moneyFull(Math.abs(e.amt))}</b>` : '';
 function sumHTML(se){
@@ -2515,6 +2700,7 @@ function helpHTML(){
   <details class="flow"><summary><span>HDB ownership</span></summary><p style="margin-top:8px">If you already own an HDB flat, you can buy a resale flat but must sell the old one within 6 months of completing the purchase. Or sell first: you can stay on for 3 months while you buy the next one. Singles can buy resale from 35, or from 21 if orphaned (at least one late parent was a citizen or PR). New 2-room Flexi flats need singles to be 35. During the MOP nobody in the household, owners or occupiers, can buy private property. After the MOP you can keep the flat and buy private, for example in the name of the spouse listed as occupier. If you or your spouse owns private property, you can still buy a resale HDB flat without a grant or HDB loan (no wait since July 2026), but the private home must be sold within 6 months of the flat's completion. If it isn't, it is sold for you at 5% below market. A BTO needs a 30-month wait after selling private property. Executive flats were last built in the mid-1990s, so they are all 30+ years old.</p></details>
   <details class="flow"><summary><span>Selling and moving</span></summary><p style="margin-top:8px">When you sell the home you live in, you get a 3-month extension of stay and the game asks your next move. Buy a resale home in that window and you move straight in, with no rent in between.</p></details>
   <details class="flow"><summary><span>Family, comfort and debt</span></summary><p style="margin-top:8px">Comfort compares the bedrooms you have with what your household needs: one for you, one per two kids, and one for parents living with you. In their 70s your parents may ask to move in. When they pass on, you inherit their home with no stamp duty, but it counts for ABSD on your next purchase, and a household can still only keep one HDB flat. Banks lend up to about 12 months of your income. Past that, a home is sold for you, and with nothing left you're bankrupt.</p></details>
+  ${S&&UI.screen==='game'?'<button class="btn" data-a="tips-reset">💡 Show tips again</button>':''}
   <p class="small">Prices, odds and rules are simplified from 2026 HDB, CPF, IRAS and MAS rules for a game. Not financial advice. For your real numbers, talk to ${esc(CFG.agent)} (${esc(CFG.handle)}).</p></div>`;
 }
 function chip2(a,v,label,on,dis){ return `<button type="button" class="opt" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${dis?'disabled':''}>${label}</button>`; }
@@ -2847,7 +3033,17 @@ function decoupleHTML(){
 function modalHTML(pr){
   const s=S;
   const wrap=inner=>`<div class="overlay center"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
-  if(pr.type==='note') return wrap(`<span class="big-t"${pr.game?' style="color:var(--bad)"':''}>${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2><p>${esc(pr.body)}</p>${pr.foot?`<p class="small" style="color:var(--muted,#6b7280)">* ${esc(pr.foot)}</p>`:''}<button class="btn primary" data-a="p-ok">OK</button>`);
+  if(pr.type==='note'){ const f=pr.fmt, foot=`${pr.foot?`<p class="small" style="color:var(--muted,#6b7280)">* ${esc(pr.foot)}</p>`:''}<button class="btn primary" data-a="p-ok">OK</button>`, T=`<h2 class="sr">${esc(pr.title)}</h2>`;
+    if(f==='chapter'){ const c=pr.ch; return wrap(`<span class="big-t">🏁 Checkpoint</span><h2>${esc(pr.title)}</h2>${journeyHTML(c.start,c.age,c.end)}
+      <div class="grid2"><div><span class="lbl">Score so far</span><b>${c.score} / 100</b></div><div><span class="lbl">Net worth</span><b>${money(c.nw)}</b></div></div>
+      <p><b>${c.left} more years</b> to the finish at ${c.end}. Your final score is set when you cross the 🏁.</p>
+      <p class="small">In a hurry? <b>Skip ahead</b> jumps years at a time and stops whenever something needs you.</p><button class="btn primary" data-a="p-ok">Keep going</button>`); }
+    if(f==='letter') return wrap(`${T}${letterHTML(s,pr)}${pr.letter?`<p>${esc(pr.body)}</p>`:''}${foot}`);
+    if(f==='news') return wrap(`${T}${newsHTML(s,pr)}${foot}`);
+    if(f==='bill') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2>${billHTML(s,pr)}<p>${esc(pr.body)}</p>${foot}`);
+    if(f==='tomb') return wrap(`${tombHTML(s,pr)}<h2>${esc(pr.title)}</h2><p>${esc(pr.body)}</p>${foot}`);
+    if(f==='ticket') return wrap(`<span class="big-t">${esc(pr.kicker)}</span><h2>${esc(pr.title)}</h2>${ticketHTML(s,pr)}<p>${esc(pr.body)}</p>${foot}`);
+    return wrap(`${picHead(picOf(pr),pr.kicker,pr.title,pr.game)}<p>${esc(pr.body)}</p>${foot}`); }
   if(pr.type==='mop'||pr.type==='ssd'){ const p=s.props.find(x=>x.id===pr.id); if(!p) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`);
     const sc=saleCalc(p), after=afterSale(s,p.id);
     const bCondo=maxBudget({kind:'CONDO',price:0,mkt:'pvt',flat:'3-bed'},after,{});
@@ -2876,9 +3072,12 @@ function modalHTML(pr){
       ${livingList(s).map(([k,v])=>tile('p-next',k,v.name,`${moneyFull(rentCost(k))}/mo`,v.note)).join('')}
     </div>`); }
   if(pr.type==='choice'){ const C=CHOICES[pr.id]; if(!C) return wrap(`<button class="btn primary" data-a="p-ok">OK</button>`); const o=C.opts(s,pr);
-    return wrap(`<span class="big-t">${esc(C.kicker)}</span><h2>${esc(C.title(s,pr))}</h2><p>${esc(C.body(s,pr))}</p>${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`).join('')}</div>`); }
+    const ph=(pr.id==='ask'||pr.id==='scam'||pr.id==='lovescam')?phoneOf(s,pr):null, ttl=C.title(s,pr), bdy=C.body(s,pr);
+    const head = ph ? `<h2 class="sr">${esc(ttl)}</h2>${phoneHTML(s,ph)}` : (pr.id==='angbao'||pr.id==='wed') ? `<h2 class="sr">${esc(ttl)}</h2>${inviteHTML(s,ttl,bdy)}` : `${picHead(picOf(pr),C.kicker,ttl)}<p>${esc(bdy)}</p>`;
+    const fxTip = !C.hideFx && !tipSeen('choicefx') ? '<p class="note small" style="margin:0">💡 <b>Harmony</b> is how close your family is. <b>Comfort</b> is how well your home and life suit you. Both count towards your final score. <b style="color:var(--good)">Green</b> goes up, <b style="color:var(--bad)">red</b> goes down.</p>' : '';
+    return wrap(`${head}${fxTip}${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>`<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`).join('')}</div>`); }
   if(pr.type==='inherit'){ const L=pr.L, V=L.price, n=pr.sib, share=V/(n+1);
-    return wrap(`<span class="big-t">Family</span><h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
+    return wrap(`${tombHTML(s,pr)}<h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
       ${tile('p-inh','keep',n?'Buy out my siblings and keep it':'Keep it',n?`Pay ${moneyFull(V-share)}`:'Free','Live in it, rent it out or sell it later.')}
       ${tile('p-inh','sell','Sell it and split the money',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
@@ -3109,6 +3308,113 @@ function drawFolks(c,f,x0){
   if(f.pet==='dog'){ const y=68, b='#a8743f'; px(c,x+1,y,5,3,b); px(c,x+4,y-2,3,3,b); px(c,x+6,y-1,1,1,PAL.ink); px(c,x,y-1,1,2,b); px(c,x+1,y+3,1,3,b); px(c,x+5,y+3,1,3,b); px(c,x+4,y-2,1,2,'#6b4423'); }
   else if(f.pet==='cat'){ const y=69, b='#8d8f99'; px(c,x+1,y,5,3,b); px(c,x+4,y-3,3,3,b); px(c,x+4,y-4,1,1,b); px(c,x+6,y-4,1,1,b); px(c,x,y-3,1,4,b); px(c,x+1,y+3,1,2,b); px(c,x+5,y+3,1,2,b); }
 }
+/* Pixel portraits for phone calls, ID photos and tombstones. Drawn on a 20-wide grid, anchored to the bottom. */
+const AV={
+  police:{bg:'#cfe0f5', skin:'#e8b890', hair:'#2b2018', shirt:'#2d4e8a', hat:'police', badge:1},
+  bank:  {bg:'#e3e9f2', skin:'#f1c7a0', hair:'#2b2018', shirt:'#3a4558', tie:'#c63a28', hs:'neat'},
+  uncle: {bg:'#f3e3b5', skin:'#d9a47a', hair:'#d8d8d8', shirt:'#7a9e7e', hs:'bald', glasses:1, wrinkle:1, stache:'#bdbdbd'},
+  partner:{bg:'#fde2dc', skin:'#f1c7a0', hair:'#5a3a22', shirt:'#e06666', hs:'bob'},
+  boss:  {bg:'#d9cdf2', skin:'#e8b890', hair:'#3a2a1a', shirt:'#17202f', tie:'#2f6bff', hs:'neat', glasses:1},
+  kid:   {bg:'#d9f3e6', skin:'#f1c7a0', hair:'#2b2018', shirt:'#6fa8dc', hs:'short', young:1},
+  love:  {bg:'#ffd6e5', skin:'#f1c7a0', hair:'#7a4a2a', shirt:'#ffffff', hs:'swoop', heart:1},
+  courier:{bg:'#ffe0c2', skin:'#d9a47a', hair:'#2b2018', shirt:'#e06b1f', hat:'cap'},
+  unknown:{bg:'#c9d3e0', skin:'#9aa2ae', hair:'#9aa2ae', shirt:'#7b8596', hs:'short', blank:1},
+  mum:   {bg:'#efe7da', skin:'#e8b890', hair:'#e3e3e3', shirt:'#8e7cc3', hs:'bun', wrinkle:1},
+  dad:   {bg:'#efe7da', skin:'#d9a47a', hair:'#d8d8d8', shirt:'#7a9e7e', hs:'bald', glasses:1, wrinkle:1}
+};
+function drawAvatar(cv,k){
+  const c=cv.getContext('2d'), W=cv.width, H=cv.height, oy=H-20; c.imageSmoothingEnabled=false;
+  if(k==='dog'||k==='cat') return drawPetHead(c,W,H,k);
+  const a=AV[k]||AV.unknown, P=(x,y,w,h,col)=>px(c,x,y+oy,w,h,col), skD='rgba(0,0,0,.14)';
+  px(c,0,0,W,H,a.bg); if(a.heart){ px(c,2,2,2,1,'#e5533d'); px(c,1,3,4,1,'#e5533d'); px(c,2,4,2,1,'#e5533d'); px(c,15,4,2,1,'#e5533d'); px(c,14,5,4,1,'#e5533d'); px(c,15,6,2,1,'#e5533d'); }
+  P(3,15,14,5,a.shirt); P(5,14,10,2,a.shirt); P(8,12,4,3,a.skin); P(8,12,4,1,skD);
+  if(a.tie){ P(8,14,1,2,'#fff'); P(11,14,1,2,'#fff'); P(9,14,2,6,a.tie); }
+  if(a.badge){ P(12,16,2,2,'#ffcd3c'); P(5,15,2,1,'#ffcd3c'); }
+  P(6,4,8,9,a.skin); P(5,7,1,3,a.skin); P(14,7,1,3,a.skin);
+  if(a.blank){ P(9,6,2,1,'#c9d3e0'); P(10,7,1,2,'#c9d3e0'); P(9,10,2,1,'#c9d3e0'); return; }
+  const hs=a.hs||'short', h=a.hair;
+  if(hs==='short'){ P(6,3,8,2,h); P(5,4,1,3,h); P(14,4,1,3,h); P(6,5,2,1,h); }
+  if(hs==='neat'){ P(6,3,8,2,h); P(5,4,1,3,h); P(14,4,1,3,h); P(6,5,4,1,h); }
+  if(hs==='swoop'){ P(6,3,8,2,h); P(5,4,2,4,h); P(14,4,1,3,h); P(7,5,5,1,h); }
+  if(hs==='bob'){ P(6,3,8,2,h); P(5,4,2,8,h); P(13,4,2,8,h); P(7,5,6,1,h); }
+  if(hs==='bun'){ P(8,1,4,2,h); P(6,3,8,2,h); P(5,4,2,5,h); P(13,4,2,5,h); }
+  if(hs==='bald'){ P(5,6,1,3,h); P(14,6,1,3,h); P(6,5,1,1,h); P(13,5,1,1,h); }
+  if(a.hat==='police'){ P(5,2,10,3,'#1f3a6e'); P(4,4,12,1,PAL.ink); P(9,2,2,2,'#ffcd3c'); P(5,5,1,2,h); P(14,5,1,2,h); }
+  if(a.hat==='cap'){ P(5,2,10,3,'#e06b1f'); P(5,4,12,1,'#b9500f'); P(5,5,1,2,h); P(14,5,1,2,h); }
+  if(a.glasses){ P(6,7,3,2,PAL.ink); P(11,7,3,2,PAL.ink); P(9,7,2,1,PAL.ink); P(7,8,1,1,'#bfe6ff'); P(12,8,1,1,'#bfe6ff'); }
+  else { P(7,8,2,1,PAL.ink); P(11,8,2,1,PAL.ink); }
+  if(a.wrinkle){ P(7,10,1,1,skD); P(12,10,1,1,skD); P(9,5,2,1,skD); }
+  if(a.stache) P(8,10,4,1,a.stache);
+  P(9,11,2,1,a.young?'#c0504d':'#a0524a');
+  if(a.young){ P(6,10,1,1,'#f0a99c'); P(13,10,1,1,'#f0a99c'); }
+}
+function drawPetHead(c,W,H,k){
+  const oy=H-20, P=(x,y,w,h,col)=>px(c,x,y+oy,w,h,col), dog=k==='dog', b=dog?'#a8743f':'#8d8f99', d=dog?'#6b4423':'#6d6f78', m=dog?'#e9cfa8':'#d6d8de';
+  px(c,0,0,W,H,'#cfe3f5'); P(0,17,20,3,'#9fc1e0');
+  if(dog){ P(4,5,12,11,b); P(2,5,3,9,d); P(15,5,3,9,d); P(6,11,8,6,m); P(9,11,2,2,PAL.ink); P(9,14,2,1,d); P(7,8,2,2,PAL.ink); P(11,8,2,2,PAL.ink); P(8,8,1,1,'#fff'); P(12,8,1,1,'#fff'); P(9,15,2,2,'#e06666'); }
+  else { P(4,6,12,11,b); P(4,3,3,4,b); P(13,3,3,4,b); P(5,4,1,2,'#f0a99c'); P(14,4,1,2,'#f0a99c'); P(6,11,8,5,m); P(7,9,2,2,'#7fbf5f'); P(11,9,2,2,'#7fbf5f'); P(8,9,1,2,PAL.ink); P(12,9,1,2,PAL.ink); P(9,12,2,1,'#e06666'); P(2,12,4,1,'#f6f8fb'); P(14,12,4,1,'#f6f8fb'); P(2,14,4,1,'#f6f8fb'); P(14,14,4,1,'#f6f8fb'); P(6,6,1,3,d); P(13,6,1,3,d); }
+}
+const avCv = (k,w=20,h=20,cls='av') => `<canvas class="${cls}" width="${w}" height="${h}" data-av="${k}" aria-hidden="true"></canvas>`;
+/* Fake but realistic-looking phone numbers, masked so they can't be a real line */
+const maskNum = (pre,seed) => `${pre} ••• ${String(1000+((seed*7919)%9000)).slice(0,4)}`;
+function phoneOf(s,pr){
+  const amt=moneyFull(pr.amt||pr.c||0), sd=(pr.v||0)+s.t, unq=t=>String(t||'').replace(/^"|"$/g,'');
+  if(pr.id==='scam'){ const k=/police/.test(pr.how)?'police':/parcel/.test(pr.how)?'courier':'bank';
+    return {mode:'call', av:k, lbl:'Incoming call', name:{police:'"Police officer"',bank:'"Bank fraud team"',courier:'Unknown caller'}[k], num:maskNum('+65 6',sd), say:`They sound official and say you must act now. The caller ${pr.how}.`}; }
+  if(pr.id==='lovescam'){ const nm=String(pr.name||'').split(',')[0].replace(/"/g,'');
+    return {mode:'chat', av:'love', name:nm||'Your match', num:'online', sys:`You've been chatting for weeks with ${pr.name}.`, msgs:[`I love you so much 💕 I just need ${amt} for the flight to Singapore so we can finally meet. Please?`]}; }
+  const k=pr.k;
+  if(k==='bank') return {mode:'call', av:'bank', lbl:'Incoming call', name:'Bank · Fraud Dept', num:maskNum('+65 6',sd), say:pr.body};
+  if(k==='police') return {mode:'call', av:'police', lbl:'Incoming call', name:'Insp. Lim (Police)', num:maskNum('+65 6',sd), say:pr.body};
+  if(k==='uncle') return {mode:'call', av:'uncle', lbl:'Incoming call · new number', name:'Uncle?', num:maskNum('+60 11-',sd)+' · Malaysia', say:pr.body};
+  if(k==='partner') return {mode:'call', av:'partner', lbl:'Incoming call · overseas', name:'My partner ❤', num:maskNum('+44 7',sd), say:pr.body};
+  if(k==='boss') return {mode:'chat', av:'boss', name:'Boss', num:'online', msgs:[unq(pr.body)]};
+  if(k==='kid') return {mode:'chat', av:'unknown', name:maskNum('+65 9',sd), num:'Not in your contacts', sys:'This number is not in your contacts. Be careful with requests for money.', msgs:[unq(pr.body)]};
+  if(k==='parcel') return {mode:'chat', av:'courier', name:'PARCEL-SG', num:'SMS', msgs:[`Your parcel is on hold at customs. Pay ${amt} in release fees by 11:59pm tonight or it will be returned to the sender. Tap the link to pay.`]};
+  if(k==='love'){ const nm=String(pr.nm||'').split(',')[0].replace(/"/g,'');
+    return {mode:'chat', av:'love', name:nm||'Your match', num:'online', sys:`You've been chatting for weeks${pr.nm?` with ${pr.nm}`:''}.`, msgs:[`I can't wait to finally meet you 💕 I just need ${amt} for the flight. Can you help me?`]}; }
+  return null;
+}
+function phoneHTML(s,ph){
+  const tm=`${8+((s.t*5)%12)}:${String((s.t*17)%60).padStart(2,'0')}`, stat=`<div class="ph-stat"><span>${tm}</span><span aria-hidden="true">▮▮▮ 5G</span></div>`;
+  if(ph.mode==='call') return `<div class="fx-phone call" role="img" aria-label="Incoming phone call from ${esc(ph.name)}"><div class="ph-scr"><span class="ph-notch"></span>${stat}
+    <div class="ph-call"><span class="ph-lbl">${esc(ph.lbl)}</span><div class="ph-av">${avCv(ph.av)}</div><b class="ph-name">${esc(ph.name)}</b><span class="ph-num">${esc(ph.num)}</span>
+    <p class="ph-say">${esc(ph.say)}</p><div class="ph-btns" aria-hidden="true"><span class="dec">✆</span><span class="acc">✆</span></div></div></div></div>`;
+  return `<div class="fx-phone chat" role="img" aria-label="Message from ${esc(ph.name)}"><div class="ph-scr"><span class="ph-notch"></span>${stat}
+    <div class="ph-head"><span class="back" aria-hidden="true">‹</span>${avCv(ph.av)}<div><b>${esc(ph.name)}</b><span>${esc(ph.num)}</span></div></div>
+    <div class="ph-msgs">${ph.sys?`<span class="ph-sys">${esc(ph.sys)}</span>`:''}${ph.msgs.map(m=>`<div class="bub">${esc(m)}<small>${tm}</small></div>`).join('')}</div>
+    <div class="ph-input" aria-hidden="true">Message</div></div></div>`;
+}
+function billHTML(s,pr){
+  const pt=pr.pet||{}, amt=pr.amt||0, cons=r50(Math.min(amt*.08,180)+60), med=r50(amt*.18), ward=r50(amt*.12), surg=Math.max(0,amt-cons-med-ward);
+  return `<div class="fx-bill"><div class="bl-head"><div><b>🐾 Kopi Paws Vet Hospital</b><span>Tax invoice · INV-${2000+((pr.v||s.t*13)%8000)}</span></div><span>${qName(s.t)}</span></div>
+    <div class="bl-pt"><div class="bl-photo">${avCv(pt.kind==='cat'?'cat':'dog',20,24)}</div><dl><dt>Patient</dt><dd>${esc(pt.name||'Your pet')}</dd><dt>Species</dt><dd>${pt.kind==='cat'?'Cat':'Dog'}</dd><dt>Age</dt><dd>${pt.age||'?'} yrs</dd><dt>Owner</dt><dd>${esc(s.nick||'You')}</dd></dl></div>
+    <div class="rows"><div><span>Consultation</span><b>${moneyFull(cons)}</b></div><div><span>Surgery and anaesthesia</span><b>${moneyFull(surg)}</b></div><div><span>Medication</span><b>${moneyFull(med)}</b></div><div><span>Ward stay</span><b>${moneyFull(ward)}</b></div><div class="tot"><span>Total</span><b>${moneyFull(amt)}</b></div></div>
+    <span class="bl-stamp" aria-hidden="true">PAID</span></div>`;
+}
+function tombHTML(s,pr){
+  if(pr.pet){ const p=pr.pet; return `<div class="fx-tomb" role="img" aria-label="Gravestone for ${esc(p.name)}"><div class="tb-stone"><div class="tb-photos">${avCv(p.kind==='cat'?'cat':'dog',20,24)}</div><span class="tb-rip">In loving memory</span><b>${esc(p.name)}</b><span class="tb-yrs">${p.y?`${p.y-p.age} – ${p.y}`:''}</span><span class="tb-ep">${p.age} years of love 🐾</span></div><div class="tb-base"><span>🌼</span><span>🌼</span></div><div class="tb-grass"></div></div>`; }
+  const y=(pr.par&&pr.par.y)||(s.par&&s.par.passY)||yearOf(s.t);
+  return `<div class="fx-tomb" role="img" aria-label="Gravestone for Mum and Dad"><div class="tb-stone"><div class="tb-photos">${avCv('mum',20,24)}${avCv('dad',20,24)}</div><span class="tb-rip">In loving memory of</span><b>Mum &amp; Dad</b><span class="tb-yrs">— ${y} —</span><span class="tb-ep">Forever in our hearts</span></div><div class="tb-base"><span>🕯️</span><span>🌼</span><span>🕯️</span></div><div class="tb-grass"></div></div>`;
+}
+function letterHTML(s,pr){
+  const to = pr.to ? 'Sir/Madam' : (s.nick||'Sir/Madam'), sig=['R. Tan','M. Lim','S. Wong','A. Kumar','J. Ng'][(s.t+(pr.title||'').length)%5];
+  return `<div class="fx-letter"><div class="lt-head"><span class="lt-logo" aria-hidden="true">${pr.logo||'✉️'}</span><div><b>${esc(pr.org||'Notice')}</b><span>${esc(pr.dept||'')}</span></div></div>
+    <div class="lt-meta"><span>Ref: ${esc((pr.dept||'GEN').split(' ').map(w=>w[0]).join('').toUpperCase())}/${yearOf(s.t)}/${String(1000+((s.t*37+(pr.title||'').length*11)%9000))}</span><span>${qName(s.t)}</span></div>
+    <p>Dear ${esc(to)},</p><p class="lt-re">Re: ${esc(pr.re||pr.title)}</p><p>${esc(pr.letter||pr.body)}</p>
+    <p class="lt-sign">Yours faithfully,<i>${sig}</i>${sig}, ${esc(pr.sign||'Officer')}</p></div>`;
+}
+function ticketHTML(s,pr){ const t=pr.tk||{};
+  return `<div class="fx-ticket${t.lotto?' lotto':''}"><div class="tk-main"><span class="tk-lbl">${esc(t.lbl||'')}</span><b class="tk-num">${esc(t.num||'')}</b>${t.balls?`<div class="tk-balls">${t.balls.map(n=>`<i>${n}</i>`).join('')}</div>`:''}${t.sub?`<span class="small">${esc(t.sub)}</span>`:''}</div><div class="tk-stub" aria-hidden="true">${esc(t.stub||'TICKET')}</div></div>`; }
+function newsHTML(s,pr){
+  return `<div class="fx-news"><div class="nw-mast">The Kopi Times</div><div class="nw-date"><span>${qName(s.t)}</span><span>Singapore</span><span>$1.20</span></div>${pr.tag?`<span class="nw-tag">${esc(pr.tag)}</span>`:''}<div class="nw-hl">${esc(pr.title)}</div><div class="nw-body">${esc(pr.body)}</div></div>`; }
+function inviteHTML(s,title,body){
+  return `<div class="fx-invite"><div class="iv-in"><span class="iv-xi" aria-hidden="true">囍</span><span class="lbl">You're invited</span><b>${esc(title)}</b><p>${esc(body)}</p></div></div>`; }
+/* Everything else gets a picture tile next to its title */
+const PIC={uni:'🎓',wed:'💍',moveout:'📦',reno:'🔨',pflat:'🏠',dog:'🐶',car:'🚗',coe:'🚗',helper:'🧹',holiday:'✈️',cruise:'🚢',lend:'💸',job:'💼',course:'📚',business:'☕',career:'🔀',hobby:'📷',emigrate:'🌏',gadget:'📱',gkgift:'🎁',gkcare:'🍼',pickleball:'🏓',luxury:'👜',fitness:'🏃',charity:'❤️',enbloc:'🏗️',renostyle:'🛋️',invest:'📈',dating:'💘',propose:'💍',retire:'🌅',forcedret:'📉'};
+const KPIC={'Family':'👨‍👩‍👧','Key collection':'🔑','MOP rule':'🏢','Reminder':'⏰','Last reminder':'⏰','Counter-offer':'💼','Investment result':'📈','Business':'☕','Career':'🎓','Money back':'💰','Money lent':'💸','Love life':'💕','Scam':'🚨','HDB rule':'🏢','Proximity Housing Grant':'👵','En bloc':'🏗️','Ballot':'🎟️','Senior concession':'🧾','Deadline missed':'⏰','Booking appointment':'🏢','Lottery':'🎟️','Breaking news':'📰','Vet bill':'🐾','Bad news':'📉','The bank stepped in':'🏦','Citizenship approved':'🇸🇬','PR approved':'🇸🇬','Policy (game scenario)':'📰'};
+function picOf(pr){ if(pr.type==='choice') return PIC[pr.id]||'🤔'; if(pr.kicker==='Update') return /scam/i.test(pr.title)?'🚨':'📞'; if(pr.kicker==='Family' && /grandparent/i.test(pr.title)) return '👶'; return KPIC[pr.kicker]||'📌'; }
+const picHead = (pic,kicker,title,red) => `<div class="fx-hd"><span class="fx-pic" aria-hidden="true">${pic}</span><div class="stack"><span class="big-t"${red?' style="color:var(--bad)"':''}>${esc(kicker)}</span><h2>${esc(title)}</h2></div></div>`;
 function drawTitleScene(cv){
   const c=cv.getContext('2d'), W=cv.width; c.imageSmoothingEnabled=false;
   drawSky(c,W,0); drawSkyline(c); drawGround(c,W);
@@ -3173,14 +3479,22 @@ function advance(target){
   UI.quarterEv=evs; UI.skipped=n; UI.sheet=null;
   const shown=evs.filter(e=>e.k!=='news'); UI.sumEv = shown.length && !S.over ? {evs:shown, skipped:n>1, from:S.t-n+1, to:S.t} : null;
   if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded) recordScore(); }
-  save(); render(); window.scrollTo(0,0);
+  save(); window.scrollTo(0,0); render();
 }
 document.addEventListener('click', e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id?Number(b.dataset.id):null;
+  if(UI.tip && a!=='tip-ok') UI.tip=null;   // using what the tip points at also closes it
+  if(UI.tut!=null && b.closest('.dock')){ UI.tut=null; applyTut(); }   // pressing the dock button the tutorial points at ends it
   if(a==='close-bg'){ if(e.target!==b) return; UI.sheet=null; renderLayer(); return; }
   switch(a){
-    case 'start-setup': UI.setup=defaultSetup(); UI.screen='setup'; break;
+    case 'start-setup': UI.pickRand=false; UI.screen='pick'; break;
+    case 'pick-rand': case 'pick-reroll': UI.setup=randomSetup(); UI.pickRand=true; window.scrollTo(0,0); break;
+    case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-back': if(UI.pickRand) UI.pickRand=false; else UI.screen='title'; break;
+    case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); return;
+    case 'tips-reset': TIPSEEN=[]; try{ localStorage.removeItem(TIPK); }catch(e){} UI.tipT=null; UI.sheet=null; renderLayer(); toast('Tips will show again as you play'); return;
     case 'resume': { const d=load(); if(d){ S=d.S; UI.screen=S.over?'end':'game'; UI.quarterEv=[]; UI.skipped=0; } break; }
     case 'set': { const k=b.dataset.k, u=UI.setup; setPath(u,k,JSON.parse(v));
       const m=k.match(/^props\.(\d)\.(type|flat|route|tier|beds|landed|ecBeds|tenure)$/); if(m){ const sp=u.props[+m[1]]; if(m[2]==='tier') sp.town=RESALE[sp.tier].eg[0]; if(m[2]==='type' && sp.type==='EC' && !EC_TOWNS.includes(sp.town)) sp.town='Sengkang'; if(m[2]==='type' && sp.type==='LANDED') sp.tenure='FH'; if(sp.type==='HDB' && sp.flat==='Executive'){ if(sp.route==='BTO') sp.route='grant'; sp.built=clamp(sp.built,1984,1997); } sp.price=defPrice(sp); }
@@ -3190,13 +3504,13 @@ document.addEventListener('click', e=>{
       if(k==='parents' && v==='"passed"' && u.live==='parents') u.live = u.nProps?'own0':'rent';
       UI.keepPos=true; break; }
     case 'setup-next': UI.setup.step=Math.min(5,UI.setup.step+1); window.scrollTo(0,0); break;
-    case 'setup-back': if(UI.setup.step===0) UI.screen='title'; else UI.setup.step--; window.scrollTo(0,0); break;
-    case 'begin': S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
+    case 'setup-back': if(UI.setup.step===0){ UI.screen='pick'; UI.pickRand=false; } else UI.setup.step--; window.scrollTo(0,0); break;
+    case 'begin': UI.pickRand=false; UI.tip=null; UI.tipT=null; S=newGame(UI.setup); UI.screen='game'; UI.quarterEv=[]; UI.skipped=0; UI.ballot=null; UI.buy=null; UI.real=null; UI.tut=0; save(); window.scrollTo(0,0); break;
     case 'tut-open': UI.sheet=null; window.scrollTo(0,0); tutGo(0); return;
     case 'tut-next': tutGo(UI.tut+1); return;
     case 'tut-back': tutGo(Math.max(0,UI.tut-1)); return;
     case 'tut-skip': tutGo(-1); return;
-    case 'next': advance(S.t+1); return;
+    case 'next': if(UI.tut!=null){ UI.tut=null; applyTut(); } advance(S.t+1); return;
     case 'skipto': advance(Number(v)); return;
     case 'sheet': openSheet(b.dataset.s); renderLayer(); return;
     case 'close': UI.sheet=null; renderLayer(); return;
@@ -3264,7 +3578,7 @@ document.addEventListener('click', e=>{
     case 'upg-buy': { const p=S.props.find(x=>x.id===UI.impId), u=UPG.find(x=>x.k===UI.impPrev); if(!p||!u) return; const cost=P$(S,u.cost*upgF(p)); if(S.cash<cost||(p.upg&&p.upg[u.k])) return;
       S.cash-=cost; p.upg=p.upg||{}; p.upg[u.k]={c:u.c}; if(u.v) p.valBase*=1+u.v; if(u.h) harm(S,u.h); log(S,'deal','good',`${u.l} for ${p.label}.`,false,-cost); toast(`${u.l} added to your home`); UI.impPrev=null; save(); UI.keepScroll=true; render(); return; }
     case 'par-out': if(S.par && S.par.withYou){ parentsOut(S); harm(S,-6); save(); } break;
-    case 'p-ch': { const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
+    case 'p-ch': { tipMark('choicefx'); const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
       if(o){ const cash0=S.cash, f0=S.feed[0]; o.fx(S,pr); if(o.h) harm(S,o.h);
         if(o.c){ if(o.cl){ S.cmod[o.cl]=o.c; S.cexp=S.cexp||{}; if(o.dur) S.cexp[o.cl]=S.t+o.dur; else delete S.cexp[o.cl]; } else S.cboost=(S.cboost||0)+o.c; }
         const d=Math.round(S.cash-cash0); if(d && S.feed[0] && S.feed[0]!==f0) S.feed[0].amt=d; }
@@ -3299,7 +3613,7 @@ document.addEventListener('click', e=>{
     case 'copy-num': copyText(CFG.waShow,'Number copied'); return;
     case 'share-img': shareImage(); return;
     case 'copy-result': copyText(resultText(),'Result copied. Paste it in the comments!'); return;
-    case 'again': S=null; save(); UI.setup=defaultSetup(); UI.screen='setup'; break;
+    case 'again': S=null; save(); UI.pickRand=false; UI.screen='pick'; break;
     default: return;
   }
   const y=window.scrollY; render(); if(UI.keepPos){ window.scrollTo(0,y); UI.keepPos=false; }
@@ -3323,7 +3637,7 @@ document.addEventListener('input', e=>{
   if(t.type==='range' && t.dataset.k){ const val=Number(t.value); setPath(UI.setup,t.dataset.k,val); const lab=document.getElementById('v-'+t.dataset.k.replace(/\./g,'-')); if(lab) lab.textContent=FMT[t.dataset.f](val); const pm=t.dataset.k.match(/^props\.(\d)\./); if(pm){ const el=document.getElementById('est-'+pm[1]); if(el) el.innerHTML=estLine(+pm[1]); } }
 });
 document.addEventListener('toggle', e=>{ const t=e.target; if(t.id==='evdet') UI.evOpen=t.open; if(t.id==='tldet') UI.tlOpen=t.open; if(t.id==='cpfdet') UI.cpfOpen=t.open; if(t.id==='tut-props') UI.propClosed=!t.open; if(t.classList.contains('pg-filters') && UI.buy) UI.buy.fOpen=t.open; }, true);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && UI.tip){ UI.tip=null; renderLayer(); applyTut(); return; } if(e.key==='Escape' && UI.tut!=null){ tutGo(-1); return; } if(e.key==='Escape' && UI.sheet){ UI.sheet=null; renderLayer(); } });
 function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Copy blocked. Press and hold to select the text instead.')); }catch(e){ toast('Copy blocked. Press and hold to select the text instead.'); } }
 
 /* =========================================================
