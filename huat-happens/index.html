@@ -899,7 +899,7 @@ function housingCash(st){ let oaIn=0; st.people.forEach(p=>{ if(p.emp && p.cit!=
   const rent=LIVING[st.living]?rentCost(st.living,st):0; return rent+hold+Math.max(0, mort-oaIn-Math.max(0,oaAll(st))/36); }
 /* Each household saves its own 28-34% of take-home pay after housing, kids and parents. Car, helper, pets and other lifestyle picks come on top. A floor keeps it real when the mortgage is huge or nobody works. */
 function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou, par=(pa?400:0)*infl, kids=kidCost(st)*infl, sr=st.saveR??.31;
-  const floor=st.people.length*1000*infl + .6*kids + par;
+  const floor=st.people.length*1400*infl + .6*kids + par;
   return Math.max(floor, take*(1-sr)-housingCash(st)) + extrasCost(st)*infl; }
 function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
