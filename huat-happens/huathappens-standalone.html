@@ -893,6 +893,11 @@ function famIn(st){ return sum((st.kidList||[]).map(k=>k.job||0)) + (st.kidAllow
 const extrasCost = st => sum(Object.values(st.extras||{}));
 /* Car loan: part of the car's monthly cost. Banks count it in TDSR (not MSR) until it's paid off. Taken in your name. */
 const carPmt = st => st.carLoan && st.t<st.carLoan.endT ? st.carLoan.pmt : 0;
+/* Personal loan taken when cash can't cover a car downpayment: 5 years at about 6.5% a year. Counts towards TDSR like the car loan. */
+const plPmt = st => st.pLoan && st.t<st.pLoan.endT ? st.pLoan.pmt : 0;
+const loanPmt = st => carPmt(st) + plPmt(st);
+const PL_RATE=.065, PL_Q=20;
+const plCalc = amt => { const r=PL_RATE/12, n=PL_Q*3; return Math.round(amt*r/(1-Math.pow(1+r,-n))); };
 /* Cash a household spends on housing each month: rent or allowance, upkeep, and the part of the mortgage CPF doesn't cover */
 function housingCash(st){ let oaIn=0; st.people.forEach(p=>{ if(p.emp && p.cit!=='FR') oaIn+=Math.min(p.income,CFG.owCeil)*oaRate(p.age); });
   let mort=0, hold=0; st.props.forEach(p=>{ if(st.t>=p.readyT) hold+=holdCost(p,st); mort+=curPmt(p,st); });
@@ -900,7 +905,7 @@ function housingCash(st){ let oaIn=0; st.people.forEach(p=>{ if(p.emp && p.cit!=
 /* Each household saves its own 28-34% of take-home pay after housing, kids and parents. Car, helper, pets and other lifestyle picks come on top. A floor keeps it real when the mortgage is huge or nobody works. */
 function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou, par=(pa?400:0)*infl, kids=kidCost(st)*infl, sr=st.saveR??.31;
   const floor=st.people.length*1400*infl + .6*kids + par;
-  return Math.max(floor, take*(1-sr)-housingCash(st)) + extrasCost(st)*infl + carPmt(st); }
+  return Math.max(floor, take*(1-sr)-housingCash(st)) + extrasCost(st)*infl + loanPmt(st); }
 function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
 const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
@@ -1086,7 +1091,7 @@ function quote(L, st=S, opt={}){
     tenure=Math.max(5,tenure);
   }
   q.secondLoan = q.loanType==='BANK' && loansOut.length>0;
-  q.carPmt = owners.includes(0) ? carPmt(st) : 0;
+  q.carPmt = owners.includes(0) ? loanPmt(st) : 0;
   const exist = sum(loansOut.map(stressPmt)) + q.carPmt;
   const useMSR = hdbBuy || k==='EC';
   let cap = CFG.tdsr*inc - exist; if(useMSR) cap=Math.min(cap, CFG.msr*inc);
@@ -1118,7 +1123,7 @@ function quote(L, st=S, opt={}){
   q.keysNeed=Math.max(0,q.keysDown-q.grantKeys);
   const loanPctTxt = price>0 ? Math.round(q.loan/price*100)+'%' : '0%';
   q.checks.push({ok:true, t:`Loan: ${moneyFull(q.loan)} ${q.loanType==='HDB'?'HDB loan':'bank loan'} (${loanPctTxt} of price${q.secondLoan?', 2nd housing loan':''}), based on ${couple(st)&&owners.length===1?(owners[0]===0?'your':'your partner\'s'):'your'} income of ${moneyFull(inc)}`});
-  if(q.carPmt) q.checks.push({ok:true, warn:true, t:`Your car loan (${moneyFull(q.carPmt)}/mo until ${yearOf(st.carLoan.endT)}) counts towards the 55% TDSR, so you can borrow less${couple(st)?'. Buying in your partner\'s name avoids this':''}`});
+  if(q.carPmt) q.checks.push({ok:true, warn:true, t:`Your ${carPmt(st)&&plPmt(st)?'car and personal loans':carPmt(st)?'car loan':'personal loan'} (${moneyFull(q.carPmt)}/mo until ${yearOf(Math.max(carPmt(st)?st.carLoan.endT:0, plPmt(st)?st.pLoan.endT:0))}) counts towards the 55% TDSR, so you can borrow less${couple(st)?'. Buying in your partner\'s name avoids this':''}`});
   if(q.limitedBy!=='LTV') q.checks.push({ok:true, warn:true, t:`Income caps the loan (${q.limitedBy} ${q.limitedBy==='MSR'?'30%':'55%'}), so more is paid upfront`});
   q.checks.push({ok:cashPart<=Math.max(0,st.cash)+1 || cashPart<1, t:`Cash needed now: ${moneyFull(cashPart)} (you have ${moneyFull(Math.max(0,st.cash))})`});
   q.ok = q.checks.every(c=>c.ok);
@@ -1172,7 +1177,7 @@ function decoupleCalc(p, st, keep){
   const keepLoan=bal*.5, leaveLoan=bal*.5, newLoan=.75*share, total=keepLoan+newLoan;
   const age=P[keep].age, tenure=Math.max(5,Math.min(30,Math.floor(65-age)));
   const inc=P[keep].emp?P[keep].income:0;
-  const other=sum(st.props.filter(x=>x.id!==p.id && x.loan && x.owners.includes(keep)).map(stressPmt)) + (keep===0?carPmt(st):0);
+  const other=sum(st.props.filter(x=>x.id!==p.id && x.loan && x.owners.includes(keep)).map(stressPmt)) + (keep===0?loanPmt(st):0);
   const stress=pmt(CFG.bankStress,tenure*12,total), cap=CFG.tdsr*inc-other;
   const cpf20=.20*share, cpfUse=Math.min(Math.max(0,P[keep].oa),cpf20);
   const bsdAmt=bsd(share), absdAmt=absdFor(P[keep].cit, countOf(st,keep,[p.id]))*share;
@@ -1810,13 +1815,13 @@ const CHOICES={
       {l:'No pets', odds:'$0', sub:'Keep things simple.', h:s.kidList.length?-3:0, fx:s=>log(s,'life','neutral','No pets for now.') } ]},
   car:{kicker:'Lifestyle', title:()=>'Time to get a car?', body:s=>s.kidList.length?'COE prices are high, but ferrying the kids around on the MRT is getting tiring.':couple(s)?'COE prices are high, but taking the MRT everywhere is getting tiring for both of you.':'COE prices are high, but a car would make weekends and late nights easier.',
     opts:s=>[
-      {l:'New car', odds:`${money(P$(s,80000))} down + ${money(P$(s,2700))}/mo`, sub:`Downpayment ${money(P$(s,80000))}, then a ${money(P$(s,2000))}/mo car loan for 7 years, plus about ${money(P$(s,700))}/mo for petrol, parking, insurance and road tax. The loan counts towards your TDSR, so you can borrow less for a home.`, h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,80000); s.extras.car=700; s.carLoan={pmt:P$(s,2000), endT:s.t+28}; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
-      {l:'Second-hand car', odds:`${money(P$(s,30000))} down + ${money(P$(s,1900))}/mo`, sub:`Shorter COE left. Downpayment ${money(P$(s,30000))}, then a ${money(P$(s,1200))}/mo car loan for 5 years, plus about ${money(P$(s,700))}/mo to run it. The loan counts towards your TDSR.`, h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,30000); s.extras.car=700; s.carLoan={pmt:P$(s,1200), endT:s.t+20}; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
+      {l:'New car', down:P$(s,80000), odds:`${money(P$(s,80000))} down + ${money(P$(s,2700))}/mo`, sub:`Downpayment ${money(P$(s,80000))}, then a ${money(P$(s,2000))}/mo car loan for 7 years, plus about ${money(P$(s,700))}/mo for petrol, parking, insurance and road tax. The loan counts towards your TDSR, so you can borrow less for a home.`, h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,80000); s.extras.car=700; s.carLoan={pmt:P$(s,2000), endT:s.t+28}; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
+      {l:'Second-hand car', down:P$(s,30000), odds:`${money(P$(s,30000))} down + ${money(P$(s,1900))}/mo`, sub:`Shorter COE left. Downpayment ${money(P$(s,30000))}, then a ${money(P$(s,1200))}/mo car loan for 5 years, plus about ${money(P$(s,700))}/mo to run it. The loan counts towards your TDSR.`, h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,30000); s.extras.car=700; s.carLoan={pmt:P$(s,1200), endT:s.t+20}; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
       {l:'Stick with MRT and Grab', odds:'$0', sub:'Keep the money working for you. A bit less convenient.', h:0, c:-2, cl:'transit', fx:s=>log(s,'life','neutral','You skipped the car.') } ]},
   coe:{kicker:'Lifestyle', title:()=>'Your car\'s COE is running out', body:()=>'You can renew the COE, buy another car, or go car-free.',
     opts:s=>[
-      {l:'Renew the COE', odds:money(P$(s,30000)), sub:'Keep the same car for 5 or 10 more years.', h:1, c:1, fx:s=>{ s.cash-=P$(s,30000); s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
-      {l:'Buy another car', odds:`${money(P$(s,80000))} down + ${money(P$(s,2700))}/mo`, sub:`A new car: a ${money(P$(s,2000))}/mo car loan for 7 years that counts towards your TDSR, plus about ${money(P$(s,700))}/mo to run it.`, h:2, c:3, fx:s=>{ s.cash-=P$(s,80000); s.extras.car=700; s.carLoan={pmt:P$(s,2000), endT:s.t+28}; s.carT=s.t+40; log(s,'life','neutral','You bought another car, with a new 7-year car loan.',true); }},
+      {l:'Renew the COE', down:P$(s,30000), odds:money(P$(s,30000)), sub:'Keep the same car for 5 or 10 more years.', h:1, c:1, fx:s=>{ s.cash-=P$(s,30000); s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
+      {l:'Buy another car', down:P$(s,80000), odds:`${money(P$(s,80000))} down + ${money(P$(s,2700))}/mo`, sub:`A new car: a ${money(P$(s,2000))}/mo car loan for 7 years that counts towards your TDSR, plus about ${money(P$(s,700))}/mo to run it.`, h:2, c:3, fx:s=>{ s.cash-=P$(s,80000); s.extras.car=700; s.carLoan={pmt:P$(s,2000), endT:s.t+28}; s.carT=s.t+40; log(s,'life','neutral','You bought another car, with a new 7-year car loan.',true); }},
       {l:'Go car-free', odds:'Save $1,000+/mo', sub:'Scrap the car and take the MRT and Grab.', h:-1, c:-2, cl:'transit', fx:s=>{ delete s.extras.car; delete s.cmod.car; s.carT=null; s.carLoan=null; log(s,'life','good','You scrapped the car. Your monthly costs dropped.',true); }} ]},
   helper:{kicker:'Family', title:(s,p)=>V(p,['You\'re stretched thin at home','Nobody is sleeping enough','The housework never ends']), body:s=>`Between work, ${s.kidList.some(k=>k.a<12)?'young kids':'caring for your parents'} and housework, nobody is getting enough sleep.`,
     opts:s=>[
@@ -2628,40 +2633,40 @@ function randomSetup(){
 const PRESETS=[
   {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Expert', who:'27 & 26 · $4,200/mo together · with parents',
     b:'A delivery rider and a retail assistant with little cash saved. Grants are generous at their income, but the cash for the downpayment is tight. Can they get their first HDB flat?',
-    f:u=>{ u.partner=true; u.nick='Ah Lian & Ah Hui'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
+    f:u=>{ u.partner=true; u.nick='Cash & Lin'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
   {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Hard', who:'25 & 25 · $8,900/mo · with parents',
     b:'Just started work, just got engaged. First-timer odds on their side. Do they wait for a BTO, buy resale, or aim higher from day one?',
-    f:u=>{ u.partner=true; u.nick='Wei Jie & Shan'; u.me={age:25,income:4600,cit:'SC',oa:28000}; u.pt={age:25,income:4300,cit:'SC',oa:24000}; u.cash=35000; u.live='parents'; }},
+    f:u=>{ u.partner=true; u.nick='Bee Tee & Owen'; u.me={age:25,income:4600,cit:'SC',oa:28000}; u.pt={age:25,income:4300,cit:'SC',oa:24000}; u.cash=35000; u.live='parents'; }},
   {k:'single35', e:'🧍', t:'Single at 35', tag:'Medium', who:'35 · $5,800/mo · renting a room',
     b:'Old enough for a 2-room Flexi BTO or a resale flat as a single, but with lower ballot odds and smaller grants. Rent keeps eating into savings.',
-    f:u=>{ u.partner=false; u.nick='Mei Ling'; u.me={age:35,income:5800,cit:'SC',oa:95000}; u.cash=70000; u.live='rent'; u.rentType='room'; }},
+    f:u=>{ u.partner=false; u.nick='Kondo'; u.me={age:35,income:5800,cit:'SC',oa:95000}; u.cash=70000; u.live='rent'; u.rentType='room'; }},
   {k:'singlemum', e:'👩‍👧', t:'Single mum of two', tag:'Expert', who:'32 · $4,500/mo · 2 kids · with parents',
     b:'One income, two kids and a crowded flat at her parents\' place. Single-parent HDB rules let her buy, but every dollar has a job.',
-    f:u=>{ u.partner=false; u.nick='Pearlyn'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
+    f:u=>{ u.partner=false; u.nick='Ru Mi'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
   {k:'upgrader', e:'🏠', t:'HDB upgrader family', tag:'Hard', who:'38 & 36 · $14,800/mo · 2 kids · own 4-room BTO',
     b:'MOP is done on their Punggol BTO and the kids need more room. Sell and upgrade to a condo, keep the flat, or stay put and pay it down?',
-    f:u=>{ u.partner=true; u.nick='Daniel & Grace'; u.me={age:38,income:8200,cit:'SC',oa:140000}; u.pt={age:36,income:6600,cit:'SC',oa:105000}; u.cash=110000; u.kidsNow=2;
+    f:u=>{ u.partner=true; u.nick='Kondo & Bai Ye'; u.me={age:38,income:8200,cit:'SC',oa:140000}; u.pt={age:36,income:6600,cit:'SC',oa:105000}; u.cash=110000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'4-room', tier:'nm', town:'Punggol', route:'BTO', year:2020, price:380000, loanMode:'auto'}); u.live='own0'; }},
   {k:'sandwich', e:'👨‍👩‍👧‍👦', t:'Sandwich generation', tag:'Hard', who:'46 & 44 · $15,800/mo · 3 kids · ageing parents',
     b:'Three kids heading to university, parents in their 70s who may need to move in, and medical bills that keep coming. One 5-room flat, a lot of people, and retirement getting closer.',
-    f:u=>{ u.partner=true; u.nick='Kumar & Devi'; u.medRisk=true; u.me={age:46,income:9000,cit:'SC',oa:160000}; u.pt={age:44,income:6800,cit:'SC',oa:120000}; u.cash=70000; u.kidsNow=3;
+    f:u=>{ u.partner=true; u.nick='Sam & Wich'; u.medRisk=true; u.me={age:46,income:9000,cit:'SC',oa:160000}; u.pt={age:44,income:6800,cit:'SC',oa:120000}; u.cash=70000; u.kidsNow=3;
       u.nProps=1; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'m', town:'Tampines', route:'grant', year:2012, price:520000, loanMode:'auto'}); u.live='own0'; }},
   {k:'highinc', e:'💼', t:'High-income family', tag:'Easy', who:'41 & 39 · $32,000/mo · 2 kids · own a condo',
     b:'Big salaries, a big mortgage and expensive tastes. A helper, a car and international school fees can drain even a top income. Can they reach landed, or will ABSD and TDSR stop them?',
-    f:u=>{ u.partner=true; u.nick='Larsen & Susan'; u.me={age:41,income:19000,cit:'SC',oa:220000}; u.pt={age:39,income:13000,cit:'SC',oa:170000}; u.cash=350000; u.kidsNow=2;
+    f:u=>{ u.partner=true; u.nick='Landon & Landa'; u.me={age:41,income:19000,cit:'SC',oa:220000}; u.pt={age:39,income:13000,cit:'SC',oa:170000}; u.cash=350000; u.kidsNow=2;
       u.nProps=1; Object.assign(u.props[0],{type:'CONDO', owner:'both', dist:15, beds:'3-bed', tenure:99, year:2019, price:1850000, loanMode:'auto', builtKnown:false}); u.live='own0'; }},
   {k:'pr', e:'🌏', t:'PR couple, new in town', tag:'Easy', who:'31 & 30 · $14,000/mo · PRs for 1 year · renting',
     b:'Good jobs but no Singapore Citizen in the household. No BTO and no CPF grants. A resale HDB only once both have been PRs for 3 years, and ABSD on every home. Wait, or go private now?',
-    f:u=>{ u.partner=true; u.nick='Hafiz & Nur'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
+    f:u=>{ u.partner=true; u.nick='Perry & Ria'; u.me={age:31,income:7800,cit:'PR',oa:60000,prYrs:1}; u.pt={age:30,income:6200,cit:'PR',oa:48000,prYrs:1}; u.cash=80000; u.live='rent'; u.rentType='hdb'; }},
   {k:'mixed', e:'💑', t:'Citizen married to a foreigner', tag:'Medium', who:'33 & 31 · $11,700/mo · SC + foreigner · renting',
     b:'Only one of them has CPF, and the foreign spouse pays 60% ABSD on anything in their name. Whose name the home goes in decides everything.',
-    f:u=>{ u.partner=true; u.nick='Ryan & Ana'; u.me={age:33,income:6500,cit:'SC',oa:85000}; u.pt={age:31,income:5200,cit:'FR',oa:0}; u.cash=90000; u.live='rent'; u.rentType='condo'; }},
+    f:u=>{ u.partner=true; u.nick='Abby & Estee'; u.me={age:33,income:6500,cit:'SC',oa:85000}; u.pt={age:31,income:5200,cit:'FR',oa:0}; u.cash=90000; u.live='rent'; u.rentType='condo'; }},
   {k:'late', e:'🧓', t:'Late starter at 52', tag:'Expert', who:'52 · $3,800/mo · renting a room · no home yet',
     b:'Never owned a home, parents gone, 13 years to retirement. Shorter loans at this age mean more cash upfront. Is it too late to buy?',
-    f:u=>{ u.partner=false; u.nick='Uncle Lim'; u.me={age:52,income:3800,cit:'SC',oa:130000}; u.cash=45000; u.parents='passed'; u.live='rent'; u.rentType='room'; }},
+    f:u=>{ u.partner=false; u.nick='Uncle Lee Tai Ree'; u.me={age:52,income:3800,cit:'SC',oa:130000}; u.cash=45000; u.parents='passed'; u.live='rent'; u.rentType='room'; }},
   {k:'investor', e:'📈', t:'Two-property investors', tag:'Easy', who:'43 & 41 · $21,000/mo · own an HDB and a condo',
     b:'An HDB flat to live in and a condo in her name to rent out. Rates, ABSD and SSD make every next move expensive. Hold, sell, decouple or go for a third?',
-    f:u=>{ u.partner=true; u.nick='Manikum & Manigrow'; u.me={age:43,income:12000,cit:'SC',oa:180000}; u.pt={age:41,income:9000,cit:'SC',oa:140000}; u.cash=200000; u.kidsNow=1;
+    f:u=>{ u.partner=true; u.nick='Moe & Gage'; u.me={age:43,income:12000,cit:'SC',oa:180000}; u.pt={age:41,income:9000,cit:'SC',oa:140000}; u.cash=200000; u.kidsNow=1;
       u.nProps=2; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'nm', town:'Sengkang', route:'BTO', year:2014, price:420000, loanMode:'auto'});
       Object.assign(u.props[1],{type:'CONDO', owner:'pt', dist:19, beds:'2-bed', tenure:99, year:2022, price:1250000, loanMode:'auto', builtKnown:false}); u.live='own0'; }}
 ];
@@ -3456,6 +3461,12 @@ function modalHTML(pr){
       ${tile('p-inh','sell',n?'Sell it and split the money':'Sell it',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
       ${n?tile('p-inh','sib','Let a sibling keep it',`${moneyFull(share)} to you`,'They pay you your share. Good for family harmony.'):''}
     </div>`); }
+  if(pr.type==='plloan'){ const car=carPmt(s), pl=plPmt(s), inc=gross(s), after=pl+pr.pmt+(/car/i.test(pr.l)?(pr.down>=P$(s,50000)?P$(s,2000):P$(s,1200)):car);
+    return wrap(`<span class="big-t">Not enough cash</span><h2>${esc(pr.l)}: you're ${moneyFull(pr.short)} short</h2><p>The downpayment is <b>${moneyFull(pr.down)}</b> and you have <b>${moneyFull(Math.max(0,s.cash))}</b> in cash. To go ahead, you'd take a personal loan for the rest.</p>
+    <div class="rows"><div><span>Personal loan</span><b>${moneyFull(pr.short)}</b></div><div><span>Repayment, 5 years at about ${(PL_RATE*100).toFixed(1)}% a year</span><b>${moneyFull(pr.pmt)}/mo</b></div><div class="minus"><span>Total interest</span><b>${moneyFull(pr.pmt*PL_Q*3-pr.short)}</b></div>
+    <div class="tot"><span>Loan repayments counted in your TDSR</span><b>${moneyFull(after)}/mo</b></div></div>
+    <p class="small">That's about <b>${inc?Math.round(after/inc*100):0}%</b> of your ${moneyFull(inc)} monthly income. Banks cap all loans, home loan included, at 55% of income, so a bigger car and personal loan means a smaller home loan.</p>
+    <div class="row"><button class="btn" data-a="p-pl" data-v="no" style="flex:1">Cancel</button><button class="btn primary" data-a="p-pl" data-v="yes" style="flex:1">Take the loan</button></div>`); }
   if(pr.type==='kidwed') return wrap(`<span class="big-t">Family</span><h2>${esc(pr.who)} is getting married!</h2><p>They're applying for their own BTO and asked if you can help with the wedding and the downpayment.</p><p class="small">Cash you have: ${moneyFull(s.cash)}. Helping your kids is common, but it shouldn't leave you short for your own retirement.</p><div class="tiles">${tile('p-wed','30000','Give $30,000','Generous','Covers most of their downpayment and the wedding.')}${tile('p-wed','10000','Give $10,000','A good start','Helps with the wedding banquet.')}${tile('p-wed','0','Wish them well','$0','They\'ll manage with their own CPF and grants.')}</div>`);
   if(pr.type==='parents' && pr.invited) return wrap(`<span class="big-t">Family</span><h2>Invite your parents to live with you?</h2><p>They're ${Math.floor(s.par.age)}. You'll need a spare bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p>${famWallet(s)}<div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Yes, invite them</button></div>`);
   if(pr.type==='parents') return wrap(`<span class="big-t">Family</span><h2>Your parents want to move in</h2><p>Your parents are ${Math.floor(s.par.age)} and would like to live with you. You'll need an extra bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p><p class="small">Saying no is fine, though it may hurt family harmony a little. You can invite them later from the household card.</p><div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Move them in</button></div>`);
@@ -3883,6 +3894,11 @@ function advance(target){
   if(S.over){ UI.screen='end'; UI.sum=null; if(!S.recorded){ recordScore(); submitScore(); } }
   save(); window.scrollTo(0,0); render();
 }
+function applyChoice(pr,o){
+  if(!o) return; const cash0=S.cash, f0=S.feed[0]; o.fx(S,pr); if(o.h) harm(S,o.h);
+  if(o.c){ if(o.cl){ S.cmod[o.cl]=o.c; S.cexp=S.cexp||{}; if(o.dur) S.cexp[o.cl]=S.t+o.dur; else delete S.cexp[o.cl]; } else S.cboost=(S.cboost||0)+o.c; }
+  const d=Math.round(S.cash-cash0); if(d && S.feed[0] && S.feed[0]!==f0) S.feed[0].amt=d;
+}
 document.addEventListener('click', e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
   const a=b.dataset.a, v=b.dataset.v, id=b.dataset.id?Number(b.dataset.id):null;
@@ -3988,10 +4004,12 @@ document.addEventListener('click', e=>{
       S.cash-=cost; p.upg=p.upg||{}; p.upg[u.k]={c:u.c}; if(u.v) p.valBase*=1+u.v; if(u.h) harm(S,u.h); log(S,'deal','good',`${u.l} for ${p.label}.`,false,-cost); toast(`${u.l} added to your home`); UI.impPrev=null; save(); UI.keepScroll=true; render(); return; }
     case 'par-out': if(S.par && S.par.withYou){ parentsOut(S); harm(S,-6); save(); } break;
     case 'p-ch': { tipMark('choicefx'); const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
-      if(o){ const cash0=S.cash, f0=S.feed[0]; o.fx(S,pr); if(o.h) harm(S,o.h);
-        if(o.c){ if(o.cl){ S.cmod[o.cl]=o.c; S.cexp=S.cexp||{}; if(o.dur) S.cexp[o.cl]=S.t+o.dur; else delete S.cexp[o.cl]; } else S.cboost=(S.cboost||0)+o.c; }
-        const d=Math.round(S.cash-cash0); if(d && S.feed[0] && S.feed[0]!==f0) S.feed[0].amt=d; }
-      save(); break; }
+      if(o && o.down && S.cash<o.down){ const short=Math.ceil((o.down-Math.max(0,S.cash))/100)*100; S.prompts.unshift({type:'plloan', pr, oi:Number(v), l:o.l, down:o.down, short, pmt:plCalc(short)}); save(); break; }
+      applyChoice(pr,o); save(); break; }
+    case 'p-pl': { const c=S.prompts.shift(); if(!c) break;
+      if(v==='yes'){ S.pLoan={pmt:c.pmt+plPmt(S), endT:S.t+PL_Q}; S.cash+=c.short; log(S,'money','neutral',`You took a ${moneyFull(c.short)} personal loan for the car: ${moneyFull(c.pmt)}/mo for 5 years.`,true);
+        const o=CHOICES[c.pr.id].opts(S,c.pr)[c.oi]; applyChoice(c.pr,o); save(); break; }
+      S.prompts.unshift(c.pr); save(); break; }
     case 'p-inh': { const pr=S.prompts.shift(), V=pr.L.price, share=V/(pr.sib+1);
       if(v==='keep'){ if(pr.sib) S.cash-=V-share; const p=inheritProp(S,pr.L); log(S,'life','neutral',pr.sib?`You bought out your siblings for ${moneyFull(V-share)} and kept ${p.label.replace('Inherited ','your parents\' ')}.`:`You kept ${p.label.replace('Inherited ','your parents\' ')}.`,true); if(pr.sib) harm(S,3); }
       else if(v==='sell'){ const c=share*.97; S.cash+=c; log(S,'life','neutral',`Your parents' home was sold. Your share: ${moneyFull(c)}.`,true); if(S.living==='parents') S.prompts.push({type:'living', why:'Your parents\' home has been sold.'}); }
