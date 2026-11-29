@@ -132,7 +132,7 @@ select.sel{border:2px solid var(--ink);border-radius:10px;padding:9px 10px;font:
 .recap b{font-variant-numeric:tabular-nums}
 .ask{font-size:14px;color:var(--ink-2)}
 /* The quarter's news as a grey newspaper front page */
-.news.paper{background:#e8e6e0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px);border:2px solid #3a3a3a;box-shadow:0 3px 0 #3a3a3a;padding:12px 14px;gap:6px;color:#1f1f1f}
+.news.paper{background:#f3f2ee;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px);border:2px solid #3a3a3a;box-shadow:0 3px 0 #3a3a3a;padding:12px 14px;gap:6px;color:#1f1f1f}
 .np-mast{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:26px;text-align:center;line-height:1.15;border-bottom:3px double #3a3a3a;padding-bottom:4px}
 .np-date{display:flex;justify-content:space-between;gap:8px;font:11px Georgia,'Times New Roman',serif;color:#4a4a4a;border-bottom:1px solid #3a3a3a;padding-bottom:4px}
 .news.paper .cat{color:#fff;background:#3a3a3a;border-radius:3px;padding:1px 6px;font-size:11px}
@@ -1987,7 +1987,7 @@ const CHOICES={
 function inheritListing(s){
   const r=Math.random(); let L;
   // Parents' homes are old: an HDB flat is usually 55-80 years into its lease by now, and worth much less than a younger flat
-  if(r<.75){ L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
+  if(r<.80){ L=genListing({kind:'HDB', town:pick(['nm','m','m','c']), flat:pick(['3-room','3-room','4-room','4-room','5-room']), lease:'old', hTown:''},s);
     const a0=L.leaseAge||45, age=Math.floor(rnd(55,80)); L.price=r1k(L.price*leaseF(age,'HDB')/leaseF(a0,'HDB')); L.leaseAge=age;
     L.sub=`${L.flat} · ${age} yrs old · ${99-age} yrs lease left`; }
   else if(r<.95){ L=genListing({kind:'CONDO', dist:String(pick([5,10,11,15,16,19,20,21])), beds:pick(['2-bed','3-bed','3-bed'])},s); L.leaseAge=Math.floor(rnd(30,45)); if(L.tenure===99) L.price=r1k(L.price*leaseF(L.leaseAge,'CONDO')/leaseF(12,'CONDO')); }
@@ -2619,7 +2619,7 @@ function randomSetup(){
 }
 /* Singapore stories: fixed players that cover the range of households today, each with its own challenge */
 const PRESETS=[
-  {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Hard', who:'27 & 26 · $4,200/mo together · with parents',
+  {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Expert', who:'27 & 26 · $4,200/mo together · with parents',
     b:'A delivery rider and a retail assistant with little cash saved. Grants are generous at their income, but the cash for the downpayment is tight. Can they get their first HDB flat?',
     f:u=>{ u.partner=true; u.nick='Eric & Poh Suan'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
   {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Hard', who:'25 & 25 · $8,900/mo · with parents',
