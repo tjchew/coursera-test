@@ -1129,8 +1129,9 @@ function quote(L, st=S, opt={}){
   q.checks.push({ok:true, t:`Loan: ${moneyFull(q.loan)} ${q.loanType==='HDB'?'HDB loan':'bank loan'} (${loanPctTxt} of price${q.secondLoan?', 2nd housing loan':''}), based on ${couple(st)&&owners.length===1?(owners[0]===0?'your':'your partner\'s'):'your'} income of ${moneyFull(inc)}`});
   if(q.carPmt) q.checks.push({ok:true, warn:true, t:`Your ${carPmt(st)&&plPmt(st)?'car and personal loans':carPmt(st)?'car loan':'personal loan'} (${moneyFull(q.carPmt)}/mo until ${yearOf(Math.max(carPmt(st)?st.carLoan.endT:0, plPmt(st)?st.pLoan.endT:0))}) counts towards the 55% TDSR, so you can borrow less${couple(st)?'. Buying in your partner\'s name avoids this':''}`});
   if(q.limitedBy!=='LTV') q.checks.push({ok:true, warn:true, t:`Income caps the loan (${q.limitedBy} ${q.limitedBy==='MSR'?'30%':'55%'}), so more is paid upfront`});
-  q.checks.push({ok:cashPart<=Math.max(0,st.cash)+1 || cashPart<1, t:`Cash needed now: ${moneyFull(cashPart)} (you have ${moneyFull(Math.max(0,st.cash))})`});
+  q.checks.push({ok:cashPart<=Math.max(0,st.cash)+1 || cashPart<1, cash:true, t:`Cash needed now: ${moneyFull(cashPart)} (you have ${moneyFull(Math.max(0,st.cash))})`});
   q.ok = q.checks.every(c=>c.ok);
+  q.short = Math.max(0, cashPart-Math.max(0,st.cash)); q.cashOnly = !q.ok && q.checks.filter(c=>!c.ok).every(c=>c.cash);
   return q;
 }
 function maxBudget(Lt, st, opt){
@@ -3160,7 +3161,7 @@ function buyView(){
         <div class="pg-ph"><canvas width="192" height="90" data-sc="${listingScene(L,i)}"></canvas><span class="pg-badge">${L.kind==='NL'||L.kind==='EC'?'New':'Resale'}</span></div>
         <div class="pg-info"><b class="pg-price">${moneyFull(L.price)}</b><span class="pg-t">${esc(L.label)}</span><span class="pg-m">${esc(facts)}</span><span class="pg-m">${esc(L.dist?dName(L.dist):L.town)}</span>
         ${who?`<span class="pg-who">${who.map(x=>`<i class="${x.ok?'y':'n'}">${x.ok?'✓':'✕'} ${esc(SHORT[x.k])}</i>`).join('')}</span>`:''}
-        <span class="pg-ok ${q.ok||alt?'yes':'no'}">${q.ok?`✓ You can buy this${couple2?` (${NAMES[u.owners]})`:''}`:alt?`✓ Buy it in ${NAMES[alt]}`:'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
+        <span class="pg-ok ${q.ok||alt?'yes':'no'}">${!q.ok&&!alt&&q.cashOnly?`⚠ ${money(q.short)} short: overdraft possible`:q.ok?`✓ You can buy this${couple2?` (${NAMES[u.owners]})`:''}`:alt?`✓ Buy it in ${NAMES[alt]}`:'✕ '+esc(fail?fail.t:'Not eligible')}</span></div></button>`; }).join('');
     const inner=`<div class="pg">${chrome}
       <div class="pg-body stack"><div class="tabs">${['HDB','EC','NL','CONDO','LANDED'].map(k=>chip2('u-kind',k,{HDB:'Resale HDB',EC:'New EC',NL:'New launch',CONDO:'Resale condo',LANDED:'Landed'}[k],u.kind===k)).join('')}</div>
       ${couple2?`<div class="pg-as"><span class="small"><b>Buying as</b></span><div class="opts">${[['both','Joint names'],['me','Your name'],['pt','Partner\'s name']].map(([k,l])=>{ const ab=isHDBk(u.kind)||u.kind==='EC'?null:absdCalc(s,keyOwners(k)); return chip2('u-owners',k,`${esc(l)}${ab?` · ABSD ${pct(ab.rate)}`:''}`,u.owners===k); }).join('')}</div></div>`:''}
@@ -3231,6 +3232,10 @@ function buyView(){
   </div></div>`;
   const foot = u.confirm && sellList.length
     ? `<div class="redbox">Buy ${esc(L.label)}, and sell ${sellList.map(p=>esc(p.label)).join(' and ')} within 6 months of getting the keys?</div><div class="row"><button class="btn" data-a="u-noconf" style="flex:1">Cancel</button><button class="btn primary" data-a="u-buy" style="flex:1.3">Yes, buy it</button></div>`
+    : q.cashOnly && u.over===u.sel
+    ? `<div class="redbox"><b>You're ${moneyFull(q.short)} short in cash.</b> Going ahead puts you ${moneyFull(q.short-Math.min(0,s.cash))} into overdraft at about 7% a year. ${q.limitedBy!=='LTV'?`Your loan is already at the ${q.limitedBy} cap (${q.limitedBy==='MSR'?'30%':'55%'} of income), so the bank won't lend more. `:''}${q.short-Math.min(0,s.cash)>debtLimit(s)?`<b>That's past your bank's limit of ${moneyFull(debtLimit(s))}</b> (about 12 months of income), so the bank will force a sale at 10% below market next quarter.`:`If your debt passes ${moneyFull(debtLimit(s))}, the bank forces a sale at 10% below market. Clear it fast with bonuses, CPF or a sale.`}</div><div class="row"><button class="btn" data-a="u-overno" style="flex:1">Cancel</button><button class="btn primary" data-a="u-buy" style="flex:1.3">Buy with overdraft</button></div>`
+    : q.cashOnly
+    ? `${walletHTML()}<button class="btn primary" data-a="u-over">Buy for ${money(L.price)} · ${money(q.short)} short ⚠</button>`
     : `${walletHTML()}<button class="btn primary" data-a="u-buy" ${q.ok?'':'disabled'}>Buy for ${money(L.price)}</button>`;
   return sheetWrap('Buy a home', inner, foot);
 }
@@ -3457,7 +3462,7 @@ function modalHTML(pr){
     const ph=(pr.id==='ask'||pr.id==='scam'||pr.id==='lovescam')?phoneOf(s,pr):null, ttl=C.title(s,pr), bdy=C.body(s,pr);
     const head = ph ? `<h2 class="sr">${esc(ttl)}</h2>${phoneHTML(s,ph)}` : (pr.id==='angbao'||pr.id==='wed') ? `<h2 class="sr">${esc(ttl)}</h2>${inviteHTML(s,ttl,bdy)}` : `${picHead(picOf(pr),C.kicker,ttl)}<p>${esc(bdy)}</p>`;
     const fxTip = !C.hideFx && !tipSeen('choicefx') ? '<p class="note small" style="margin:0">💡 <b>Harmony</b> is how close your family is. <b>Comfort</b> is how well your home and life suit you. Both count towards your final score. <b style="color:var(--good)">Green</b> goes up, <b style="color:var(--bad)">red</b> goes down.</p>' : '';
-    return wrap(`${head}${fxTip}${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>{ const lc=x.down?loanCheck(s,x):null, blk=lc&&!lc.ok; return `<button class="tile" data-a="p-ch" data-v="${i}"${blk?' disabled':''}><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${blk?`<span class="why">Blocked: your loans would be ${moneyFull(lc.after)}/mo, ${Math.round(lc.pct*100)}% of your ${moneyFull(lc.inc)} income. Banks stop at 55% (TDSR).${lc.short?` That includes a ${moneyFull(lc.short)} personal loan for the downpayment you're short of.`:''}</span>`:''}${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`; }).join('')}</div>`); }
+    return wrap(`${head}${fxTip}${C.info?C.info(s,pr):famWallet(s)}<div class="tiles">${o.map((x,i)=>{ const lc=x.down?loanCheck(s,x):null, blk=lc&&!lc.ok; return `<button class="tile" data-a="p-ch" data-v="${i}"><span class="t1"><span>${esc(x.l)}</span><span class="odds">${esc(x.odds||'')}</span></span><span class="small">${esc(x.sub||'')}</span>${blk?`<span class="why">⚠ Over the limit: loans would be ${Math.round(lc.pct*100)}% of income (TDSR cap 55%)</span>`:lc&&lc.short?`<span class="why">⚠ ${moneyFull(lc.short)} short for the downpayment</span>`:''}${C.hideFx?'':`<span class="fx">${x.h?`<b class="${x.h>0?'up':'down'}">Harmony ${x.h>0?'+':''}${x.h}</b>`:'<b>Harmony –</b>'}${x.c?`<b class="${x.c>0?'up':'down'}">Comfort ${x.c>0?'+':''}${x.c}</b>`:'<b>Comfort –</b>'}</span>`}</button>`; }).join('')}</div>`); }
   if(pr.type==='inherit'){ const L=pr.L, V=L.price, n=pr.sib, share=V/(n+1);
     return wrap(`${tombHTML(s,pr)}<h2>Your parents have passed on</h2><p>${pr.wasWith?'They had been living with you. ':''}They left their ${esc(L.label.replace(/ resale flat| resale condo/,''))}, worth about <b>${moneyFull(V)}</b>, with no loan. ${n?`You share it equally with your ${n} sibling${n>1?'s':''}, so your share is <b>${moneyFull(share)}</b>.`:'You are the only child, so it is all yours.'}</p><p class="small">Inheritance has no stamp duty, but a home you keep counts for ABSD on your next purchase, and a household can only keep one HDB flat. </p>${famWallet(s)}
     <div class="tiles">
@@ -3465,12 +3470,13 @@ function modalHTML(pr){
       ${tile('p-inh','sell',n?'Sell it and split the money':'Sell it',`${moneyFull(share*.97)} to you`,'After agent and legal fees.')}
       ${n?tile('p-inh','sib','Let a sibling keep it',`${moneyFull(share)} to you`,'They pay you your share. Good for family harmony.'):''}
     </div>`); }
-  if(pr.type==='plloan'){ const inc=gross(s), after=pr.after;
-    return wrap(`<span class="big-t">Not enough cash</span><h2>${esc(pr.l)}: you're ${moneyFull(pr.short)} short</h2><p>The downpayment is <b>${moneyFull(pr.down)}</b> and you have <b>${moneyFull(Math.max(0,s.cash))}</b> in cash. To go ahead, you'd take a personal loan for the rest.</p>
-    <div class="rows"><div><span>Personal loan</span><b>${moneyFull(pr.short)}</b></div><div><span>Repayment, 5 years at about ${(PL_RATE*100).toFixed(1)}% a year</span><b>${moneyFull(pr.pmt)}/mo</b></div><div class="minus"><span>Total interest</span><b>${moneyFull(pr.pmt*PL_Q*3-pr.short)}</b></div>
-    <div class="tot"><span>Loan repayments counted in your TDSR</span><b>${moneyFull(after)}/mo</b></div></div>
-    <p class="small">That's about <b>${inc?Math.round(after/inc*100):0}%</b> of your ${moneyFull(inc)} monthly income. Banks cap all loans, home loan included, at 55% of income, so a bigger car and personal loan means a smaller home loan.</p>
-    <div class="row"><button class="btn" data-a="p-pl" data-v="no" style="flex:1">Cancel</button><button class="btn primary" data-a="p-pl" data-v="yes" style="flex:1">Take the loan</button></div>`); }
+  if(pr.type==='plloan'){ const inc=gross(s), after=pr.after, pct=inc?Math.round(after/inc*100):0;
+    return wrap(`<span class="big-t">${pr.over?'Over the limit':'Not enough cash'}</span><h2>${esc(pr.l)}: ${pr.short?`you're ${moneyFull(pr.short)} short`:'your loans pass 55%'}</h2>
+    ${pr.short?`<p>The downpayment is <b>${moneyFull(pr.down)}</b> and you have <b>${moneyFull(Math.max(0,s.cash))}</b> in cash${s.cash<0?` (you're already ${moneyFull(-s.cash)} overdrawn)`:''}. To go ahead, you'd take a personal loan for the rest.</p>`:''}
+    <div class="rows">${pr.short?`<div><span>Personal loan</span><b>${moneyFull(pr.short)}</b></div><div><span>Repayment, 5 years at about ${(PL_RATE*100).toFixed(1)}% a year</span><b>${moneyFull(pr.pmt)}/mo</b></div><div class="minus"><span>Total interest</span><b>${moneyFull(pr.pmt*PL_Q*3-pr.short)}</b></div>`:''}
+    <div class="tot"><span>All loan repayments (home, car, personal)</span><b>${moneyFull(after)}/mo</b></div></div>
+    ${pr.over?`<div class="redbox">That's <b>${pct}%</b> of your ${moneyFull(inc)} monthly income. A real bank caps all loans at <b>55%</b> (TDSR) and would say no. In the game you can still go ahead, but a bad quarter could leave you short, and your next home loan will be much smaller.</div>`:`<p class="small">That's about <b>${pct}%</b> of your ${moneyFull(inc)} monthly income, under the 55% TDSR cap.</p>`}
+    <div class="row"><button class="btn" data-a="p-pl" data-v="no" style="flex:1">Cancel</button><button class="btn primary" data-a="p-pl" data-v="yes" style="flex:1">${pr.over?'Go ahead anyway':'Take the loan'}</button></div>`); }
   if(pr.type==='kidwed') return wrap(`<span class="big-t">Family</span><h2>${esc(pr.who)} is getting married!</h2><p>They're applying for their own BTO and asked if you can help with the wedding and the downpayment.</p><p class="small">Cash you have: ${moneyFull(s.cash)}. Helping your kids is common, but it shouldn't leave you short for your own retirement.</p><div class="tiles">${tile('p-wed','30000','Give $30,000','Generous','Covers most of their downpayment and the wedding.')}${tile('p-wed','10000','Give $10,000','A good start','Helps with the wedding banquet.')}${tile('p-wed','0','Wish them well','$0','They\'ll manage with their own CPF and grants.')}</div>`);
   if(pr.type==='parents' && pr.invited) return wrap(`<span class="big-t">Family</span><h2>Invite your parents to live with you?</h2><p>They're ${Math.floor(s.par.age)}. You'll need a spare bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p>${famWallet(s)}<div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Yes, invite them</button></div>`);
   if(pr.type==='parents') return wrap(`<span class="big-t">Family</span><h2>Your parents want to move in</h2><p>Your parents are ${Math.floor(s.par.age)} and would like to live with you. You'll need an extra bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p><p class="small">Saying no is fine, though it may hurt family harmony a little. You can invite them later from the household card.</p><div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Move them in</button></div>`);
@@ -3970,9 +3976,12 @@ document.addEventListener('click', e=>{
     case 'u-pick': { const L=UI.buy.listings&&UI.buy.listings[Number(v)]; UI.buy.sel=Number(v); UI.buy.confirm=false; UI.buy.loanAmt=null; if(L && L.alt){ UI.buy.owners=L.alt; UI.buy.pledge=false; toast(`Switched to buying in ${L.alt==='both'?'both names':L.alt==='me'?'your name':'your partner\'s name'}`); } renderLayer(); return; }
     case 'u-back': UI.buy.sel=null; UI.buy.confirm=false; renderLayer(); return;
     case 'u-noconf': UI.buy.confirm=false; UI.keepScroll=true; renderLayer(); return;
-    case 'u-buy': { const u=UI.buy, L=u.listings&&u.listings[u.sel]; if(!L) return; const owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg,loanAmt:u.loanAmt}); if(!q.ok) return;
+    case 'u-buy': { const u=UI.buy, L=u.listings&&u.listings[u.sel]; if(!L) return; const owners=couple(S)?keyOwners(u.owners):[0], q=quote(L,S,{loan:u.loan,pledge:u.pledge,owners,phg:u.phg,loanAmt:u.loanAmt}); if(!q.ok && !(q.cashOnly && u.over===u.sel)) return;
       if(((q.mustSellIds||[]).length || q.mustSell) && !u.confirm){ u.confirm=true; renderLayer(); return; }
-      buyProp(L,q); u.listings=null; u.sel=null; u.confirm=false; u.pledge=false; UI.sheet=null; save(); toast('Bought! '+L.label); break; }
+      if(!q.ok) log(S,'warn','bad',`You bought ${L.label} ${moneyFull(q.short)} short of cash, going into overdraft.`,true);
+      buyProp(L,q); u.listings=null; u.sel=null; u.confirm=false; u.pledge=false; u.over=null; UI.sheet=null; save(); toast('Bought! '+L.label); break; }
+    case 'u-over': { if(UI.buy){ UI.buy.over=UI.buy.sel; renderLayer(); } return; }
+    case 'u-overno': { if(UI.buy){ UI.buy.over=null; renderLayer(); } return; }
     case 'sellopen': openSheet('sell'); UI.sellConfirm=id; renderLayer(); return;
     case 'sell-ask': UI.sellConfirm=id; UI.keepScroll=true; renderLayer(); return;
     case 'sell-no': UI.sellConfirm=null; UI.keepScroll=true; renderLayer(); return;
@@ -4008,10 +4017,11 @@ document.addEventListener('click', e=>{
       S.cash-=cost; p.upg=p.upg||{}; p.upg[u.k]={c:u.c}; if(u.v) p.valBase*=1+u.v; if(u.h) harm(S,u.h); log(S,'deal','good',`${u.l} for ${p.label}.`,false,-cost); toast(`${u.l} added to your home`); UI.impPrev=null; save(); UI.keepScroll=true; render(); return; }
     case 'par-out': if(S.par && S.par.withYou){ parentsOut(S); harm(S,-6); save(); } break;
     case 'p-ch': { tipMark('choicefx'); const pr=S.prompts.shift(), C=pr&&CHOICES[pr.id], o=C&&C.opts(S,pr)[Number(v)];
-      if(o && o.down){ const lc=loanCheck(S,o); if(!lc.ok){ S.prompts.unshift(pr); break; } if(lc.short){ S.prompts.unshift({type:'plloan', pr, oi:Number(v), l:o.l, down:o.down, short:lc.short, pmt:lc.plNew, after:lc.after}); save(); break; } }
+      if(o && o.down){ const lc=loanCheck(S,o); if(!lc.ok || lc.short){ S.prompts.unshift({type:'plloan', pr, oi:Number(v), l:o.l, down:o.down, short:lc.short, pmt:lc.plNew, after:lc.after, over:!lc.ok}); save(); break; } }
       applyChoice(pr,o); save(); break; }
     case 'p-pl': { const c=S.prompts.shift(); if(!c) break;
-      if(v==='yes'){ S.pLoan={pmt:c.pmt+plPmt(S), endT:S.t+PL_Q}; S.cash+=c.short; log(S,'money','neutral',`You took a ${moneyFull(c.short)} personal loan for the car: ${moneyFull(c.pmt)}/mo for 5 years.`,true);
+      if(v==='yes'){ if(c.short){ S.pLoan={pmt:c.pmt+plPmt(S), endT:S.t+PL_Q}; S.cash+=c.short; log(S,'money','neutral',`You took a ${moneyFull(c.short)} personal loan for the car: ${moneyFull(c.pmt)}/mo for 5 years.`,true); }
+        if(c.over) log(S,'warn','bad',`You went over the 55% TDSR limit: loan repayments are now ${moneyFull(c.after)}/mo.`,true);
         const o=CHOICES[c.pr.id].opts(S,c.pr)[c.oi]; applyChoice(c.pr,o); save(); break; }
       S.prompts.unshift(c.pr); save(); break; }
     case 'p-inh': { const pr=S.prompts.shift(), V=pr.L.price, share=V/(pr.sib+1);
