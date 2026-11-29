@@ -1258,7 +1258,7 @@ function newGame(u){
   s.par={age:Math.round(u.me.age+rnd(26,32)), alive:u.parents!=='passed', withYou:false, askT:0};
   s.pandT = Math.random()<.05 ? 6+Math.floor(Math.random()*100) : null;  // about 1 game in 20 has a pandemic
   s.kidList=[]; s.kidsGone=[]; s.born=0; s.harm=70; s.saveR=rnd(.28,.34); s.medRisk=!!u.medRisk; s.story=u.story||null; s.goalT={}; s.extras={}; s.flags={}; s.chT={}; s.iou=[];
-  for(let i=0;i<(u.kidsNow||0);i++) addKid(s, Math.floor(rnd(0, Math.max(1,Math.min(12,u.me.age-24)))), false);
+  for(let i=0;i<(u.kidsNow||0);i++) addKid(s, u.kidAges&&u.kidAges[i]!=null ? u.kidAges[i] : Math.floor(rnd(0, Math.max(1,Math.min(12,u.me.age-24)))), false);
   s.kidList.sort((a,b)=>b.a-a.a).forEach((k,i)=>k.ord=i+1);
   const r=Math.random(); s.wantKids=Math.max(u.kidsNow||0, r<.2?0:r<.45?1:r<.78?2:r<.93?3:4);
   for(let i=0;i<u.nProps;i++) buildExisting(u.props[i], s, u);
@@ -2649,7 +2649,7 @@ const PRESETS=[
     f:u=>{ u.partner=false; u.nick='Ron Lee'; u.me={age:35,income:5800,cit:'SC',oa:95000}; u.cash=70000; u.live='rent'; u.rentType='room'; }},
   {k:'singlemum', e:'👩‍👧', t:'Single mum of two', tag:'Expert', who:'32 · $4,500/mo · 2 kids · with parents',
     b:'One income, two kids and a crowded flat at her parents\' place. Single-parent HDB rules let her buy, but every dollar has a job.',
-    f:u=>{ u.partner=false; u.nick='Pearlyn'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.live='parents'; }},
+    f:u=>{ u.partner=false; u.nick='Pearlyn'; u.me={age:32,income:4500,cit:'SC',oa:45000}; u.cash=25000; u.kidsNow=2; u.kidAges=[7,4]; u.live='parents'; }},
   {k:'upgrader', e:'🏠', t:'HDB upgrader family', tag:'Medium', who:'38 & 36 · $14,800/mo · 2 kids · own 4-room BTO',
     b:'MOP is done on their Punggol BTO and the kids need more room. Sell and upgrade to a condo, keep the flat, or stay put and pay it down?',
     f:u=>{ u.partner=true; u.nick='Kondo & Bai Ye'; u.me={age:38,income:8200,cit:'SC',oa:140000}; u.pt={age:36,income:6600,cit:'SC',oa:105000}; u.cash=110000; u.kidsNow=2;
