@@ -220,6 +220,16 @@ details.cpfd .rows > div{font-size:13px}
 .goalbox.ok{background:var(--good-bg);border-color:var(--good);color:#0b4a30}
 .goalbox.no{background:var(--bad-bg);border-color:#f0a99c}
 .goalbox.next{border-width:3px;border-color:var(--ink)}
+.goalfold{border:2px solid #e7b93a;border-radius:10px;background:#fff7dd}
+.goalfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:14px;font-weight:700;border-radius:8px}
+.goalfold>summary::-webkit-details-marker{display:none}
+.goalfold>summary .gsum{flex:1;font-weight:500;color:var(--ink-2);font-size:13px}
+.goalfold>summary::after{content:'▾';transition:transform .2s}
+.goalfold[open]>summary::after{transform:rotate(180deg)}
+.goalfold[open]>.goalin{display:flex;flex-direction:column;gap:6px;padding:0 6px 6px}
+.goalfold.ok{border-color:var(--good)}
+.goalfold.flash>summary{animation:gflash .7s ease-in-out 4}
+@keyframes gflash{50%{background:var(--sun)}}
 .impcash{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .impcash b{font-family:var(--f-head);font-size:26px;font-variant-numeric:tabular-nums}
 .impcalc{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -2836,7 +2846,7 @@ function gameHTML(){
       <div class="agebox"><div class="lbl">Age</div><div class="pix big">${Math.floor(me.age)}</div></div>
     </div>
     ${journeyHTML(s.startAge, me.age, s.endAge)}
-    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; return `<div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>${g.r?(()=>{ const now=!!g.r.G.chk(s); return `<div class="goalbox ${now?'ok':''} ${g.ok!=null?'next':''}"><b>🏁 ${now?'Retirement goal met for now ✓':'Retirement goal · +10 if met, −5 if missed'}</b><span>${esc(g.r.G.t)}</span><span class="tiny">${now?'Keep it this way until 65 to collect the +10.':g.ok!=null?'Your goal now: checked when you reach 65.':'Checked when you reach 65.'}</span></div>`; })():''}`; })()}
+    ${(()=>{ const g=goalRes(s,false); if(!g) return ''; const rNow=g.r?!!g.r.G.chk(s):null; const oT=g.ok===true?'✓ met':g.ok===false?'✕ missed':'○ in progress'; const rT=g.r?(rNow?'✓ on track':'○ not yet'):''; const sig=oT+'|'+rT; const fl=UI.goalS===s&&UI.goalSig!=null&&UI.goalSig!==sig; UI.goalS=s; UI.goalSig=sig; return `<details class="goalfold ${g.ok===true||rNow?'ok':''} ${fl?'flash':''}" id="goalfold" ${goalsOpen()?'open':''}><summary>🎯 Goals<span class="gsum">Objective ${oT}${g.r?` · Retirement ${rT}`:''}</span></summary><div class="goalin"><div class="goalbox ${g.ok===true?'ok':g.ok===false?'no':''}"><b>🎯 ${g.ok===true?'Objective complete +10':g.ok===false?'Objective missed −5':'Objective · +10 if met, −5 if missed'}</b><span>${esc(g.G.t)}</span>${g.G.steps.length>1?`<span class="tiny">${g.G.steps.map((x,i)=>`${g.st[i]===true?'✓':g.st[i]===false?'✕':'○'} ${esc(x.l)}`).join(' · ')}</span>`:''}</div>${g.r?(()=>{ const now=!!g.r.G.chk(s); return `<div class="goalbox ${now?'ok':''} ${g.ok!=null?'next':''}"><b>🏁 ${now?'Retirement goal met for now ✓':'Retirement goal · +10 if met, −5 if missed'}</b><span>${esc(g.r.G.t)}</span><span class="tiny">${now?'Keep it this way until 65 to collect the +10.':g.ok!=null?'Your goal now: checked when you reach 65.':'Checked when you reach 65.'}</span></div>`; })():''}</div></details>`; })()}
     <div class="stats3">
       <div><span class="lbl">Cash</span><b class="${s.cash<0?'neg':''}">${money(s.cash)}</b>${s.cash<0?`<span class="tiny">limit −${money(debtLimit(s))}</span>`:''}</div>
       <div><span class="lbl">CPF OA</span><b>${money(oaAll(s))}</b></div>
@@ -4092,6 +4102,8 @@ function copyText(txt,msg){ try{ navigator.clipboard.writeText(txt).then(()=>toa
    MUSIC: a happy, upbeat chiptune loop made in the browser, no files
    ========================================================= */
 const MUSIC={on:false, ctx:null, timer:null, step:0, next:0};
+function goalsOpen(){ try{ return localStorage.getItem(CFG.key+'.goals')==='open'; }catch(e){ return false; } }
+document.addEventListener('toggle',e=>{ const t=e.target; if(t&&t.id==='goalfold'){ try{ localStorage.setItem(CFG.key+'.goals', t.open?'open':'closed'); }catch(err){} } },true);
 function musicPref(){ try{ return localStorage.getItem(CFG.key+'.music')!=='off'; }catch(e){ return true; } }
 function musicSetPref(on){ try{ localStorage.setItem(CFG.key+'.music', on?'on':'off'); }catch(e){} }
 /* A happy, bouncy loop in C major: C – G – Am – F, twice, with a second melody the second time.
