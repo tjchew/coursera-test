@@ -1658,7 +1658,7 @@ function elderEvents(s){
 const INF = s => Math.pow(1.025, s.t/4);
 const P$ = (s,x) => Math.round(x*INF(s)/100)*100;
 /* How long before the same kind of choice can come up again (quarters) */
-const COOL={gkgift:8, gkcare:20, pickleball:16, luxury:16, ask:12, business:40, career:40, hobby:24, emigrate:16, holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, gadget:10, fitness:16, charity:8};
+const COOL={gkgift:8, gkcare:20, pickleball:16, luxury:16, ask:12, business:40, career:40, hobby:24, emigrate:16, holiday:6, cruise:10, dog:40, car:40, helper:24, lend:10, job:12, course:16, invest:14, scam:16, lovescam:16, dating:14, angbao:6, shower:8, gadget:10, fitness:16, charity:8};
 function pushChoice(s,id,extra={}){
   if(s.prompts.some(x=>x.type==='choice' && x.id===id && x.kid===extra.kid && x.who===extra.who)) return;
   const init=CH_INIT[id]; s.prompts.push({type:'choice', id, v:Math.floor(Math.random()*1000), ...extra, ...(init?init(s,extra):{})}); s.chT[id]=s.t;
@@ -1678,6 +1678,7 @@ function randomChoice(s){
   if(s.cash>P$(s,15000)) C.push('invest');
   if(s.cash>P$(s,5000)){ C.push('ask'); if(ret) C.push('ask'); }
   if(!couple(s) && !s.dating && P[0].age<50) C.push('dating','dating');
+  if(P[0].age>=25 && P[0].age<43) C.push('shower');
   C.push('angbao','gadget','charity','hobby'); if(!(s.cexp&&s.cexp.fit>s.t)) C.push('fitness');
   if((s.grandkids||[]).length) C.push('gkgift','gkgift','gkcare');
   if(P[0].age>=50 || ret) C.push('pickleball');
@@ -1808,13 +1809,13 @@ const CHOICES={
       {l:'No pets', odds:'$0', sub:'Keep things simple.', h:s.kidList.length?-3:0, fx:s=>log(s,'life','neutral','No pets for now.') } ]},
   car:{kicker:'Lifestyle', title:()=>'Time to get a car?', body:s=>s.kidList.length?'COE prices are high, but ferrying the kids around on the MRT is getting tiring.':couple(s)?'COE prices are high, but taking the MRT everywhere is getting tiring for both of you.':'COE prices are high, but a car would make weekends and late nights easier.',
     opts:s=>[
-      {l:'New car', odds:`${money(P$(s,45000))} + ${money(P$(s,1900))}/mo`, sub:'Downpayment, then loan, insurance, parking and petrol. Very convenient. The 7-year car loan counts towards your TDSR, so you can borrow less for a home.', h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,45000); s.extras.car=1900; s.carLoan={pmt:P$(s,1100), endT:s.t+28}; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
-      {l:'Second-hand car', odds:`${money(P$(s,15000))} + ${money(P$(s,1200))}/mo`, sub:'Shorter COE left, lower costs. The 5-year car loan counts towards your TDSR.', h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,15000); s.extras.car=1200; s.carLoan={pmt:P$(s,650), endT:s.t+20}; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
+      {l:'New car', odds:`${money(P$(s,80000))} + ${money(P$(s,2000))}/mo`, sub:'Downpayment, then loan, insurance, parking and petrol. Very convenient. The 7-year car loan counts towards your TDSR, so you can borrow less for a home.', h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,80000); s.extras.car=2000; s.carLoan={pmt:P$(s,1100), endT:s.t+28}; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
+      {l:'Second-hand car', odds:`${money(P$(s,30000))} + ${money(P$(s,1200))}/mo`, sub:'Shorter COE left, lower costs. The 5-year car loan counts towards your TDSR.', h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,30000); s.extras.car=1200; s.carLoan={pmt:P$(s,650), endT:s.t+20}; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
       {l:'Stick with MRT and Grab', odds:'$0', sub:'Keep the money working for you. A bit less convenient.', h:0, c:-2, cl:'transit', fx:s=>log(s,'life','neutral','You skipped the car.') } ]},
   coe:{kicker:'Lifestyle', title:()=>'Your car\'s COE is running out', body:()=>'You can renew the COE, buy another car, or go car-free.',
     opts:s=>[
       {l:'Renew the COE', odds:money(P$(s,30000)), sub:'Keep the same car for 5 or 10 more years.', h:1, c:1, fx:s=>{ s.cash-=P$(s,30000); s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
-      {l:'Buy another car', odds:money(P$(s,45000)), sub:'A newer car, same monthly costs.', h:2, c:3, fx:s=>{ s.cash-=P$(s,45000); s.extras.car=1900; s.carLoan={pmt:P$(s,1100), endT:s.t+28}; s.carT=s.t+40; log(s,'life','neutral','You bought another car, with a new 7-year car loan.',true); }},
+      {l:'Buy another car', odds:`${money(P$(s,80000))} + ${money(P$(s,2000))}/mo`, sub:'A new car, with a new 7-year car loan that counts towards your TDSR.', h:2, c:3, fx:s=>{ s.cash-=P$(s,80000); s.extras.car=2000; s.carLoan={pmt:P$(s,1100), endT:s.t+28}; s.carT=s.t+40; log(s,'life','neutral','You bought another car, with a new 7-year car loan.',true); }},
       {l:'Go car-free', odds:'Save $1,000+/mo', sub:'Scrap the car and take the MRT and Grab.', h:-1, c:-2, cl:'transit', fx:s=>{ delete s.extras.car; delete s.cmod.car; s.carT=null; s.carLoan=null; log(s,'life','good','You scrapped the car. Your monthly costs dropped.',true); }} ]},
   helper:{kicker:'Family', title:(s,p)=>V(p,['You\'re stretched thin at home','Nobody is sleeping enough','The housework never ends']), body:s=>`Between work, ${s.kidList.some(k=>k.a<12)?'young kids':'caring for your parents'} and housework, nobody is getting enough sleep.`,
     opts:s=>[
@@ -1872,6 +1873,11 @@ const CHOICES={
       {l:'Go and give a generous ang bao', odds:moneyFull(hi), sub:'A good night out with old friends.', h:2, c:1, fx:s=>{ s.cash-=hi; log(s,'life','good','You went to the wedding dinner.'); }},
       {l:'Go and give a standard ang bao', odds:moneyFull(mid), sub:'Enough to cover your seat.', h:1, fx:s=>{ s.cash-=mid; log(s,'life','neutral','You went to the wedding dinner.'); }},
       {l:'Send your regrets', odds:'$0', sub:'Too busy this time.', h:-1, fx:s=>log(s,'life','neutral','You skipped the wedding dinner.') } ]; }},
+  shower:{kicker:'Friends', title:(s,p)=>V(p,['A baby shower invite','Another baby on the way!','You\'re invited: baby shower']), body:(s,p)=>`${V({v:(p.v||0)>>2},['Your colleague','An old schoolmate','Your cousin','A good friend','Your army buddy','Your neighbour'])} is expecting and is throwing a baby shower ${V({v:(p.v||0)>>4},['at a café','at home this Saturday','at a hotel tea buffet','at the void deck'])}. Everyone is bringing a gift.`,
+    opts:s=>{ const n=couple(s)?2:1, hi=P$(s,150*n), mid=P$(s,60*n); return [
+      {l:'Go with a big gift', odds:moneyFull(hi), sub:'A stroller fund or a hamper from the group chat.', h:2, c:1, fx:s=>{ s.cash-=hi; log(s,'life','good','You went to the baby shower with a big gift.'); }},
+      {l:'Go with a small gift', odds:moneyFull(mid), sub:'Baby clothes and a card.', h:1, fx:s=>{ s.cash-=mid; log(s,'life','neutral','You went to the baby shower.'); }},
+      {l:'Send congratulations', odds:'$0', sub:'A sweet message in the group chat.', h:-1, fx:s=>log(s,'life','neutral','You skipped the baby shower.') } ]; }},
   gadget:{kicker:'Lifestyle', title:(s,p)=>V(p,['Your phone just died','Your laptop gave up','The TV went black']), body:(s,p)=>V(p,['The screen is cracked and it won\'t charge.','It made a strange noise and never turned on again.','It\'s been dying slowly for months. Today it finally did.']),
     opts:(s,p)=>{ const G=V(p,[
         {n:'phone', hi:['Latest flagship phone','Best camera, newest everything.',1800], mid:['Mid-range phone','Does everything you need.',600], fix:['Repair the old one','Good enough for another year.',150]},
@@ -2621,7 +2627,7 @@ function randomSetup(){
 const PRESETS=[
   {k:'lowinc', e:'🛵', t:'Low-income young couple', tag:'Expert', who:'27 & 26 · $4,200/mo together · with parents',
     b:'A delivery rider and a retail assistant with little cash saved. Grants are generous at their income, but the cash for the downpayment is tight. Can they get their first HDB flat?',
-    f:u=>{ u.partner=true; u.nick='Eric & Poh Suan'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
+    f:u=>{ u.partner=true; u.nick='Ah Lian & Ah Hui'; u.me={age:27,income:2300,cit:'SC',oa:22000}; u.pt={age:26,income:1900,cit:'SC',oa:16000}; u.cash=12000; u.live='parents'; }},
   {k:'grads', e:'🎓', t:'Fresh grads, BTO dreams', tag:'Hard', who:'25 & 25 · $8,900/mo · with parents',
     b:'Just started work, just got engaged. First-timer odds on their side. Do they wait for a BTO, buy resale, or aim higher from day one?',
     f:u=>{ u.partner=true; u.nick='Wei Jie & Shan'; u.me={age:25,income:4600,cit:'SC',oa:28000}; u.pt={age:25,income:4300,cit:'SC',oa:24000}; u.cash=35000; u.live='parents'; }},
@@ -2654,7 +2660,7 @@ const PRESETS=[
     f:u=>{ u.partner=false; u.nick='Uncle Lim'; u.me={age:52,income:3800,cit:'SC',oa:130000}; u.cash=45000; u.parents='passed'; u.live='rent'; u.rentType='room'; }},
   {k:'investor', e:'📈', t:'Two-property investors', tag:'Easy', who:'43 & 41 · $21,000/mo · own an HDB and a condo',
     b:'An HDB flat to live in and a condo in her name to rent out. Rates, ABSD and SSD make every next move expensive. Hold, sell, decouple or go for a third?',
-    f:u=>{ u.partner=true; u.nick='Kelvin & Michelle'; u.me={age:43,income:12000,cit:'SC',oa:180000}; u.pt={age:41,income:9000,cit:'SC',oa:140000}; u.cash=200000; u.kidsNow=1;
+    f:u=>{ u.partner=true; u.nick='Manikum & Manigrow'; u.me={age:43,income:12000,cit:'SC',oa:180000}; u.pt={age:41,income:9000,cit:'SC',oa:140000}; u.cash=200000; u.kidsNow=1;
       u.nProps=2; Object.assign(u.props[0],{type:'HDB', owner:'both', flat:'5-room', tier:'nm', town:'Sengkang', route:'BTO', year:2014, price:420000, loanMode:'auto'});
       Object.assign(u.props[1],{type:'CONDO', owner:'pt', dist:19, beds:'2-bed', tenure:99, year:2022, price:1250000, loanMode:'auto', builtKnown:false}); u.live='own0'; }}
 ];
@@ -3797,7 +3803,7 @@ function newsHTML(s,pr){
 function inviteHTML(s,title,body){
   return `<div class="fx-invite"><div class="iv-in"><span class="iv-xi" aria-hidden="true">囍</span><span class="lbl">You're invited</span><b>${esc(title)}</b><p>${esc(body)}</p></div></div>`; }
 /* Everything else gets a picture tile next to its title */
-const PIC={uni:'🎓',wed:'💍',moveout:'📦',reno:'🔨',pflat:'🏠',dog:'🐶',car:'🚗',coe:'🚗',helper:'🧹',holiday:'✈️',cruise:'🚢',lend:'💸',job:'💼',course:'📚',business:'☕',career:'🔀',hobby:'📷',emigrate:'🌏',gadget:'📱',gkgift:'🎁',gkcare:'🍼',pickleball:'🏓',luxury:'👜',fitness:'🏃',charity:'❤️',enbloc:'🏗️',renostyle:'🛋️',invest:'📈',dating:'💘',propose:'💍',retire:'🌅',forcedret:'📉'};
+const PIC={shower:'🍼',uni:'🎓',wed:'💍',moveout:'📦',reno:'🔨',pflat:'🏠',dog:'🐶',car:'🚗',coe:'🚗',helper:'🧹',holiday:'✈️',cruise:'🚢',lend:'💸',job:'💼',course:'📚',business:'☕',career:'🔀',hobby:'📷',emigrate:'🌏',gadget:'📱',gkgift:'🎁',gkcare:'🍼',pickleball:'🏓',luxury:'👜',fitness:'🏃',charity:'❤️',enbloc:'🏗️',renostyle:'🛋️',invest:'📈',dating:'💘',propose:'💍',retire:'🌅',forcedret:'📉'};
 const KPIC={'Family':'👨‍👩‍👧','Key collection':'🔑','MOP rule':'🏢','Reminder':'⏰','Last reminder':'⏰','Counter-offer':'💼','Investment result':'📈','Business':'☕','Career':'🎓','Money back':'💰','Money lent':'💸','Love life':'💕','Scam':'🚨','HDB rule':'🏢','Proximity Housing Grant':'👵','En bloc':'🏗️','Ballot':'🎟️','Senior concession':'🧾','Deadline missed':'⏰','Booking appointment':'🏢','Lottery':'🎟️','Breaking news':'📰','Vet bill':'🐾','Objective':'🎯','Medical bill':'🏥','Bad news':'📉','The bank stepped in':'🏦','Citizenship approved':'🇸🇬','PR approved':'🇸🇬','Policy (game scenario)':'📰'};
 function picOf(pr){ if(pr.type==='choice') return (pr.act&&pr.act.e)||PIC[pr.id]||'🤔'; if(pr.kicker==='Update') return /scam/i.test(pr.title)?'🚨':'📞'; if(pr.kicker==='Family' && /grandparent/i.test(pr.title)) return '👶'; return KPIC[pr.kicker]||'📌'; }
 const picHead = (pic,kicker,title,red) => `<div class="fx-hd"><span class="fx-pic" aria-hidden="true">${pic}</span><div class="stack"><span class="big-t"${red?' style="color:var(--bad)"':''}>${esc(kicker)}</span><h2>${esc(title)}</h2></div></div>`;
