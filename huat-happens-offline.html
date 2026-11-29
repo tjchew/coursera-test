@@ -900,7 +900,7 @@ function housingCash(st){ let oaIn=0; st.people.forEach(p=>{ if(p.emp && p.cit!=
 /* Each household saves its own 28-34% of take-home pay after housing, kids and parents. Car, helper, pets and other lifestyle picks come on top. A floor keeps it real when the mortgage is huge or nobody works. */
 function livingCost(st, take, infl){ const pa=st.par&&st.par.alive&&st.par.withYou, par=(pa?400:0)*infl, kids=kidCost(st)*infl, sr=st.saveR??.31;
   const floor=st.people.length*1400*infl + .6*kids + par;
-  return Math.max(floor, take*(1-sr)-housingCash(st)) + extrasCost(st)*infl; }
+  return Math.max(floor, take*(1-sr)-housingCash(st)) + extrasCost(st)*infl + carPmt(st); }
 function roomRent(p, st=S){ return (isHDBk(p.kind)?950:p.kind==='LANDED'?1400:1250)*Math.pow(st.mk[p.mkt]||1,.8)*(st.mk.rentF||1)*(1+.01*Object.keys(p.upg||{}).length); }
 /* Comfort: bedrooms you have vs bedrooms your household needs */
 const BEDROOMS={'2-room Flexi':1,'3-room':2,'4-room':3,'5-room':3,'Executive':3,'1-bed':1,'2-bed':2,'3-bed':3,'4-bed':4,'5-bed':5,'Terrace house':4,'Semi-detached house':5,'Bungalow':6};
@@ -1236,7 +1236,7 @@ function log(st, k, tone, x, big=false, amt=0){ const e={t:st.t,k,tone,x,big}; i
 function note(st, kicker, title, body, extra={}){ st.prompts.push({type:'note', kicker, title, body, ...extra}); }
 
 function newGame(u){
-  const s={t:0, endAge:u.endAge, nick:u.nick.trim().slice(0,18), people:[], cash:u.cash, props:[], living:'parents', homeId:null, kids:0,
+  const s={t:0, carV2:true, endAge:u.endAge, nick:u.nick.trim().slice(0,18), people:[], cash:u.cash, props:[], living:'parents', homeId:null, kids:0,
     app:null, queue:null, auto:null, streak:{n:0,startT:null,stdFails:0}, pledges:[], subs:0, firstSub:null, hdbLoans:0, lastHdbSale:null, lastPrivSaleT:-99, crisisCool:-1, extUntil:null, extScene:null,
     mk:{hdb:1, pvt:1, rate:.019, mood:.1, job:0, bto:0, dh:0, dp:0, phase:Math.random()*Math.PI*2}, news:null, recentNews:[], feed:[], prompts:[], hist:[], nextId:1, over:false,
     stats:{income:0,bonus:0,rent:0,rentQ:0,parentsQ:0,rentIn:0,bsd:0,absd:0,absdRefund:0,ssd:0,comm:0,claw:0,levy:0,interest:0,bto:0,sbf:0,buys:0,sells:0,decouple:0,retrench:0,forced:0,maxProps:0,maxRefund:null}};
@@ -1538,6 +1538,7 @@ const SONS=['Ethan','Ryan','Jayden','Lucas','Isaac','Marcus','Aiden','Caleb'];
 const isSon = k => SONS.includes(k.n);
 function migrate(s){
   if(!s) return;
+  if(!s.carV2){ if(s.extras&&s.extras.car&&s.carLoan) s.extras.car=Math.max(500,s.extras.car-s.carLoan.pmt); s.carV2=true; }
   if(!s.kidList){ s.kidList=(s.kidAges||Array(s.kids||0).fill(5)).map((a,i)=>({n:KID_NAMES[i],a,ord:i+1,job:0})); s.born=s.kidList.length; }
   if(!s.kidsGone) s.kidsGone=[];
   if(s.extras && s.extras.pet && !s.pet) s.pet={kind:s.extras.pet>200?'dog':'cat', name:'Lucky', age:3, life:14};
@@ -1809,13 +1810,13 @@ const CHOICES={
       {l:'No pets', odds:'$0', sub:'Keep things simple.', h:s.kidList.length?-3:0, fx:s=>log(s,'life','neutral','No pets for now.') } ]},
   car:{kicker:'Lifestyle', title:()=>'Time to get a car?', body:s=>s.kidList.length?'COE prices are high, but ferrying the kids around on the MRT is getting tiring.':couple(s)?'COE prices are high, but taking the MRT everywhere is getting tiring for both of you.':'COE prices are high, but a car would make weekends and late nights easier.',
     opts:s=>[
-      {l:'New car', odds:`${money(P$(s,80000))} + ${money(P$(s,2000))}/mo`, sub:'Downpayment, then loan, insurance, parking and petrol. Very convenient. The 7-year car loan counts towards your TDSR, so you can borrow less for a home.', h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,80000); s.extras.car=2000; s.carLoan={pmt:P$(s,1100), endT:s.t+28}; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
-      {l:'Second-hand car', odds:`${money(P$(s,30000))} + ${money(P$(s,1200))}/mo`, sub:'Shorter COE left, lower costs. The 5-year car loan counts towards your TDSR.', h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,30000); s.extras.car=1200; s.carLoan={pmt:P$(s,650), endT:s.t+20}; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
+      {l:'New car', odds:`${money(P$(s,80000))} down + ${money(P$(s,2700))}/mo`, sub:`Downpayment ${money(P$(s,80000))}, then a ${money(P$(s,2000))}/mo car loan for 7 years, plus about ${money(P$(s,700))}/mo for petrol, parking, insurance and road tax. The loan counts towards your TDSR, so you can borrow less for a home.`, h:2, c:6, cl:'car', fx:s=>{ s.cash-=P$(s,80000); s.extras.car=700; s.carLoan={pmt:P$(s,2000), endT:s.t+28}; s.carT=s.t+40; delete s.cmod.transit; log(s,'life','neutral','You bought a new car.',true); }},
+      {l:'Second-hand car', odds:`${money(P$(s,30000))} down + ${money(P$(s,1900))}/mo`, sub:`Shorter COE left. Downpayment ${money(P$(s,30000))}, then a ${money(P$(s,1200))}/mo car loan for 5 years, plus about ${money(P$(s,700))}/mo to run it. The loan counts towards your TDSR.`, h:1, c:4, cl:'car', fx:s=>{ s.cash-=P$(s,30000); s.extras.car=700; s.carLoan={pmt:P$(s,1200), endT:s.t+20}; s.carT=s.t+20; delete s.cmod.transit; log(s,'life','neutral','You bought a second-hand car.',true); }},
       {l:'Stick with MRT and Grab', odds:'$0', sub:'Keep the money working for you. A bit less convenient.', h:0, c:-2, cl:'transit', fx:s=>log(s,'life','neutral','You skipped the car.') } ]},
   coe:{kicker:'Lifestyle', title:()=>'Your car\'s COE is running out', body:()=>'You can renew the COE, buy another car, or go car-free.',
     opts:s=>[
       {l:'Renew the COE', odds:money(P$(s,30000)), sub:'Keep the same car for 5 or 10 more years.', h:1, c:1, fx:s=>{ s.cash-=P$(s,30000); s.carT=s.t+20; log(s,'life','neutral','You renewed the COE on your car.',true); }},
-      {l:'Buy another car', odds:`${money(P$(s,80000))} + ${money(P$(s,2000))}/mo`, sub:'A new car, with a new 7-year car loan that counts towards your TDSR.', h:2, c:3, fx:s=>{ s.cash-=P$(s,80000); s.extras.car=2000; s.carLoan={pmt:P$(s,1100), endT:s.t+28}; s.carT=s.t+40; log(s,'life','neutral','You bought another car, with a new 7-year car loan.',true); }},
+      {l:'Buy another car', odds:`${money(P$(s,80000))} down + ${money(P$(s,2700))}/mo`, sub:`A new car: a ${money(P$(s,2000))}/mo car loan for 7 years that counts towards your TDSR, plus about ${money(P$(s,700))}/mo to run it.`, h:2, c:3, fx:s=>{ s.cash-=P$(s,80000); s.extras.car=700; s.carLoan={pmt:P$(s,2000), endT:s.t+28}; s.carT=s.t+40; log(s,'life','neutral','You bought another car, with a new 7-year car loan.',true); }},
       {l:'Go car-free', odds:'Save $1,000+/mo', sub:'Scrap the car and take the MRT and Grab.', h:-1, c:-2, cl:'transit', fx:s=>{ delete s.extras.car; delete s.cmod.car; s.carT=null; s.carLoan=null; log(s,'life','good','You scrapped the car. Your monthly costs dropped.',true); }} ]},
   helper:{kicker:'Family', title:(s,p)=>V(p,['You\'re stretched thin at home','Nobody is sleeping enough','The housework never ends']), body:s=>`Between work, ${s.kidList.some(k=>k.a<12)?'young kids':'caring for your parents'} and housework, nobody is getting enough sleep.`,
     opts:s=>[
@@ -2864,7 +2865,7 @@ function famHTML(s){
   const parTxt = !pa ? '' : pa.alive ? `Mum & Dad · ${Math.floor(pa.age)}${pa.withYou?' · live with you':s.living==='parents'?' · you live with them':''}` : '';
   const canInvite = pa && pa.alive && !pa.withYou && s.living==='own';
   const ex=s.extras||{}, extras=[s.pet?`${s.pet.name} the ${s.pet.kind} · ${s.pet.age}`:''].filter(Boolean);
-  const drops=[['car','Car','Sell'],['helper','Helper','End'],['cleaner','Cleaner','End']].filter(([k])=>ex[k]).map(([k,l,v])=>`<span class="badge">${l} · ${moneyFull(ex[k])}/mo${k==='car'&&carPmt(s)?` (incl. ${money(carPmt(s))} loan to ${yearOf(s.carLoan.endT)})`:''} <button class="xs" data-a="drop-x" data-v="${k}">${v}</button></span>`).join('');
+  const drops=[['car','Car','Sell'],['helper','Helper','End'],['cleaner','Cleaner','End']].filter(([k])=>ex[k]).map(([k,l,v])=>`<span class="badge">${l} · ${moneyFull(ex[k]+(k==='car'?carPmt(s):0))}/mo${k==='car'&&carPmt(s)?` (incl. ${money(carPmt(s))} loan to ${yearOf(s.carLoan.endT)})`:''} <button class="xs" data-a="drop-x" data-v="${k}">${v}</button></span>`).join('');
   return `<section class="card fam stack" id="tut-fam">
     <div class="fam-top"><div class="frame"><canvas id="portrait" width="64" height="30" aria-label="Family portrait"></canvas></div>
       <div class="stack" style="gap:6px;min-width:0"><span class="lbl">Your household</span>
@@ -3460,7 +3461,7 @@ function modalHTML(pr){
   if(pr.type==='parents') return wrap(`<span class="big-t">Family</span><h2>Your parents want to move in</h2><p>Your parents are ${Math.floor(s.par.age)} and would like to live with you. You'll need an extra bedroom, and costs go up about $400 a month. Next, you'll decide what happens to their flat.</p><p class="small">Saying no is fine, though it may hurt family harmony a little. You can invite them later from the household card.</p><div class="row"><button class="btn" data-a="p-par" data-v="no" style="flex:1">Not now</button><button class="btn primary" data-a="p-par" data-v="yes" style="flex:1">Move them in</button></div>`);
   if(pr.type==='crisis'){ const sel=s.props.filter(p=>s.t>=p.readyT);
     return wrap(`<span class="big-t">Cash crunch</span><h2>You're ${moneyFull(-s.cash)} in debt</h2><p>Your cash ran out and the debt grows at 7% a year. The bank wants a plan.</p><p class="small">The bank's limit is <b>${moneyFull(debtLimit(s))}</b> (about 12 months of your income). Past it, the bank forces a sale at 10% below market. With nothing left to sell, you're bankrupt and the game ends.</p>
-    ${extrasCost(s)>0?`<div class="tiles"><button class="tile" data-a="p-cut"><span class="t1"><span>Cut costs: sell the car, end the helper and cleaner</span><span class="odds">Save ${moneyFull(sum(['car','helper','cleaner'].map(k=>s.extras[k]||0)))}/mo</span></span><span class="small">Keep your home and trim the lifestyle.</span></button></div>`:''}
+    ${extrasCost(s)>0?`<div class="tiles"><button class="tile" data-a="p-cut"><span class="t1"><span>Cut costs: sell the car, end the helper and cleaner</span><span class="odds">Save ${moneyFull(sum(['car','helper','cleaner'].map(k=>s.extras[k]||0))+carPmt(s))}/mo</span></span><span class="small">Keep your home and trim the lifestyle.</span></button></div>`:''}
     ${sum(s.people.map(cpfWdMax))>=1000?`<div class="tiles"><button class="tile" data-a="p-wd"><span class="t1"><span>Withdraw CPF to pay the debt</span><span class="odds">Up to ${moneyFull(Math.min(-s.cash,sum(s.people.map(cpfWdMax))))}</span></span><span class="small">You're 55 or older, so CPF above your retirement sum can be taken out.</span></button></div>`:''}
     ${sel.length?`<div class="tiles">${sel.map(p=>{ const sc=saleCalc(p,s,.93); return `<button class="tile" data-a="p-forced" data-id="${p.id}"><span class="t1"><span>Sell ${esc(p.label)}</span><span class="odds">7% below value</span></span><span class="small">About ${moneyFull(sc.cash)} cash after paying off the loan</span></button>`; }).join('')}</div>`:'<p class="small">Nothing is ready to sell. You carry the debt for now.</p>'}
     <button class="btn" data-a="p-ok">${sel.length?'Ride it out (risky)':'OK'}</button>`); }
