@@ -1,0 +1,253 @@
+#!/usr/bin/env node
+// Builds newlaunch.rsvp/articles from Markdown. No dependencies: `node articles-src/build.mjs`
+// Input:  articles-src/posts/*.md  (frontmatter + Markdown body; see TEMPLATE.md)
+// Output: articles/index.html and articles/<slug>/index.html (committed; served by GitHub Pages)
+// Only posts with `status: published` appear on the index and get a page.
+// `node articles-src/build.mjs --preview <slug>` writes articles-src/preview/<slug>.html for any status.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SRC = join(ROOT, "articles-src", "posts");
+const OUT = join(ROOT, "articles");
+const SITE = "https://newlaunch.rsvp";
+
+// ---------- frontmatter ----------
+function parseFile(text, file) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: missing --- frontmatter ---`);
+  const meta = {};
+  for (const line of m[1].split("\n")) {
+    const kv = line.match(/^([a-z_]+):\s*(.*)$/);
+    if (!kv) continue;
+    let v = kv[2].trim();
+    if (/^".*"$/.test(v)) v = v.slice(1, -1);
+    if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(",").map(s => s.trim().replace(/^"|"$/g, "")).filter(Boolean);
+    meta[kv[1]] = v;
+  }
+  for (const k of ["title", "slug", "date", "description", "status"]) if (!meta[k]) throw new Error(`${file}: frontmatter needs "${k}"`);
+  if (!/^[a-z0-9-]+$/.test(meta.slug)) throw new Error(`${file}: slug must be lowercase-with-dashes`);
+  return { meta, body: m[2] };
+}
+
+// ---------- tiny Markdown ----------
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+    const ext = /^https?:/.test(u);
+    return `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
+  });
+  s = s.replace(/\[\^(\d+)\]/g, '<sup class="cite"><a href="#src-$1">[$1]</a></sup>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  return s;
+}
+function slugify(s) { return s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function markdown(md) {
+  const lines = md.replace(/\r/g, "").split("\n");
+  const out = []; const toc = [];
+  let i = 0;
+  const isBlockStart = l => /^(#{2,4} |[-*] |\d+\. |> |\||:::|!\[|---\s*$)/.test(l);
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{2,4}) (.*)$/))) {
+      const lvl = m[1].length, txt = inline(m[2]), id = slugify(m[2]);
+      if (lvl === 2) toc.push({ id, txt });
+      out.push(`<h${lvl} id="${id}">${txt}</h${lvl}>`); i++; continue;
+    }
+    if (/^---\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if ((m = l.match(/^:::\s*(\w+)\s*(.*)$/))) { // ::: note Title ... :::
+      const kind = m[1], title = m[2]; const buf = []; i++;
+      while (i < lines.length && !/^:::\s*$/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
+      continue;
+    }
+    if ((m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+      out.push(`<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"><figcaption>${inline(m[1])}</figcaption></figure>`); i++; continue;
+    }
+    if (/^> /.test(l)) {
+      const buf = []; while (i < lines.length && /^> ?/.test(lines[i])) buf.push(lines[i++].replace(/^> ?/, ""));
+      out.push(`<blockquote>${markdown(buf.join("\n")).html}</blockquote>`); continue;
+    }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const head = cells(rows[0]); const body = rows.slice(/^\|[\s:-]+\|/.test(rows[1] || "") ? 2 : 1);
+      out.push(`<div class="tbl"><table><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    if (/^([-*]|\d+\.) /.test(l)) {
+      const ordered = /^\d+\./.test(l); const items = [];
+      while (i < lines.length && /^([-*]|\d+\.) /.test(lines[i])) {
+        let it = lines[i++].replace(/^([-*]|\d+\.) /, "");
+        while (i < lines.length && /^ {2,}\S/.test(lines[i])) it += " " + lines[i++].trim();
+        items.push(`<li>${inline(it)}</li>`);
+      }
+      out.push(`<${ordered ? "ol" : "ul"}>${items.join("")}</${ordered ? "ol" : "ul"}>`); continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${inline(buf.join(" "))}</p>`);
+  }
+  return { html: out.join("\n"), toc };
+}
+// Sources: a final "## Sources" section whose list items become numbered, anchorable references.
+function sourcesIds(html) {
+  return html.replace(/(<h2 id="sources">[\s\S]*?<ol>)([\s\S]*?)(<\/ol>)/, (_, a, list, c) => {
+    let n = 0; return a + list.replace(/<li>/g, () => `<li id="src-${++n}">`) + c;
+  });
+}
+const fmtDate = d => new Date(d + "T00:00:00+08:00").toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Singapore" });
+const readMins = md => Math.max(1, Math.round(md.split(/\s+/).length / 220));
+
+// ---------- page shell (matches newlaunch.rsvp homepage) ----------
+const CSS = `
+:root{--bg:#fff6ec;--card:#fff;--ink:#1b1433;--ink-2:#4a4366;--muted:#6f6888;--pink:#ff3d7f;--pink-d:#e0195f;--orange:#ff8a1f;--yellow:#ffd23f;--violet:#7b5cff;--sky:#3db8ff;--mint:#2fd39a;--line:rgba(27,20,51,.1);--sunset:linear-gradient(120deg,#ff3d7f 0%,#ff8a1f 55%,#ffd23f 100%);--shadow:0 1px 2px rgba(27,20,51,.06),0 12px 32px -12px rgba(27,20,51,.18);--head:"Bricolage Grotesque",-apple-system,"Segoe UI",sans-serif;--body:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.65}
+a{color:inherit}img{max-width:100%;height:auto}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px}
+.narrow{max-width:720px}
+.blobs{position:absolute;inset:0 0 auto 0;height:700px;overflow:hidden;pointer-events:none;z-index:0}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.blobs i:nth-child(1){width:420px;height:420px;background:#ffc2d6;top:-120px;right:-80px}
+.blobs i:nth-child(2){width:360px;height:360px;background:#cfe9ff;top:260px;left:-160px}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo span{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top-links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500}
+.top-links a{text-decoration:none;color:var(--ink-2)}.top-links a:hover,.top-links a[aria-current]{color:var(--pink-d)}
+main{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:var(--shadow);text-decoration:none}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(47,211,154,.25)}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(34px,7vw,60px);line-height:1;letter-spacing:-.035em;margin:16px 0 14px}
+h1 .grad{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-.025em;margin:44px 0 10px}
+h3{font-family:var(--head);font-weight:800;font-size:20px;letter-spacing:-.015em;margin:28px 0 6px}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);margin:0 0 14px}
+.meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+article p,article li{font-size:17px}
+article p{margin:0 0 16px}
+article ul,article ol{padding-left:22px;margin:0 0 18px}article li{margin:0 0 8px}
+article a{color:var(--pink-d);text-underline-offset:3px}
+article strong{color:var(--ink)}
+sup.cite a{text-decoration:none;font-size:11px;font-weight:700;color:var(--violet)}
+blockquote{margin:22px 0;padding:4px 0 4px 18px;border-left:4px solid var(--orange);color:var(--ink-2);font-size:18px}
+.box{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 4px;margin:24px 0}
+.box-t{font-family:var(--head);font-weight:800;font-size:17px;margin:0 0 8px}
+.box-warn{border-left:5px solid var(--orange)}.box-note{border-left:5px solid var(--sky)}.box-key{border-left:5px solid var(--mint)}
+.tbl{overflow-x:auto;margin:0 0 22px;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:rgba(255,138,31,.08)}tr:last-child td{border-bottom:0}
+figure{margin:24px 0}figure img{border-radius:18px}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+#sources+ol li{font-size:14px;color:var(--ink-2)}
+.toc{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;margin:26px 0}
+.toc p{font-weight:700;margin:0 0 6px;font-size:14px}.toc ol{margin:0;padding-left:20px}.toc li{font-size:15px;margin:3px 0}.toc a{color:var(--ink-2);text-decoration:none}.toc a:hover{color:var(--pink-d)}
+.cta{background:var(--ink);color:#fff;border-radius:26px;padding:26px 22px;margin:40px 0 10px}
+.cta h2{margin:0 0 6px;color:#fff}.cta p{color:#d9d4ea;margin:0 0 16px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.wa{background:#25d366;color:#08331b}
+.disc{font-size:12.5px;color:var(--muted);line-height:1.6;margin:28px 0 0}
+.cards{display:grid;grid-template-columns:1fr;gap:18px;margin:26px 0 10px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-4px)}
+a.card .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pink-d)}
+a.card h3{margin:0;font-size:22px;line-height:1.15}a.card p{margin:0;color:var(--ink-2);font-size:15px}
+a.card .more{margin-top:auto;font-weight:700;font-size:14px}
+.empty{color:var(--muted)}
+footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+`;
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
+const WA = "https://wa.me/6591805759";
+function shell({ title, description, url, ogType = "website", body, robots, jsonld }) {
+  return `<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/tj/og.jpg">
+<meta name="theme-color" content="#fff6ec">
+${FONTS}
+<style>${CSS}</style>
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ""}</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header class="top"><a class="logo" href="/">TJ <span>Chew</span></a>
+<nav class="top-links"><a href="/articles/" ${url.endsWith("/articles/") ? 'aria-current="page"' : ""}>Articles</a><a href="${WA}">WhatsApp</a></nav></header>
+</div>
+<main>${body}</main>
+<footer>TJ Chew · CEA Reg. R067711F<br>ERA Realty Network Pte Ltd · CEA Licence L3002382K</footer>
+</body>
+</html>
+`;
+}
+const DISCLAIMER = `<p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation. TJ Chew (CEA R067711F) is a salesperson with ERA Realty Network Pte Ltd (CEA L3002382K).</p>`;
+
+function articlePage(meta, md) {
+  const url = `${SITE}/articles/${meta.slug}/`;
+  const { html, toc } = markdown(md);
+  const draft = meta.status !== "published";
+  const body = `<div class="wrap narrow"><article>
+${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · for review</p>` : ""}
+<p><a class="pill" href="/articles/"><span class="dot"></span>${esc(meta.category || "Articles")}</a></p>
+<h1>${inline(meta.title)}</h1>
+<p class="lede">${inline(meta.description)}</p>
+<p class="meta"><span>By TJ Chew, ERA</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
+${toc.length > 2 ? `<nav class="toc"><p>In this article</p><ol>${toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("")}</ol></nav>` : ""}
+${sourcesIds(html)}
+<section class="cta"><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></section>
+${DISCLAIMER}
+</article></div>`;
+  return shell({
+    title: `${meta.title} · TJ Chew`, description: meta.description, url, ogType: "article", body,
+    robots: draft ? "noindex,nofollow" : null,
+    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: meta.title, description: meta.description, datePublished: meta.date, dateModified: meta.updated || meta.date, author: { "@type": "Person", name: "TJ Chew" }, mainEntityOfPage: url },
+  });
+}
+function indexPage(posts) {
+  const url = `${SITE}/articles/`;
+  const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/"><span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
+  const body = `<div class="wrap"><section style="padding:18px 0 10px">
+<span class="pill"><span class="dot"></span>Articles</span>
+<h1>New launches, <span class="grad">explained straight.</span></h1>
+<p class="lede" style="max-width:640px">Plain-English breakdowns of Singapore new launches and the market: what the numbers say, who a project suits, and what to check before you commit.</p>
+<div class="cards">${cards || `<p class="empty">First articles coming soon.</p>`}</div>
+${DISCLAIMER}
+</section></div>`;
+  return shell({ title: "Articles · TJ Chew · Singapore new launches explained", description: "Plain-English breakdowns of Singapore new launches and the property market by TJ Chew, ERA.", url, body });
+}
+
+// ---------- run ----------
+const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => ({ file: f, ...parseFile(readFileSync(join(SRC, f), "utf8"), f) }));
+const pv = process.argv.indexOf("--preview");
+if (pv > -1) {
+  const slug = process.argv[pv + 1]; const p = posts.find(p => p.meta.slug === slug);
+  if (!p) throw new Error(`no post with slug ${slug}`);
+  const dir = join(ROOT, "articles-src", "preview"); mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${slug}.html`), articlePage(p.meta, p.body));
+  console.log(`preview: articles-src/preview/${slug}.html`);
+} else {
+  const live = posts.filter(p => p.meta.status === "published").sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+  if (existsSync(OUT)) rmSync(OUT, { recursive: true });
+  mkdirSync(OUT, { recursive: true });
+  writeFileSync(join(OUT, "index.html"), indexPage(live));
+  for (const p of live) { mkdirSync(join(OUT, p.meta.slug), { recursive: true }); writeFileSync(join(OUT, p.meta.slug, "index.html"), articlePage(p.meta, p.body)); }
+  console.log(`built ${live.length} published article(s); ${posts.length - live.length} draft(s) skipped`);
+}
