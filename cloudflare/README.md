@@ -6,3 +6,9 @@
 - `huathappens` Worker (deployed separately with wrangler) still serves the homepage, `/tj/*`, the leaderboard API
   `/huathappens/api/*` (D1 database `huathappens-db`) and `/tj/api/stats`. It is not changed by this setup.
 - Rollback: delete the `newlaunch.rsvp/huathappens` route of `huathappens-page`; the old stored copy is served again.
+
+# newlaunch.rsvp/articles
+
+- `articles-page` Worker (`articles-page.js`) needs the route `newlaunch.rsvp/articles*`. It serves `articles/` from GitHub Pages
+  (same repo and branch as the game). Rebuild with `node articles-src/build.mjs` and push; live within ~5 minutes.
+- Rollback: delete the route.
