@@ -120,17 +120,20 @@ function statsBlock(rows) {
   return `<div class="stats">${items.map(([n, l]) => `<div class="stat"><b>${inline(n)}</b><span>${inline(l || "")}</span></div>`).join("")}</div>`;
 }
 // ::: bars Eyebrow | Caption | Note under chart
-// Label | value or low-high | shown text | hl (optional: highlight) | muted (optional)
+// Label | value or low-high | shown text | flags (optional): hl (sunset highlight), muted (hatched), c1..c6 (one colour per project)
+// A line "--- Group label" draws a divider with an optional label, to separate projects or groups.
 function barsBlock(head, rows) {
   const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
   const items = rows.filter(r => r.trim()).map(r => {
+    const g = r.match(/^---\s*(.*)$/); if (g) return { divider: true, label: g[1] };
     const [label, v, shown, ...flags] = r.split("|").map(c => c.trim());
     const [lo, hi] = v.includes("-") ? v.split("-").map(Number) : [0, Number(v)];
-    return { label, lo, hi, shown: shown || v, hl: flags.includes("hl"), muted: flags.includes("muted") };
+    const colour = flags.find(f => /^c[1-6]$/.test(f));
+    return { label, lo, hi, shown: shown || v, cls: flags.includes("hl") ? "hl" : flags.includes("muted") ? "mu" : colour || "" };
   });
-  const max = Math.max(...items.map(x => x.hi)) * 1.02;
+  const max = Math.max(...items.filter(x => !x.divider).map(x => x.hi)) * 1.02;
   const pct = v => (v / max * 100).toFixed(1) + "%";
-  const bars = items.map(x => `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.hl ? "hl" : x.muted ? "mu" : ""}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
+  const bars = items.map(x => x.divider ? `<div class="bar-div">${x.label ? `<span>${inline(x.label)}</span>` : ""}</div>` : `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base${x.cls && x.cls !== "hl" && x.cls !== "mu" ? " b" + x.cls : ""}" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.cls}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
   return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="bars">${bars}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
 // Sources: a final "## Sources" section whose list items become numbered, anchorable references.
@@ -208,6 +211,10 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .bar-t{display:flex;align-items:center;min-width:0;background:rgba(27,20,51,.04);border-radius:7px}
 .bar-t i{display:block;height:22px;border-radius:7px;background:#c9c3dc;flex:none;min-width:4px}
 .bar-t i.base{background:#ffe1c4;border-radius:7px 0 0 7px}.bar-t i.base+i{border-radius:0 7px 7px 0}.bar-t i.hl{background:var(--sunset)}.bar-t i.mu{background:repeating-linear-gradient(135deg,#ffd9b0 0 6px,#ffe9d2 6px 12px)}
+.bar-t i.c1{background:#e0195f}.bar-t i.c2{background:#7b5cff}.bar-t i.c3{background:#1f9de0}.bar-t i.c4{background:#18a878}.bar-t i.c5{background:#f2a20c}.bar-t i.c6{background:#8a8273}
+.bar-t i.base.bc1{background:#f9c4d6}.bar-t i.base.bc2{background:#ddd4ff}.bar-t i.base.bc3{background:#c6e7f8}.bar-t i.base.bc4{background:#c3eedc}.bar-t i.base.bc5{background:#fde5b5}.bar-t i.base.bc6{background:#e2ddd3}
+.bar-div{border-top:1px dashed rgba(27,20,51,.22);margin:14px 0 10px;padding-top:8px}.bar-div span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bars>.bar-div:first-child{border-top:0;margin-top:0;padding-top:0}
 .chart figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
 .stat{background:linear-gradient(120deg,#e0195f 0%,#f2631c 100%);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}

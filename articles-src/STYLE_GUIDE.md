@@ -24,7 +24,10 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 ## Facts and compliance (non-negotiable)
 - Every figure carries a citation `[^n]` that points to the numbered `## Sources` list at the end.
 - If sources disagree or a fact is not officially announced, say so in the text ("not officially announced"). Never present an estimate as the developer's price.
-- Label analyst views with who said it and when.
+- **No real estate agency names** anywhere in an article (e.g. ERA, PropNex, Huttons, SRI, OrangeTee, CBRE, Knight Frank, JLL, Savills). Developers' names stay. Refer to "analysts" and cite the publication (EdgeProp, Business Times, 99.co, etc.) and the date. Prefer non-agency sources in the Sources list.
+- **Benchmark against land-price peers:** compare with recent launches whose land cost about the same psf ppr and whose launch average is known (table: land, launch average, % sold, multiple of land cost). Separate integrated developments from plain condos.
+- **Older resale comparisons:** adjust for harmonisation and for the lease (lease top-up estimate with SLA's leasehold table / Bala's table), and say what remains of the gap.
+- **Charts:** give each project its own colour (`c1`..`c6` flags; `hl` for the article's project) and keep it the same across charts; separate projects or groups with `--- Label` divider lines.
 - **Harmonisation:** when comparing psf, say whether each project is pre-harmonised or harmonised (URA circular DC22-09: GLS sites launched from 1 Sep 2022 and applications from 1 Jun 2023 are harmonised). Pre-harmonised psf looks lower because sizes can include AC ledges and voids, so adjust or compare on living area and total price.
 - Do not add a salesperson line inside the article body; the page footer already carries TJ's CEA and ERA details.
 - CEA advertising: no misleading or exaggerated claims, no guaranteed returns or "confirm profit" language, no claims of being the developer's official/exclusive agent unless true. The page footer already shows TJ's name, CEA registration, ERA and its licence; keep it.
