@@ -30,11 +30,15 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 - CEA advertising: no misleading or exaggerated claims, no guaranteed returns or "confirm profit" language, no claims of being the developer's official/exclusive agent unless true. The page footer already shows TJ's name, CEA registration, ERA and its licence; keep it.
 - New articles start as `status: draft`. tj vets and approves; only then flip to `status: published`.
 
+## Images
+- Every article gets a cover photo (`cover:`, `cover_alt:`, `cover_credit:` in frontmatter). Use free-licence photos only (Unsplash free licence, not Unsplash+), credit the photographer, and say "Illustrative" if it is not the actual site.
+- Local images go in `articles-src/img/` and are referenced as `![caption](img/file.jpg)`. Use maps of the land plot and OneMap school queries for project articles.
+
 ## Structure that works
 1. Hook (1 to 3 short paragraphs) and payoff line
 2. Key facts table (for project articles)
 3. 2 to 4 sections that build the one core idea
 4. "Who it suits / who should think harder"
 5. A `::: warn` box of things to check
-6. Bottom line + a soft, specific offer of help
+6. **TJ's take** (not "The bottom line"): "What I like" and "What I would watch" bullets, then a short verdict and a soft, specific offer of help
 7. `## Sources`

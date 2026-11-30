@@ -5,6 +5,9 @@ date: 2026-11-30
 category: New launch
 project: One Chuan Grove
 description: "Two land plots, S$1.33 billion and 1,056 homes beside Lorong Chuan MRT. What the land bill says about the price tag, before the showflat opens."
+cover: https://images.unsplash.com/photo-1617275249641-322ed29f098e?w=1600&q=80&fm=jpg&fit=crop
+cover_alt: Singapore residential skyline at dusk
+cover_credit: "Photo: [Jiachen Lin](https://unsplash.com/photos/AIk_5-M9Uho) on Unsplash. Illustrative, not the project site."
 status: draft
 ---
 
@@ -68,6 +71,8 @@ Sim Lian Group | 1240 | S$1,240
 CK Asset (Japura) | 1001 | S$1,001
 :::
 
+![The two Chuan Grove plots (orange) sit off Lorong Chuan, beside New Tech Park and NTP+, with Lorong Chuan MRT a short walk east. Map for illustration.](img/one-chuan-grove-land-map.jpg)
+
 At the time, Sing Holdings said it planned to combine both plots into one development if approvals allowed.[^2] One Chuan Grove is that combined project.
 
 For buyers, two points stand out. Developers do not usually pay twice for the same street unless they are confident about demand there. It also means more than 1,000 units will be released together, and 1,056 units do not sell themselves, so pricing has to be attractive enough to move in volume.
@@ -113,13 +118,31 @@ This means a One Chuan Grove price that looks about 5% higher than Chuan Park on
 
 ## Who this may suit
 
-**It may suit you if** you want to live near a Circle Line station with one-stop access to Bishan and Serangoon, your children will be entering primary school (St Gabriel's, Kuo Chuan Presbyterian, CHIJ Our Lady of Good Counsel and Yangzheng are in the area), or you prefer a large development with a full range of facilities.[^3]
+**It may suit you if** you want to live near a Circle Line station with one-stop access to Bishan and Serangoon, your children will be entering primary school, or you prefer a large development with a full range of facilities.[^3]
+
+On OneMap, four primary schools fall within 1km of the site: CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian, St Gabriel's and Yangzheng. Within 1 to 2km are Catholic High, First Toa Payoh, Kheng Cheng, Pei Chun Public, St Andrew's (Junior), Teck Ghee and Zhonghua.[^9]
+
+![Primary schools within 1km (red) and 1 to 2km (blue) of the site, from OneMap's School Query. Indicative only: priority is measured from the official address, which has not been released.[^9]](img/one-chuan-grove-schools-map.jpg)
 
 **Consider carefully if** you prefer a smaller estate. With 1,056 units, the lifts, the pool and the morning drop-off will be busier, and you may need to book the BBQ pit well in advance. There will also be many similar units competing when you sell or rent out. Also check which stacks face main roads before deciding on a unit.
 
-## The bottom line
+## TJ's take
 
-One Chuan Grove is a large project by two developers who liked the street enough to buy it twice. The land cost points to a launch price in the mid- to high-S$2,000s psf. Chuan Park is a useful benchmark, but only after adjusting for harmonisation. If you prepare your numbers before the preview, you can enjoy the showflat coffee and still tell whether the price is fair for you.
+**What I like**
+
+- **The location does the heavy lifting.** A 3-minute walk to the Circle Line, NTP+ next door, and four primary schools within 1km.[^8][^9] That covers most of what a family buyer asks me about on the first call.
+- **The demand has been tested.** Chuan Park sold about 76% of its units at launch, about 200m away.[^1] Buyers have already queued up for this street once.
+- **The land was not bought at a crazy price.** The second plot went for about 3% less than the first.[^2] That gives the developers some room to price sensibly instead of chasing record psf.
+- **Size brings facilities.** With 1,056 units sharing the costs, you get padel courts, a gym, a pool and private dining rooms, with the upkeep spread across more owners.[^8] (Do still check the final maintenance fee.)
+
+**What I would watch**
+
+- **1,056 neighbours.** When you sell in ten years, you will not be the only 2-bedder on the market. Pick a stack and floor that stand out, not just the cheapest one on the price list.
+- **The expressway side.** The Central Expressway runs along the west side of the area. If you are sensitive to noise, ask for stacks facing away from it and visit at peak hour.
+- **The harmonisation optics.** The psf will look higher than Chuan Park's. Compare total price and living space before deciding it is expensive or cheap.
+- **The price list itself.** Analyst estimates are a guide, not a promise. I will only know whether the pricing is sharp when the developer releases it.
+
+My view: the fundamentals are solid and the location is the strongest part of the story. Whether it is a good buy comes down to the price list and the stack you choose. If you prepare your numbers before the preview, you can enjoy the showflat coffee and still tell whether the price is fair for you.
 
 If it helps, I can prepare a Chuan Park comparison for the unit type you are considering, adjusted for harmonisation, before you visit the showflat.
 
@@ -133,3 +156,4 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 6. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates and what changed.
 7. 99.co, "GFA harmonisation": [99.co](https://www.99.co/singapore/insider/gfa-harmonisation/). Spaces excluded from saleable area and a worked psf illustration. See also PropertyNet's harmonisation explainer: [propertynet.sg](https://propertynet.sg/new-launch-condo-floor-area-efficiency-2026-gfa-harmonisation/).
 8. ERA project e-book for One Chuan Grove (preliminary information from the developers' marketing materials; subject to change). Preview and booking dates, completion estimate, architect, walking distance.
+9. OneMap School Query, Singapore Land Authority, searched from the site location (Nov 2026). Distances are indicative until the official address is released.

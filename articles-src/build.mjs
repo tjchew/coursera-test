@@ -76,7 +76,8 @@ function markdown(md) {
       out.push(`<figure class="svgfig" role="img" aria-label="${esc(m[1])}">${svg}<figcaption>${inline(m[1])}</figcaption></figure>`); i++; continue;
     }
     if ((m = l.match(/^!\[(.*)\]\(([^)\s]+)\)$/))) {
-      out.push(`<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"><figcaption>${inline(m[1])}</figcaption></figure>`); i++; continue;
+      const alt = m[1].replace(/\[\^\d+\]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+      out.push(`<figure class="imgfig"><img src="${imgSrc(m[2])}" alt="${esc(alt)}" loading="lazy"><figcaption>${inline(m[1])}</figcaption></figure>`); i++; continue;
     }
     if (/^> /.test(l)) {
       const buf = []; while (i < lines.length && /^> ?/.test(lines[i])) buf.push(lines[i++].replace(/^> ?/, ""));
@@ -212,12 +213,17 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .svgfig{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px;margin:26px 0}
 .svgfig svg{width:100%;height:auto;display:block}
 .svgfig figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.cover{margin:6px 0 18px}.cover img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px;box-shadow:var(--shadow);display:block;background:#e9e3f2}
+.cover figcaption{font-size:12px}
+.imgfig{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px 10px 12px;margin:26px 0}.imgfig img{border-radius:14px;display:block;width:100%}.imgfig figcaption{padding:0 6px}
+a.card .card-img{width:calc(100% + 44px);margin:-22px -22px 6px;aspect-ratio:16/9;object-fit:cover;border-radius:26px 26px 0 0;max-width:none}
+a.card{overflow:hidden}
 .empty{color:var(--muted)}
 footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 `;
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
 const WA = "https://wa.me/6591805759";
-function shell({ title, description, url, ogType = "website", body, robots, jsonld }) {
+function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage }) {
   return `<!doctype html>
 <html lang="en-SG">
 <head>
@@ -230,7 +236,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonica
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/tj/og.jpg">
+<meta property="og:image" content="${ogImage || SITE + "/tj/og.jpg"}">
 <meta name="theme-color" content="#fff6ec">
 ${FONTS}
 <style>${CSS}</style>
@@ -249,6 +255,14 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 }
 // TJ's photo: inlined in previews (so the local file shows it), served from /articles/img/ when live.
 let FACE = "/articles/img/tj-chew.jpg";
+let PREVIEW = false;
+// Local images live in articles-src/img/ and are referenced as img/<file>. Live: /articles/img/<file>. Preview: inlined.
+function imgSrc(src) {
+  if (!src.startsWith("img/")) return src;
+  if (!PREVIEW) return "/articles/" + src;
+  const ext = src.split(".").pop().toLowerCase();
+  return `data:image/${ext === "jpg" ? "jpeg" : ext};base64,` + readFileSync(join(ROOT, "articles-src", src)).toString("base64");
+}
 const DISCLAIMER = `<p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation.</p>`;
 
 function articlePage(meta, md) {
@@ -259,6 +273,7 @@ function articlePage(meta, md) {
 ${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · for review</p>` : ""}
 <p><a class="pill" href="/articles/"><span class="dot"></span>${esc(meta.category || "Articles")}</a></p>
 <h1>${inline(meta.title)}</h1>
+${meta.cover ? `<figure class="cover"><img src="${imgSrc(meta.cover)}" alt="${esc(meta.cover_alt || "")}" fetchpriority="high"><figcaption>${inline(meta.cover_credit || "")}</figcaption></figure>` : ""}
 <p class="lede">${inline(meta.description)}</p>
 <p class="meta"><span>By TJ Chew</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
 ${toc.length > 2 ? `<nav class="toc"><p>In this article</p><ol>${toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("")}</ol></nav>` : ""}
@@ -271,13 +286,14 @@ ${DISCLAIMER}
 </article></div>`;
   return shell({
     title: `${meta.title} · TJ Chew`, description: meta.description, url, ogType: "article", body,
+    ogImage: meta.cover && /^https?:/.test(meta.cover) ? meta.cover : meta.cover ? SITE + "/articles/" + meta.cover : null,
     robots: draft ? "noindex,nofollow" : null,
     jsonld: { "@context": "https://schema.org", "@type": "Article", headline: meta.title, description: meta.description, datePublished: meta.date, dateModified: meta.updated || meta.date, author: { "@type": "Person", name: "TJ Chew" }, mainEntityOfPage: url },
   });
 }
 function indexPage(posts) {
   const url = `${SITE}/articles/`;
-  const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/"><span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
+  const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/">${meta.cover ? `<img class="card-img" src="${imgSrc(meta.cover)}" alt="" loading="lazy">` : ""}<span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
   const body = `<div class="wrap"><section style="padding:18px 0 10px">
 <span class="pill"><span class="dot"></span>Articles</span>
 <h1>New launches, <span class="grad">explained straight.</span></h1>
@@ -294,6 +310,7 @@ const pv = process.argv.indexOf("--preview");
 if (pv > -1) {
   const slug = process.argv[pv + 1]; const p = posts.find(p => p.meta.slug === slug);
   if (!p) throw new Error(`no post with slug ${slug}`);
+  PREVIEW = true;
   FACE = "data:image/jpeg;base64," + readFileSync(join(ROOT, "articles-src", "img", "tj-chew.jpg")).toString("base64");
   const dir = join(ROOT, "articles-src", "preview"); mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${slug}.html`), articlePage(p.meta, p.body));

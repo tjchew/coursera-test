@@ -5,6 +5,9 @@ date: 2026-12-07
 category: Market update
 project: Optional project name (used in the WhatsApp prefill)
 description: "One or two sentences: the tension and the payoff. Shown on the index card and in search results."
+cover: https://images.unsplash.com/photo-XXXX?w=1600&q=80&fm=jpg&fit=crop
+cover_alt: Describe the photo
+cover_credit: "Photo: [Name](https://unsplash.com/photos/ID) on Unsplash"
 status: draft
 ---
 
@@ -39,9 +42,17 @@ Worked example in dollars.
 - Item one
 :::
 
-## The bottom line
+## TJ's take
 
-One-paragraph takeaway and a specific offer of help.
+**What I like**
+
+- Point with a reason
+
+**What I would watch**
+
+- Point with a reason
+
+Short verdict and a specific offer of help.
 
 ## Sources
 
