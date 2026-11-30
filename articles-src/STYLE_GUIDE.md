@@ -10,17 +10,20 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 ## 2. Add real substance and perspective
 - **Go beyond summaries.** Don't repeat headlines or brochure copy. Explain what others miss, connect ideas (e.g. land price → launch price), show real-world stakes for a buyer.
 - **Stories and concrete examples.** Worked numbers for a real unit size, a scenario a buyer will face, a side-by-side with a neighbouring project.
-- **Clear, natural voice.** Plain English, active verbs, conversational. Write like TJ explaining it over coffee.
+- **Clear, natural voice.** Plain, polite Singaporean English, the way a professional local agent writes to a client. Active verbs, no Singlish or colloquialisms.
+- **No slogan-style lines.** Avoid punchy coaching phrases such as "Treat them as a rough range, not a promise" or "Here is the part most ads skip". State the fact and what it means for the buyer instead.
 
 ## 3. Make it easy to read
 - **Short paragraphs** (1 to 3 sentences), clear `##` subheadings, white space.
-- **Visuals and lists** where they help: a fact table, a `::: key` box with the numbers, a checklist.
+- **Visuals in every article**: a `::: stats` row of key figures near the top, at least one `::: bars` chart (bids, prices, unit mix, supply), a fact table, a `::: key` box with worked numbers, a `::: warn` checklist. Style reference: chart cards with an eyebrow label, a one-line takeaway as the title, and a source note underneath.
 - **Cut fluff.** Every sentence earns its place. Remove filler, repetition and weak transitions.
 
 ## Facts and compliance (non-negotiable)
 - Every figure carries a citation `[^n]` that points to the numbered `## Sources` list at the end.
 - If sources disagree or a fact is not officially announced, say so in the text ("not officially announced"). Never present an estimate as the developer's price.
 - Label analyst views with who said it and when.
+- **Harmonisation:** when comparing psf, say whether each project is pre-harmonised or harmonised (URA circular DC22-09: GLS sites launched from 1 Sep 2022 and applications from 1 Jun 2023 are harmonised). Pre-harmonised psf looks lower because sizes can include AC ledges and voids, so adjust or compare on living area and total price.
+- Do not add a salesperson line inside the article body; the page footer already carries TJ's CEA and ERA details.
 - CEA advertising: no misleading or exaggerated claims, no guaranteed returns or "confirm profit" language, no claims of being the developer's official/exclusive agent unless true. The page footer already shows TJ's name, CEA registration, ERA and its licence; keep it.
 - New articles start as `status: draft`. tj vets and approves; only then flip to `status: published`.
 

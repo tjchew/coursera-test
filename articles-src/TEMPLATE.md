@@ -12,6 +12,11 @@ Open with the surprising fact, sharp question or unexpected detail.[^1]
 
 Say why it matters and what the reader will get by the end.
 
+::: stats
+S$1.2b | Key figure one
+1,000 | Key figure two
+:::
+
 ## First section heading
 
 Short paragraphs. Concrete numbers with citations.[^1]
@@ -19,6 +24,12 @@ Short paragraphs. Concrete numbers with citations.[^1]
 | Item | Value |
 |---|---|
 | Example | Figure[^1] |
+
+::: bars Eyebrow label | One-line takeaway as the chart title | Source note.[^1]
+Option A | 1331 | S$1,331 | hl
+Option B | 1293 | S$1,293
+Range example | 2600-2800 | S$2,600 to S$2,800
+:::
 
 ::: key A box for the key numbers
 Worked example in dollars.

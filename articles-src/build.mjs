@@ -65,6 +65,8 @@ function markdown(md) {
       const kind = m[1], title = m[2]; const buf = []; i++;
       while (i < lines.length && !/^:::\s*$/.test(lines[i])) buf.push(lines[i++]);
       i++;
+      if (kind === "stats") { out.push(statsBlock(buf)); continue; }
+      if (kind === "bars") { out.push(barsBlock(title, buf)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -96,6 +98,26 @@ function markdown(md) {
     out.push(`<p>${inline(buf.join(" "))}</p>`);
   }
   return { html: out.join("\n"), toc };
+}
+
+// ::: stats            (one per line: "Big number | label")
+function statsBlock(rows) {
+  const items = rows.filter(r => r.trim()).map(r => r.split("|").map(c => c.trim()));
+  return `<div class="stats">${items.map(([n, l]) => `<div class="stat"><b>${inline(n)}</b><span>${inline(l || "")}</span></div>`).join("")}</div>`;
+}
+// ::: bars Eyebrow | Caption | Note under chart
+// Label | value or low-high | shown text | hl (optional: highlight) | muted (optional)
+function barsBlock(head, rows) {
+  const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
+  const items = rows.filter(r => r.trim()).map(r => {
+    const [label, v, shown, ...flags] = r.split("|").map(c => c.trim());
+    const [lo, hi] = v.includes("-") ? v.split("-").map(Number) : [0, Number(v)];
+    return { label, lo, hi, shown: shown || v, hl: flags.includes("hl"), muted: flags.includes("muted") };
+  });
+  const max = Math.max(...items.map(x => x.hi)) * 1.02;
+  const pct = v => (v / max * 100).toFixed(1) + "%";
+  const bars = items.map(x => `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.hl ? "hl" : x.muted ? "mu" : ""}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
+  return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="bars">${bars}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
 // Sources: a final "## Sources" section whose list items become numbered, anchorable references.
 function sourcesIds(html) {
@@ -163,6 +185,20 @@ a.card:hover{transform:translateY(-4px)}
 a.card .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pink-d)}
 a.card h3{margin:0;font-size:22px;line-height:1.15}a.card p{margin:0;color:var(--ink-2);font-size:15px}
 a.card .more{margin-top:auto;font-weight:700;font-size:14px}
+.chart{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;margin:26px 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-d);margin:0 0 4px!important}
+.chart-c{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:0 0 14px!important}
+.bar-row{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px;align-items:center;margin:0 0 10px}
+@media(max-width:560px){.bar-row{grid-template-columns:1fr;gap:4px;margin-bottom:12px}}
+.bar-l{font-size:14px;color:var(--ink-2);line-height:1.3}.bar-l b{display:block;color:var(--ink);font-size:14px}
+.bar-t{display:flex;align-items:center;min-width:0;background:rgba(27,20,51,.04);border-radius:7px}
+.bar-t i{display:block;height:22px;border-radius:7px;background:#c9c3dc;flex:none;min-width:4px}
+.bar-t i.base{background:#ffe1c4;border-radius:7px 0 0 7px}.bar-t i.base+i{border-radius:0 7px 7px 0}.bar-t i.hl{background:var(--sunset)}.bar-t i.mu{background:repeating-linear-gradient(135deg,#ffd9b0 0 6px,#ffe9d2 6px 12px)}
+.chart figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.stat{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}
+.stat b{display:block;font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.05;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.4}
 .empty{color:var(--muted)}
 footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 `;
@@ -198,7 +234,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </html>
 `;
 }
-const DISCLAIMER = `<p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation. TJ Chew (CEA R067711F) is a salesperson with ERA Realty Network Pte Ltd (CEA L3002382K).</p>`;
+const DISCLAIMER = `<p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation.</p>`;
 
 function articlePage(meta, md) {
   const url = `${SITE}/articles/${meta.slug}/`;
