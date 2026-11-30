@@ -5,10 +5,10 @@ date: 2026-11-30
 category: New launch
 project: One Chuan Grove
 description: "Two land plots, S$1.33 billion and 1,056 homes beside Lorong Chuan MRT. What the land bill says about the price tag, before the showflat opens."
-cover: https://images.unsplash.com/photo-1617275249641-322ed29f098e?w=1600&q=80&fm=jpg&fit=crop
+cover: img/one-chuan-grove-cover.jpg
 cover_alt: Singapore residential skyline at dusk
 cover_credit: "Photo: [Jiachen Lin](https://unsplash.com/photos/AIk_5-M9Uho) on Unsplash. Illustrative, not the project site."
-status: draft
+status: published
 ---
 
 Most of us hesitate before ordering a second plate at the buffet. Sing Holdings and Sunway went back for a second plot of land on the same street, two months apart, and the bill came to **S$1.33 billion**.[^1][^2]
