@@ -25,7 +25,7 @@ const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #articles .art-search button{font:inherit;font-weight:700;padding:0 20px;border-radius:999px;border:0;background:var(--ink,#1b1433);color:#fff;cursor:pointer}`;
 function section(posts) {
   const cards = posts.map(p => `<a class="art-card" href="${esc(p.url)}">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ""}<div><span class="art-k">${esc(p.category)} · ${esc(p.dateLabel)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><span class="art-more">Read · ${esc(p.readMins)} min →</span></div></a>`).join("");
-  return `<section class="block" id="articles"><div class="tt-head"><div><span class="kicker">Articles</span><h2>New launches, explained straight</h2><p class="lede">Plain-English breakdowns of new launches and the market, with the numbers that matter.</p></div><a class="art-all" href="/articles/">All articles →</a></div>
+  return `<section class="block" id="articles"><div class="tt-head"><div><span class="kicker">Articles</span><h2>Singapore property, explained straight</h2><p class="lede">Plain-English breakdowns of new launches, resale homes and the market, with the numbers that matter.</p></div><a class="art-all" href="/articles/">All articles →</a></div>
 <form class="art-search" action="/articles/" method="get" role="search"><input type="search" name="q" placeholder="Search articles, e.g. Lorong Chuan" aria-label="Search articles"><button type="submit">Search</button></form>
 <div class="art-grid">${cards}</div></section>`;
 }
@@ -42,9 +42,12 @@ export default {
       const r = await fetch(FEED, { cf: { cacheTtl: 300, cacheEverything: true } });
       if (r.ok) posts = ((await r.json()).posts || []).slice(0, 3);
     } catch {}
+    let bio = "";
     const out = new HTMLRewriter()
       .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); } })
       .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
+      .on("section.hero p.role", { element(e) { e.remove(); } })
+      .on("section.hero p.h-bio", { text(t) { bio += t.text; if (t.lastInTextNode) { t.replace(bio.replace("HDB upgraders", "upgraders"), { html: true }); bio = ""; } else t.remove(); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
       .transform(res);
     const headers = new Headers(out.headers);
