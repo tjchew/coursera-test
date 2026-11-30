@@ -2,7 +2,7 @@
 title: "Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upstairs?"
 seo_title: "Chencharu Central Residences Review: Price, Land Cost, Schools"
 slug: chencharu-central-residences
-date: 2026-12-07
+date: 2026-12-03
 category: New launch
 project: Chencharu Central Residences
 description: "875 homes on top of a bus interchange and a hawker centre, about 500m from Khatib MRT. Launches that paid the same for their land launched at S$2,200 to S$2,550 psf on average. Here is how to tell if that is fair for Yishun."
@@ -39,7 +39,7 @@ S$980 | Land cost, psf ppr
 | Size | 875 homes; 11 blocks of 12 storeys (per marketing materials)[^1][^7] |
 | Unit types | 2-bedroom to 5-bedroom, about 527 to 1,389 sq ft (tentative)[^7] |
 | Also on site | About 12,600 sqm of retail with a supermarket, a hawker centre of about 40 stalls and 720 to 750 seats, and an air-conditioned bus interchange[^3][^21] |
-| Nearest MRT | Khatib (NS14), under 500m away; the developer says the walk is fully sheltered and takes 4 to 5 minutes[^15][^21] |
+| Nearest MRT | Khatib (NS14), under 500m away[^15][^21] |
 | Preview and booking | Target preview 16 Jan 2027, target booking 30 Jan 2027 (subject to change)[^14] |
 | Estimated completion | Around 2031 (my estimate). No TOP date announced yet; the latest allowed under the tender is about September 2032[^2][^5] |
 | Prices | Price list not released. Indicative starting prices: 2-bedroom from S$1.3x million, 3-bedroom from S$1.8x million, 4-bedroom from S$2.3x million, 5-bedroom from S$2.8x million (subject to change)[^21] |
@@ -219,4 +219,4 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 18. EdgeProp, "Pinery Residences 92.5% sold at $2,546 psf on launch weekend" (29 Mar 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/pinery-residences-925-sold-2546-psf-launch-weekend-continuing-tampines-sales-momentum). Units sold, average psf, MRT link and retail podium.
 19. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 94.0% at 88 years.
 20. PropertyGuru, "HDB awards land parcel in Yishun" (27 Jan 2015): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2015/1/81562/hdb-awards-land-parcel-in-yishun). The Wisteria site's award and 99-year lease.
-21. Developer's preliminary project information (Nov 2026; subject to change). Co-developers, lease, retail and hawker centre sizes, walking time to Khatib MRT, travel times, estate plans and indicative starting prices.
+21. Developer's preliminary project information (Nov 2026; subject to change). Co-developers, lease, retail and hawker centre sizes, distance to Khatib MRT, travel times, estate plans and indicative starting prices.
