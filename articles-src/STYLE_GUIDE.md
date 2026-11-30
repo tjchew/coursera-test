@@ -24,7 +24,8 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 ## Facts and compliance (non-negotiable)
 - Every figure carries a citation `[^n]` that points to the numbered `## Sources` list at the end.
 - If sources disagree or a fact is not officially announced, say so in the text ("not officially announced"). Never present an estimate as the developer's price.
-- Label analyst views with who said it and when.
+- Label analyst views by role and date (e.g. "an agency research head, July 2025").
+- **No real estate agency names in article text** (ERA, PropNex, SRI, Huttons, OrangeTee and so on), including analyst attributions, source descriptions and image alt text. Say "an agency research head" or "agency sources" instead. Developer names stay. News outlets and portals (99.co, EdgeProp, The Business Times) are fine. The page footer's CEA registration and licence line is separate and stays.
 - **Harmonisation:** when comparing psf, say whether each project is pre-harmonised or harmonised (URA circular DC22-09: GLS sites launched from 1 Sep 2022 and applications from 1 Jun 2023 are harmonised). Pre-harmonised psf looks lower because sizes can include AC ledges and voids, so adjust or compare on living area and total price.
 - Do not add a salesperson line inside the article body; the page footer already carries TJ's CEA and ERA details.
 - CEA advertising: no misleading or exaggerated claims, no guaranteed returns or "confirm profit" language, no claims of being the developer's official/exclusive agent unless true. The page footer already shows TJ's name, CEA registration, ERA and its licence; keep it.

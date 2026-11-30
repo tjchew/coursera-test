@@ -81,10 +81,10 @@ For buyers, two points stand out. Developers do not usually pay twice for the sa
 
 Land is usually the largest cost in a condo project, and developers are not known for selling at a loss. Across both plots, the developers paid about **S$1,355 psf ppr** on average.[^4] On top of that come stamp duties, construction, financing, marketing and the developer's margin.
 
-When the land was sold, two research heads gave their estimates:
+When the land was sold, two property agency research heads gave their estimates:
 
-- SRI's Mohan Sandrasegeran expected launch prices of about **S$2,700 to S$2,800 psf** (July 2025).[^4]
-- PropNex's Wong Siew Ying expected an average selling price of about **S$2,600 psf** (September 2025).[^2]
+- One expected launch prices of about **S$2,700 to S$2,800 psf** (July 2025).[^4]
+- Another expected an average selling price of about **S$2,600 psf** (September 2025).[^2]
 
 Both estimates are more than a year old and are not the developer's prices. Construction costs and market conditions have changed since, so the actual launch price may be higher or lower.
 
@@ -149,11 +149,11 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 ## Sources
 
 1. 99.co, "S$1,376 psf ppr top bid at Chuan Grove GLS site": [99.co](https://www.99.co/singapore/insider/chuan-grove-gls-tender-result-1376-psf-ppr/). First tender result, bids, Chuan Park launch figures.
-2. 99.co, "Sing Holdings-Sunway JV wins second Chuan Grove GLS tender at S$1,331 psf ppr": [99.co](https://www.99.co/singapore/insider/sing-holdings-sunway-second-chuan-grove-gls/). Second tender result, amalgamation plan, PropNex estimate. Also reported by EdgeProp: [Yahoo News](https://sg.news.yahoo.com/sing-holdings-sunway-developments-jv-100631959.html).
+2. 99.co, "Sing Holdings-Sunway JV wins second Chuan Grove GLS tender at S$1,331 psf ppr": [99.co](https://www.99.co/singapore/insider/sing-holdings-sunway-second-chuan-grove-gls/). Second tender result, amalgamation plan, agency analyst estimate. Also reported by EdgeProp: [Yahoo News](https://sg.news.yahoo.com/sing-holdings-sunway-developments-jv-100631959.html).
 3. PropertyNet, "One Chuan Grove" (data as at 5 Nov 2026, citing the developer's marketing guide and URA): [propertynet.sg](https://propertynet.sg/new-launch-condos/one-chuan-grove/). Unit count, blocks, unit sizes, JV split, nearby schools, Chuan Park median.
-4. SG Properties, "Chuan Grove Residences preview" (updated 18 Oct 2026, citing Sing Holdings' SGX filings and EdgeProp): [sg.properties](https://sg.properties/articles/chuan-grove-residences-review). Launch timing, combined land price, SRI estimate.
+4. SG Properties, "Chuan Grove Residences preview" (updated 18 Oct 2026, citing Sing Holdings' SGX filings and EdgeProp): [sg.properties](https://sg.properties/articles/chuan-grove-residences-review). Launch timing, combined land price, agency analyst estimate.
 5. Sunway Property, "Sunway's JV winning bid for Chuan Grove": [sunwayproperty.com](https://sunwayproperty.com/news-events/sunways-jv-winning-bid-for-chuan-grove-marks-a-solid-expansion-into-lion-city/). JV structure.
 6. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates and what changed.
 7. 99.co, "GFA harmonisation": [99.co](https://www.99.co/singapore/insider/gfa-harmonisation/). Spaces excluded from saleable area and a worked psf illustration. See also PropertyNet's harmonisation explainer: [propertynet.sg](https://propertynet.sg/new-launch-condo-floor-area-efficiency-2026-gfa-harmonisation/).
-8. ERA project e-book for One Chuan Grove (preliminary information from the developers' marketing materials; subject to change). Preview and booking dates, completion estimate, architect, walking distance.
+8. Agency project e-book for One Chuan Grove (preliminary information from the developers' marketing materials; subject to change). Preview and booking dates, completion estimate, architect, walking distance.
 9. OneMap School Query, Singapore Land Authority, searched from the site location (Nov 2026). Distances are indicative until the official address is released.

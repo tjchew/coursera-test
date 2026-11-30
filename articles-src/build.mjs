@@ -152,6 +152,22 @@ a{color:inherit}img{max-width:100%;height:auto}
 .logo span{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top-links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500}
 .top-links a{text-decoration:none;color:var(--ink-2)}.top-links a:hover,.top-links a[aria-current]{color:var(--pink-d)}
+.top-links a.art-nav{font-weight:700;color:var(--ink)}.top-links a.art-nav[aria-current]{color:var(--pink-d)}
+.top-links .hide-sm{display:none}@media(min-width:720px){.top-links .hide-sm{display:inline}}
+.top-links .wa-link{display:inline-flex;align-items:center;gap:6px}.top-links .wa-link svg{width:18px;height:18px;color:#25d366;flex:0 0 auto}
+.soc{position:relative}
+.soc summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;color:var(--ink-2);background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--line) inset;user-select:none}
+.soc summary::-webkit-details-marker{display:none}
+.soc summary:hover,.soc[open] summary{color:var(--pink-d);background:#fff}
+.soc summary:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.soc .chev{width:12px;height:12px;transition:transform .2s}.soc[open] .chev{transform:rotate(180deg)}
+.soc-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;padding:8px;border-radius:20px;background:#fff;box-shadow:0 2px 6px rgba(27,20,51,.08),0 24px 48px -16px rgba(27,20,51,.3);z-index:20}
+.top-links .soc-menu a{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px 10px;border-radius:14px;color:var(--ink);font-weight:700;font-size:15px;line-height:1.3}
+.top-links .soc-menu a:hover{background:#fff3ea;color:var(--ink)}
+.soc-menu .ic{grid-row:1/span 2;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}.soc-menu .ic svg{width:19px;height:19px}
+.soc-menu small{grid-column:2;font-weight:500;font-size:12px;color:var(--muted)}
+.ic.ig{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%)}.ic.tt{background:#111}.ic.fb{background:#1877f2}.ic.li{background:#0a66c2}
+.logo,.top-links a,.soc summary{white-space:nowrap}@media(max-width:420px){.top-links{gap:10px;font-size:13px}.soc summary{padding:6px 10px}}
 main{position:relative;z-index:1}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:var(--shadow);text-decoration:none}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(47,211,154,.25)}
@@ -225,6 +241,12 @@ footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-s
 `;
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
 const WA = "https://wa.me/6591805759";
+// Same top-right menu as the homepage (copied from newlaunch.rsvp; "Start here"/"Reviews" point back to the homepage).
+function topNav(onIndex) {
+  const current = onIndex ? ' aria-current="page"' : "";
+  return `<nav class="top-links" aria-label="Page"><a class="art-nav" href="/articles/"${current}>Articles</a> <a class="hide-sm" href="/#start">Start here</a> <a class="hide-sm" href="/#reviews">Reviews</a> <details class="soc" id="soc"> <summary aria-label="Social media links">Socials <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary> <div class="soc-menu"> <a href="https://instagram.com/asktjchew" target="_blank" rel="noopener"><span class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></span>Instagram<small>@asktjchew</small></a> <a href="https://tiktok.com/@asktjchew" target="_blank" rel="noopener"><span class="ic tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-3.1v12.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6 6 0 1 0 5.1 5.9V9.1a7.4 7.4 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4Z"></path></svg></span>TikTok<small>@asktjchew</small></a> <a href="https://facebook.com/asktjchew" target="_blank" rel="noopener"><span class="ic fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"></path></svg></span>Facebook<small>asktjchew</small></a> <a href="https://linkedin.com/in/tj-chew" target="_blank" rel="noopener"><span class="ic li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.8H3.6V20h3.3V8.8ZM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13.6c0-3-.6-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8h-.1V8.8H9.8V20h3.3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.6 1.8 3V20h3.4v-6.4Z"></path></svg></span>LinkedIn<small>tj-chew</small></a> </div> </details> <a class="wa-link" href="https://wa.me/6591805759" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4Z"></path></svg><b>WhatsApp me</b></a> </nav>`;
+}
+
 function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage }) {
   return `<!doctype html>
 <html lang="en-SG">
@@ -247,7 +269,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <div class="blobs" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">TJ <span>Chew</span></a>
-<nav class="top-links"><a href="/articles/" ${url.endsWith("/articles/") ? 'aria-current="page"' : ""}>Articles</a><a href="${WA}">WhatsApp</a></nav></header>
+${topNav(url.endsWith("/articles/"))}</header>
 </div>
 <main>${body}</main>
 <footer>TJ Chew · CEA Reg. R067711F<br>ERA Realty Network Pte Ltd · CEA Licence L3002382K</footer>
@@ -280,7 +302,7 @@ ${meta.cover ? `<figure class="cover"><img src="${imgSrc(meta.cover)}" alt="${es
 <p class="meta"><span>By TJ Chew</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
 ${toc.length > 2 ? `<nav class="toc"><p>In this article</p><ol>${toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("")}</ol></nav>` : ""}
 ${(() => {
-  const cta = `<section class="cta"><img class="cta-face" src="${FACE}" alt="TJ Chew, ERA property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
+  const cta = `<section class="cta"><img class="cta-face" src="${FACE}" alt="TJ Chew, property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
   const h = sourcesIds(html);
   return h.includes('<h2 id="sources">') ? h.replace('<h2 id="sources">', cta + '\n<h2 id="sources">') : h + cta;
 })()}
@@ -298,8 +320,8 @@ function indexPage(posts) {
   const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/" data-search="${esc(searchText(meta, body))}">${meta.cover ? `<img class="card-img" src="${imgSrc(meta.cover)}" alt="" loading="lazy">` : ""}<span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
   const body = `<div class="wrap"><section style="padding:18px 0 10px">
 <span class="pill"><span class="dot"></span>Articles</span>
-<h1>New launches, <span class="grad">explained straight.</span></h1>
-<p class="lede" style="max-width:640px">Plain-English breakdowns of Singapore new launches and the market: what the numbers say, who a project suits, and what to check before you commit.</p>
+<h1>Singapore property, <span class="grad">explained straight.</span></h1>
+<p class="lede" style="max-width:640px">Plain-English breakdowns of new launches, resale homes and the wider market: what the numbers say, who a home suits, and what to check before you sign anything.</p>
 ${posts.length ? `<div class="search"><input id="q" type="search" placeholder="Search articles, e.g. Lorong Chuan, harmonisation, schools" aria-label="Search articles" autocomplete="off"><p id="q-none" class="empty" hidden>No articles match that yet. Try another word, or <a href="${WA}">ask TJ on WhatsApp</a>.</p></div>` : ""}
 <div class="cards" id="cards">${cards || `<p class="empty">First articles coming soon.</p>`}</div>
 <script>
@@ -310,7 +332,7 @@ q.addEventListener("input",run);try{var v=new URLSearchParams(location.search).g
 </script>
 ${DISCLAIMER}
 </section></div>`;
-  return shell({ title: "Articles · TJ Chew · Singapore new launches explained", description: "Plain-English breakdowns of Singapore new launches and the property market by TJ Chew, ERA.", url, body });
+  return shell({ title: "Articles · TJ Chew · Singapore property explained", description: "Plain-English breakdowns of Singapore new launches, resale homes and the property market by TJ Chew.", url, body });
 }
 
 // Lowercased plain text used by the index search (title, description, category, body).
