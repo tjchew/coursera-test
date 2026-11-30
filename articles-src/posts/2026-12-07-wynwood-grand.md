@@ -1,12 +1,12 @@
 ---
-title: "Wynwood Grand: the last bus out of the old EC rules"
+title: "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it"
 seo_title: "Wynwood Grand EC Review: Price, Land Cost, MOP, Schools"
 slug: wynwood-grand
 date: 2026-12-07
 category: New launch
 project: Wynwood Grand
-description: "One of the last ECs sold under the old rules: 5-year MOP, possible deferred payment and the S$16,000 income ceiling. ECs that paid about the same for their land launched at S$1,650 to S$1,900 psf. Here is what that means for Woodlands Drive 17."
-seo_description: "Wynwood Grand EC (Woodlands Drive 17, D25): about 430 units by CDL. Land at S$782 psf ppr, likely launch psf, old vs new EC rules, schools within 1km."
+description: "One of the last few ECs sold under the old rules: 5-year MOP, deferred payment and the S$16,000 income ceiling. ECs that paid about the same for their land launched at S$1,650 to S$1,900 psf. Here is what that means for Woodlands Drive 17."
+seo_description: "Wynwood Grand EC (Woodlands Drive 17, D25): 430 units by CDL. Land at S$782 psf ppr, likely launch psf, old vs new EC rules, schools within 1km."
 keywords: Wynwood Grand, Wynwood Grand EC, Woodlands Drive 17 EC, Woodlands South MRT, Woodlands EC, CDL EC, D25 new launch, executive condo 2026
 cover: img/wynwood-grand-cover.jpg
 cover_alt: Illustration of low-rise apartment blocks and an elevated train at sunset
@@ -16,15 +16,15 @@ status: draft
 
 In May 2026, the Government made new ECs a lot less flexible. The minimum occupation period doubled to 10 years, the deferred payment scheme was scrapped, and second-timers were pushed to the back of the queue.[^9]
 
-Wynwood Grand does not have to follow any of that. Its land tender closed in August 2025, before the cut-off, so it is sold under the old rules: a 5-year MOP, full privatisation after 10 years, and a deferred payment scheme if CDL chooses to offer one.[^9][^10]
+Wynwood Grand is one of the last few ECs that does not have to follow any of that. Its land tender closed in August 2025, before the cut-off, so it is sold under the old rules: a 5-year MOP, full privatisation after 10 years, and a deferred payment scheme, which CDL is offering.[^9][^10][^27] The developer's own briefing lists this as a selling point, so it is not exactly a secret.[^27]
 
 The catch is the land price. CDL paid **S$782 psf ppr**, a record for an EC site at the time.[^1] By the end of this article, you will know what that land price implies for the launch price, why the old rules matter more than the brochure will tell you, and what a household at the S$16,000 income ceiling can actually borrow.
 
 ::: stats
 S$782 | Land cost, psf ppr (Aug 2025)
-430 | Homes, per CDL's preliminary schedule
+430 | Homes in 14 blocks of 8 storeys
 5 years | MOP, under the old EC rules
-11 Dec 2026 | Preview (tentative)
+16 Jan 2027 | Booking day (subject to change)
 :::
 
 ## The project at a glance
@@ -32,19 +32,20 @@ S$782 | Land cost, psf ppr (Aug 2025)
 | | |
 |---|---|
 | Developer | City Developments Limited (CDL), through CDL Divine Pte Ltd[^2][^4] |
-| Location | Woodlands Drive 17, District 25 (OCR)[^1][^4] |
-| Tenure | 99-year leasehold[^1] |
+| Location | 21 to 47 Woodlands Drive 17, District 25 (OCR)[^27] |
+| Tenure | 99-year leasehold from 24 November 2025[^27] |
 | Site area | About 271,330 sq ft, plot ratio 1.7, maximum GFA about 461,260 sq ft[^1][^2] |
-| Size | About 430 homes per CDL's preliminary schedule. The tender estimated about 420[^1][^4] |
-| Blocks | Reported as 14 blocks of eight storeys by one portal; not yet confirmed by CDL[^5] |
-| Unit types | Not released. Mostly 3- and 4-bedroom units are expected[^4] |
-| Nearest MRT | Woodlands South (TE3), about 310m in a straight line[^4][^5] |
+| Size | 430 homes in 14 blocks of 8 storeys, with a childcare centre and 352 basement car park lots[^27] |
+| Unit types | 3-bedroom, 829 to 915 sq ft; 4-bedroom, 1,066 to 1,173 sq ft; 5-bedroom, 1,313 sq ft. No 1- or 2-bedroom units[^27][^28] |
+| Facilities | 50m lap pool, tennis court and a two-storey clubhouse with a gym[^27] |
+| Nearest MRT | Woodlands South (TE3), about a 5-minute walk[^27] |
 | Showflat | Sembawang Vista, shared with CDL's Solano Grand EC[^4] |
-| Preview and booking | Preview from 11 Dec 2026; e-application 11 to 27 Dec 2026; target booking 16 Jan 2027 (all tentative)[^4][^5][^17] |
-| Estimated completion | 2030, on CDL's preliminary target. Not officially announced[^4] |
-| Prices | Price list not released |
+| Preview and booking | Preview and e-application 11 to 27 Dec 2026 (24 Dec 10am to 2pm only; closed 25 Dec). Price display 14 to 15 Jan 2027. Booking 16 Jan 2027. All subject to change[^17] |
+| Completion | Expected TOP in the second quarter of 2030. Vacant possession by 28 February 2032 at the latest[^17][^27] |
+| Payment schemes | Normal payment scheme or deferred payment scheme[^27] |
+| Prices | Price list not released; prices on display from 14 Jan 2027[^17] |
 
-![Wynwood Grand is one stop from Woodlands Regional Centre and two stops from the RTS Link to Johor Bahru. Schematic, not to scale.[^4][^16]](img/wynwood-grand-rail-map.jpg)
+![The site (hatched) sits on Woodlands Drive 17, between the Seletar Expressway and Woodlands South MRT, with Innova Primary and Christ Church Secondary nearby. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
 
 ## Five bids, and a winning margin of S$600,000
 
@@ -57,7 +58,7 @@ Sim Lian Land and Sim Lian Development | 781 | S$781 (S$360.3m) | c2
 
 That is a very close finish. The two top bidders valued the site almost identically, which tells you the price was not one developer's overreach. It was the market's view in mid-2025.
 
-Sim Lian did not go home empty-handed. In January 2026 it won the second EC site on the same road at **S$794 psf ppr**, for about 560 homes.[^3] Woodlands has gone almost a decade without a new EC. It is now getting two on one street.
+Sim Lian did not go home empty-handed. In January 2026 it won the second EC site on the same road at **S$794 psf ppr**, for about 560 homes.[^3] Wynwood Grand is the first EC launch in Woodlands since 2016.[^27] After a ten-year wait, the town is getting two on one street.
 
 ## The EC land record, one site at a time
 
@@ -108,11 +109,21 @@ Analysts are in the same area. One agency research head expected a starting pric
 For context, CDL's own Norwood Grand, a private condo in the same part of Woodlands, sold 84% of its 348 units at an average of **S$2,067 psf** on its launch weekend in October 2024.[^20] A Wynwood Grand average of S$1,840 to S$1,925 psf would be only about 7% to 11% below that. ECs have traditionally been priced well below nearby private launches, so this narrower gap is worth noting.
 
 ::: key What S$1,840 to S$1,925 psf means in dollars
-Wynwood Grand's unit sizes are not out yet, so these use Rivelle Tampines' sizes as a stand-in:[^12]
-- **3-bedroom, about 900 sq ft:** about S$1.66 million to S$1.73 million
-- **4-bedroom, about 1,044 sq ft:** about S$1.92 million to S$2.01 million
-- **5-bedroom, about 1,378 sq ft:** about S$2.54 million to S$2.65 million
+Using the unit sizes in the developer's floor plans:[^27][^28]
+- **3-bedroom Deluxe, 829 sq ft:** about S$1.53 million to S$1.60 million
+- **3-bedroom Premium + Study, 883 sq ft:** about S$1.62 million to S$1.70 million
+- **4-bedroom Premium, 1,066 sq ft:** about S$1.96 million to S$2.05 million
+- **4-bedroom Premium + Study, 1,163 sq ft:** about S$2.14 million to S$2.24 million
+- **5-bedroom Premium, 1,313 sq ft:** about S$2.42 million to S$2.53 million
 ~ Simple arithmetic on the range above, not quoted prices.
+:::
+
+::: bars Unit mix | Family homes only: 95% are 3- and 4-bedders | Unit counts from the developer's project briefing, subject to change.[^27]
+3-bedroom Deluxe, 829 sq ft | 24 | 24 units
+3-bedroom Premium + Study, 883 or 915 sq ft | 136 | 136 units | hl
+4-bedroom Premium, 1,066 or 1,076 sq ft | 136 | 136 units | hl
+4-bedroom Premium + Study, 1,163 or 1,173 sq ft | 112 | 112 units
+5-bedroom Premium, 1,313 sq ft | 22 | 22 units
 :::
 
 ## The old rules, and why they matter
@@ -123,13 +134,13 @@ Under the May 2026 changes, ECs on land tenders that closed on or after 8 May 20
 |---|---|---|
 | Minimum occupation period | 5 years | 10 years[^9] |
 | Fully privatised (can sell to foreigners) | After 10 years | After 15 years[^9] |
-| Deferred payment scheme | Allowed, if CDL offers it | Removed[^9] |
+| Deferred payment scheme | Offered by CDL[^27] | Removed[^9] |
 | Second-timer allocation | Up to 30%[^4][^10] | 10%, balloted two years after launch[^9][^10] |
 | Household income ceiling | S$16,000 | S$18,000 for tenders closing from 24 Aug 2026[^21] |
 
-**The MOP.** If the project completes in 2030 as targeted, you could sell to Singaporeans and PRs from around 2035 and to anyone from around 2040.[^4] Under the new rules, those dates would be 2040 and 2045. Five extra years is a long time if your family's needs change.
+**The MOP.** If the project completes in the second quarter of 2030 as expected, you could sell to Singaporeans and PRs from around 2035 and to anyone from around 2040.[^17] Under the new rules, those dates would be 2040 and 2045. Five extra years is a long time if your family's needs change.
 
-**The deferred payment scheme.** It lets you pay 20% upfront and the rest at completion, usually for a 2% to 3% premium.[^9] For an HDB upgrader, that means you can keep living in your flat and sell it only after you collect your keys. HDB gives you six months after completing the EC purchase to dispose of your flat.[^22] CDL has not said whether it will offer the scheme here.[^4]
+**The deferred payment scheme.** It lets you pay 20% upfront and the rest at completion, usually for a 2% to 3% premium.[^9] For an HDB upgrader, that means you can keep living in your flat until the project is nearly done. CDL is offering the scheme at Wynwood Grand.[^27]
 
 **Second-timers.** If you have already used a housing subsidy, the old rules give you a real chance at launch. Under the new rules, you would wait two years for a 10% share.[^9][^10]
 
@@ -142,12 +153,28 @@ EC buyers who take a bank loan are subject to the 30% mortgage servicing ratio u
 ::: key What a household at the income ceiling needs in cash and CPF
 - **Maximum monthly repayment:** 30% of S$16,000 = S$4,800
 - **Maximum loan at a 4% assessment rate over 30 years:** about S$1,005,000[^23]
-- **3-bedroom at about S$1.70 million:** about **S$695,000** in cash and CPF
-- **4-bedroom at about S$1.97 million:** about **S$965,000** in cash and CPF
+- **3-bedroom Premium + Study at about S$1.66 million:** about **S$655,000** in cash and CPF
+- **4-bedroom Premium at about S$2.01 million:** about **S$1.0 million** in cash and CPF
 ~ Uses the midpoints of the dollar ranges above. A household earning less can borrow less.
 :::
 
-In other words, the loan covers less than 60% of a typical 3-bedroom here, even for a household right at the ceiling. The rest has to come from savings, CPF and, for most upgraders, the sale of an HDB flat. That is exactly why the deferred payment scheme matters so much for this project.
+In other words, the loan covers only about 60% of a 3-bedroom here, even for a household right at the ceiling. The rest has to come from savings, CPF and, for most buyers, the sale of their HDB flat.
+
+### Bridging the gap with your HDB flat
+
+For most upgraders, the HDB flat is the missing piece. You keep it while the EC is being built, and you must sell it within six months of your EC purchase completing, which is around the time you collect your keys.[^22]
+
+The deferred payment scheme fits this sequence well. You pay 20% upfront, then the 80% balance at TOP.[^9] Your HDB sale proceeds, cash and the CPF refunded to your account, can go towards that balance, so you need less cash during construction.
+
+::: key Example: 3-bedroom Premium + Study at about S$1.66 million, deferred payment
+- **Upfront, 20%:** about S$332,000 from savings and CPF (at least 5% in cash)
+- **At TOP, 80%:** about S$1.33 million
+- **Bank loan at the ceiling:** up to about S$1,005,000
+- **Left to fund at TOP:** about S$325,000, which your HDB sale proceeds can cover
+~ Illustrative. Uses the midpoint price, before the deferred payment premium. Your loan depends on your actual income, age and debts.
+:::
+
+The catch is timing. The balance is due at TOP, but the money from your HDB sale arrives only when that sale completes. Plan the sale so the two dates land close together, and keep a cash buffer in case they do not. Under the normal payment scheme, progress payments start during construction, so you would need more cash before your HDB flat is sold.
 
 First-timer families earning up to S$12,000 a month may receive a CPF Housing Grant of up to S$30,000 for an EC bought from the developer.[^24] Helpful, but small next to a S$1.7 million price tag.
 
@@ -176,7 +203,15 @@ The gap shrinks only a little. What the premium buys is a new home, a short walk
 
 **The MRT.** Woodlands South station on the Thomson-East Coast Line is about 310m from the site, roughly a 5 to 7 minute walk.[^4][^5] It is one stop from Woodlands Regional Centre and two stops from Woodlands North, the terminal of the RTS Link to Johor Bahru. LTA now expects RTS passenger service to start in February 2027.[^4][^16]
 
-**The neighbourhood.** Woodlands Health Campus is about 370m away. The Singapore Sports School and Christ Church Secondary are both within about 250m.[^4] For a young athlete, the walk to training would be shorter than the walk to the MRT.
+**The neighbourhood.** Woodlands Health Campus is about 370m away, and Christ Church Secondary is within about 250m.[^4] The Singapore Sports School next door is due to move to the Kallang precinct, so what replaces it is worth watching.[^27]
+
+**The expressway.** The site's southern edge runs along the Seletar Expressway. CDL puts the nearest block about 52m from it and provides acoustic blinds on the balconies of the units facing it.[^27] South-facing units look across the expressway towards the Central Catchment Nature Reserve.
+
+**Orientation.** CDL says 84% of units face north or south.[^27] That means less afternoon sun through your windows.
+
+**Further along the line.** The Thomson-East Coast Line reaches Caldecott in 6 stops, Orchard in 10 and Outram Park in 13.[^27]
+
+![Wynwood Grand is one stop from Woodlands Regional Centre and two stops from the RTS Link to Johor Bahru. Schematic, not to scale.[^16][^27]](img/wynwood-grand-rail-map.jpg)
 
 **Schools.** By straight-line distance from the site, three primary schools are within 1km.[^4]
 
@@ -205,19 +240,18 @@ If you do not qualify for an EC, Woodlands and the north still have options. My 
 
 ::: warn Check these before you commit
 - The final price list, against the S$1,840 to S$1,925 psf range above
-- Whether CDL offers the deferred payment scheme, and its premium
+- The deferred payment scheme premium, against the normal payment scheme
 - Your maximum loan at the 30% mortgage servicing ratio, before you choose a unit type
-- The unit sizes and layouts, once released; the estimates above use Rivelle Tampines' sizes
-- Which stacks face Woodlands Health Campus, the sports school fields or the second EC site next door
-- The expected TOP date, and how it fits the six months you have to sell your HDB flat
+- How the sale of your HDB flat lines up with TOP in the second quarter of 2030
+- Which stacks face the Seletar Expressway, Woodlands Health Campus or the second EC site next door
 :::
 
 ## TJ's take
 
 **What I like**
 
-- **The old rules.** A 5-year MOP, privatisation after 10 years, and a possible deferred payment scheme.[^9] The next ECs will not have these.
-- **The MRT is close.** Woodlands South is about 310m away, with the RTS Link two stops up the line.[^4][^16]
+- **The old rules.** A 5-year MOP, privatisation after 10 years, and a deferred payment scheme.[^9][^27] ECs on newer land tenders will not have these.
+- **The MRT is close, and the layout is sensible.** Woodlands South is about a 5-minute walk, the RTS Link is two stops up the line, and 84% of units face north or south.[^16][^27]
 - **The land price was not an outlier.** The runner-up bid was only 0.17% lower, and the closest land-price peer, Rivelle Tampines, sold 92.5% at S$1,893 psf.[^1][^12]
 
 **What I would watch**
@@ -225,8 +259,9 @@ If you do not qualify for an EC, Woodlands and the north still have options. My 
 - **Affordability at the ceiling.** At S$16,000 a month, the loan tops out at about S$1.0 million.[^23] Most buyers will need S$700,000 or more in cash and CPF for a 3-bedroom.
 - **The private-condo gap.** At S$1,840 to S$1,925 psf, Wynwood Grand would be only 7% to 11% below Norwood Grand's 2024 launch average.[^20] The usual EC discount is thinner here.
 - **Supply on the same street.** About 560 EC homes are coming next door.[^3] They will be your neighbours first and your competition at resale later.
+- **The expressway.** The southern blocks sit about 52m from the Seletar Expressway.[^27] Visit at peak hours before you pick a stack.
 
-My view: Wynwood Grand is one of the last chances to buy an EC on the old terms, near an MRT station, in a town that has not had a new EC in years. Whether it works for you comes down to the loan you can take and the cash you can raise, more than the showflat.
+My view: Wynwood Grand is one of the last few chances to buy an EC on the old terms, near an MRT station, in a town that has not had a new EC in years. Whether it works for you comes down to the loan you can take and the cash you can raise, more than the showflat.
 
 If it helps, I can work out your maximum loan and cash requirement for the unit type you are considering, with and without the deferred payment scheme, before the preview on 11 December.
 
@@ -248,7 +283,7 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 14. EdgeProp, "Brisk sales at Otto Place EC, with Hoi Hup-Sunway selling 58.5% of units at an average of $1,700 psf" (19 Jul 2025): [edgeprop.sg](https://www.edgeprop.sg/property-news/brisk-sales-otto-place-ec-hoi-hup-sunway-selling-585-units-average-1700-psf). Otto Place launch, and Novo Place's launch-day sales.
 15. Dollars and Sense, "From $1,142 psf to $1,893 psf: how EC launch prices have changed since 2021": [dollarsandsense.sg](https://dollarsandsense.sg/how-ec-launch-prices-have-changed/). Novo Place launch average and take-up.
 16. Land Transport Authority, RTS Link passenger service timing, as reported by PropertyInsider.sg (20 Oct 2026; see source 4).
-17. Industry list of upcoming launches (compiled Nov 2026, from developers' information; subject to change). Target booking date.
+17. Developer's launch schedule (Nov 2026; subject to change). Preview, e-application, price display and booking dates, expected TOP.
 18. EdgeProp, "Sim Lian's Aurelle of Tampines EC 90% sold at an average price of $1,766 psf" (9 Mar 2025): [edgeprop.sg](https://www.edgeprop.sg/property-news/sim-lians-aurelle-tampines-ec-90-sold-average-price-1766-psf). Units sold, average psf.
 19. 99.co, "Coastal Cabana EC launch" (Jan 2026): [99.co](https://www.99.co/singapore/insider/coastal-cabana-ec-launch-1734-psf/). Units sold, average psf under the normal payment scheme.
 20. CDL, "84% of units at Norwood Grand snapped up on launch weekend" (20 Oct 2024): [cdl.com.sg](https://www.cdl.com.sg/newsroom/84-of-units-at-norwood-grand-snapped-up-on-launch-weekend-best-performing-new-launch-in-2024). Units sold, average psf.
@@ -258,3 +293,6 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 24. Dollar Bureau, "CPF Housing Grant for executive condos" (Jan 2026): [dollarbureau.com](https://dollarbureau.com/blog/cpf-housing-grant-ec/). Grant amounts by income tier for first-timer families.
 25. 99.co, Bellewoods project page (transactions to Nov 2026): [99.co](https://www.99.co/singapore/condos-apartments/bellewoods). Units, completion, remaining lease, recent resale psf.
 26. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 93.3% at 86 years.
+27. CDL, Wynwood Grand project briefing (Nov 2026; subject to change). Address, lease start, blocks and storeys, units, unit mix and sizes, car park, vacant possession date, deferred payment scheme, facilities, distance to the Seletar Expressway, acoustic blinds, orientation, MRT stops, Sports School relocation.
+28. CDL, Wynwood Grand floor plans (27 Nov 2026). Unit sizes.
+29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
