@@ -18,6 +18,8 @@ const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #articles .art-card p{margin:0;font-size:14px;color:var(--ink-2,#4a4366);line-height:1.5}
 #articles .art-more{font-weight:700;font-size:14px;margin-top:4px}
 #articles .art-all{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;box-shadow:var(--shadow);text-decoration:none;font-weight:700;font-size:15px;color:var(--ink,#1b1433);white-space:nowrap}
+#articles .tt-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+#articles .tt-head>div{flex:1 1 420px}
 #articles .art-search{display:flex;gap:8px;margin-top:16px}
 #articles .art-search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
 #articles .art-search button{font:inherit;font-weight:700;padding:0 20px;border-radius:999px;border:0;background:var(--ink,#1b1433);color:#fff;cursor:pointer}`;
