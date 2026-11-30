@@ -2761,7 +2761,7 @@ function pickHTML(){
     <label class="field" for="rand-nick"><span>Your player's name <em>shown on your score card</em></span><input id="rand-nick" type="text" maxlength="18" autocomplete="off" value="${esc(u.nick||'')}" placeholder="Type a name"></label>
     ${playerSummary(u)}</div>
     <button class="btn primary block" data-a="begin">Start the game</button>
-    <div class="setup-nav">${UI.presetK?'<button class="btn" data-a="pick-story">← Other stories</button>':'<button class="btn" data-a="pick-reroll">🎲 Another player</button>'}<button class="btn" data-a="pick-edit">Customise this player</button></div>
+    <div class="setup-nav">${UI.presetK?'<button class="btn" data-a="pick-story">← Other stories</button>':'<button class="btn" data-a="pick-reroll">🎲 Another player</button>'}${UI.presetK?'':'<button class="btn" data-a="pick-edit">Customise this player</button>'}</div>${UI.presetK?'<p class="tiny" style="text-align:center;margin:0">Singapore stories are fixed so every player faces the same challenge. Pick Quick start to play your own household.</p>':''}
     <button class="btn sm" data-a="pick-back" style="align-self:flex-start">← Back</button></div>`;
   if(UI.pickStory) return storyHTML();
   return `<div class="stack"><h2>How do you want to start?</h2>
@@ -3934,7 +3934,7 @@ document.addEventListener('click', e=>{
     case 'pick-preset': UI.setup=presetSetup(v); UI.presetK=v; UI.pickStory=false; UI.pickRand=true; UI.fromRand=true; UI.nickTyped=false; window.scrollTo(0,0); break;
     case 'pick-rand': case 'pick-reroll': UI.presetK=null; { const nk=UI.setup&&UI.pickRand&&UI.nickTyped?UI.setup.nick:null; UI.setup=randomSetup(); if(nk) UI.setup.nick=nk; } UI.pickRand=true; UI.fromRand=true; window.scrollTo(0,0); break;
     case 'pick-own': UI.setup=defaultSetup(); UI.pickRand=false; UI.fromRand=false; UI.screen='setup'; window.scrollTo(0,0); break;
-    case 'pick-edit': UI.setup.step=0; UI.pickRand=false; UI.fromRand=true; UI.screen='setup'; window.scrollTo(0,0); break;
+    case 'pick-edit': if(UI.presetK||(UI.setup&&UI.setup.story)) break; UI.setup.step=0; UI.pickRand=false; UI.fromRand=true; UI.screen='setup'; window.scrollTo(0,0); break;
     case 'pick-back': if(UI.pickRand){ UI.pickRand=false; if(UI.presetK){ UI.pickStory=true; UI.presetK=null; } } else if(UI.pickStory) UI.pickStory=false; else UI.screen='title'; break;
     case 'tip-ok': UI.tip=null; renderLayer(); applyTut(); maybeContinue(); return;
     case 'tips-reset': TIPSEEN=[]; try{ localStorage.removeItem(TIPK); }catch(e){} UI.tipT=null; UI.sheet=null; renderLayer(); toast('Tips will show again as you play'); return;
