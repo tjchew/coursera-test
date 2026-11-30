@@ -81,16 +81,15 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0}
 .toc{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;margin:26px 0}
 .toc p{font-weight:700;margin:0 0 6px;font-size:14px}.toc ol{margin:0;padding-left:20px}.toc li{font-size:15px;margin:3px 0}.toc a{color:var(--ink-2);text-decoration:none}.toc a:hover{color:var(--pink-d)}
 h2[id]{scroll-margin-top:20px}
-.toc-side{position:fixed;z-index:40;top:24px;left:max(16px,calc(50% - 360px - 260px));width:228px;max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
-.toc-side.show{opacity:1;visibility:visible;transform:none}
+.toc-side{position:fixed;z-index:40;top:96px;left:max(16px,calc(50% - 360px - 260px));width:228px;max-height:calc(100vh - 120px);overflow:auto;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;transition:opacity .2s,transform .2s,visibility .2s}
+@media(min-width:1240px){#toc-top{display:none}}
 .toc-side p{font-weight:700;margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .toc-side ol{list-style:none;margin:0;padding:0}.toc-side li{margin:0}
 .toc-side a{display:block;padding:6px 10px;border-left:3px solid transparent;border-radius:0 8px 8px 0;font-size:14px;line-height:1.35;color:var(--ink-2);text-decoration:none}
 .toc-side a:hover{color:var(--pink-d)}.toc-side a.on{border-left-color:var(--pink);background:#fff1f5;color:var(--ink);font-weight:600}
 .toc-side .toc-up{border:0;margin-top:8px;font-size:13px;color:var(--muted)}
-.toc-btn{display:none;position:fixed;z-index:41;left:16px;bottom:16px;font:inherit;font-size:14px;font-weight:700;padding:11px 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-.toc-btn.show{opacity:1;visibility:visible}
-@media(max-width:1239px){.toc-btn{display:block}.toc-side{top:auto;bottom:72px;left:16px;right:16px;width:auto;max-width:420px;max-height:60vh}.toc-side.show{opacity:0;visibility:hidden;transform:translateY(6px)}.toc-side.open{opacity:1;visibility:visible;transform:none}}
+.toc-btn{display:none;position:fixed;z-index:41;left:16px;bottom:16px;font:inherit;font-size:14px;font-weight:700;padding:11px 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;box-shadow:var(--shadow);cursor:pointer;}
+@media(max-width:1239px){.toc-btn{display:block}.toc-side{top:auto;bottom:72px;left:16px;right:16px;width:auto;max-width:420px;max-height:60vh;opacity:0;visibility:hidden;transform:translateY(6px)}.toc-side.open{opacity:1;visibility:visible;transform:none}}
 @media print{.toc-side,.toc-btn{display:none}}
 .cta{background:var(--ink);color:#fff;border-radius:26px;padding:26px 22px;margin:40px 0 10px}
 .cta h2{margin:0 0 6px;color:#fff}.cta p{color:#d9d4ea;margin:0 0 16px;font-size:16px}
@@ -249,14 +248,13 @@ footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-s
 <p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation.</p>
 </article></div></main>
 <footer>TJ Chew · CEA Reg. R067711F<br>ERA Realty Network Pte Ltd · CEA Licence L3002382K</footer>
-<script>(()=>{const side=document.getElementById("toc-side");if(!side)return;const top=document.getElementById("toc-top"),btn=document.getElementById("toc-btn"),links=[...side.querySelectorAll("ol a")],heads=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean),cta=document.querySelector(".cta");
+<script>(()=>{const side=document.getElementById("toc-side");if(!side)return;const btn=document.getElementById("toc-btn"),links=[...side.querySelectorAll("ol a")],heads=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
 const close=()=>{side.classList.remove("open");btn.setAttribute("aria-expanded","false")};
 btn.addEventListener("click",()=>{const o=side.classList.toggle("open");btn.setAttribute("aria-expanded",String(o))});
 side.addEventListener("click",e=>{if(e.target.closest("a"))close()});
 side.querySelector(".toc-up").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})});
 document.addEventListener("click",e=>{if(!side.contains(e.target)&&e.target!==btn)close()});
-const tick=()=>{const past=top.getBoundingClientRect().bottom<0,end=cta&&cta.getBoundingClientRect().top<innerHeight*.6,show=past&&!end;side.classList.toggle("show",show);btn.classList.toggle("show",show);if(!show)close();
-let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))};
+const tick=()=>{let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))};
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick()})()</script>
 </body>
 </html>
