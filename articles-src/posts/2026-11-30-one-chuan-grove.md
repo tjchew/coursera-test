@@ -1,18 +1,18 @@
 ---
-title: "One Chuan Grove: what the land price tells you before the preview"
+title: "One Chuan Grove: the developers came back for seconds. Should you?"
 slug: one-chuan-grove
 date: 2026-11-30
 category: New launch
 project: One Chuan Grove
-description: "Two land plots, two tenders, one 1,056-unit project next to Lorong Chuan MRT. How to read the numbers before prices are released."
+description: "Two land plots, S$1.33 billion and 1,056 homes beside Lorong Chuan MRT. What the land bill says about the price tag, before the showflat opens."
 status: draft
 ---
 
-The same developers bid for the same street twice in two months, and paid **S$1.33 billion** for the land.[^1][^2]
+Most of us hesitate before ordering a second plate at the buffet. Sing Holdings and Sunway went back for a second plot of land on the same street, two months apart, and the bill came to **S$1.33 billion**.[^1][^2]
 
-That is the background to One Chuan Grove. Sing Holdings and Sunway won the first Chuan Grove plot in July 2025, then won the plot next to it in September. Both sites are now one project of **1,056 homes**, a short walk from Lorong Chuan MRT.[^3][^4]
+That is the story behind One Chuan Grove. Sing Holdings and Sunway won the first Chuan Grove plot in July 2025, then won the plot next to it in September. Both sites are now one project of **1,056 homes**, a short walk from Lorong Chuan MRT.[^3][^4]
 
-Prices are not out yet. Still, the land cost gives a good idea of where they are likely to land. This article covers what the developers paid, what that means for the launch price, how to compare it fairly with Chuan Park, and what to check before you book a viewing.
+Land cost gives a good idea of where they are likely to price this project. This article covers what the developers paid, what that means for the launch price, how to compare it fairly with Chuan Park, and what to check before you book a viewing.
 
 ::: stats
 S$1.33b | Paid for both plots of land
@@ -46,7 +46,7 @@ S$1,355 | Average land cost, psf ppr
 
 ## Two tenders, one big project
 
-Most new launches sit on one plot of land. This one sits on two.
+Most new launches sit on one plot of land. This one sits on two, because one was apparently not enough.
 
 The first Chuan Grove tender closed on 8 July 2025 with seven bids. The Sing Holdings and Sunway joint venture won with **S$703.6 million, or S$1,376 psf ppr**, about 7% above the next bid.[^1]
 
@@ -70,11 +70,11 @@ CK Asset (Japura) | 1001 | S$1,001
 
 At the time, Sing Holdings said it planned to combine both plots into one development if approvals allowed.[^2] One Chuan Grove is that combined project.
 
-For buyers, two points stand out. Coming back for the second plot shows the developers are confident about demand in the area. It also means more than 1,000 units will be released together, so pricing has to be attractive enough to sell in volume.
+For buyers, two points stand out. Developers do not usually pay twice for the same street unless they are confident about demand there. It also means more than 1,000 units will be released together, and 1,056 units do not sell themselves, so pricing has to be attractive enough to move in volume.
 
 ## What the land price tells you about the launch price
 
-Land is usually the largest cost in a condo project. Across both plots, the developers paid about **S$1,355 psf ppr** on average.[^4] On top of that come stamp duties, construction, financing, marketing and the developer's margin.
+Land is usually the largest cost in a condo project, and developers are not known for selling at a loss. Across both plots, the developers paid about **S$1,355 psf ppr** on average.[^4] On top of that come stamp duties, construction, financing, marketing and the developer's margin.
 
 When the land was sold, two research heads gave their estimates:
 
@@ -90,9 +90,9 @@ At S$2,600 to S$2,800 psf, a 1,001 sq ft 3-bedroom works out to about **S$2.60 m
 
 ## Comparing with Chuan Park: mind the harmonisation gap
 
-The obvious comparison is **Chuan Park**, the 916-unit condo by Kingsford about 200m away.[^5] It launched in November 2024 at an average of about **S$2,579 psf** and sold about 76% of its units at launch.[^1] Over the past year, its median transacted price has been about **S$2,679 psf**, based on URA caveat data.[^3]
+The obvious comparison is **Chuan Park**, the neighbour everyone will bring up at dinner. It is the 916-unit condo by Kingsford about 200m away.[^5] It launched in November 2024 at an average of about **S$2,579 psf** and sold about 76% of its units at launch.[^1] Over the past year, its median transacted price has been about **S$2,679 psf**, based on URA caveat data.[^3]
 
-However, the two psf figures are not measured the same way.
+Before you put the two psf figures side by side, there is a catch: they are not measured with the same ruler.
 
 Under URA's harmonised floor area rules, GLS sites launched for sale from 1 September 2022, and development applications submitted from 1 June 2023, measure floor area differently. Voids are excluded from strata area, and all strata area counts towards GFA.[^6] In practice, harmonised projects generally no longer sell spaces such as air-con ledges and large voids as part of the unit's area.[^7]
 
@@ -101,31 +101,25 @@ Under URA's harmonised floor area rules, GLS sites launched for sale from 1 Sept
 
 So for the same home and the same total price, a harmonised unit shows a smaller area and therefore a higher psf. One illustration puts the difference at about 5% when non-living space is about 5% of a pre-harmonised unit's area.[^7] The exact gap differs from layout to layout.
 
-![Illustrative layouts, not actual floor plans. Assumes 950 sq ft of living space and 50 sq ft of AC ledge and void in the pre-harmonised unit. S$2,579 psf is Chuan Park's launch average; S$2,800 psf is the top of the analyst estimates.[^1][^4][^7]](svg:assets/harmonisation-floorplans.svg)
+![Illustrative layouts, not actual floor plans. Assumes 950 sq ft of living space and 50 sq ft of AC ledge and void in the pre-harmonised unit. S$2,579 psf is Chuan Park's launch average.[^1][^7]](svg:assets/harmonisation-floorplans.svg)
 
-::: bars Price per square foot, on comparable terms | Adjusted for harmonisation, Chuan Park's launch psf is closer to the analyst range | Land cost is per square foot of permitted floor area (ppr). The adjusted Chuan Park figure is an illustration that assumes about 5% non-living space; check actual floor plans.[^1][^2][^4][^7]
-Land cost (One Chuan Grove) | 1355 | S$1,355 ppr
-Chuan Park launch average, as quoted | 2579 | S$2,579
-Chuan Park, adjusted for harmonisation (illustrative) | 2715 | about S$2,715 | muted
-One Chuan Grove, analyst estimates | 2600-2800 | S$2,600 to S$2,800 | hl
+::: bars Chuan Park vs One Chuan Grove, same ruler | Measured the harmonised way, Chuan Park launched at about S$2,715 psf, not S$2,579 | Chuan Park's adjusted figure is an illustration assuming about 5% non-living space. One Chuan Grove's figures are 2025 analyst estimates, not developer prices.[^1][^2][^4][^7]
+Chuan Park launch price, as quoted (pre-harmonised) | 2579 | S$2,579 psf | muted
+Chuan Park launch price, harmonised basis (est.) | 2715 | about S$2,715 psf
+One Chuan Grove, analyst estimates (harmonised) | 2600-2800 | S$2,600 to S$2,800 psf | hl
 :::
 
-This means a One Chuan Grove price that looks 5% higher than Chuan Park on psf may be roughly the same price for comparable living space. When comparing the two, use these steps:
-
-1. Pick the unit type you actually want, for example a 3-bedroom.
-2. Look up recent Chuan Park 3-bedroom transactions on URA's private residential data.
-3. Check the Chuan Park floor plan and take out air-con ledges, planters and voids to get the living area.
-4. Compare the **total price** and the **price per square foot of living area**, not the headline psf.
+This means a One Chuan Grove price that looks about 5% higher than Chuan Park on psf may be roughly the same price for comparable living space. The psf went up; the home did not shrink.
 
 ## Who this may suit
 
 **It may suit you if** you want to live near a Circle Line station with one-stop access to Bishan and Serangoon, your children will be entering primary school (St Gabriel's, Kuo Chuan Presbyterian, CHIJ Our Lady of Good Counsel and Yangzheng are in the area), or you prefer a large development with a full range of facilities.[^3]
 
-**Consider carefully if** you prefer a smaller estate. With 1,056 units, lifts, pools and drop-off points will be busier, and there will be many similar units competing when you sell or rent out. Also check which stacks face main roads before deciding on a unit.
+**Consider carefully if** you prefer a smaller estate. With 1,056 units, the lifts, the pool and the morning drop-off will be busier, and you may need to book the BBQ pit well in advance. There will also be many similar units competing when you sell or rent out. Also check which stacks face main roads before deciding on a unit.
 
 ## The bottom line
 
-One Chuan Grove is a large project by two developers who bought both plots on the same street. The land cost points to a launch price in the mid- to high-S$2,000s psf. Chuan Park is a useful benchmark, but only after adjusting for harmonisation. If you prepare your numbers before the preview, it is much easier to tell whether the price is fair for you.
+One Chuan Grove is a large project by two developers who liked the street enough to buy it twice. The land cost points to a launch price in the mid- to high-S$2,000s psf. Chuan Park is a useful benchmark, but only after adjusting for harmonisation. If you prepare your numbers before the preview, you can enjoy the showflat coffee and still tell whether the price is fair for you.
 
 If it helps, I can prepare a Chuan Park comparison for the unit type you are considering, adjusted for harmonisation, before you visit the showflat.
 

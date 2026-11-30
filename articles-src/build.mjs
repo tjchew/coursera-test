@@ -4,7 +4,7 @@
 // Output: articles/index.html and articles/<slug>/index.html (committed; served by GitHub Pages)
 // Only posts with `status: published` appear on the index and get a page.
 // `node articles-src/build.mjs --preview <slug>` writes articles-src/preview/<slug>.html for any status.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -206,7 +206,7 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .stat b{display:block;font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.05;color:#fff}
 .stat span{display:block;font-size:13.5px;color:#fff;font-weight:500;margin-top:6px;line-height:1.4}
 .cta{display:flex;gap:20px;align-items:center}
-.cta-face{width:120px;height:150px;object-fit:cover;object-position:top;border-radius:20px;flex:none;background:#2a2147}
+.cta-face{width:130px;height:170px;object-fit:cover;object-position:50% 8%;border-radius:20px;flex:none;background:#000}
 @media(max-width:560px){.cta{flex-direction:column;align-items:flex-start}.cta-face{width:96px;height:120px}}
 .fine{font-size:12.5px!important;color:var(--muted);line-height:1.55;margin:8px 0 14px!important}
 .svgfig{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px;margin:26px 0}
@@ -247,6 +247,8 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </html>
 `;
 }
+// TJ's photo: inlined in previews (so the local file shows it), served from /articles/img/ when live.
+let FACE = "/articles/img/tj-chew.jpg";
 const DISCLAIMER = `<p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation.</p>`;
 
 function articlePage(meta, md) {
@@ -258,10 +260,10 @@ ${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · 
 <p><a class="pill" href="/articles/"><span class="dot"></span>${esc(meta.category || "Articles")}</a></p>
 <h1>${inline(meta.title)}</h1>
 <p class="lede">${inline(meta.description)}</p>
-<p class="meta"><span>By TJ Chew, ERA</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
+<p class="meta"><span>By TJ Chew</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
 ${toc.length > 2 ? `<nav class="toc"><p>In this article</p><ol>${toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("")}</ol></nav>` : ""}
 ${(() => {
-  const cta = `<section class="cta"><img class="cta-face" src="${SITE}/tj/tj-chew-tall.webp" alt="TJ Chew, ERA property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
+  const cta = `<section class="cta"><img class="cta-face" src="${FACE}" alt="TJ Chew, ERA property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
   const h = sourcesIds(html);
   return h.includes('<h2 id="sources">') ? h.replace('<h2 id="sources">', cta + '\n<h2 id="sources">') : h + cta;
 })()}
@@ -292,6 +294,7 @@ const pv = process.argv.indexOf("--preview");
 if (pv > -1) {
   const slug = process.argv[pv + 1]; const p = posts.find(p => p.meta.slug === slug);
   if (!p) throw new Error(`no post with slug ${slug}`);
+  FACE = "data:image/jpeg;base64," + readFileSync(join(ROOT, "articles-src", "img", "tj-chew.jpg")).toString("base64");
   const dir = join(ROOT, "articles-src", "preview"); mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${slug}.html`), articlePage(p.meta, p.body));
   console.log(`preview: articles-src/preview/${slug}.html`);
@@ -300,6 +303,7 @@ if (pv > -1) {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true });
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "index.html"), indexPage(live));
+  cpSync(join(ROOT, "articles-src", "img"), join(OUT, "img"), { recursive: true });
   for (const p of live) { mkdirSync(join(OUT, p.meta.slug), { recursive: true }); writeFileSync(join(OUT, p.meta.slug, "index.html"), articlePage(p.meta, p.body)); }
   console.log(`built ${live.length} published article(s); ${posts.length - live.length} draft(s) skipped`);
 }

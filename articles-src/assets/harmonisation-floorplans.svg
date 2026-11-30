@@ -35,7 +35,7 @@
 <text x="340" y="318" font-size="13" fill="#4a4366">Living space <tspan font-weight="700" fill="#1b1433">950 sq ft</tspan>, same layout</text>
 <text x="340" y="346" font-size="18" font-weight="800" fill="#1b1433">Listed: 950 sq ft</text>
 <rect x="340" y="362" width="280" height="84" rx="14" fill="url(#sun)"/>
-<text x="354" y="388" font-size="13" fill="#fff">At S$2,715 psf: S$2.58m (same total)</text>
-<text x="354" y="412" font-size="13" fill="#fff">At S$2,800 psf: S$2.66m (+S$81k)</text>
-<text x="354" y="434" font-size="12" fill="#fff">Higher psf does not mean a pricier home</text>
+<text x="354" y="388" font-size="13" fill="#fff">S$2,715 psf × 950 sq ft</text>
+<text x="354" y="412" font-size="20" font-weight="800" fill="#fff">= S$2.58 million</text>
+<text x="354" y="434" font-size="12" fill="#fff">Same home, same price, higher psf</text>
 </svg>

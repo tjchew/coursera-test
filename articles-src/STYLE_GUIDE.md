@@ -11,6 +11,9 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 - **Go beyond summaries.** Don't repeat headlines or brochure copy. Explain what others miss, connect ideas (e.g. land price → launch price), show real-world stakes for a buyer.
 - **Stories and concrete examples.** Worked numbers for a real unit size, a scenario a buyer will face, a side-by-side with a neighbouring project.
 - **Clear, natural voice.** Plain, polite Singaporean English, the way a professional local agent writes to a client. Active verbs, no Singlish or colloquialisms.
+- **A light touch of humour.** TJ's voice is direct and a little cheeky ("Remember Chuan Park?", "Private dining beyond the waitlist"). Add 3 to 5 dry, observational lines per article, in the hook, a section opener and the bottom line, e.g. "the developers came back for seconds", "book the BBQ pit well in advance". Never joke about the buyer's money or about the facts.
+- **Headlines should entice**, not explain the method. Avoid "How to read the numbers..." style titles.
+- **Byline is "By TJ Chew"** (no agency in the byline).
 - **No slogan-style lines.** Avoid punchy coaching phrases such as "Treat them as a rough range, not a promise" or "Here is the part most ads skip". State the fact and what it means for the buyer instead.
 
 ## 3. Make it easy to read
