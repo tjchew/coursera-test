@@ -12,3 +12,10 @@
 - `articles-page` Worker (`articles-page.js`) needs the route `newlaunch.rsvp/articles*`. It serves `articles/` from GitHub Pages
   (same repo and branch as the game). Rebuild with `node articles-src/build.mjs` and push; live within ~5 minutes.
 - Rollback: delete the route.
+
+# newlaunch.rsvp/ (homepage wrapper)
+
+- `home-page` Worker (`home-page.js`) is on route `newlaunch.rsvp/` (and `newlaunch.rsvp/home-preview` for previews).
+  It calls the `huathappens` Worker through a service binding named `SITE` (so the homepage files are unchanged) and adds
+  the Articles link and the latest-articles row from `articles/index.json`.
+- Rollback: point the `newlaunch.rsvp/` route back to `huathappens`.
