@@ -16,14 +16,14 @@ status: draft
 
 In May 2026, the Government made new ECs a lot less flexible. The minimum occupation period doubled to 10 years, the deferred payment scheme was scrapped, and second-timers were pushed to the back of the queue.[^9]
 
-Wynwood Grand is one of the last few ECs that does not have to follow any of that. Its land tender closed in August 2025, before the cut-off, so it is sold under the old rules: a 5-year MOP, full privatisation after 10 years, and a deferred payment scheme, which CDL is offering.[^9][^10][^27] The developer's own briefing lists this as a selling point, so it is not exactly a secret.[^27]
+Wynwood Grand is one of the last few ECs that does not have to follow any of that. Its land tender closed in August 2025, before the cut-off, so it is sold under the old rules: a 5-year MOP, full privatisation after 10 years, and a deferred payment scheme, which CDL is offering.[^9][^10][^27] For HDB upgraders, that last one may matter most, and it will not be on offer for newer ECs.
 
 The catch is the land price. CDL paid **S$782 psf ppr**, a record for an EC site at the time.[^1] By the end of this article, you will know what that land price implies for the launch price, why the old rules matter more than the brochure will tell you, and what a household at the S$16,000 income ceiling can actually borrow.
 
 ::: stats
 S$782 | Land cost, psf ppr (Aug 2025)
 430 | Homes in 14 blocks of 8 storeys
-5 years | MOP, under the old EC rules
+5-yr MOP + DPS | Old EC rules, both gone for newer ECs
 16 Jan 2027 | Booking day (subject to change)
 :::
 
@@ -45,7 +45,7 @@ S$782 | Land cost, psf ppr (Aug 2025)
 | Payment schemes | Normal payment scheme or deferred payment scheme[^27] |
 | Prices | Price list not released; prices on display from 14 Jan 2027[^17] |
 
-![The site (hatched) sits on Woodlands Drive 17, between the Seletar Expressway and Woodlands South MRT, with Innova Primary and Christ Church Secondary nearby. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
+![The site sits on Woodlands Drive 17, between the Seletar Expressway and Woodlands South MRT, with Innova Primary and Christ Church Secondary nearby. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
 
 ## Five bids, and a winning margin of S$600,000
 
@@ -126,6 +126,22 @@ Using the unit sizes in the developer's floor plans:[^27][^28]
 5-bedroom Premium, 1,313 sq ft | 22 | 22 units
 :::
 
+## Deferred payment: a window for upgraders that is closing
+
+This is the part I would highlight to any HDB upgrader. Under the deferred payment scheme, you pay 20% upfront and the 80% balance only at TOP, usually for a 2% to 3% premium.[^9] CDL is offering it at Wynwood Grand.[^27]
+
+That changes the whole upgrading plan. You keep living in your flat during construction, you do not pay for two homes at the same time, and you sell your flat when the new one is nearly ready. Under the normal payment scheme, progress payments start during construction, while your HDB sale proceeds are still locked in your current home.
+
+Buyers clearly value it. More than 75% of buyers chose the scheme at the two EC launches before the May 2026 announcement, and about 71.5% did at Rivelle Tampines.[^9][^12]
+
+The May 2026 rules removed it for ECs on land tenders closing from 8 May 2026.[^9] Only a handful of ECs already in the pipeline still have it: Wynwood Grand, CDL's Solano Grand at Senja Close, and the sites at Sembawang Road, Miltonia Close and the second Woodlands Drive 17 plot.[^10] Once those are sold, a new EC will no longer offer this route.
+
+::: note Who gains the most from deferred payment
+- Upgraders who need their HDB sale proceeds to pay for the EC
+- Households that would rather not service an EC loan while still living in their flat
+- Buyers who want to keep cash and CPF free until TOP, expected in the second quarter of 2030[^17]
+:::
+
 ## The old rules, and why they matter
 
 Under the May 2026 changes, ECs on land tenders that closed on or after 8 May 2026 come with a 10-year MOP and full privatisation only after 15 years. Wynwood Grand's tender closed in August 2025, so it keeps the old terms.[^9][^10]
@@ -139,8 +155,6 @@ Under the May 2026 changes, ECs on land tenders that closed on or after 8 May 20
 | Household income ceiling | S$16,000 | S$18,000 for tenders closing from 24 Aug 2026[^21] |
 
 **The MOP.** If the project completes in the second quarter of 2030 as expected, you could sell to Singaporeans and PRs from around 2035 and to anyone from around 2040.[^17] Under the new rules, those dates would be 2040 and 2045. Five extra years is a long time if your family's needs change.
-
-**The deferred payment scheme.** It lets you pay 20% upfront and the rest at completion, usually for a 2% to 3% premium.[^9] For an HDB upgrader, that means you can keep living in your flat until the project is nearly done. CDL is offering the scheme at Wynwood Grand.[^27]
 
 **Second-timers.** If you have already used a housing subsidy, the old rules give you a real chance at launch. Under the new rules, you would wait two years for a 10% share.[^9][^10]
 
@@ -213,18 +227,9 @@ The gap shrinks only a little. What the premium buys is a new home, a short walk
 
 ![Wynwood Grand is one stop from Woodlands Regional Centre and two stops from the RTS Link to Johor Bahru. Schematic, not to scale.[^16][^27]](img/wynwood-grand-rail-map.jpg)
 
-**Schools.** By straight-line distance from the site, three primary schools are within 1km.[^4]
+**Schools.** By straight-line distance from the site, three primary schools are within 1km: Innova (0.4km), Woodgrove (0.8km) and Si Ling (1.0km).[^4]
 
-::: bars Primary schools near the site | Innova, Woodgrove and Si Ling Primary are within 1km | Straight-line distance from the site in km. Indicative only: MOE uses the official address, which has not been released, and OneMap.[^4]
-Innova Primary | 0.39 | 0.39 km | hl
-Woodgrove Primary | 0.79 | 0.79 km | hl
-Si Ling Primary | 0.99 | 0.99 km | hl
---- 1 to 2 km
-Woodlands Primary | 1.20 | 1.20 km | muted
-Woodlands Ring Primary | 1.23 | 1.23 km | muted
-Fuchun Primary | 1.57 | 1.57 km | muted
-Qihua Primary | 1.84 | 1.84 km | muted
-:::
+![Primary schools within 1km (red) and 1 to 2km (blue), measured in a straight line from the site. Indicative only: MOE uses the official address and OneMap.[^4][^29]](img/wynwood-grand-schools-map.jpg)
 
 In the 2026 Primary One registration, none of the three schools within 1km needed a ballot in Phase 2C. Innova had 69 applicants for 123 places, Woodgrove 85 for 94, and Si Ling 33 for 86.[^4] Si Ling sits right at the 1km mark, so check its distance once the official address is out.
 
@@ -250,7 +255,8 @@ If you do not qualify for an EC, Woodlands and the north still have options. My 
 
 **What I like**
 
-- **The old rules.** A 5-year MOP, privatisation after 10 years, and a deferred payment scheme.[^9][^27] ECs on newer land tenders will not have these.
+- **The deferred payment scheme.** Pay 20% now and the balance at TOP, with your HDB flat sold near the end rather than the start.[^9][^27] Upgraders will not get this on ECs from newer land tenders.
+- **The 5-year MOP.** Half the wait under the new rules, with privatisation after 10 years instead of 15.[^9]
 - **The MRT is close, and the layout is sensible.** Woodlands South is about a 5-minute walk, the RTS Link is two stops up the line, and 84% of units face north or south.[^16][^27]
 - **The land price was not an outlier.** The runner-up bid was only 0.17% lower, and the closest land-price peer, Rivelle Tampines, sold 92.5% at S$1,893 psf.[^1][^12]
 
@@ -261,7 +267,7 @@ If you do not qualify for an EC, Woodlands and the north still have options. My 
 - **Supply on the same street.** About 560 EC homes are coming next door.[^3] They will be your neighbours first and your competition at resale later.
 - **The expressway.** The southern blocks sit about 52m from the Seletar Expressway.[^27] Visit at peak hours before you pick a stack.
 
-My view: Wynwood Grand is one of the last few chances to buy an EC on the old terms, near an MRT station, in a town that has not had a new EC in years. Whether it works for you comes down to the loan you can take and the cash you can raise, more than the showflat.
+My view: Wynwood Grand is one of the last few chances for an upgrader to buy a new EC with deferred payment and a 5-year MOP, near an MRT station, in a town that has not had a new EC in years. Whether it works for you comes down to the loan you can take and the cash you can raise, more than the showflat.
 
 If it helps, I can work out your maximum loan and cash requirement for the unit type you are considering, with and without the deferred payment scheme, before the preview on 11 December.
 
