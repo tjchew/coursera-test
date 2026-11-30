@@ -218,6 +218,8 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .imgfig{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px 10px 12px;margin:26px 0}.imgfig img{border-radius:14px;display:block;width:100%}.imgfig figcaption{padding:0 6px}
 a.card .card-img{width:calc(100% + 44px);margin:-22px -22px 6px;aspect-ratio:16/9;object-fit:cover;border-radius:26px 26px 0 0;max-width:none}
 a.card{overflow:hidden}
+.search{margin:22px 0 4px}.search input{width:100%;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);color:var(--ink)}.search input:focus{outline:2px solid var(--pink);outline-offset:2px}.search p{margin:12px 4px 0}
+a.card[hidden]{display:none}
 .empty{color:var(--muted)}
 footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 `;
@@ -293,17 +295,36 @@ ${DISCLAIMER}
 }
 function indexPage(posts) {
   const url = `${SITE}/articles/`;
-  const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/">${meta.cover ? `<img class="card-img" src="${imgSrc(meta.cover)}" alt="" loading="lazy">` : ""}<span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
+  const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/" data-search="${esc(searchText(meta, body))}">${meta.cover ? `<img class="card-img" src="${imgSrc(meta.cover)}" alt="" loading="lazy">` : ""}<span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
   const body = `<div class="wrap"><section style="padding:18px 0 10px">
 <span class="pill"><span class="dot"></span>Articles</span>
 <h1>New launches, <span class="grad">explained straight.</span></h1>
 <p class="lede" style="max-width:640px">Plain-English breakdowns of Singapore new launches and the market: what the numbers say, who a project suits, and what to check before you commit.</p>
-<div class="cards">${cards || `<p class="empty">First articles coming soon.</p>`}</div>
+${posts.length ? `<div class="search"><input id="q" type="search" placeholder="Search articles, e.g. Lorong Chuan, harmonisation, schools" aria-label="Search articles" autocomplete="off"><p id="q-none" class="empty" hidden>No articles match that yet. Try another word, or <a href="${WA}">ask TJ on WhatsApp</a>.</p></div>` : ""}
+<div class="cards" id="cards">${cards || `<p class="empty">First articles coming soon.</p>`}</div>
+<script>
+(function(){var q=document.getElementById("q");if(!q)return;var cards=[].slice.call(document.querySelectorAll("#cards .card")),none=document.getElementById("q-none");
+function run(){var words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),shown=0;cards.forEach(function(c){var t=c.getAttribute("data-search");var ok=words.every(function(w){return t.indexOf(w)>-1});c.hidden=!ok;if(ok)shown++});none.hidden=shown>0;
+try{var u=new URL(location.href);if(q.value)u.searchParams.set("q",q.value);else u.searchParams.delete("q");history.replaceState(null,"",u)}catch(e){}}
+q.addEventListener("input",run);try{var v=new URLSearchParams(location.search).get("q");if(v){q.value=v;run()}}catch(e){}})();
+</script>
 ${DISCLAIMER}
 </section></div>`;
   return shell({ title: "Articles · TJ Chew · Singapore new launches explained", description: "Plain-English breakdowns of Singapore new launches and the property market by TJ Chew, ERA.", url, body });
 }
 
+// Lowercased plain text used by the index search (title, description, category, body).
+function searchText(meta, body) {
+  const plain = body.replace(/^:::.*$/gm, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\^\d+\]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[#*|>~`_-]/g, " ");
+  return [meta.title, meta.description, meta.category, meta.project, plain].join(" ").toLowerCase().replace(/\s+/g, " ").slice(0, 20000);
+}
+// Feed for the homepage's "latest articles" row (read by the home-page Worker).
+function feed(posts) {
+  return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => ({
+    title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
+    url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
+  })) }, null, 1);
+}
 // ---------- run ----------
 const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => ({ file: f, ...parseFile(readFileSync(join(SRC, f), "utf8"), f) }));
 const pv = process.argv.indexOf("--preview");
@@ -320,6 +341,7 @@ if (pv > -1) {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true });
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "index.html"), indexPage(live));
+  writeFileSync(join(OUT, "index.json"), feed(live));
   cpSync(join(ROOT, "articles-src", "img"), join(OUT, "img"), { recursive: true });
   for (const p of live) { mkdirSync(join(OUT, p.meta.slug), { recursive: true }); writeFileSync(join(OUT, p.meta.slug, "index.html"), articlePage(p.meta, p.body)); }
   console.log(`built ${live.length} published article(s); ${posts.length - live.length} draft(s) skipped`);
