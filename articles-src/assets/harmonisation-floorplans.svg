@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="Plus Jakarta Sans, -apple-system, Segoe UI, sans-serif">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffe1c4"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ff8a1f" stroke-width="3"/></pattern>
+<linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#e0195f"/><stop offset="1" stop-color="#f2631c"/></linearGradient></defs>
+<text x="20" y="34" font-size="12" font-weight="700" letter-spacing="1" fill="#e0195f">PRE-HARMONISED</text>
+<text x="20" y="60" font-size="20" font-weight="800" fill="#1b1433">Chuan Park</text>
+<text x="20" y="84" font-size="13" fill="#4a4366">Listed size includes non-living space</text>
+<text x="340" y="34" font-size="12" font-weight="700" letter-spacing="1" fill="#e0195f">HARMONISED</text>
+<text x="340" y="60" font-size="20" font-weight="800" fill="#1b1433">One Chuan Grove</text>
+<text x="340" y="84" font-size="13" fill="#4a4366">Listed size is the living space</text>
+<line x1="320" y1="20" x2="320" y2="450" stroke="rgba(27,20,51,.12)" stroke-width="1.5"/>
+<rect x="20" y="118" width="230" height="170" rx="4" fill="#fff6ec" stroke="#1b1433" stroke-width="3"/>
+<path d="M150 118 V213 M20 213 H90 M115 213 H250 M200 118 V213 M90 213 V288" stroke="#1b1433" stroke-width="2" fill="none"/>
+<text x="85" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Living / Dining</text>
+<text x="175" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 2</text>
+<text x="225" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 3</text>
+<text x="55" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Kitchen</text>
+<text x="170" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Master bed</text>
+<rect x="250" y="138" width="26" height="120" fill="url(#hatch)" stroke="#ff8a1f" stroke-width="2"/>
+<text x="263" y="198" font-size="10" font-weight="700" fill="#b2470a" text-anchor="middle" transform="rotate(90 263 198)">AC ledge (counted)</text>
+<rect x="340" y="118" width="230" height="170" rx="4" fill="#fff6ec" stroke="#1b1433" stroke-width="3"/>
+<path d="M470 118 V213 M340 213 H410 M435 213 H570 M520 118 V213 M410 213 V288" stroke="#1b1433" stroke-width="2" fill="none"/>
+<text x="405" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Living / Dining</text>
+<text x="495" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 2</text>
+<text x="545" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 3</text>
+<text x="375" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Kitchen</text>
+<text x="490" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Master bed</text>
+<rect x="570" y="138" width="26" height="120" fill="none" stroke="#6f6888" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="583" y="198" font-size="10" fill="#6f6888" text-anchor="middle" transform="rotate(90 583 198)">AC ledge (not sold)</text>
+<text x="20" y="318" font-size="13" fill="#4a4366">Living space <tspan font-weight="700" fill="#1b1433">950 sq ft</tspan> + ledge/void <tspan font-weight="700" fill="#b2470a">50 sq ft</tspan></text>
+<text x="20" y="346" font-size="18" font-weight="800" fill="#1b1433">Listed: 1,000 sq ft</text>
+<rect x="20" y="362" width="280" height="84" rx="14" fill="#f4f1fa"/>
+<text x="34" y="388" font-size="13" fill="#4a4366">S$2,579 psf × 1,000 sq ft</text>
+<text x="34" y="412" font-size="20" font-weight="800" fill="#1b1433">= S$2.58 million</text>
+<text x="34" y="434" font-size="12" fill="#4a4366">≈ S$2,715 per sq ft of living space</text>
+<text x="340" y="318" font-size="13" fill="#4a4366">Living space <tspan font-weight="700" fill="#1b1433">950 sq ft</tspan>, same layout</text>
+<text x="340" y="346" font-size="18" font-weight="800" fill="#1b1433">Listed: 950 sq ft</text>
+<rect x="340" y="362" width="280" height="84" rx="14" fill="url(#sun)"/>
+<text x="354" y="388" font-size="13" fill="#fff">At S$2,715 psf: S$2.58m (same total)</text>
+<text x="354" y="412" font-size="13" fill="#fff">At S$2,800 psf: S$2.66m (+S$81k)</text>
+<text x="354" y="434" font-size="12" fill="#fff">Higher psf does not mean a pricier home</text>
+</svg>

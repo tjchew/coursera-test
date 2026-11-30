@@ -50,7 +50,7 @@ function markdown(md) {
   const lines = md.replace(/\r/g, "").split("\n");
   const out = []; const toc = [];
   let i = 0;
-  const isBlockStart = l => /^(#{2,4} |[-*] |\d+\. |> |\||:::|!\[|---\s*$)/.test(l);
+  const isBlockStart = l => /^(#{2,4} |[-*] |\d+\. |> |\||:::|!\[|~ |---\s*$)/.test(l);
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
@@ -61,6 +61,7 @@ function markdown(md) {
       out.push(`<h${lvl} id="${id}">${txt}</h${lvl}>`); i++; continue;
     }
     if (/^---\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (/^~ /.test(l)) { out.push(`<p class="fine">${inline(l.slice(2))}</p>`); i++; continue; }
     if ((m = l.match(/^:::\s*(\w+)\s*(.*)$/))) { // ::: note Title ... :::
       const kind = m[1], title = m[2]; const buf = []; i++;
       while (i < lines.length && !/^:::\s*$/.test(lines[i])) buf.push(lines[i++]);
@@ -70,7 +71,11 @@ function markdown(md) {
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
-    if ((m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+    if ((m = l.match(/^!\[(.*)\]\(svg:([^)\s]+)\)$/))) { // inline an SVG from articles-src/
+      const svg = readFileSync(join(ROOT, "articles-src", m[2]), "utf8").replace(/<\?xml[^>]*>/, "");
+      out.push(`<figure class="svgfig" role="img" aria-label="${esc(m[1])}">${svg}<figcaption>${inline(m[1])}</figcaption></figure>`); i++; continue;
+    }
+    if ((m = l.match(/^!\[(.*)\]\(([^)\s]+)\)$/))) {
       out.push(`<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"><figcaption>${inline(m[1])}</figcaption></figure>`); i++; continue;
     }
     if (/^> /.test(l)) {
@@ -95,6 +100,7 @@ function markdown(md) {
     }
     const buf = [];
     while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) buf.push(lines[i++]);
+    if (!buf.length) buf.push(lines[i++]); // never loop on an unrecognised block line
     out.push(`<p>${inline(buf.join(" "))}</p>`);
   }
   return { html: out.join("\n"), toc };
@@ -196,9 +202,16 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .bar-t i.base{background:#ffe1c4;border-radius:7px 0 0 7px}.bar-t i.base+i{border-radius:0 7px 7px 0}.bar-t i.hl{background:var(--sunset)}.bar-t i.mu{background:repeating-linear-gradient(135deg,#ffd9b0 0 6px,#ffe9d2 6px 12px)}
 .chart figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
-.stat{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}
-.stat b{display:block;font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.05;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+.stat{background:linear-gradient(120deg,#e0195f 0%,#f2631c 100%);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}
+.stat b{display:block;font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.05;color:#fff}
+.stat span{display:block;font-size:13.5px;color:#fff;font-weight:500;margin-top:6px;line-height:1.4}
+.cta{display:flex;gap:20px;align-items:center}
+.cta-face{width:120px;height:150px;object-fit:cover;object-position:top;border-radius:20px;flex:none;background:#2a2147}
+@media(max-width:560px){.cta{flex-direction:column;align-items:flex-start}.cta-face{width:96px;height:120px}}
+.fine{font-size:12.5px!important;color:var(--muted);line-height:1.55;margin:8px 0 14px!important}
+.svgfig{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px;margin:26px 0}
+.svgfig svg{width:100%;height:auto;display:block}
+.svgfig figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .empty{color:var(--muted)}
 footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 `;
@@ -247,8 +260,11 @@ ${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · 
 <p class="lede">${inline(meta.description)}</p>
 <p class="meta"><span>By TJ Chew, ERA</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
 ${toc.length > 2 ? `<nav class="toc"><p>In this article</p><ol>${toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("")}</ol></nav>` : ""}
-${sourcesIds(html)}
-<section class="cta"><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></section>
+${(() => {
+  const cta = `<section class="cta"><img class="cta-face" src="${SITE}/tj/tj-chew-tall.webp" alt="TJ Chew, ERA property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
+  const h = sourcesIds(html);
+  return h.includes('<h2 id="sources">') ? h.replace('<h2 id="sources">', cta + '\n<h2 id="sources">') : h + cta;
+})()}
 ${DISCLAIMER}
 </article></div>`;
   return shell({

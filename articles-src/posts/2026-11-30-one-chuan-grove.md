@@ -18,7 +18,7 @@ Prices are not out yet. Still, the land cost gives a good idea of where they are
 S$1.33b | Paid for both plots of land
 1,056 | Homes across five blocks
 S$1,355 | Average land cost, psf ppr
-Q1 2027 | Developer's planned launch
+13 Feb 2027 | Target preview date
 :::
 
 ## The project at a glance
@@ -30,9 +30,10 @@ Q1 2027 | Developer's planned launch
 | Tenure | 99-year leasehold[^3] |
 | Size | 1,056 units in five blocks: four of 27 storeys, one of 24 storeys[^3][^4] |
 | Unit sizes | About 474 to 1,561 sq ft, 1-bedroom to 5-bedroom (tentative)[^3][^4] |
-| Nearest MRT | Lorong Chuan (Circle Line, CC14) |
-| Launch | Developer plans to launch by Q1 2027. Preview dates have not been officially announced.[^4] |
-| Completion (TOP) | Not officially announced |
+| Nearest MRT | Lorong Chuan (Circle Line, CC14), about a 3-minute walk (about 250m)[^8] |
+| Preview and booking | Target preview 13 Feb 2027, target booking 27 Feb 2027 (subject to change)[^8] |
+| Estimated completion | End 2030 (preliminary)[^8] |
+| Architect | P&T Consultants, with Tinderbox as landscape consultant[^8] |
 | Prices | Not released yet |
 
 ::: bars Unit mix | Most of the 1,056 units are 2- and 3-bedders | Tentative unit counts from the developer's marketing guide, subject to approval.[^3]
@@ -47,9 +48,19 @@ Q1 2027 | Developer's planned launch
 
 Most new launches sit on one plot of land. This one sits on two.
 
-The first Chuan Grove tender closed on 8 July 2025 with seven bids. The Sing Holdings and Sunway joint venture won with **S$703.6 million, or S$1,376 psf ppr**.[^1] Two months later, the second plot drew five bids. The same partners won again at **S$623.9 million, or S$1,331 psf ppr**, about 3.3% lower per square foot than the first.[^2]
+The first Chuan Grove tender closed on 8 July 2025 with seven bids. The Sing Holdings and Sunway joint venture won with **S$703.6 million, or S$1,376 psf ppr**, about 7% above the next bid.[^1]
 
-::: bars Second Chuan Grove tender, Sep 2025 | The winning bid was about 3% above the next bidder | Bids in S$ psf ppr. Plot 1 (Jul 2025) went to the same joint venture at S$1,376 psf ppr.[^1][^2]
+::: bars First Chuan Grove tender, Jul 2025 | Seven bids, and the winner paid about 7% more than the runner-up | Bids in S$ psf ppr. Five of the seven bids are shown; figures for the bids by COLI and Hong Leong-TID were not reported in the source.[^1]
+Sing Holdings & Sunway | 1376 | S$1,376 | hl
+City Developments | 1282 | S$1,282
+Sim Lian Group | 1281 | S$1,281
+Kingsford Development | 1251 | S$1,251
+CK Asset (Japura) | 1001 | S$1,001
+:::
+
+Two months later, the second plot drew five bids. The same partners won again at **S$623.9 million, or S$1,331 psf ppr**, about 3.3% lower per square foot than the first.[^2]
+
+::: bars Second Chuan Grove tender, Sep 2025 | Five bids, and the same joint venture won again | Bids in S$ psf ppr.[^2]
 Sing Holdings & Sunway | 1331 | S$1,331 | hl
 COLI (Singapore) | 1293 | S$1,293
 Hong Leong & TID | 1254 | S$1,254
@@ -73,7 +84,8 @@ When the land was sold, two research heads gave their estimates:
 Both estimates are more than a year old and are not the developer's prices. Construction costs and market conditions have changed since, so the actual launch price may be higher or lower.
 
 ::: key What that range means in dollars
-At S$2,600 to S$2,800 psf, a 1,001 sq ft 3-bedroom works out to about **S$2.60 million to S$2.80 million**. A 646 sq ft 2-bedroom works out to about **S$1.68 million to S$1.81 million**. This is simple arithmetic on the analyst estimates, not a quoted price. Actual prices will differ by stack, floor and facing.
+At S$2,600 to S$2,800 psf, a 1,001 sq ft 3-bedroom works out to about **S$2.60 million to S$2.80 million**. A 646 sq ft 2-bedroom works out to about **S$1.68 million to S$1.81 million**.
+~ This is simple arithmetic on the analyst estimates, not a quoted price. Actual prices will differ by stack, floor and facing.
 :::
 
 ## Comparing with Chuan Park: mind the harmonisation gap
@@ -88,6 +100,8 @@ Under URA's harmonised floor area rules, GLS sites launched for sale from 1 Sept
 - **One Chuan Grove is a harmonised project.** Both Chuan Grove plots were launched for sale after September 2022, so the new rules apply.[^6]
 
 So for the same home and the same total price, a harmonised unit shows a smaller area and therefore a higher psf. One illustration puts the difference at about 5% when non-living space is about 5% of a pre-harmonised unit's area.[^7] The exact gap differs from layout to layout.
+
+![Illustrative layouts, not actual floor plans. Assumes 950 sq ft of living space and 50 sq ft of AC ledge and void in the pre-harmonised unit. S$2,579 psf is Chuan Park's launch average; S$2,800 psf is the top of the analyst estimates.[^1][^4][^7]](svg:assets/harmonisation-floorplans.svg)
 
 ::: bars Price per square foot, on comparable terms | Adjusted for harmonisation, Chuan Park's launch psf is closer to the analyst range | Land cost is per square foot of permitted floor area (ppr). The adjusted Chuan Park figure is an illustration that assumes about 5% non-living space; check actual floor plans.[^1][^2][^4][^7]
 Land cost (One Chuan Grove) | 1355 | S$1,355 ppr
@@ -109,12 +123,6 @@ This means a One Chuan Grove price that looks 5% higher than Chuan Park on psf m
 
 **Consider carefully if** you prefer a smaller estate. With 1,056 units, lifts, pools and drop-off points will be busier, and there will be many similar units competing when you sell or rent out. Also check which stacks face main roads before deciding on a unit.
 
-::: warn Check these before you commit
-- **School distances.** Primary school priority is measured from the home's address, and the official address has not been released. Confirm on OneMap once it is published.
-- **Walking time to the MRT.** Published figures range from about 3 to 7 minutes. It is worth walking it yourself.
-- **TOP date.** It affects when you can move in and when your progressive payments increase. Ask for the expected TOP in writing.
-:::
-
 ## The bottom line
 
 One Chuan Grove is a large project by two developers who bought both plots on the same street. The land cost points to a launch price in the mid- to high-S$2,000s psf. Chuan Park is a useful benchmark, but only after adjusting for harmonisation. If you prepare your numbers before the preview, it is much easier to tell whether the price is fair for you.
@@ -130,3 +138,4 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 5. Sunway Property, "Sunway's JV winning bid for Chuan Grove": [sunwayproperty.com](https://sunwayproperty.com/news-events/sunways-jv-winning-bid-for-chuan-grove-marks-a-solid-expansion-into-lion-city/). JV structure.
 6. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates and what changed.
 7. 99.co, "GFA harmonisation": [99.co](https://www.99.co/singapore/insider/gfa-harmonisation/). Spaces excluded from saleable area and a worked psf illustration. See also PropertyNet's harmonisation explainer: [propertynet.sg](https://propertynet.sg/new-launch-condo-floor-area-efficiency-2026-gfa-harmonisation/).
+8. ERA project e-book for One Chuan Grove (preliminary information from the developers' marketing materials; subject to change). Preview and booking dates, completion estimate, architect, walking distance.
