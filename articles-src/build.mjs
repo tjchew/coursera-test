@@ -12,6 +12,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "articles-src", "posts");
 const OUT = join(ROOT, "articles");
 const SITE = "https://newlaunch.rsvp";
+const SITE_NAME = "TJ Chew · Singapore new launches explained";
+// SEO: GitHub Pages (tjchew.github.io/coursera-test/articles/) serves the same HTML that newlaunch.rsvp/articles proxies.
+// Every page already carries <link rel="canonical"> to newlaunch.rsvp. Setting this to true also adds a
+// <meta name="robots" content="noindex" data-origin-only> that the articles-page Worker strips on newlaunch.rsvp,
+// so only the github.io copy is noindexed. ONLY turn on after the updated cloudflare/articles-page.js is deployed,
+// otherwise newlaunch.rsvp itself would be noindexed.
+const ORIGIN_NOINDEX = false;
 
 // ---------- frontmatter ----------
 function parseFile(text, file) {
@@ -223,7 +230,8 @@ footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-s
 `;
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
 const WA = "https://wa.me/6591805759";
-function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage }) {
+function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage, extraHead = "" }) {
+  const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
 <html lang="en-SG">
 <head>
@@ -231,16 +239,21 @@ function shell({ title, description, url, ogType = "website", body, robots, json
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonical" href="${url}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ORIGIN_NOINDEX ? `<meta name="robots" content="noindex, follow" data-origin-only>\n` : ""}<link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="TJ Chew articles" href="${SITE}/articles/feed.xml">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:locale" content="en_SG">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogImage || SITE + "/tj/og.jpg"}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff6ec">
+${extraHead}
 ${FONTS}
 <style>${CSS}</style>
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ""}</head>
+${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>\n`).join("")}</head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
@@ -284,11 +297,24 @@ ${(() => {
 })()}
 ${DISCLAIMER}
 </article></div>`;
+  const image = absImg(meta.cover);
+  const person = { "@type": "Person", name: "TJ Chew", url: SITE + "/", jobTitle: "Property agent (CEA Reg. R067711F)", worksFor: { "@type": "RealEstateAgent", name: "ERA Realty Network Pte Ltd" } };
   return shell({
-    title: `${meta.title} · TJ Chew`, description: meta.description, url, ogType: "article", body,
-    ogImage: meta.cover && /^https?:/.test(meta.cover) ? meta.cover : meta.cover ? SITE + "/articles/" + meta.cover : null,
-    robots: draft ? "noindex,nofollow" : null,
-    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: meta.title, description: meta.description, datePublished: meta.date, dateModified: meta.updated || meta.date, author: { "@type": "Person", name: "TJ Chew" }, mainEntityOfPage: url },
+    // seo_title / seo_description (optional frontmatter) let the search snippet lead with the project name.
+    title: meta.seo_title || `${meta.title} | TJ Chew`, description: meta.seo_description || meta.description, url, ogType: "article", body,
+    ogImage: image, robots: draft ? "noindex,nofollow" : null,
+    extraHead: `<meta property="article:published_time" content="${meta.date}T09:00:00+08:00">\n<meta property="article:modified_time" content="${meta.updated || meta.date}T09:00:00+08:00">\n<meta name="author" content="TJ Chew">`,
+    jsonld: [
+      { "@context": "https://schema.org", "@type": "Article", headline: meta.title.slice(0, 110), description: meta.seo_description || meta.description,
+        image: image ? [image] : undefined, datePublished: `${meta.date}T09:00:00+08:00`, dateModified: `${meta.updated || meta.date}T09:00:00+08:00`,
+        author: person, publisher: person, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: "en-SG",
+        articleSection: meta.category, about: meta.project ? { "@type": "Place", name: meta.project, address: { "@type": "PostalAddress", addressCountry: "SG" } } : undefined,
+        keywords: meta.keywords || undefined },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Articles", item: SITE + "/articles/" },
+        { "@type": "ListItem", position: 3, name: meta.project || meta.title, item: url } ] },
+    ],
   });
 }
 function indexPage(posts) {
@@ -301,7 +327,32 @@ function indexPage(posts) {
 <div class="cards">${cards || `<p class="empty">First articles coming soon.</p>`}</div>
 ${DISCLAIMER}
 </section></div>`;
-  return shell({ title: "Articles · TJ Chew · Singapore new launches explained", description: "Plain-English breakdowns of Singapore new launches and the property market by TJ Chew, ERA.", url, body });
+  return shell({ title: "Singapore new launch reviews and market articles | TJ Chew", description: "Plain-English reviews of upcoming Singapore new launch condos and ECs: land prices, likely launch prices, harmonised psf comparisons, schools and who each project suits. By TJ Chew.", url, body,
+    jsonld: { "@context": "https://schema.org", "@type": "Blog", name: SITE_NAME, url, inLanguage: "en-SG", author: { "@type": "Person", name: "TJ Chew", url: SITE + "/" },
+      blogPost: posts.map(({ meta }) => ({ "@type": "BlogPosting", headline: meta.title.slice(0, 110), url: `${SITE}/articles/${meta.slug}/`, datePublished: meta.date })) } });
+}
+const absImg = src => !src ? null : /^https?:/.test(src) ? src : SITE + "/articles/" + src;
+const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// sitemap.xml lives at /articles/sitemap.xml (the Worker only serves /articles*). Submit it in Google Search Console.
+function sitemap(posts) {
+  const urls = [{ loc: `${SITE}/articles/`, lastmod: posts.map(p => p.meta.updated || p.meta.date).sort().pop() }]
+    .concat(posts.map(({ meta }) => ({ loc: `${SITE}/articles/${meta.slug}/`, lastmod: meta.updated || meta.date, img: absImg(meta.cover) })));
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => `<url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}${u.img ? `<image:image><image:loc>${xmlEsc(u.img)}</image:loc></image:image>` : ""}</url>`).join("\n")}
+</urlset>
+`;
+}
+function feed(posts) {
+  const rfc = d => new Date(d + "T09:00:00+08:00").toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>${xmlEsc(SITE_NAME)}</title><link>${SITE}/articles/</link><language>en-sg</language>
+<description>Plain-English reviews of Singapore new launches and the property market by TJ Chew.</description>
+<atom:link href="${SITE}/articles/feed.xml" rel="self" type="application/rss+xml"/>
+${posts.map(({ meta }) => `<item><title>${xmlEsc(meta.title)}</title><link>${SITE}/articles/${meta.slug}/</link><guid>${SITE}/articles/${meta.slug}/</guid><pubDate>${rfc(meta.date)}</pubDate><description>${xmlEsc(meta.description)}</description></item>`).join("\n")}
+</channel></rss>
+`;
 }
 
 // ---------- run ----------
@@ -321,6 +372,8 @@ if (pv > -1) {
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "index.html"), indexPage(live));
   cpSync(join(ROOT, "articles-src", "img"), join(OUT, "img"), { recursive: true });
+  writeFileSync(join(OUT, "sitemap.xml"), sitemap(live));
+  writeFileSync(join(OUT, "feed.xml"), feed(live));
   for (const p of live) { mkdirSync(join(OUT, p.meta.slug), { recursive: true }); writeFileSync(join(OUT, p.meta.slug, "index.html"), articlePage(p.meta, p.body)); }
   console.log(`built ${live.length} published article(s); ${posts.length - live.length} draft(s) skipped`);
 }

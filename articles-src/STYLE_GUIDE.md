@@ -30,6 +30,12 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 - CEA advertising: no misleading or exaggerated claims, no guaranteed returns or "confirm profit" language, no claims of being the developer's official/exclusive agent unless true. The page footer already shows TJ's name, CEA registration, ERA and its licence; keep it.
 - New articles start as `status: draft`. tj vets and approves; only then flip to `status: published`.
 
+## Search (SEO)
+- Put the project name at the start of `seo_title` (50 to 60 characters), e.g. "Chencharu Central Residences Review: Price, Land Cost, Schools". The on-page title can stay playful.
+- `seo_description`: project name, district, the one number that matters, and what the reader gets. Up to about 155 characters.
+- Use the words buyers search for in headings and body naturally: project name, street, MRT station, district, "price", "launch", "review".
+- Link to related articles on the site (same area, same developer, nearby launches) once they exist.
+
 ## Images
 - Every article gets a cover photo (`cover:`, `cover_alt:`, `cover_credit:` in frontmatter). Use free-licence photos only (Unsplash free licence, not Unsplash+), credit the photographer, and say "Illustrative" if it is not the actual site.
 - Local images go in `articles-src/img/` and are referenced as `![caption](img/file.jpg)`. Use maps of the land plot and OneMap school queries for project articles.
