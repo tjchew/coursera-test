@@ -24,7 +24,8 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 ## Facts and compliance (non-negotiable)
 - Every figure carries a citation `[^n]` that points to the numbered `## Sources` list at the end.
 - If sources disagree or a fact is not officially announced, say so in the text ("not officially announced"). Never present an estimate as the developer's price.
-- **No real estate agency names** anywhere in an article (e.g. ERA, PropNex, Huttons, SRI, OrangeTee, CBRE, Knight Frank, JLL, Savills). Developers' names stay. Refer to "analysts" and cite the publication (EdgeProp, Business Times, 99.co, etc.) and the date. Prefer non-agency sources in the Sources list.
+- Label analyst views by role and date (e.g. "an agency research head, July 2025").
+- **No real estate agency names in article text** (ERA, PropNex, SRI, Huttons, OrangeTee and so on), including analyst attributions, source descriptions and image alt text. Say "an agency research head" or "agency sources" instead. Developer names stay. News outlets and portals (99.co, EdgeProp, The Business Times) are fine. The page footer's CEA registration and licence line is separate and stays.
 - **Benchmark against land-price peers:** compare with recent launches whose land cost about the same psf ppr and whose launch average is known (table: land, launch average, % sold, multiple of land cost). Separate integrated developments from plain condos.
 - **Older resale comparisons:** adjust for harmonisation and for the lease (lease top-up estimate with SLA's leasehold table / Bala's table), and say what remains of the gap.
 - **Charts:** give each project its own colour (`c1`..`c6` flags; `hl` for the article's project) and keep it the same across charts; separate projects or groups with `--- Label` divider lines.
