@@ -12,6 +12,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "articles-src", "posts");
 const OUT = join(ROOT, "articles");
 const SITE = "https://newlaunch.rsvp";
+const SITE_NAME = "TJ Chew · Singapore new launches explained";
+// SEO: GitHub Pages (tjchew.github.io/coursera-test/articles/) serves the same HTML that newlaunch.rsvp/articles proxies.
+// Every page already carries <link rel="canonical"> to newlaunch.rsvp. Setting this to true also adds a
+// <meta name="robots" content="noindex" data-origin-only> that the articles-page Worker strips on newlaunch.rsvp,
+// so only the github.io copy is noindexed. ONLY turn on after the updated cloudflare/articles-page.js is deployed,
+// otherwise newlaunch.rsvp itself would be noindexed.
+const ORIGIN_NOINDEX = false;
 
 // ---------- frontmatter ----------
 function parseFile(text, file) {
@@ -113,17 +120,20 @@ function statsBlock(rows) {
   return `<div class="stats">${items.map(([n, l]) => `<div class="stat"><b>${inline(n)}</b><span>${inline(l || "")}</span></div>`).join("")}</div>`;
 }
 // ::: bars Eyebrow | Caption | Note under chart
-// Label | value or low-high | shown text | hl (optional: highlight) | muted (optional)
+// Label | value or low-high | shown text | flags (optional): hl (sunset highlight), muted (hatched), c1..c6 (one colour per project)
+// A line "--- Group label" draws a divider with an optional label, to separate projects or groups.
 function barsBlock(head, rows) {
   const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
   const items = rows.filter(r => r.trim()).map(r => {
+    const g = r.match(/^---\s*(.*)$/); if (g) return { divider: true, label: g[1] };
     const [label, v, shown, ...flags] = r.split("|").map(c => c.trim());
     const [lo, hi] = v.includes("-") ? v.split("-").map(Number) : [0, Number(v)];
-    return { label, lo, hi, shown: shown || v, hl: flags.includes("hl"), muted: flags.includes("muted") };
+    const colour = flags.find(f => /^c[1-6]$/.test(f));
+    return { label, lo, hi, shown: shown || v, cls: flags.includes("hl") ? "hl" : flags.includes("muted") ? "mu" : colour || "" };
   });
-  const max = Math.max(...items.map(x => x.hi)) * 1.02;
+  const max = Math.max(...items.filter(x => !x.divider).map(x => x.hi)) * 1.02;
   const pct = v => (v / max * 100).toFixed(1) + "%";
-  const bars = items.map(x => `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.hl ? "hl" : x.muted ? "mu" : ""}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
+  const bars = items.map(x => x.divider ? `<div class="bar-div">${x.label ? `<span>${inline(x.label)}</span>` : ""}</div>` : `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base${x.cls && x.cls !== "hl" && x.cls !== "mu" ? " b" + x.cls : ""}" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.cls}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
   return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="bars">${bars}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
 // Sources: a final "## Sources" section whose list items become numbered, anchorable references.
@@ -196,6 +206,18 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0}
 #sources+ol li{font-size:14px;color:var(--ink-2)}
 .toc{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;margin:26px 0}
 .toc p{font-weight:700;margin:0 0 6px;font-size:14px}.toc ol{margin:0;padding-left:20px}.toc li{font-size:15px;margin:3px 0}.toc a{color:var(--ink-2);text-decoration:none}.toc a:hover{color:var(--pink-d)}
+h2[id]{scroll-margin-top:20px}
+.toc-side{position:fixed;z-index:40;top:24px;left:max(16px,calc(50% - 360px - 260px));width:228px;max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.toc-side.show{opacity:1;visibility:visible;transform:none}
+.toc-side p{font-weight:700;margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.toc-side ol{list-style:none;margin:0;padding:0}.toc-side li{margin:0}
+.toc-side a{display:block;padding:6px 10px;border-left:3px solid transparent;border-radius:0 8px 8px 0;font-size:14px;line-height:1.35;color:var(--ink-2);text-decoration:none}
+.toc-side a:hover{color:var(--pink-d)}.toc-side a.on{border-left-color:var(--pink);background:#fff1f5;color:var(--ink);font-weight:600}
+.toc-side .toc-up{border:0;margin-top:8px;font-size:13px;color:var(--muted)}
+.toc-btn{display:none;position:fixed;z-index:41;left:16px;bottom:16px;font:inherit;font-size:14px;font-weight:700;padding:11px 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.toc-btn.show{opacity:1;visibility:visible}
+@media(max-width:1239px){.toc-btn{display:block}.toc-side{top:auto;bottom:72px;left:16px;right:16px;width:auto;max-width:420px;max-height:60vh}.toc-side.show{opacity:0;visibility:hidden;transform:translateY(6px)}.toc-side.open{opacity:1;visibility:visible;transform:none}}
+@media print{.toc-side,.toc-btn{display:none}}
 .cta{background:var(--ink);color:#fff;border-radius:26px;padding:26px 22px;margin:40px 0 10px}
 .cta h2{margin:0 0 6px;color:#fff}.cta p{color:#d9d4ea;margin:0 0 16px;font-size:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s}
@@ -217,6 +239,10 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .bar-t{display:flex;align-items:center;min-width:0;background:rgba(27,20,51,.04);border-radius:7px}
 .bar-t i{display:block;height:22px;border-radius:7px;background:#c9c3dc;flex:none;min-width:4px}
 .bar-t i.base{background:#ffe1c4;border-radius:7px 0 0 7px}.bar-t i.base+i{border-radius:0 7px 7px 0}.bar-t i.hl{background:var(--sunset)}.bar-t i.mu{background:repeating-linear-gradient(135deg,#ffd9b0 0 6px,#ffe9d2 6px 12px)}
+.bar-t i.c1{background:#e0195f}.bar-t i.c2{background:#7b5cff}.bar-t i.c3{background:#1f9de0}.bar-t i.c4{background:#18a878}.bar-t i.c5{background:#f2a20c}.bar-t i.c6{background:#8a8273}
+.bar-t i.base.bc1{background:#f9c4d6}.bar-t i.base.bc2{background:#ddd4ff}.bar-t i.base.bc3{background:#c6e7f8}.bar-t i.base.bc4{background:#c3eedc}.bar-t i.base.bc5{background:#fde5b5}.bar-t i.base.bc6{background:#e2ddd3}
+.bar-div{border-top:1px dashed rgba(27,20,51,.22);margin:14px 0 10px;padding-top:8px}.bar-div span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bars>.bar-div:first-child{border-top:0;margin-top:0;padding-top:0}
 .chart figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
 .stat{background:linear-gradient(120deg,#e0195f 0%,#f2631c 100%);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}
@@ -247,7 +273,8 @@ function topNav(onIndex) {
   return `<nav class="top-links" aria-label="Page"><a class="art-nav" href="/articles/"${current}>Articles</a> <a class="hide-sm" href="/#start">Start here</a> <a class="hide-sm" href="/#reviews">Reviews</a> <details class="soc" id="soc"> <summary aria-label="Social media links">Socials <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary> <div class="soc-menu"> <a href="https://instagram.com/asktjchew" target="_blank" rel="noopener"><span class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></span>Instagram<small>@asktjchew</small></a> <a href="https://tiktok.com/@asktjchew" target="_blank" rel="noopener"><span class="ic tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-3.1v12.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6 6 0 1 0 5.1 5.9V9.1a7.4 7.4 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4Z"></path></svg></span>TikTok<small>@asktjchew</small></a> <a href="https://facebook.com/asktjchew" target="_blank" rel="noopener"><span class="ic fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"></path></svg></span>Facebook<small>asktjchew</small></a> <a href="https://linkedin.com/in/tj-chew" target="_blank" rel="noopener"><span class="ic li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.8H3.6V20h3.3V8.8ZM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13.6c0-3-.6-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8h-.1V8.8H9.8V20h3.3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.6 1.8 3V20h3.4v-6.4Z"></path></svg></span>LinkedIn<small>tj-chew</small></a> </div> </details> <a class="wa-link" href="https://wa.me/6591805759" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4Z"></path></svg><b>WhatsApp me</b></a> </nav>`;
 }
 
-function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage }) {
+function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage, extraHead = "" }) {
+  const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
 <html lang="en-SG">
 <head>
@@ -255,16 +282,21 @@ function shell({ title, description, url, ogType = "website", body, robots, json
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonical" href="${url}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ORIGIN_NOINDEX ? `<meta name="robots" content="noindex, follow" data-origin-only>\n` : ""}<link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="TJ Chew articles" href="${SITE}/articles/feed.xml">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:locale" content="en_SG">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogImage || SITE + "/tj/og.jpg"}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff6ec">
+${extraHead}
 ${FONTS}
 <style>${CSS}</style>
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ""}</head>
+${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>\n`).join("")}</head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
@@ -273,6 +305,15 @@ ${topNav(url.endsWith("/articles/"))}</header>
 </div>
 <main>${body}</main>
 <footer>TJ Chew · CEA Reg. R067711F<br>ERA Realty Network Pte Ltd · CEA Licence L3002382K</footer>
+<script>(()=>{const side=document.getElementById("toc-side");if(!side)return;const top=document.getElementById("toc-top"),btn=document.getElementById("toc-btn"),links=[...side.querySelectorAll("ol a")],heads=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean),cta=document.querySelector(".cta");
+const close=()=>{side.classList.remove("open");btn.setAttribute("aria-expanded","false")};
+btn.addEventListener("click",()=>{const o=side.classList.toggle("open");btn.setAttribute("aria-expanded",String(o))});
+side.addEventListener("click",e=>{if(e.target.closest("a"))close()});
+side.querySelector(".toc-up").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})});
+document.addEventListener("click",e=>{if(!side.contains(e.target)&&e.target!==btn)close()});
+const tick=()=>{const past=top.getBoundingClientRect().bottom<0,end=cta&&cta.getBoundingClientRect().top<innerHeight*.6,show=past&&!end;side.classList.toggle("show",show);btn.classList.toggle("show",show);if(!show)close();
+let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))};
+addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick()})()</script>
 </body>
 </html>
 `;
@@ -300,7 +341,13 @@ ${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · 
 ${meta.cover ? `<figure class="cover"><img src="${imgSrc(meta.cover)}" alt="${esc(meta.cover_alt || "")}" fetchpriority="high"><figcaption>${inline(meta.cover_credit || "")}</figcaption></figure>` : ""}
 <p class="lede">${inline(meta.description)}</p>
 <p class="meta"><span>By TJ Chew</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
-${toc.length > 2 ? `<nav class="toc"><p>In this article</p><ol>${toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("")}</ol></nav>` : ""}
+${toc.length > 2 ? (() => {
+  // Inline contents box near the top, plus a side panel that follows the reader (wide screens) or a "Contents" button (phones).
+  const items = toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("");
+  return `<nav class="toc" id="toc-top"><p>In this article</p><ol>${items}</ol></nav>
+<nav class="toc-side" id="toc-side" aria-label="Contents"><p>Contents</p><ol>${items}</ol><a class="toc-up" href="#">Back to top</a></nav>
+<button class="toc-btn" id="toc-btn" type="button" aria-controls="toc-side" aria-expanded="false">Contents</button>`;
+})() : ""}
 ${(() => {
   const cta = `<section class="cta"><img class="cta-face" src="${FACE}" alt="TJ Chew, property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
   const h = sourcesIds(html);
@@ -308,11 +355,24 @@ ${(() => {
 })()}
 ${DISCLAIMER}
 </article></div>`;
+  const image = absImg(meta.cover);
+  const person = { "@type": "Person", name: "TJ Chew", url: SITE + "/", jobTitle: "Property agent (CEA Reg. R067711F)", worksFor: { "@type": "RealEstateAgent", name: "ERA Realty Network Pte Ltd" } };
   return shell({
-    title: `${meta.title} · TJ Chew`, description: meta.description, url, ogType: "article", body,
-    ogImage: meta.cover && /^https?:/.test(meta.cover) ? meta.cover : meta.cover ? SITE + "/articles/" + meta.cover : null,
-    robots: draft ? "noindex,nofollow" : null,
-    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: meta.title, description: meta.description, datePublished: meta.date, dateModified: meta.updated || meta.date, author: { "@type": "Person", name: "TJ Chew" }, mainEntityOfPage: url },
+    // seo_title / seo_description (optional frontmatter) let the search snippet lead with the project name.
+    title: meta.seo_title || `${meta.title} | TJ Chew`, description: meta.seo_description || meta.description, url, ogType: "article", body,
+    ogImage: image, robots: draft ? "noindex,nofollow" : null,
+    extraHead: `<meta property="article:published_time" content="${meta.date}T09:00:00+08:00">\n<meta property="article:modified_time" content="${meta.updated || meta.date}T09:00:00+08:00">\n<meta name="author" content="TJ Chew">`,
+    jsonld: [
+      { "@context": "https://schema.org", "@type": "Article", headline: meta.title.slice(0, 110), description: meta.seo_description || meta.description,
+        image: image ? [image] : undefined, datePublished: `${meta.date}T09:00:00+08:00`, dateModified: `${meta.updated || meta.date}T09:00:00+08:00`,
+        author: person, publisher: person, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: "en-SG",
+        articleSection: meta.category, about: meta.project ? { "@type": "Place", name: meta.project, address: { "@type": "PostalAddress", addressCountry: "SG" } } : undefined,
+        keywords: meta.keywords || undefined },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Articles", item: SITE + "/articles/" },
+        { "@type": "ListItem", position: 3, name: meta.project || meta.title, item: url } ] },
+    ],
   });
 }
 function indexPage(posts) {
@@ -332,7 +392,32 @@ q.addEventListener("input",run);try{var v=new URLSearchParams(location.search).g
 </script>
 ${DISCLAIMER}
 </section></div>`;
-  return shell({ title: "Articles · TJ Chew · Singapore property explained", description: "Plain-English breakdowns of Singapore new launches, resale homes and the property market by TJ Chew.", url, body });
+  return shell({ title: "Singapore new launch reviews and property articles | TJ Chew", description: "Plain-English reviews of Singapore new launches, resale homes and the property market: land prices, likely launch prices, harmonised psf comparisons, schools and who each home suits. By TJ Chew.", url, body,
+    jsonld: { "@context": "https://schema.org", "@type": "Blog", name: SITE_NAME, url, inLanguage: "en-SG", author: { "@type": "Person", name: "TJ Chew", url: SITE + "/" },
+      blogPost: posts.map(({ meta }) => ({ "@type": "BlogPosting", headline: meta.title.slice(0, 110), url: `${SITE}/articles/${meta.slug}/`, datePublished: meta.date })) } });
+}
+const absImg = src => !src ? null : /^https?:/.test(src) ? src : SITE + "/articles/" + src;
+const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// sitemap.xml lives at /articles/sitemap.xml (the Worker only serves /articles*). Submit it in Google Search Console.
+function sitemap(posts) {
+  const urls = [{ loc: `${SITE}/articles/`, lastmod: posts.map(p => p.meta.updated || p.meta.date).sort().pop() }]
+    .concat(posts.map(({ meta }) => ({ loc: `${SITE}/articles/${meta.slug}/`, lastmod: meta.updated || meta.date, img: absImg(meta.cover) })));
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => `<url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}${u.img ? `<image:image><image:loc>${xmlEsc(u.img)}</image:loc></image:image>` : ""}</url>`).join("\n")}
+</urlset>
+`;
+}
+function rssFeed(posts) {
+  const rfc = d => new Date(d + "T09:00:00+08:00").toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>${xmlEsc(SITE_NAME)}</title><link>${SITE}/articles/</link><language>en-sg</language>
+<description>Plain-English reviews of Singapore new launches and the property market by TJ Chew.</description>
+<atom:link href="${SITE}/articles/feed.xml" rel="self" type="application/rss+xml"/>
+${posts.map(({ meta }) => `<item><title>${xmlEsc(meta.title)}</title><link>${SITE}/articles/${meta.slug}/</link><guid>${SITE}/articles/${meta.slug}/</guid><pubDate>${rfc(meta.date)}</pubDate><description>${xmlEsc(meta.description)}</description></item>`).join("\n")}
+</channel></rss>
+`;
 }
 
 // Lowercased plain text used by the index search (title, description, category, body).
@@ -365,6 +450,8 @@ if (pv > -1) {
   writeFileSync(join(OUT, "index.html"), indexPage(live));
   writeFileSync(join(OUT, "index.json"), feed(live));
   cpSync(join(ROOT, "articles-src", "img"), join(OUT, "img"), { recursive: true });
+  writeFileSync(join(OUT, "sitemap.xml"), sitemap(live));
+  writeFileSync(join(OUT, "feed.xml"), rssFeed(live));
   for (const p of live) { mkdirSync(join(OUT, p.meta.slug), { recursive: true }); writeFileSync(join(OUT, p.meta.slug, "index.html"), articlePage(p.meta, p.body)); }
   console.log(`built ${live.length} published article(s); ${posts.length - live.length} draft(s) skipped`);
 }

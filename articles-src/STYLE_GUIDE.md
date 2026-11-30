@@ -26,10 +26,19 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 - If sources disagree or a fact is not officially announced, say so in the text ("not officially announced"). Never present an estimate as the developer's price.
 - Label analyst views by role and date (e.g. "an agency research head, July 2025").
 - **No real estate agency names in article text** (ERA, PropNex, SRI, Huttons, OrangeTee and so on), including analyst attributions, source descriptions and image alt text. Say "an agency research head" or "agency sources" instead. Developer names stay. News outlets and portals (99.co, EdgeProp, The Business Times) are fine. The page footer's CEA registration and licence line is separate and stays.
+- **Benchmark against land-price peers:** compare with recent launches whose land cost about the same psf ppr and whose launch average is known (table: land, launch average, % sold, multiple of land cost). Separate integrated developments from plain condos.
+- **Older resale comparisons:** adjust for harmonisation and for the lease (lease top-up estimate with SLA's leasehold table / Bala's table), and say what remains of the gap.
+- **Charts:** give each project its own colour (`c1`..`c6` flags; `hl` for the article's project) and keep it the same across charts; separate projects or groups with `--- Label` divider lines.
 - **Harmonisation:** when comparing psf, say whether each project is pre-harmonised or harmonised (URA circular DC22-09: GLS sites launched from 1 Sep 2022 and applications from 1 Jun 2023 are harmonised). Pre-harmonised psf looks lower because sizes can include AC ledges and voids, so adjust or compare on living area and total price.
 - Do not add a salesperson line inside the article body; the page footer already carries TJ's CEA and ERA details.
 - CEA advertising: no misleading or exaggerated claims, no guaranteed returns or "confirm profit" language, no claims of being the developer's official/exclusive agent unless true. The page footer already shows TJ's name, CEA registration, ERA and its licence; keep it.
 - New articles start as `status: draft`. tj vets and approves; only then flip to `status: published`.
+
+## Search (SEO)
+- Put the project name at the start of `seo_title` (50 to 60 characters), e.g. "Chencharu Central Residences Review: Price, Land Cost, Schools". The on-page title can stay playful.
+- `seo_description`: project name, district, the one number that matters, and what the reader gets. Up to about 155 characters.
+- Use the words buyers search for in headings and body naturally: project name, street, MRT station, district, "price", "launch", "review".
+- Link to related articles on the site (same area, same developer, nearby launches) once they exist.
 
 ## Images
 - Every article gets a cover photo (`cover:`, `cover_alt:`, `cover_credit:` in frontmatter). Use free-licence photos only (Unsplash free licence, not Unsplash+), credit the photographer, and say "Illustrative" if it is not the actual site.

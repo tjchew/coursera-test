@@ -14,6 +14,11 @@ export default {
     if (r.status === 404) return new Response("Article not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     if (!r.ok) return new Response("Articles are updating. Please try again in a minute.", { status: 503, headers: { "retry-after": "60" } });
     const headers = new Headers({ "cache-control": "public, max-age=300", "content-type": r.headers.get("content-type") || "text/html; charset=utf-8" });
-    return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers });
+    const res = new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers });
+    // The github.io copy may carry <meta name="robots" content="noindex" data-origin-only> (ORIGIN_NOINDEX in build.mjs)
+    // so Google does not index it as a duplicate. Strip it here so newlaunch.rsvp stays indexable.
+    if (request.method === "GET" && headers.get("content-type").includes("text/html"))
+      return new HTMLRewriter().on("meta[data-origin-only]", { element(el) { el.remove(); } }).transform(res);
+    return res;
   }
 };
