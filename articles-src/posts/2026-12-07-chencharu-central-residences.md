@@ -32,23 +32,23 @@ S$980 | Land cost, psf ppr
 
 | | |
 |---|---|
-| Developer | Evia Real Estate, Gamuda Land and Ho Lee Group consortium. Gamuda holds 50%[^5][^6] |
+| Developer | Evia Real Estate, Gamuda Land and Ho Lee Group consortium, with Master Contract Services also listed in the developer's preliminary information. Gamuda holds 50%[^5][^6][^21] |
 | Location | Chencharu Close, Khatib, District 27 (OCR)[^1] |
-| Tenure | 99-year leasehold[^1] |
+| Tenure | 99-year leasehold; lease start date to be confirmed[^1][^21] |
 | Site area | About 317,000 sq ft, plot ratio 3.26[^1] |
 | Size | 875 homes; 11 blocks of 12 storeys (per marketing materials)[^1][^7] |
 | Unit types | 2-bedroom to 5-bedroom, about 527 to 1,389 sq ft (tentative)[^7] |
-| Also on site | Commercial space, a hawker centre and an air-conditioned bus interchange[^3][^7] |
-| Nearest MRT | Khatib (NS14), about 500m from the site[^15] |
+| Also on site | About 12,600 sqm of retail with a supermarket, a hawker centre of about 40 stalls and 720 to 750 seats, and an air-conditioned bus interchange[^3][^21] |
+| Nearest MRT | Khatib (NS14), under 500m away; the developer says the walk is fully sheltered and takes 4 to 5 minutes[^15][^21] |
 | Preview and booking | Target preview 16 Jan 2027, target booking 30 Jan 2027 (subject to change)[^14] |
 | Completion | Within 84 months of the land award, per Gamuda; no TOP date announced[^5] |
-| Prices | Not released yet |
+| Prices | Price list not released. Indicative starting prices: 2-bedroom from S$1.3x million, 3-bedroom from S$1.8x million, 4-bedroom from S$2.3x million, 5-bedroom from S$2.8x million (subject to change)[^21] |
 
 ![The site (orange) sits west of the North-South Line, about 500m from Khatib MRT, among HDB projects now under construction in the new Chencharu estate. Map for illustration.[^15]](img/chencharu-land-map.jpg)
 
 ## Three bids, and one that wanted it much more
 
-HDB launched the Chencharu Close site for tender in September 2024. The tender closed on 11 September 2025 with only three bids.[^1][^2][^4]
+HDB launched the Chencharu Close site for tender in September 2024, under the Government Land Sales programme. HDB, not URA, ran this tender because the site sits inside a new HDB town. The tender closed on 11 September 2025 with only three bids.[^1][^2][^4]
 
 ::: bars Chencharu Close tender, Sep 2025 | The winner paid 19.8% more than the runner-up | Bids in S$ psf ppr. Award on 26 Sep 2025.[^1][^2]
 Evia, Gamuda Land & Ho Lee | 980 | S$980 (S$1.01b) | hl
@@ -110,6 +110,8 @@ Using the tentative unit sizes in the marketing materials:[^7]
 ~ Simple arithmetic on the range above, not quoted prices. Actual prices will differ by stack, floor and facing.
 :::
 
+The developer's indicative starting prices, from S$1.8x million for a 3-bedroom and S$2.3x million for a 4-bedroom, fall inside this range.[^21] Starting prices are usually for the smallest units on the lowest floors, so expect the average to sit higher. I will check the psf properly once the price list is out.
+
 ## The Wisteria comparison: harmonisation and the lease
 
 The comparison buyers will raise first is **The Wisteria**, a 216-unit condo above Wisteria Mall, completed in 2019.[^12] It is about 1.3km on foot from Khatib MRT, roughly 15 to 20 minutes.[^15] In 2026, three 3- and 4-bedroom units of about 969 sq ft resold for **S$1,333 to S$1,429 psf**.[^12]
@@ -144,7 +146,9 @@ The adjustments narrow the gap only slightly. Lease decay barely moves the value
 
 **The integration.** Bus interchange, hawker centre and shops below the homes, with Khatib MRT about 500m away.[^3][^15] Your weekday dinner plan may become a lift ride.
 
-**A new estate around you.** Chencharu is a new 70-hectare HDB estate within Yishun.[^3] New neighbours, new amenities, and a lot of construction around you for the next few years.
+**A new estate around you.** Chencharu is a new 70-hectare HDB estate within Yishun, planned for about 10,000 homes by 2040.[^3][^21] New neighbours, new amenities, and a lot of construction around you for the next few years.
+
+**The commute.** The developer puts Orchard about 24 minutes away by MRT. The North-South Corridor, due in phases from 2029 to 2031, is expected to cut some drives to the city by up to 30 minutes.[^21] Treat both as best-case figures until you have done the trip yourself.
 
 **Low-rise blocks.** The marketing materials show 11 blocks of 12 storeys.[^7] The tender documents also flag possible visual controls to screen Sembawang Air Base and Nee Soon Camp from view, which may affect where windows go.[^3] In other words, the air force may have a say in your view.
 
@@ -215,3 +219,4 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 18. EdgeProp, "Pinery Residences 92.5% sold at $2,546 psf on launch weekend" (29 Mar 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/pinery-residences-925-sold-2546-psf-launch-weekend-continuing-tampines-sales-momentum). Units sold, average psf, MRT link and retail podium.
 19. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 94.0% at 88 years.
 20. PropertyGuru, "HDB awards land parcel in Yishun" (27 Jan 2015): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2015/1/81562/hdb-awards-land-parcel-in-yishun). The Wisteria site's award and 99-year lease.
+21. Developer's preliminary project information (Nov 2026; subject to change). Co-developers, lease, retail and hawker centre sizes, walking time to Khatib MRT, travel times, estate plans and indicative starting prices.
