@@ -45,7 +45,7 @@ S$782 | Land cost, psf ppr (Aug 2025)
 | Payment schemes | Normal payment scheme or deferred payment scheme[^27] |
 | Prices | Price list not released; prices on display from 14 Jan 2027[^17] |
 
-![Key dates for Wynwood Grand, from the preview to full privatisation. Launch dates are the developer's schedule and may change; MOP and privatisation years assume TOP in 2030.[^17][^22]](img/wynwood-grand-timeline.jpg)
+![Key dates for Wynwood Grand: preview, price display and booking, then TOP, MOP and privatisation. Launch dates are the developer's schedule and may change; MOP and privatisation years assume TOP in 2030.[^17][^22]](img/wynwood-grand-timeline.jpg)
 
 ![The wider area: Woodlands Central, the MRT lines and the RTS Link to the north. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
 
