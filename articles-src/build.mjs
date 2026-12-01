@@ -382,13 +382,13 @@ a.card:hover{transform:translateY(-4px)}
 a.card .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pink-d)}
 a.card h3{margin:0;font-size:22px;line-height:1.15}a.card p{margin:0;color:var(--ink-2);font-size:15px}
 a.card .more{margin-top:auto;font-weight:700;font-size:14px}
-.colw{display:flex;gap:18px;align-items:stretch}.colg{min-width:0}.cols{display:flex;gap:8px;height:230px;align-items:stretch;border-bottom:2px solid #e9e3f2}
+.colw{display:flex;gap:18px;align-items:stretch}.colg+.colg{border-left:3px solid var(--ink);padding-left:16px;margin-left:-2px}.colg{min-width:0}.cols{display:flex;gap:8px;height:230px;align-items:stretch;border-bottom:2px solid #e9e3f2}
 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;text-align:center}
 .col b{font-size:13px;margin-bottom:4px;white-space:nowrap}.col i{display:block;width:100%;max-width:56px;border-radius:10px 10px 0 0}
 .col span{display:none}.colg .cols + .colg-l{margin:0}
 .colg-n{display:flex;gap:8px;min-height:2.7em}.colg-n span{flex:1;font-size:12px;line-height:1.25;text-align:center;color:var(--muted);margin-top:6px;min-width:0}
 .colg-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--muted);text-align:center;margin:6px 0 0!important;border-top:1px dashed #d9d1e6;padding-top:6px}
-@media(max-width:520px){.colw{gap:8px}.cols,.colg-n{gap:4px}.colg-n span{font-size:10px}.col b{font-size:10.5px}.chart .colg-l{font-size:9.5px;letter-spacing:.8px}}
+@media(max-width:520px){.colw{gap:8px}.colg+.colg{padding-left:7px}.cols,.colg-n{gap:4px}.colg-n span{font-size:10px}.col b{font-size:10.5px}.chart .colg-l{font-size:9.5px;letter-spacing:.8px}}
 .tiles{margin:26px 0}.tiles-h{font-family:var(--head);font-weight:800;font-size:17px;margin:0 0 10px!important}
 .tiles-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .tile{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--tc)}

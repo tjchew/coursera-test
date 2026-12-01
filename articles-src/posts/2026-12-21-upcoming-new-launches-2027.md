@@ -29,7 +29,7 @@ About 3,900 | New homes, ECs and private condos
 
 ## The calendar
 
-Each preview runs for about two weeks, and booking follows on a Saturday. Four of the seven have fixed dates. Chinese New Year lands on 6 and 7 February, in the middle of it all, so showflat visits will compete with house visits to relatives.[^1]
+A preview usually runs for about ten days and ends on the Tuesday of booking week. The showflat then closes from Wednesday to Friday, and booking takes place on the Saturday. The two CDL ECs follow their own schedules, with e-applications first and the price list shown just before booking. Four of the seven have fixed dates. Chinese New Year lands on 6 and 7 February, in the middle of it all, so showflat visits will compete with house visits to relatives.[^1]
 
 ![Preview periods, price list days and booking days for the seven launches. Developers' schedules as at November 2026, subject to change. Lentor Signature, The River Opus and Fablewoode Residences have no fixed dates yet.[^1]](img/new-launches-2027-calendar.jpg)
 
@@ -74,7 +74,9 @@ Fablewoode | 692 | S$692 | c3
 
 **Among the private condos, Lentor Signature set a Lentor record.** The GuocoLand consortium paid **S$1,278 psf ppr** in March 2026, 5.7% above the next of five bids.[^2][^3] One Chuan Grove's two plots averaged slightly more, at **S$1,355**.[^8] Chencharu paid much less, at **S$980**, but it is further out, in Khatib.[^7]
 
-**Among the ECs, Fablewoode paid the least, by some distance.** At **S$692 psf ppr**, its land cost about 11% less than Wynwood Grand's. It is also low-rise: a plot ratio of 1.4, next to a landed estate, about 500m from Canberra MRT.[^4][^5] Cheaper land and fewer storeys usually mean a lower starting price, and fewer high-floor views to charge extra for.
+**Among the ECs, Fablewoode paid the least, by some distance.** At **S$692 psf ppr**, its land cost about 11% less than Wynwood Grand's. It is also low-rise: a plot ratio of 1.4, next to a landed estate, about 500m from Canberra MRT.[^4][^5]
+
+Cheaper land does not guarantee the cheapest price list, though. With fewer storeys, there are fewer high floors to charge a premium for, so the developer has to spread its costs and margin across the lower floors. We would not be surprised if Fablewoode's prices start closer to the other two ECs than its land cost suggests.
 
 **The River Opus is the odd one out.** Frasers Property and Mitsubishi Estate are redeveloping Valley Point and Fraser Suites, which they already own, into about 407 homes and a 184-unit serviced residence.[^6] It is the only 999-year project of the seven, and the only one in the CCR.
 
@@ -98,7 +100,7 @@ We estimate Fablewoode at **S$1,630 to S$1,700 psf**, using the same land-to-lau
 Here is what that looks like for a 3-bedroom.
 
 ::: tiles EC 3-bedroom, about 900 sq ft
-tag | c3 | Fablewoode Residences | S$1.47m to S$1.53m | Lowest land cost of the three ECs
+tag | c3 | Fablewoode Residences | S$1.47m to S$1.53m | Lowest land cost of the three ECs, low-rise
 tag | c2 | Solano Grand | S$1.63m to S$1.71m | Bukit Panjang, by Jelapang LRT
 tag | c1 | Wynwood Grand | S$1.66m to S$1.73m | Woodlands, by Woodlands South MRT
 :::
@@ -145,7 +147,7 @@ Only five EC sites are left on the old terms, and three of them launch in this w
 ## Which launch to look at first
 
 ::: tiles
-ec | c1 | HDB upgrader, household income up to S$16,000 | Wynwood Grand, Solano Grand, Fablewoode | The last old-rule ECs. Fablewoode should be the cheapest; Wynwood Grand is a 5-minute walk from Woodlands South MRT.[^1][^4]
+ec | c1 | HDB upgrader, household income up to S$16,000 | Wynwood Grand, Solano Grand, Fablewoode | The last old-rule ECs. Fablewoode had the cheapest land; Wynwood Grand is a 5-minute walk from Woodlands South MRT.[^1][^4]
 family | c4 | A family who wants everything downstairs | Chencharu Central Residences | Bus interchange, hawker centre and supermarket on site, and Khatib MRT under 500m away.[^1]
 train | c5 | Want the Circle Line, closer to town | One Chuan Grove | About 250m from Lorong Chuan MRT.[^1]
 leaf | c6 | Want a brand-new estate | Lentor Signature | About 500m from Lentor MRT on the Thomson-East Coast Line, in a new estate of recent launches.[^2][^12]
@@ -165,7 +167,7 @@ If you are weighing a new launch against an older condo nearby, our [new-launch 
 **What I like**
 
 - **Real choice in one quarter.** ECs, OCR condos and a 999-year CCR project, all priced within weeks of each other. Buyers rarely get to compare this many at once.
-- **Fablewoode's land price.** At S$692 psf ppr, it should come in well below the other two ECs, which makes it the one to watch for budget-conscious upgraders.[^4]
+- **Fablewoode's land price.** At S$692 psf ppr, it has the most room to price below the other two ECs, if the developer chooses to.[^4]
 - **The land prices are public.** For six of the seven, you can check what the developer paid before you see the price list.[^2][^4][^7][^8][^9][^10]
 
 **What I would watch**
