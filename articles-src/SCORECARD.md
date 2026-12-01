@@ -6,7 +6,7 @@ A fixed-format score card for project articles (new launches, ECs, and resale pr
 
 ```
 ::: score Provisional: price list not out yet. Scored on my S$2,380 psf estimate.
-Price vs similar land | 3 | Evidence with numbers. | What would change the score (optional)
+Price vs similar land | 3 | Evidence with numbers.
 Price vs older homes nearby | 4 | ...
 MRT and transport | 5 | ...
 Schools | 4 | ...
@@ -19,7 +19,8 @@ Holding and exit | 3 | ...
 
 - Always the same six criteria, in this order, each scored 1 to 5 (total out of 30). The build adds a "How the scores work" panel with the thresholds below (`SCORE_RUBRIC` in `build.mjs`).
 - Every score needs a number from the article in its evidence line (psf, %, metres, applicants vs places). No adjectives without a figure.
-- Before the price list: say "Provisional" in the note, score price on the article's estimate, and give the price at which the score moves ("Rises to 4 if the launch average is below S$2,450 psf"). Re-score when prices are out and add `updated:`.
+- Before the price list: say "Provisional" in the note and score price on the article's estimate. Re-score when prices are out and add `updated:`.
+- Keep evidence lines to the facts behind the score (tj, 1 Dec): no "rises to 4 if..." lines, no ballot commentary (school names are enough), no "No MOP" on private condos.
 - No buy/avoid verdicts and no "best buy" language (CEA). "Suits" and "Think harder if" describe buyers, not the project.
 
 ## Thresholds
