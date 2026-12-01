@@ -1,3 +1,4 @@
+import { EmailMessage } from "cloudflare:email";
 // newlaunch.rsvp/ homepage wrapper. The homepage itself is still served by the "huathappens" Worker (static assets);
 // this Worker calls it through a service binding (SITE) and adds:
 //   1) an "Articles" link at the top right, 2) a "Latest articles" row just above the TikTok section.
@@ -83,9 +84,8 @@ async function sitemap() {
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
 // Free checklist book: a rotating 3D book + lead form (name, mobile, email, PDPA consent).
-// The form POSTs to this same Worker (?lead=1). The Worker checks it and forwards it to LEAD_HOOK
-// (a Worker variable: tj's Google Apps Script URL, which adds a row to his sheet and emails him),
-// then hands back the PDF link. Shown on /home-preview only until tj approves.
+// The form POSTs to this same Worker (?lead=1). The Worker checks it, emails the lead to tj through
+// Cloudflare Email Routing (binding LEAD_MAIL, variable LEAD_TO), then hands back the PDF link. Shown on /home-preview only until tj approves.
 const BOOK_PDF = "https://tjchew.github.io/coursera-test/downloads/sellers-checklist.pdf";
 const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d3a2c;--fb-orange:#c9663a;--fb-serif:"Instrument Serif",Georgia,"Times New Roman",serif}
 #freebook .fb-wrap{background:var(--fb-cream);border-radius:28px;box-shadow:var(--shadow);padding:28px 20px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center;overflow:hidden;position:relative}
@@ -178,6 +178,8 @@ if(!j.ok)throw new Error(j.error||"x");s.classList.add("sent");var a=document.cr
 if(window.gtag)gtag("event","generate_lead",{form:"free_checklist"});if(window.fbq)fbq("track","Lead");
 }).catch(function(){b.disabled=false;b.textContent="Send me the free checklist ↓";m.textContent="Sorry, that didn't go through. Please try again, or WhatsApp me at 9180 5759.";});});})();</script>
 </section>`;
+const LEAD_FROM = "leads@newlaunch.rsvp";
+const b64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
 async function lead(request, env) {
   let d = {};
   try { d = await request.json(); } catch {}
@@ -186,12 +188,17 @@ async function lead(request, env) {
   if (d.company) return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json" } }); // bot honeypot
   if (!name || !/^[3689]\d{7}$/.test(mobile) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== "yes") return bad("invalid");
   const row = { time: new Date().toISOString(), name, mobile, email, consent: "PDPA consent given", book: "Seller's checklist", page: String(d.page || ""), ip: request.headers.get("cf-connecting-ip") || "" };
-  if (env.LEAD_HOOK) {
-    try {
-      const r = await fetch(env.LEAD_HOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row), redirect: "follow" });
-      if (!r.ok) return bad("hook " + r.status);
-    } catch { return bad("hook"); }
-  } else console.log("LEAD (no LEAD_HOOK set)", JSON.stringify(row));
+  // Email tj via Cloudflare Email Routing: send_email binding LEAD_MAIL, destination = verified address in LEAD_TO.
+  if (env.LEAD_MAIL && env.LEAD_TO) {
+    const sgt = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+    const body = `${name} downloaded the ${row.book}.\r\n\r\nMobile: ${mobile}\r\nWhatsApp: https://wa.me/65${mobile}\r\nEmail: ${email}\r\nTime: ${sgt} SGT\r\nPDPA consent: given\r\nPage: ${row.page}\r\n`;
+    const subj = "New checklist lead: " + name.replace(/[\r\n]/g, " ");
+    const raw = [`From: newlaunch.rsvp leads <${LEAD_FROM}>`, `To: ${env.LEAD_TO}`, `Reply-To: ${email.replace(/[\r\n<>,]/g, "")}`,
+      `Subject: =?UTF-8?B?${b64(subj)}?=`, `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@newlaunch.rsvp>`,
+      "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(body).replace(/.{76}/g, "$&\r\n")].join("\r\n");
+    try { await env.LEAD_MAIL.send(new EmailMessage(LEAD_FROM, env.LEAD_TO, raw)); }
+    catch (err) { console.log("LEAD EMAIL FAILED", String(err), JSON.stringify(row)); return bad("mail"); }
+  } else console.log("LEAD (no LEAD_MAIL/LEAD_TO set)", JSON.stringify(row));
   return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
 export default {
