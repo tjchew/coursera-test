@@ -20,6 +20,16 @@
   the Articles link and the latest-articles row from `articles/index.json`.
 - Rollback: point the `newlaunch.rsvp/` route back to `huathappens`.
 
+# SEO (robots.txt, sitemap, duplicate copy)
+
+- `home-page` also needs the routes `newlaunch.rsvp/robots.txt` and `newlaunch.rsvp/sitemap.xml`. robots.txt points to
+  `/sitemap.xml`, which is the articles sitemap plus the homepage and `/huathappens`. Submit `https://newlaunch.rsvp/sitemap.xml`
+  in Google Search Console (property: Domain `newlaunch.rsvp`).
+- `articles-src/build.mjs` has `ORIGIN_NOINDEX = true`: every page carries `<meta name="robots" content="noindex, follow" data-origin-only>`,
+  so the tjchew.github.io copy stays out of Google. `articles-page.js` removes that tag on newlaunch.rsvp. If that Worker is ever
+  replaced, keep the HTMLRewriter step, or every live article drops out of Google.
+- `build.mjs` compresses `articles/img/` with `articles-src/optimize-images.py` (python3 + Pillow). Sources in `articles-src/img/` stay as uploaded.
+
 ## Free checklist book (homepage, /home-preview only until approved)
 
 - `home-page.js` adds a rotating 3D book + lead form under the hero. The form POSTs to `/?lead=1` on the same Worker,
