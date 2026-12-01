@@ -197,26 +197,41 @@ The catch is timing. The balance is due at TOP, but the money from your HDB sale
 
 First-timer families earning up to S$12,000 a month may receive a CPF Housing Grant of up to S$30,000 for an EC bought from the developer.[^24] Helpful, but small next to a S$1.7 million price tag.
 
-## Bellewoods: the resale comparison
+## Bellewoods, rebuilt today
 
-The comparison buyers will make first is **Bellewoods**, a 561-unit EC on Woodlands Avenue 5, completed in March 2017 with about 86 years of lease left.[^25] Over the last six months, its resale units averaged about **S$1,339 psf**, with a high of about S$1,410 psf for a 3-bedroom in July 2026.[^25]
+The comparison buyers will make first is **Bellewoods**, a 561-unit EC on Woodlands Avenue 5, completed in March 2017 with about 86 years of lease left.[^25] Over the last six months, its resale units averaged about **S$1,339 psf**.[^25]
 
-Two adjustments bring it closer to like for like.
+A fair way to compare the two is to ask: if Bellewoods were torn down and rebuilt today, on a fresh 99-year lease, what would it cost? Its land would be worth about what CDL just paid on the same side of town, **S$782 psf ppr**. Sim Lian's bid for the second Woodlands Drive 17 site, S$794, is a close cross-check.[^1][^3] Add about S$1,400 psf for construction, financing and margin, and a rebuilt Bellewoods would cost about **S$2,180 psf**.
 
-**Harmonisation.** Bellewoods is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about **5% higher**.[^13]
+| | Bellewoods (rebuilt today) | Wynwood Grand |
+|---|---|---|
+| Land, S$ psf ppr (99-year, today) | S$782 | S$782 |
+| + development cost | S$1,400 | S$1,400 |
+| = Price, S$ psf | about S$2,180 | about S$2,180 |
+| Expected launch price | not applicable | about S$1,840 to S$1,925 (my estimate, not developer pricing) |
+| Location premium | not applicable | about −12% to −16% |
 
-**Lease.** Under SLA's leasehold table, 86 years is worth about 93.3% of freehold and 99 years about 96.0%.[^26] Topping Bellewoods back up to a fresh lease would add about **3%**.
+On a cost basis, Wynwood Grand sits well below what a rebuilt private condo on the same land would cost. As both are ECs, this gap of about S$260 to S$340 psf is roughly the EC discount at work: the developer prices for buyers under the S$16,000 income ceiling, not for the open market.[^22]
 
-::: bars Psf, on a fair basis | Even like for like, Wynwood Grand is likely to cost S$320 to S$480 psf more than Bellewoods | Bellewoods figures are my estimates using a 5% harmonisation and a 3% lease adjustment. Wynwood Grand range is my arithmetic, not developer prices.[^13][^25][^26]
---- Bellewoods (resale, 2026)
-As transacted, pre-harmonised | 1339-1410 | about S$1,339 to S$1,410 | muted
-Harmonised basis (est.) | 1405-1480 | about S$1,405 to S$1,480 | c6
-Harmonised, with lease top-up (est.) | 1445-1525 | about S$1,445 to S$1,525 | c6
---- Wynwood Grand (new launch)
-Estimate, harmonised | 1840-1925 | about S$1,840 to S$1,925 | hl
+So what does the S$840 psf gap between Bellewoods' resale price and its rebuilt price actually pay for?
+
+| Gap between Bellewoods and its rebuilt price | S$ psf | Share |
+|---|---|---|
+| Lease top-up (86 years back to 99) | about S$22 | about 3% |
+| New-building premium | about S$820 | about 97% |
+| Total | about S$840 | 100% |
+
+The lease barely matters. Under SLA's leasehold table, 86 years is worth 93.3% of freehold and 99 years 96.0%, so topping up the lease adds only about S$22 psf.[^26] Almost all of the gap is the premium for a new building. For reference only, that works out to about S$65 psf for each of the 13 years of lease Bellewoods has used so far.
+
+::: bars Price psf, Bellewoods vs Wynwood Grand | A new EC costs less than a rebuilt condo, but much more than Bellewoods resale | Bellewoods resale is the six-month average. The rebuilt price is land plus S$1,400 psf, a ceiling rather than a valuation. Wynwood Grand range is my estimate, not developer pricing.[^1][^25][^26]
+Bellewoods resale, 2026 | 1339 | about S$1,339 | c6
+Bellewoods rebuilt today (est.) | 2182 | about S$2,180 | muted
+Wynwood Grand (est.) | 1840-1925 | about S$1,840 to S$1,925 | hl
 :::
 
-The gap shrinks only a little. What the premium buys is a new home, a short walk to the Thomson-East Coast Line, staged payments during construction and, for Wynwood Grand, the old EC terms. Bellewoods, on the other hand, reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25]
+Two notes. First, Bellewoods is pre-harmonised, so its psf can include air-con ledges and other non-living space; on a harmonised basis, its resale would look about 5% higher, which trims the new-building premium by about S$65 psf.[^13] Second, the rebuilt price is a ceiling, not a valuation. No one tears down a sound 10-year-old building, so Bellewoods' resale price will not climb to it.
+
+For a buyer, the practical choice is this. Wynwood Grand costs about S$500 to S$590 psf more than Bellewoods resale, and almost all of that pays for a new home, the old EC terms and staged payments. Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25]
 
 ## Location: two stops from Johor Bahru
 
