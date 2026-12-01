@@ -199,5 +199,5 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 9. OneMap School Query, Singapore Land Authority, searched from the site location (Nov 2026). Distances are indicative until the official address is released.
 10. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band, 2026 Primary One registration.
 11. Cashew, The Scala (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/the-scala). Median S$1,991 psf from 13 non-bulk caveats in the 12 months to Nov 2026; 468 units.
-12. Stacked Homes directory, The Scala: [stackedhomes.com](https://directory.stackedhomes.com/condo/the-scala/). 99-year lease from 6 Jan 2010, completed 2013.
-13. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 91.8% at 82 years.
+12. RealSmart, The Scala: [realsmart.sg](https://realsmart.sg/p/the-scala). 99-year lease from 6 Jan 2010, completed 2013.
+13. Singapore Land Authority's leasehold table, based on Bala's table. 96.0% of freehold value at 99 years, 91.8% at 82 years.
