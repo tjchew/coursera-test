@@ -2,7 +2,8 @@
 // this Worker calls it through a service binding (SITE) and adds:
 //   1) an "Articles" link at the top right, 2) a "Latest articles" row just above the TikTok section.
 // Articles come from articles/index.json on GitHub Pages, so new articles appear here automatically.
-// Routes: newlaunch.rsvp/ (live) and newlaunch.rsvp/home-preview (preview, noindex).
+// Routes: newlaunch.rsvp/ (live) and newlaunch.rsvp/home-preview (preview, noindex),
+//         newlaunch.rsvp/robots.txt and newlaunch.rsvp/sitemap.xml (SEO, see below).
 // Rollback: point the newlaunch.rsvp/ route back to the "huathappens" Worker.
 const FEED = "https://tjchew.github.io/coursera-test/articles/index.json";
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -62,9 +63,30 @@ function section(posts) {
 <form class="art-search" action="/articles/" method="get" role="search"><input type="search" name="q" placeholder="Search articles, e.g. Lorong Chuan" aria-label="Search articles"><button type="submit">Search</button></form>
 <div class="art-grid">${cards}</div></section>`;
 }
+// SEO: /robots.txt points Google at /sitemap.xml, which is the articles sitemap plus the homepage and the game.
+const ROBOTS = `User-agent: *
+Allow: /
+Disallow: /home-preview
+
+Sitemap: https://newlaunch.rsvp/sitemap.xml
+`;
+const EXTRA_URLS = ["https://newlaunch.rsvp/", "https://newlaunch.rsvp/huathappens"];
+async function sitemap() {
+  let xml = "";
+  try {
+    const r = await fetch("https://tjchew.github.io/coursera-test/articles/sitemap.xml", { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (r.ok) xml = await r.text();
+  } catch {}
+  if (!xml.includes("</urlset>")) xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n`;
+  const extra = EXTRA_URLS.map(u => `<url><loc>${u}</loc></url>`).join("\n");
+  xml = xml.replace(/(<urlset[^>]*>\n?)/, `$1${extra}\n`);
+  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=300" } });
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    if (url.pathname === "/sitemap.xml") return sitemap();
     const preview = url.pathname === "/home-preview";
     if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
     const up = new URL(request.url); up.pathname = "/";
