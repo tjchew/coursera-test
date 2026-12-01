@@ -6,6 +6,7 @@
 // `node articles-src/build.mjs --preview <slug>` writes articles-src/preview/<slug>.html for any status.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,7 +19,7 @@ const SITE_NAME = "TJ Chew · Singapore new launches explained";
 // <meta name="robots" content="noindex" data-origin-only> that the articles-page Worker strips on newlaunch.rsvp,
 // so only the github.io copy is noindexed. ONLY turn on after the updated cloudflare/articles-page.js is deployed,
 // otherwise newlaunch.rsvp itself would be noindexed.
-const ORIGIN_NOINDEX = false;
+const ORIGIN_NOINDEX = true; // on since 2026-12-01 (live articles-page Worker checked to strip the marker)
 
 // ---------- frontmatter ----------
 function parseFile(text, file) {
@@ -448,6 +449,10 @@ if (pv > -1) {
   writeFileSync(join(OUT, "index.html"), indexPage(live));
   writeFileSync(join(OUT, "index.json"), feed(live));
   cpSync(join(ROOT, "articles-src", "img"), join(OUT, "img"), { recursive: true });
+  // Compress the live copies (articles-src/img stays untouched, so open article PRs never conflict over image bytes).
+  const opt = spawnSync("python3", [join(ROOT, "articles-src", "optimize-images.py"), join(OUT, "img")], { encoding: "utf8" });
+  if (opt.status === 0) process.stdout.write(opt.stdout), process.stderr.write(opt.stderr);
+  else console.warn("WARNING: images not compressed (needs python3 + Pillow: pip install pillow).\n" + (opt.stderr || opt.error || ""));
   writeFileSync(join(OUT, "sitemap.xml"), sitemap(live));
   writeFileSync(join(OUT, "feed.xml"), rssFeed(live));
   for (const p of live) { mkdirSync(join(OUT, p.meta.slug), { recursive: true }); writeFileSync(join(OUT, p.meta.slug, "index.html"), articlePage(p.meta, p.body)); }
