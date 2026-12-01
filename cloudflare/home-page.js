@@ -44,7 +44,7 @@ const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #approach .ap-note strong{display:block;font-family:var(--head);font-size:21px;font-weight:800;margin-bottom:4px}
 #approach .ap-note p{margin:0;font-size:15px;line-height:1.5}
 #approach .ap-note a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink,#1b1433);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow)}`;
-// "My approach" section (structure inspired by a section tj liked; copy is tj's own). Shown on /home-preview only until tj approves.
+// "My approach" section (structure inspired by a section tj liked; copy is tj's own). Live since 1 Dec 2026 (tj approved).
 const STEPS = [
   ["Week 1", "A coffee chat", "You tell me your plans, your family and your timeline. I listen first. No showflat, no pitch."],
   ["Week 1 to 2", "Your numbers, in full", "I work out your budget: cash, CPF, loan, and what happens if rates go up. You see the whole picture before we view anything."],
@@ -103,7 +103,7 @@ export default {
       .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
       .on("section.hero p.role", { element(e) { e.remove(); } })
       .on("section.hero p.h-bio", { text(t) { bio += t.text; if (t.lastInTextNode) { t.replace(bio.replace("HDB upgraders", "upgraders"), { html: true }); bio = ""; } else t.remove(); } })
-      .on("section#reviews", { element(e) { if (preview) e.before(APPROACH, { html: true }); } })
+      .on("section#reviews", { element(e) { e.before(APPROACH, { html: true }); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
       .transform(res);
     const headers = new Headers(out.headers);
