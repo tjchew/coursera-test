@@ -124,6 +124,28 @@ Floor plans are not out yet, so these use typical EC sizes:
 
 We feel a three-bedder priced in the low S$2 million range could meet resistance in Bukit Panjang. Expect CDL to keep the most popular sizes under that line.
 
+## Location: an LRT walk from the Downtown Line
+
+**The LRT.** Jelapang LRT station is about 365m away, roughly a 6 to 8 minute walk.[^6][^7] It is two stops from Bukit Panjang, where you change to the Downtown Line at the integrated transport hub.[^2][^30]
+
+**Into town.** From Bukit Panjang, the Downtown Line reaches Beauty World in 4 stops, Botanic Gardens in 8, Newton in 10 and Bugis in 13. It is a long ride, but a direct one. LTA also plans to link the Downtown Line to the North-South Line with new stations by 2035.[^6]
+
+![From Solano Grand: a short walk to Jelapang, two LRT stops, then the Downtown Line. Schematic, not to scale.[^7][^30]](img/solano-grand-rail-map.jpg)
+
+**Daily needs.** A Sheng Siong is about 166m away, Senja Hawker Centre a couple of minutes' walk, and Greenridge Shopping Centre about 11 minutes on foot. Hillion Mall, Bukit Panjang Plaza and Junction 10 cluster around the MRT station.[^7]
+
+**Green space.** Senja Woods sits right next to the site, and the Bukit Panjang Park Connector runs nearby.[^5][^7]
+
+**Next door.** A Chinese temple is planned beside the site, so expect a buffer on that side.[^2] Some buyers will want to know which stacks face it.
+
+**Height.** At 26 and 27 storeys, Solano Grand is much taller than most recent ECs, including Wynwood Grand at 8 storeys.[^1][^18] Stack and floor will matter more than usual here, so ask which units face the HDB blocks around Senja Road.
+
+**Schools.** By straight-line distance from the site, three primary schools are within 1km: West Spring (about 0.4km), Greenridge (about 0.7km) and West View (about 0.7km).[^2][^31]
+
+![Primary schools within 1km (red) and 1 to 2km (blue), measured in a straight line from the site. Base map © OpenStreetMap contributors; MOE uses its own address data.[^2][^31]](img/solano-grand-schools-map.jpg)
+
+In the 2026 Primary One registration, none of the three schools within 1km needed a ballot in Phase 2C. West Spring had 59 applicants for 61 places, West View 35 for 60, and Greenridge 32 for 103.[^10] West Spring was full in all but name, so if it is your first choice, do not assume next year will be as easy.
+
 ## Blossom Residences: the resale comparison
 
 The comparison every Bukit Panjang buyer will make is **Blossom Residences**, CDL's own 602-unit EC on Segar Road, about 600m away. It obtained TOP in September 2014 and its lease started in March 2011, so about 83 years remain.[^11][^12] Over the six months to March 2026, its resale units averaged about **S$1,289 psf**.[^11]
@@ -219,28 +241,6 @@ Deferred payment fits this sequence neatly. You pay 20% upfront, then the 80% ba
 For a household selling a flat in Senja or Bangkit, the sale proceeds after the outstanding loan and the CPF refund are what decide whether that S$405,000 is covered. Work that number out before the preview. The catch is timing: the balance is due at TOP, but your sale proceeds arrive only when your flat's sale completes. Line the two dates up, and keep a cash buffer in case they slip.
 
 First-timer families earning up to S$12,000 a month may also receive a CPF Housing Grant of up to S$30,000 for an EC bought from the developer.[^29]
-
-## Location: an LRT walk from the Downtown Line
-
-**The LRT.** Jelapang LRT station is about 365m away, roughly a 6 to 8 minute walk.[^6][^7] It is two stops from Bukit Panjang, where you change to the Downtown Line at the integrated transport hub.[^2][^30]
-
-**Into town.** From Bukit Panjang, the Downtown Line reaches Beauty World in 4 stops, Botanic Gardens in 8, Newton in 10 and Bugis in 13. It is a long ride, but a direct one. LTA also plans to link the Downtown Line to the North-South Line with new stations by 2035.[^6]
-
-![From Solano Grand: a short walk to Jelapang, two LRT stops, then the Downtown Line. Schematic, not to scale.[^7][^30]](img/solano-grand-rail-map.jpg)
-
-**Daily needs.** A Sheng Siong is about 166m away, Senja Hawker Centre a couple of minutes' walk, and Greenridge Shopping Centre about 11 minutes on foot. Hillion Mall, Bukit Panjang Plaza and Junction 10 cluster around the MRT station.[^7]
-
-**Green space.** Senja Woods sits right next to the site, and the Bukit Panjang Park Connector runs nearby.[^5][^7]
-
-**Next door.** A Chinese temple is planned beside the site, so expect a buffer on that side.[^2] Some buyers will want to know which stacks face it.
-
-**Height.** At 26 and 27 storeys, Solano Grand is much taller than most recent ECs, including Wynwood Grand at 8 storeys.[^1][^18] Stack and floor will matter more than usual here, so ask which units face the HDB blocks around Senja Road.
-
-**Schools.** By straight-line distance from the site, three primary schools are within 1km: West Spring (about 0.4km), Greenridge (about 0.7km) and West View (about 0.7km).[^2][^31]
-
-![Primary schools within 1km (red) and 1 to 2km (blue), measured in a straight line from the site. Base map © OpenStreetMap contributors; MOE uses its own address data.[^2][^31]](img/solano-grand-schools-map.jpg)
-
-In the 2026 Primary One registration, none of the three schools within 1km needed a ballot in Phase 2C. West Spring had 59 applicants for 61 places, West View 35 for 60, and Greenridge 32 for 103.[^10] West Spring was full in all but name, so if it is your first choice, do not assume next year will be as easy.
 
 ## Who this may suit
 
