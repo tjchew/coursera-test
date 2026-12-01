@@ -149,15 +149,14 @@ function lineBlock(head, rows) {
     g += `<path d="${d}" fill="${a.col}" opacity=".12"/>`;
     // two-sided arrows: the latest gap, and the smallest gap (if it is a different year)
     const mk = "ah" + (++lineId), li = idx[idx.length - 1], mi = idx.reduce((p, i) => (a.v[i] - b.v[i]) < (a.v[p] - b.v[p]) ? i : p, idx[0]);
-    g += `<defs><marker id="${mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#4a4366"/></marker></defs>`;
+    g += `<defs><marker id="${mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e0195f"/></marker></defs>`;
     const arrow = (i, label) => {
       const y1 = Y(a.v[i]) + 4.5, y2 = Y(b.v[i]) - 4.5, mid = (Y(a.v[i]) + Y(b.v[i])) / 2, right = X(i) > W * 0.6, small = Y(b.v[i]) - Y(a.v[i]) < 26;
-      if (small) { g += `<text x="${X(i).toFixed(1)}" y="${(Y(a.v[i]) - 10).toFixed(1)}" text-anchor="middle" class="lgap">${esc(label)} ${f(a.v[i] - b.v[i])}</text>`; if (y2 - y1 > 2) g += `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#4a4366" stroke-width="1.4" marker-start="url(#${mk})" marker-end="url(#${mk})"/>`; return; }
-      if (y2 - y1 > 6) g += `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#4a4366" stroke-width="1.4" marker-start="url(#${mk})" marker-end="url(#${mk})"/>`;
+      if (small) { g += `<text x="${X(i).toFixed(1)}" y="${(Y(a.v[i]) - 10).toFixed(1)}" text-anchor="middle" class="lgap">${esc(label)} ${f(a.v[i] - b.v[i])}</text>`; if (y2 - y1 > 2) g += `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e0195f" stroke-width="1.6" marker-start="url(#${mk})" marker-end="url(#${mk})"/>`; return; }
+      if (y2 - y1 > 6) g += `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e0195f" stroke-width="1.6" marker-start="url(#${mk})" marker-end="url(#${mk})"/>`;
       g += `<text x="${(X(i) + (right ? -7 : 7)).toFixed(1)}" y="${(mid + 3.5).toFixed(1)}" text-anchor="${right ? "end" : "start"}" class="lgap">${esc(label)} ${f(a.v[i] - b.v[i])}</text>`;
     };
     arrow(li, gap);
-    if (mi !== li) arrow(mi, "Smallest");
   }
   for (const s of series) {
     const pts = s.v.map((v, i) => v == null ? null : [X(i), Y(v), v]);
@@ -310,7 +309,7 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .bar-t i.base.bc1{background:#f9c4d6}.bar-t i.base.bc2{background:#ddd4ff}.bar-t i.base.bc3{background:#c6e7f8}.bar-t i.base.bc4{background:#c3eedc}.bar-t i.base.bc5{background:#fde5b5}.bar-t i.base.bc6{background:#e2ddd3}
 .bar-div{border-top:1px dashed rgba(27,20,51,.22);margin:14px 0 10px;padding-top:8px}.bar-div span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .bars>.bar-div:first-child{border-top:0;margin-top:0;padding-top:0}
-.lchart{width:100%;height:auto;display:block;margin:4px 0 6px}.lchart text{font-size:11.5px;fill:var(--muted);font-family:var(--body)}.lchart .lv{font-weight:800;font-size:12.5px}.lchart .lgap{font-weight:700;fill:var(--ink-2);font-size:10px}.lchart .lg{stroke:rgba(27,20,51,.08)}
+.lchart{width:100%;height:auto;display:block;margin:4px 0 6px}.lchart text{font-size:11.5px;fill:var(--muted);font-family:var(--body)}.lchart .lv{font-weight:800;font-size:12.5px}.lchart .lgap{font-weight:800;fill:#e0195f;font-size:10px}.lchart .lg{stroke:rgba(27,20,51,.08)}
 .lkeys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px!important;color:var(--ink-2);margin:0 0 4px!important}.lkeys i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
 .split{display:flex;height:30px;border-radius:9px;overflow:hidden;margin:6px 0 12px}.split i{display:block;height:100%}
 .split-l{list-style:none;padding:0!important;margin:0 0 6px!important}.split-l li{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;font-size:15px!important;margin:0 0 6px!important}.split-l li i{width:12px;height:12px;border-radius:3px}.split-l em{font-style:normal;color:var(--muted);font-size:13px;min-width:34px;text-align:right}

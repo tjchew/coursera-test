@@ -30,12 +30,10 @@ So we went back through the records of **104 past launches**. The ones that cost
 
 For each year, we compared the price per square foot (psf) of new launches with older condos **in the same district**, private condos only. Comparing within the same district keeps it fair: a year with lots of suburban launches would otherwise make new homes look cheap.[^1]
 
-::: line For every S$100 an older condo cost, a new one nearby cost… | New launches went from S$126 in 2016 to S$158 in 2023, and S$145 today | Private condos, not ECs. Price psf of new launches against resale in the same district, with resale set at S$100 each year. 2026 is January to September.[^1]
+::: line How much more a new launch cost than resale nearby | The gap more than doubled from 2016 to 2023, and is still about 45% | Private condos, not ECs. New-launch price psf compared with resale in the same district. 2026 is January to September.[^1]
 x | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
-format | S${v}
-gap | Gap
-New launch | c2 | 137 | 126 | 135 | 131 | 144 | 135 | 145 | 152 | 158 | 158 | 136 | 145
-Resale nearby | c4 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100
+format | {v}%
+Extra cost of new over resale | hl | 37 | 26 | 35 | 31 | 44 | 35 | 45 | 52 | 58 | 58 | 36 | 45
 :::
 
 Why did the gap shrink after 2024? New launches did not get cheaper. Older condos caught up.
@@ -73,7 +71,14 @@ Cost 24% to 39% more, 35 launches | 2.3 | +2.3% a year | c3
 Cost 40% or more, 35 launches | 1.7 | +1.7% a year | c2
 :::
 
-Put in dollars: a typical S$1 million home in the cheapest group is worth about **S$1.35 million** today. In the most expensive group, about **S$1.17 million**.[^1]
+Here is what that difference looks like. Two buyers each pay **S$1.5 million** for a new condo. The first buys at a launch priced close to resale nearby. The second buys at a launch that cost 40% or more over resale. Both hold for ten years, and each home rises at its group's typical rate.
+
+::: key Same price, same ten years, different launch
+- **Buyer A, launch close to resale (2.7% a year):** home worth about **S$1.96 million**
+- **Buyer B, launch 40%+ over resale (1.7% a year):** home worth about **S$1.78 million**
+- **Difference:** about **S$180,000**, for the same money paid on day one
+~ Simple arithmetic on each group's typical yearly rise, before costs. Not a forecast.[^1]
+:::
 
 It is a pattern, not a rule. Some expensive launches did well and some cheap ones did not. The expensive group also launched more recently, so it has had less time to grow.
 
@@ -83,15 +88,25 @@ The 2019 and 2020 launches are the clearest warning. They cost about **43% more*
 
 We also looked at about **111,000** condo resales to see how often sellers sold for more than they paid. It depends a lot on how long they held.[^1]
 
-::: line Sellers who sold for more than they paid | The worst odds were for sellers who held 6 to 10 years | About 111,000 private condo and EC resales. Sale price above purchase price, before costs.[^1]
-x | Under 3 | 3–6 | 6–8 | 8–10 | 10–15 | 15–20 | 20+
-format | {v}%
-Years held | c2 | 86.6 | 86.6 | 83.8 | 84.5 | 86.7 | 95.8 | 99.8
-:::
+| How long they held, or how they bought | Sold for more than they paid |
+|---|---|
+| Under 3 years | 86.6% |
+| 3 to 6 years | 86.6% |
+| **6 to 8 years** | **83.8%** |
+| **8 to 10 years** | **84.5%** |
+| 10 to 15 years | 86.7% |
+| 15 to 20 years | 95.8% |
+| 20 years or more | 99.8% |
+| *By how they bought* | |
+| Bought from the developer | 88.1% |
+| Bought resale | 84.5% |
+| **Bought a sub sale** | **68.7%** |
+
+~ About 111,000 private condo and EC resales. Sale price above purchase price, before costs.[^1]
 
 By year 6 to 10, your condo is no longer new, but the next round of launches is. Your buyer compares your unit with both. Owners who held for 15 years or more almost always sold for more than they paid.[^1]
 
-One group did worse than everyone else: **sub-sale** buyers, who bought a new launch from its first owner before it was completed. Only about **69%** of them sold for more than they paid, against **88%** of people who bought from the developer and **85%** of resale buyers.[^1] They paid the premium, plus the first owner's profit, and then watched the premium fade.
+One group did worse than everyone else: **sub-sale** buyers, who bought a new launch from its first owner before it was completed. Only about **69%** of them sold for more than they paid, the lowest in the table.[^1] They paid the premium, plus the first owner's profit, and then watched the premium fade.
 
 ## What it means in dollars
 
