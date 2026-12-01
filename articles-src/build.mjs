@@ -82,6 +82,8 @@ function markdown(md) {
       if (kind === "split") { out.push(splitBlock(title, buf)); continue; }
       if (kind === "pie") { out.push(pieBlock(title, buf)); continue; }
       if (kind === "score") { out.push(scoreBlock(title, buf)); continue; }
+      if (kind === "cols") { out.push(colsBlock(title, buf)); continue; }
+      if (kind === "tiles") { out.push(tilesBlock(title, buf)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -218,6 +220,49 @@ function barsBlock(head, rows) {
   const bars = items.map(x => x.divider ? `<div class="bar-div">${x.label ? `<span>${inline(x.label)}</span>` : ""}</div>` : `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base${x.cls && x.cls !== "hl" && x.cls !== "mu" ? " b" + x.cls : ""}" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.cls}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
   return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="bars">${bars}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
+// ::: cols Eyebrow | Caption | Note under chart        (vertical column chart)
+// Label | value | shown text | colour flag (c1..c6, hl, muted). "--- Group label" starts a new group.
+function colsBlock(head, rows) {
+  const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
+  const groups = []; let g = null;
+  for (const r of rows.filter(r => r.trim())) {
+    const d = r.match(/^---\s*(.*)$/); if (d) { groups.push(g = { label: d[1], items: [] }); continue; }
+    if (!g) groups.push(g = { label: "", items: [] });
+    const [label, v, shown, fl] = r.split("|").map(c => (c || "").trim());
+    g.items.push({ label, v: Number(v), shown: shown || v, col: COLS[fl] || COLS.c2 });
+  }
+  const max = Math.max(...groups.flatMap(x => x.items.map(i => i.v))) * 1.08;
+  const html = groups.map(x => `<div class="colg" style="flex:${x.items.length}"><div class="cols">${x.items.map(i => `<div class="col"><b>${inline(i.shown)}</b><i style="height:${(i.v / max * 100).toFixed(1)}%;background:${i.col}"></i></div>`).join("")}</div><div class="colg-n">${x.items.map(i => `<span>${inline(i.label)}</span>`).join("")}</div>${x.label ? `<p class="colg-l">${inline(x.label)}</p>` : ""}</div>`).join("");
+  return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="colw">${html}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
+}
+// ::: tiles Heading (optional)                          (icon cards in a grid)
+// icon | colour flag | small label | big title | text   icons: ec, family, train, city, river, calendar, tag, key, lock, coins, home, leaf
+const ICONS = {
+  ec: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  family: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6"/><path d="M14 20c0-2.8 1.4-4.6 3-4.6s3.5 1.8 3.5 4.6"/>',
+  train: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13" r=".8"/><circle cx="15" cy="13" r=".8"/><path d="M8 20l2-4M16 20l-2-4"/>',
+  city: '<path d="M3 21V9l6-3v15"/><path d="M9 21V4l8 3v14"/><path d="M17 21v-9l4 2v7"/><path d="M2 21h20"/>',
+  river: '<path d="M2 8c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"/><path d="M2 13c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"/><path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+  coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  leaf: '<path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+};
+const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.home}</svg>`;
+function tilesBlock(heading, rows) {
+  const t = rows.filter(r => r.trim()).map(r => { const [ic, fl, small, big, text] = r.split("|").map(c => (c || "").trim()); return { ic, col: COLS[fl] || COLS.c2, small, big, text }; });
+  return `<section class="tiles">${heading ? `<p class="tiles-h">${inline(heading)}</p>` : ""}<div class="tiles-g">${t.map(x => `<div class="tile" style="--tc:${x.col}"><span class="tile-i">${icon(x.ic)}</span><div>${x.small ? `<p class="tile-s">${inline(x.small)}</p>` : ""}<p class="tile-b">${inline(x.big)}</p>${x.text ? `<p class="tile-t">${inline(x.text)}</p>` : ""}</div></div>`).join("")}</div></section>`;
+}
+// Backlinks: a hub post (frontmatter `hub: true`) that links to /articles/<slug>/ gets a link back from that article,
+// once the hub is published (or in previews).
+function backlinks(meta) {
+  const hubs = (typeof posts === "undefined" ? [] : posts).filter(p => p.meta.hub && p.meta.slug !== meta.slug
+    && (p.meta.status === "published" || PREVIEW) && p.body.includes(`/articles/${meta.slug}/`));
+  return hubs.map(h => `<aside class="box box-note related"><p class="box-t">Comparing launches?</p><p>See how ${esc(meta.project || "this project")} lines up against the other launches on our calendar: <a href="/articles/${h.meta.slug}/">${inline(h.meta.title)}</a>.</p></aside>`).join("");
+}
 // ::: score Status note (optional, e.g. "Provisional: price list due 14 Jan 2027")
 // Criterion | score 1-5 | evidence with numbers | what would change the score (optional)
 // + Suits | who it suits          - Think harder if | who should pause
@@ -337,6 +382,19 @@ a.card:hover{transform:translateY(-4px)}
 a.card .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pink-d)}
 a.card h3{margin:0;font-size:22px;line-height:1.15}a.card p{margin:0;color:var(--ink-2);font-size:15px}
 a.card .more{margin-top:auto;font-weight:700;font-size:14px}
+.colw{display:flex;gap:18px;align-items:stretch}.colg{min-width:0}.cols{display:flex;gap:8px;height:230px;align-items:stretch;border-bottom:2px solid #e9e3f2}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;text-align:center}
+.col b{font-size:13px;margin-bottom:4px;white-space:nowrap}.col i{display:block;width:100%;max-width:56px;border-radius:10px 10px 0 0}
+.col span{display:none}.colg .cols + .colg-l{margin:0}
+.colg-n{display:flex;gap:8px;min-height:2.7em}.colg-n span{flex:1;font-size:12px;line-height:1.25;text-align:center;color:var(--muted);margin-top:6px;min-width:0}
+.colg-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--muted);text-align:center;margin:6px 0 0!important;border-top:1px dashed #d9d1e6;padding-top:6px}
+@media(max-width:520px){.colw{gap:8px}.cols,.colg-n{gap:4px}.colg-n span{font-size:10px}.col b{font-size:10.5px}.chart .colg-l{font-size:9.5px;letter-spacing:.8px}}
+.tiles{margin:26px 0}.tiles-h{font-family:var(--head);font-weight:800;font-size:17px;margin:0 0 10px!important}
+.tiles-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--tc)}
+.tile-i{flex:none;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--tc) 14%,#fff);display:grid;place-items:center}
+.tile-i svg{width:26px;height:26px;fill:none;stroke:var(--tc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile p{margin:0!important}.tile-s{font-size:12px;color:var(--muted);font-weight:600}.tile-b{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:2px 0 4px!important}.tile-t{font-size:14.5px;line-height:1.5}
 .chart{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;margin:26px 0}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-d);margin:0 0 4px!important}
 .chart-c{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:0 0 14px!important}
@@ -478,7 +536,8 @@ ${toc.length > 2 ? (() => {
 ${(() => {
   const cta = `<section class="cta"><img class="cta-face" src="${FACE}" alt="TJ Chew, property agent" loading="lazy"><div><h2>Want the numbers for your situation?</h2><p>Tell me your budget and timeline and I'll walk you through whether this launch fits, with no hard sell.</p><a class="btn wa" href="${WA}?text=${encodeURIComponent(`Hi TJ, I read your article on ${meta.project || meta.title}`)}">WhatsApp TJ</a></div></section>`;
   const h = sourcesIds(html);
-  return h.includes('<h2 id="sources">') ? h.replace('<h2 id="sources">', cta + '\n<h2 id="sources">') : h + cta;
+  const bl = backlinks(meta);
+  return h.includes('<h2 id="sources">') ? h.replace('<h2 id="sources">', bl + cta + '\n<h2 id="sources">') : h + bl + cta;
 })()}
 ${DISCLAIMER}
 </article></div>`;
