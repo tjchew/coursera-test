@@ -2,15 +2,15 @@
 title: "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it"
 seo_title: "Wynwood Grand EC Review: Price, Land Cost, MOP, Schools"
 slug: wynwood-grand
-date: 2026-12-07
+date: 2026-12-03
 category: New launch
 project: Wynwood Grand
 description: "One of the last few ECs sold under the old rules: 5-year MOP, deferred payment and the S$16,000 income ceiling. ECs that paid about the same for their land launched at S$1,650 to S$1,900 psf. Here is what that means for Woodlands Drive 17."
 seo_description: "Wynwood Grand EC (Woodlands Drive 17, D25): 430 units by CDL. Land at S$782 psf ppr, likely launch psf, old vs new EC rules, schools within 1km."
 keywords: Wynwood Grand, Wynwood Grand EC, Woodlands Drive 17 EC, Woodlands South MRT, Woodlands EC, CDL EC, D25 new launch, executive condo 2026
 cover: img/wynwood-grand-cover.jpg
-cover_alt: Illustration of low-rise apartment blocks and an elevated train at sunset
-cover_credit: "Illustration: TJ Chew. Not the project site or the developer's artist's impression."
+cover_alt: Artist's impression of Wynwood Grand's eight-storey blocks around a long pool at dusk
+cover_credit: "Artist's impression: City Developments Limited."
 status: draft
 ---
 
@@ -45,15 +45,20 @@ S$782 | Land cost, psf ppr (Aug 2025)
 | Payment schemes | Normal payment scheme or deferred payment scheme[^27] |
 | Prices | Price list not released; prices on display from 14 Jan 2027[^17] |
 
-![The site sits on Woodlands Drive 17, between the Seletar Expressway and Woodlands South MRT, with Innova Primary and Christ Church Secondary nearby. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
+![The site (outlined in red) sits on Woodlands Drive 17, between the Seletar Expressway and Woodlands South MRT, next to Woodlands Healing Garden. Boundary approximate; map for illustration.[^29]](img/wynwood-grand-land-map.jpg)
+
+![The wider area: Woodlands Central, the MRT lines and the RTS Link to the north. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
 
 ## Five bids, and a winning margin of S$600,000
 
 HDB launched the Woodlands Drive 17 site for tender in April 2025. It closed on 5 August 2025 with five bids and was awarded to CDL on 26 August 2025.[^1][^2]
 
-::: bars Woodlands Drive 17 EC tender, Aug 2025 | CDL won by 0.17%, about S$600,000 on a S$361 million site | Bids in S$ psf ppr. Three other bids, from TID Residential, Hoi Hup-Sunway and EL Development, were lower; amounts not published in the sources I checked.[^1][^2]
+::: bars Woodlands Drive 17 EC tender, Aug 2025 | CDL won by 0.17%, about S$600,000 on a S$361 million site | Bids in S$ psf ppr. HDB publishes only the winning bid; the runner-up's figure was reported in the press, and the other three amounts were not published.[^1][^2][^30]
 CDL | 782 | S$782 (S$360.9m) | hl
 Sim Lian Land and Sim Lian Development | 781 | S$781 (S$360.3m) | c2
+TID Residential | 0 | Lower; amount not published | c2
+Hoi Hup Realty and Sunway Developments | 0 | Lower; amount not published | c2
+EL Development | 0 | Lower; amount not published | c2
 :::
 
 That is a very close finish. The two top bidders valued the site almost identically, which tells you the price was not one developer's overreach. It was the market's view in mid-2025.
@@ -104,7 +109,7 @@ Rivelle Tampines, Mar 2026 | 1893 | S$1,893 | c2
 Wynwood Grand | 1840-1925 | about S$1,840 to S$1,925 | hl
 :::
 
-Analysts are in the same area. One agency research head expected a starting price just above S$1,800 psf and an average of S$1,900 to S$2,000 psf. Another put the launch at about S$1,750 to S$1,850 psf (both January 2026).[^3]
+Analysts are in the same area. One agency research head expected a starting price just above S$1,800 psf and an average of S$1,900 to S$2,000 psf. Another put the launch at about S$1,750 to S$1,850 psf.[^3]
 
 For context, CDL's own Norwood Grand, a private condo in the same part of Woodlands, sold 84% of its 348 units at an average of **S$2,067 psf** on its launch weekend in October 2024.[^20] A Wynwood Grand average of S$1,840 to S$1,925 psf would be only about 7% to 11% below that. ECs have traditionally been priced well below nearby private launches, so this narrower gap is worth noting.
 
@@ -241,7 +246,7 @@ In the 2026 Primary One registration, none of the three schools within 1km neede
 
 **Consider carefully if** your household income is near the ceiling but your savings and HDB sale proceeds are modest. The loan cap above will decide your budget before the price list does. Also note that about 560 more EC homes are coming next door on the Sim Lian site, likely in 2027.[^3] That is more choice for you now, and more competition when you sell.
 
-If you do not qualify for an EC, Woodlands and the north still have options. My look at [Chencharu Central Residences](/articles/chencharu-central-residences/) in Khatib covers a private launch in Khatib that previews in January.
+If you do not qualify for an EC, Woodlands and the north still have options. My article on Chencharu Central Residences, a private launch in Khatib that previews in January, is out on 7 December.
 
 ::: warn Check these before you commit
 - The final price list, against the S$1,840 to S$1,925 psf range above
@@ -302,3 +307,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 27. CDL, Wynwood Grand project briefing (Nov 2026; subject to change). Address, lease start, blocks and storeys, units, unit mix and sizes, car park, vacant possession date, deferred payment scheme, facilities, distance to the Seletar Expressway, acoustic blinds, orientation, MRT stops, Sports School relocation.
 28. CDL, Wynwood Grand floor plans (27 Nov 2026). Unit sizes.
 29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
+30. HDB, "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). Winning tenderer CDL Divine Pte Ltd, S$360,899,000, five tenderers.
