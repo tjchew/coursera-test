@@ -27,6 +27,17 @@ S$771 | Land cost, psf ppr (Aug 2025)
 13 Feb 2027 | Booking day (subject to change)
 :::
 
+::: score Provisional: price list out 11 Feb 2027. Scored on my S$1,810 to S$1,900 psf estimate.
+Price vs similar land | 3 | ECs on similar land launched at 2.35 to 2.46 times land cost, which puts Solano Grand at about S$1,810 to S$1,900 psf. No price list yet, so this sits in the middle.
+Price vs older homes nearby | 4 | After harmonisation and a lease top-up, Blossom Residences is about S$1,409 psf. The gap of S$400 to S$490 psf works out to about S$33 to S$40 for each year of Blossom's age.
+MRT and transport | 4 | Jelapang LRT about 365m away, two stops from the Downtown Line at Bukit Panjang. LRT, not MRT, so one point lower.
+Schools | 5 | Three primary schools within 1km: West Spring, Greenridge and West View.
+Daily living | 4 | Sheng Siong about 166m away and Senja Hawker Centre a short walk. A temple is planned next door, and the Kranji Expressway runs beside the site.
+Holding and exit | 4 | Old EC rules: 5-year MOP, fully private after 10 years. Bukit Panjang's first new EC since 2011, so little direct competition.
++ Suits | Bukit Panjang and Choa Chu Kang upgraders who want deferred payment and the 5-year MOP without leaving the area.
+- Think harder if | Your household earns near the S$16,000 ceiling but cannot put in about S$755,000 cash and CPF for a 3-bedroom.
+:::
+
 ## The project at a glance
 
 | | |
