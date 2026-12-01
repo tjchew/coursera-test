@@ -30,10 +30,12 @@ So we went back through the records of **104 past launches**. The ones that cost
 
 For each year, we compared the price per square foot (psf) of new launches with older condos **in the same district**, private condos only. Comparing within the same district keeps it fair: a year with lots of suburban launches would otherwise make new homes look cheap.[^1]
 
-::: line How much more a new launch cost than resale nearby | The gap more than doubled from 2016 to 2023, and is still about 45% | Private condos, not ECs. New-launch price psf compared with resale in the same district. 2026 is January to September.[^1]
+::: line For every S$100 an older condo cost, a new one nearby cost… | New launches went from S$126 in 2016 to S$158 in 2023, and S$145 today | Private condos, not ECs. Price psf of new launches against resale in the same district, with resale set at S$100 each year. 2026 is January to September.[^1]
 x | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
-format | {v}%
-Extra cost of new over resale | hl | 37 | 26 | 35 | 31 | 44 | 35 | 45 | 52 | 58 | 58 | 36 | 45
+format | S${v}
+gap | Gap
+New launch | c2 | 137 | 126 | 135 | 131 | 144 | 135 | 145 | 152 | 158 | 158 | 136 | 145
+Resale nearby | c4 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100
 :::
 
 Why did the gap shrink after 2024? New launches did not get cheaper. Older condos caught up.
@@ -71,7 +73,7 @@ Cost 24% to 39% more, 35 launches | 2.3 | +2.3% a year | c3
 Cost 40% or more, 35 launches | 1.7 | +1.7% a year | c2
 :::
 
-One percentage point a year does not sound like much. Over the years since launch, it added up: the cheapest group rose about **35%** in total, the most expensive about **17%**.[^1]
+Put in dollars: a typical S$1 million home in the cheapest group is worth about **S$1.35 million** today. In the most expensive group, about **S$1.17 million**.[^1]
 
 It is a pattern, not a rule. Some expensive launches did well and some cheap ones did not. The expensive group also launched more recently, so it has had less time to grow.
 
