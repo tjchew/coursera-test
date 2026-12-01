@@ -135,6 +135,26 @@ Using the unit sizes in the developer's floor plans:[^27][^28]
 5-bedroom Premium, 1,313 sq ft | 22 | 22 units
 :::
 
+## Location: two stops from Johor Bahru
+
+**The MRT.** Woodlands South station on the Thomson-East Coast Line is about 310m from the site, roughly a 5 to 7 minute walk.[^4][^5] It is one stop from Woodlands Regional Centre and two stops from Woodlands North, the terminal of the RTS Link to Johor Bahru. LTA now expects RTS passenger service to start in February 2027.[^4][^16]
+
+**The neighbourhood.** Woodlands Health Campus is about 370m away, and Christ Church Secondary is within about 250m.[^4] The Singapore Sports School next door is due to move to the Kallang precinct, so what replaces it is worth watching.[^27]
+
+**The expressway.** The site's southern edge runs along the Seletar Expressway. CDL puts the nearest block about 52m from it and provides acoustic blinds on the balconies of the units facing it.[^27] South-facing units look across the expressway towards the Central Catchment Nature Reserve.
+
+**Orientation.** CDL says 84% of units face north or south.[^27] That means less afternoon sun through your windows.
+
+**Further along the line.** The Thomson-East Coast Line reaches Caldecott in 6 stops, Orchard in 10 and Outram Park in 13.[^27]
+
+![Wynwood Grand is one stop from Woodlands Regional Centre and two stops from the RTS Link to Johor Bahru. Schematic, not to scale.[^16][^27]](img/wynwood-grand-rail-map.jpg)
+
+**Schools.** By straight-line distance from the site, three primary schools are within 1km: Innova (0.4km), Woodgrove (0.8km) and Si Ling (1.0km).[^4]
+
+![Primary schools within 1km (red) and 1 to 2km (blue), measured in a straight line from the site. Indicative only: MOE uses the official address and OneMap.[^4][^29]](img/wynwood-grand-schools-map.jpg)
+
+In the 2026 Primary One registration, none of the three schools within 1km needed a ballot in Phase 2C. Innova had 69 applicants for 123 places, Woodgrove 85 for 94, and Si Ling 33 for 86.[^4] Si Ling sits right at the 1km mark, so check its distance once the official address is out.
+
 ## Bellewoods: the resale comparison
 
 The comparison buyers will make first is **Bellewoods**, a 561-unit EC on Woodlands Avenue 5, completed in March 2017 with about 86 years of lease left.[^25] Over the last six months, its resale units averaged about **S$1,339 psf**.[^25]
@@ -230,26 +250,6 @@ The deferred payment scheme fits this sequence well. You pay 20% upfront, then t
 The catch is timing. The balance is due at TOP, but the money from your HDB sale arrives only when that sale completes. Plan the sale so the two dates land close together, and keep a cash buffer in case they do not. Under the normal payment scheme, progress payments start during construction, so you would need more cash before your HDB flat is sold.
 
 First-timer families earning up to S$12,000 a month may receive a CPF Housing Grant of up to S$30,000 for an EC bought from the developer.[^24] Helpful, but small next to a S$1.7 million price tag.
-
-## Location: two stops from Johor Bahru
-
-**The MRT.** Woodlands South station on the Thomson-East Coast Line is about 310m from the site, roughly a 5 to 7 minute walk.[^4][^5] It is one stop from Woodlands Regional Centre and two stops from Woodlands North, the terminal of the RTS Link to Johor Bahru. LTA now expects RTS passenger service to start in February 2027.[^4][^16]
-
-**The neighbourhood.** Woodlands Health Campus is about 370m away, and Christ Church Secondary is within about 250m.[^4] The Singapore Sports School next door is due to move to the Kallang precinct, so what replaces it is worth watching.[^27]
-
-**The expressway.** The site's southern edge runs along the Seletar Expressway. CDL puts the nearest block about 52m from it and provides acoustic blinds on the balconies of the units facing it.[^27] South-facing units look across the expressway towards the Central Catchment Nature Reserve.
-
-**Orientation.** CDL says 84% of units face north or south.[^27] That means less afternoon sun through your windows.
-
-**Further along the line.** The Thomson-East Coast Line reaches Caldecott in 6 stops, Orchard in 10 and Outram Park in 13.[^27]
-
-![Wynwood Grand is one stop from Woodlands Regional Centre and two stops from the RTS Link to Johor Bahru. Schematic, not to scale.[^16][^27]](img/wynwood-grand-rail-map.jpg)
-
-**Schools.** By straight-line distance from the site, three primary schools are within 1km: Innova (0.4km), Woodgrove (0.8km) and Si Ling (1.0km).[^4]
-
-![Primary schools within 1km (red) and 1 to 2km (blue), measured in a straight line from the site. Indicative only: MOE uses the official address and OneMap.[^4][^29]](img/wynwood-grand-schools-map.jpg)
-
-In the 2026 Primary One registration, none of the three schools within 1km needed a ballot in Phase 2C. Innova had 69 applicants for 123 places, Woodgrove 85 for 94, and Si Ling 33 for 86.[^4] Si Ling sits right at the 1km mark, so check its distance once the official address is out.
 
 ## Who this may suit
 
