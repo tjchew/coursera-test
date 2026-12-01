@@ -1,0 +1,34 @@
+# TJ's scorecard
+
+A fixed-format score card for project articles (new launches, ECs, and resale project reviews). It sits right after the `::: stats` row so a reader gets the verdict in one screen on a phone, then reads the article for the reasons.
+
+## Syntax
+
+```
+::: score Provisional: price list not out yet. Scored on my S$2,380 psf estimate.
+Price vs similar land | 3 | Evidence with numbers. | What would change the score (optional)
+Price vs older homes nearby | 4 | ...
+MRT and transport | 5 | ...
+Schools | 4 | ...
+Daily living | 4 | ...
+Holding and exit | 3 | ...
++ Suits | Who it suits, one line.
+- Think harder if | Who should pause, one line.
+:::
+```
+
+- Always the same six criteria, in this order, each scored 1 to 5 (total out of 30). The build adds a "How the scores work" panel with the thresholds below (`SCORE_RUBRIC` in `build.mjs`).
+- Every score needs a number from the article in its evidence line (psf, %, metres, applicants vs places). No adjectives without a figure.
+- Before the price list: say "Provisional" in the note, score price on the article's estimate, and give the price at which the score moves ("Rises to 4 if the launch average is below S$2,450 psf"). Re-score when prices are out and add `updated:`.
+- No buy/avoid verdicts and no "best buy" language (CEA). "Suits" and "Think harder if" describe buyers, not the project.
+
+## Thresholds
+
+| Criterion | How it is scored |
+|---|---|
+| Price vs similar land | Launch psf against launches that paid about the same for land, like for like (condo, integrated or EC). 5: >5% below their range. 4: below. 3: within. 2: up to 5% above. 1: >5% above. |
+| Price vs older homes nearby | Condo: location premium from the rebuilt-equivalent method (REBUILT_EQUIVALENT.md). 5: below −5%. 4: −5% to +5%. 3: +5% to +10%. 2: +10% to +15%. 1: above +15%. EC: new-building premium per year of the older EC's age after +5% harmonisation and lease top-up. 5: <S$40. 4: S$40–55. 3: S$55–70. 2: S$70–85. 1: >S$85. |
+| MRT and transport | Walk to nearest MRT. 5: ≤400m. 4: ≤600m. 3: ≤900m. 2: ≤1.2km. 1: further. +1 (max 5) for a bus interchange or MRT link on site. |
+| Schools | Primary schools within 1km and latest Phase 2C result (sgschooling.com). 5: two or more, no ballot. 4: one, no ballot. 3: within 1km but balloted. 2: only 1–2km away. 1: none within 2km. |
+| Daily living | Food, groceries, healthcare within a short walk vs noise sources near the blocks (expressway, air base, rail viaduct, bus interchange). 5: on site or ≤300m, no major noise. 4: close, one manageable noise source. 3: within 1km, or noise affecting many stacks. 2–1: weaker on both. |
+| Holding and exit | MOP/privatisation rules, competing supply nearby, who you will sell to. 5: no restriction, little supply. 4: short restriction or modest supply. 3: long restriction or large supply (incl. new HDB). 2–1: both. |
