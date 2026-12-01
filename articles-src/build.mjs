@@ -50,6 +50,8 @@ function inline(s) {
   s = s.replace(/\[\^(\d+)\]/g, '<sup class="cite"><a href="#src-$1">[$1]</a></sup>');
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  // colour marks: {red}text{/red}, {green}text{/green}; highlighted + bold: {hl-red}text{/hl-red}, {hl-green}text{/hl-green}
+  s = s.replace(/\{(red|green|hl-red|hl-green)\}([\s\S]*?)\{\/\1\}/g, '<span class="t-$1">$2</span>');
   return s;
 }
 function slugify(s) { return s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -77,6 +79,7 @@ function markdown(md) {
       if (kind === "bars") { out.push(barsBlock(title, buf)); continue; }
       if (kind === "line") { out.push(lineBlock(title, buf)); continue; }
       if (kind === "split") { out.push(splitBlock(title, buf)); continue; }
+      if (kind === "pie") { out.push(pieBlock(title, buf)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -180,6 +183,16 @@ function splitBlock(head, rows) {
   const seg = it.map(x => `<i style="width:${Math.max(x.v / tot * 100, 1.2).toFixed(1)}%;background:${x.col}"></i>`).join("");
   const leg = it.map(x => `<li><i style="background:${x.col}"></i><span>${inline(x.l)}</span><b>${inline(x.sh)}</b><em>${Math.round(x.v / tot * 100)}%</em></li>`).join("");
   return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="split">${seg}</div><ul class="split-l">${leg}</ul>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
+}
+// ::: pie Eyebrow | Caption | Note | Centre text (optional)
+// Label | value | shown text | colour flag      (a donut showing what a total is made of)
+function pieBlock(head, rows) {
+  const [eyebrow, caption, note, centre] = head.split("|").map(c => (c || "").trim());
+  const it = rows.filter(r => r.trim()).map(r => { const [l, v, sh, fl] = r.split("|").map(x => x.trim()); return { l, v: Number(v), sh: sh || v, col: fl === "hl" ? "#ff3d7f" : COLS[fl] || COLS.c2 }; });
+  const tot = it.reduce((a, b) => a + b.v, 0); let acc = 0;
+  const stops = it.map(x => { const a0 = acc; acc += x.v / tot * 100; return `${x.col} ${a0.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(",");
+  const leg = it.map(x => `<li><i style="background:${x.col}"></i><span>${inline(x.l)}</span><b>${inline(x.sh)}</b><em>${Math.round(x.v / tot * 100)}%</em></li>`).join("");
+  return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="pie" role="img" aria-label="${esc(caption || eyebrow)}" style="background:conic-gradient(${stops})">${centre ? `<span>${inline(centre)}</span>` : ""}</div><ul class="split-l">${leg}</ul>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
 // ::: stats            (one per line: "Big number | label")
 function statsBlock(rows) {
@@ -313,6 +326,8 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .lkeys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px!important;color:var(--ink-2);margin:0 0 4px!important}.lkeys i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
 .split{display:flex;height:30px;border-radius:9px;overflow:hidden;margin:6px 0 12px}.split i{display:block;height:100%}
 .split-l{list-style:none;padding:0!important;margin:0 0 6px!important}.split-l li{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;font-size:15px!important;margin:0 0 6px!important}.split-l li i{width:12px;height:12px;border-radius:3px}.split-l em{font-style:normal;color:var(--muted);font-size:13px;min-width:34px;text-align:right}
+.pie{width:190px;height:190px;border-radius:50%;margin:8px auto 16px;position:relative;display:grid;place-items:center}.pie::before{content:"";position:absolute;inset:34px;border-radius:50%;background:#fff}.pie span{position:relative;font-family:var(--head);font-weight:800;font-size:17px;text-align:center;line-height:1.2;max-width:110px}
+.t-red{color:#d1173f}.t-green{color:#12875f}.t-hl-red{color:#b3122f;background:#ffe1e6;font-weight:800;padding:2px 7px;border-radius:6px}.t-hl-green{color:#0d6e4c;background:#d6f5e7;font-weight:800;padding:2px 7px;border-radius:6px}
 .chart figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
 .stat{background:linear-gradient(120deg,#e0195f 0%,#f2631c 100%);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}

@@ -54,7 +54,7 @@ The premium is not money thrown away. With a new launch, you get a **fresh 99-ye
 
 In our [Chencharu Central Residences article](/articles/chencharu-central-residences/), we worked out what The Wisteria in Yishun would sell for if it were torn down and rebuilt today. The answer was about **S$1,010 psf** more than its resale price. Almost all of that was for the new building, not for the extra years of lease.[^2][^3]
 
-::: split What S$1,010 psf extra buys you | Nearly all of it is the price of "new" | The Wisteria today vs the same condo rebuilt on today's land. Details in our Chencharu article.[^2][^3]
+::: pie What S$1,010 psf extra buys you | Nearly all of it is the price of "new" | The Wisteria today vs the same condo rebuilt on today's land. Details in our Chencharu article.[^2][^3] | S$1,010 psf extra
 New building, facilities, pay-in-stages | 990 | S$990 psf | hl
 Extra years of lease | 20 | S$20 psf | c4
 :::
@@ -66,16 +66,16 @@ And "new" does not stay new.
 We followed every private launch that has had at least five resales in the past year: 104 projects. For each one, we compared what owners pay today with the launch price, and sorted them into three groups by how much more they cost than older condos nearby when they launched.[^1]
 
 ::: bars Yearly price rise, from launch to today | The cheaper the launch was against resale, the faster it rose | 104 private launches. Typical (middle) project in each group.[^1]
-Cost up to 23% more than resale, 34 launches | 2.7 | +2.7% a year | c4
-Cost 24% to 39% more, 35 launches | 2.3 | +2.3% a year | c3
-Cost 40% or more, 35 launches | 1.7 | +1.7% a year | c2
+< 23% over resale (34 launches) | 2.7 | +2.7% a year | c4
+24% to 39% over resale (35 launches) | 2.3 | +2.3% a year | c3
+> 40% over resale (35 launches) | 1.7 | +1.7% a year | c2
 :::
 
 Here is what that difference looks like. Two buyers each pay **S$1.5 million** for a new condo. The first buys at a launch priced close to resale nearby. The second buys at a launch that cost 40% or more over resale. Both hold for ten years, and each home rises at its group's typical rate.
 
 ::: key Same price, same ten years, different launch
-- **Buyer A, launch close to resale (2.7% a year):** home worth about **S$1.96 million**
-- **Buyer B, launch 40%+ over resale (1.7% a year):** home worth about **S$1.78 million**
+- **Buyer A, buys a new launch close to resale prices (~2.7% growth a year):** home worth about **S$1.96 million**
+- **Buyer B, buys a new launch 40%+ over resale prices (~1.7% growth a year):** home worth about **S$1.78 million**
 - **Difference:** about **S$180,000**, for the same money paid on day one
 ~ Simple arithmetic on each group's typical yearly rise, before costs. Not a forecast.[^1]
 :::
@@ -88,7 +88,7 @@ The 2019 and 2020 launches are the clearest warning. They cost about **43% more*
 
 We also looked at about **111,000** condo resales to see how often sellers sold for more than they paid. It depends a lot on how long they held.[^1]
 
-| How long they held, or how they bought | Sold for more than they paid |
+| How long they held | Sold for more than they paid |
 |---|---|
 | Under 3 years | 86.6% |
 | 3 to 6 years | 86.6% |
@@ -96,11 +96,8 @@ We also looked at about **111,000** condo resales to see how often sellers sold 
 | **8 to 10 years** | **84.5%** |
 | 10 to 15 years | 86.7% |
 | 15 to 20 years | 95.8% |
-| 20 years or more | 99.8% |
-| *By how they bought* | |
-| Bought from the developer | 88.1% |
-| Bought resale | 84.5% |
-| **Bought a sub sale** | **68.7%** |
+| 20 years or more | {hl-green}99.8%{/hl-green} |
+| {red}Bought a sub sale (any holding period){/red} | {hl-red}68.7%{/hl-red} |
 
 ~ About 111,000 private condo and EC resales. Sale price above purchase price, before costs.[^1]
 
