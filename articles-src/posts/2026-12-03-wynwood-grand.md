@@ -135,6 +135,36 @@ Using the unit sizes in the developer's floor plans:[^27][^28]
 5-bedroom Premium, 1,313 sq ft | 22 | 22 units
 :::
 
+## Bellewoods: the resale comparison
+
+The comparison buyers will make first is **Bellewoods**, a 561-unit EC on Woodlands Avenue 5, completed in March 2017 with about 86 years of lease left.[^25] Over the last six months, its resale units averaged about **S$1,339 psf**.[^25]
+
+Two things separate a Bellewoods unit from a Wynwood Grand unit before you even look at the building: the way floor area is measured, and the lease. Adjust for both, and whatever gap remains is the price of a new home.
+
+| | Bellewoods (resale) | Wynwood Grand (new) |
+|---|---|---|
+| Price, S$ psf | about S$1,339 (pre-harmonised) | about S$1,840 to S$1,925 (my estimate, not developer pricing) |
+| Harmonised basis, about +5% | about S$1,405 | already harmonised |
+| Lease top-up, 86 years back to 99 | about +S$40 | fresh 99-year lease |
+| **Like-for-like price** | **about S$1,445** | **about S$1,840 to S$1,925** |
+| Gap | | about S$395 to S$480 psf, or 27% to 33% |
+
+**Harmonisation.** Bellewoods is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about 5% higher.[^13]
+
+**Lease top-up.** Under SLA's leasehold table, 86 years is worth 93.3% of freehold and 99 years 96.0%.[^26] Restoring Bellewoods to a fresh 99-year lease adds about 2.9%, or about S$40 psf.
+
+::: bars Price psf, like for like | After harmonisation and a lease top-up, Wynwood Grand still costs about S$400 to S$480 psf more | Bellewoods resale is the six-month average; the adjustments are my estimates. Wynwood Grand range is my estimate, not developer pricing.[^13][^25][^26]
+--- Bellewoods (resale, 2026)
+As transacted, pre-harmonised | 1339 | about S$1,339 | muted
+Harmonised, with lease top-up (est.) | 1445 | about S$1,445 | c6
+--- Wynwood Grand (new launch)
+Estimate, harmonised | 1840-1925 | about S$1,840 to S$1,925 | hl
+:::
+
+The lease explains very little of the gap. What remains, about S$400 to S$480 psf, is the premium for a brand-new building over a 10-year-old one, plus the 5-year MOP and deferred payment that come with this launch. Spread over Bellewoods' age, that is about S$40 to S$50 psf for each year since it was completed, in line with the usual rule of thumb of about S$50 per year.
+
+Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25] For a buyer who wants the old EC terms on a new home, though, Wynwood Grand is the option that still has them.
+
 ## Deferred payment: a window for upgraders that is closing
 
 This is the part I would highlight to any HDB upgrader. Under the deferred payment scheme, you pay 20% upfront and the 80% balance only at TOP, usually for a 2% to 3% premium.[^9] CDL is offering it at Wynwood Grand.[^27]
@@ -161,7 +191,7 @@ Under the May 2026 changes, ECs on land tenders that closed on or after 8 May 20
 | Fully privatised (can sell to foreigners) | After 10 years | After 15 years[^9] |
 | Deferred payment scheme | Offered by CDL[^27] | Removed[^9] |
 | Second-timer allocation | Up to 30%[^4][^10] | 10%, balloted two years after launch[^9][^10] |
-| Household income ceiling | S$16,000 | S$18,000 for tenders closing from 24 Aug 2026[^21] |
+| Household income ceiling | S$16,000 | S$18,000 for EC sites tendered after the August 2026 change[^21] |
 
 **The MOP.** If the project completes in the second quarter of 2030 as expected, you could sell to Singaporeans and PRs from around 2035 and to anyone from around 2040.[^17] Under the new rules, those dates would be 2040 and 2045. Five extra years is a long time if your family's needs change.
 
@@ -200,38 +230,6 @@ The deferred payment scheme fits this sequence well. You pay 20% upfront, then t
 The catch is timing. The balance is due at TOP, but the money from your HDB sale arrives only when that sale completes. Plan the sale so the two dates land close together, and keep a cash buffer in case they do not. Under the normal payment scheme, progress payments start during construction, so you would need more cash before your HDB flat is sold.
 
 First-timer families earning up to S$12,000 a month may receive a CPF Housing Grant of up to S$30,000 for an EC bought from the developer.[^24] Helpful, but small next to a S$1.7 million price tag.
-
-## Bellewoods: the resale comparison
-
-The comparison buyers will make first is **Bellewoods**, a 561-unit EC on Woodlands Avenue 5, completed in March 2017 with about 86 years of lease left.[^25] Over the last six months, its resale units averaged about **S$1,339 psf**.[^25]
-
-Two things separate a Bellewoods unit from a Wynwood Grand unit before you even look at the building: the way floor area is measured, and the lease. Adjust for both, and whatever gap remains is the price of a new home.
-
-| | Bellewoods (resale) | Wynwood Grand (new) |
-|---|---|---|
-| Price, S$ psf | about S$1,339 (pre-harmonised) | about S$1,840 to S$1,925 (my estimate, not developer pricing) |
-| Harmonised basis, about +5% | about S$1,405 | already harmonised |
-| Lease top-up, 86 years back to 99 | about +S$40 | fresh 99-year lease |
-| **Like-for-like price** | **about S$1,445** | **about S$1,840 to S$1,925** |
-| Gap | | about S$395 to S$480 psf, or 27% to 33% |
-
-**Harmonisation.** Bellewoods is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about 5% higher.[^13]
-
-**Lease top-up.** Under SLA's leasehold table, 86 years is worth 93.3% of freehold and 99 years 96.0%.[^26] Restoring Bellewoods to a fresh 99-year lease adds about 2.9%, or about S$40 psf.
-
-::: bars Price psf, like for like | After harmonisation and a lease top-up, Wynwood Grand still costs about S$400 to S$480 psf more | Bellewoods resale is the six-month average; the adjustments are my estimates. Wynwood Grand range is my estimate, not developer pricing.[^13][^25][^26]
---- Bellewoods (resale, 2026)
-As transacted, pre-harmonised | 1339 | about S$1,339 | muted
-Harmonised, with lease top-up (est.) | 1445 | about S$1,445 | c6
---- Wynwood Grand (new launch)
-Estimate, harmonised | 1840-1925 | about S$1,840 to S$1,925 | hl
-:::
-
-The lease explains very little of the gap. What remains, about S$400 to S$480 psf, is the premium for a brand-new building over a 10-year-old one, plus the 5-year MOP and deferred payment that come with this launch. Spread over Bellewoods' age, that is about S$40 to S$50 psf for each year since it was completed, in line with the usual rule of thumb of about S$50 per year.
-
-The other half of the story is land. Bellewoods' site cost **S$341 psf ppr** in 2013; Wynwood Grand's cost S$782 in 2025, about 2.3 times as much.[^1][^31] New ECs cost more mainly because EC land does, and Bellewoods' owners bought before that climb.
-
-Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25] For a buyer who wants the old EC terms on a new home, though, Wynwood Grand is the option that still has them.
 
 ## Location: two stops from Johor Bahru
 
@@ -302,7 +300,7 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 7. Yahoo Finance (EdgeProp), "Sim Lian awarded Tampines Street 62 (Parcel B) EC site at record $721 psf ppr" (9 Oct 2023): [sg.finance.yahoo.com](https://sg.finance.yahoo.com/news/sim-lian-awarded-tampines-street-012001658.html). Land price for Aurelle of Tampines.
 8. EdgeProp, "Qingjian-led consortium submits record bid of $729 psf ppr for Jalan Loyang Besar EC site" (1 Aug 2024): [edgeprop.sg](https://edgeprop.sg/property-news/qingjian-led-consortium-submits-top-bid-729-psf-ppr-jalan-loyang-besar-ec-site). Land price for Coastal Cabana.
 9. EdgeProp, "Government tightens EC rules with 10-year MOP, Deferred Payment Scheme removal and higher first-timer quota" (8 May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/government-tightens-ec-rules-10-year-mop-deferred-payment-scheme-removal-and-higher-first-timer). New rules, cut-off date, DPS premium, MSR.
-10. Stacked Homes, "Singapore's new EC rules in 2026" (8 May 2026): [stackedhomes.com](https://stackedhomes.com/singapore-ec-rules-mop-10-years-dps-removed-2026/). The five EC projects already in the pipeline, including both Woodlands Drive 17 sites, are not affected.
+10. Dollars and Sense, "EC income ceiling rises to $18,000" (Aug 2026): [dollarsandsense.sg](https://dollarsandsense.sg/ec-income-ceiling-rises-to-18000-what-is-the-maximum-ec-price-a-household-can-afford-now/). The new rules do not apply to the upcoming EC launches at Senja Close, Woodlands Drive 17, Sembawang Road and Miltonia Close.
 11. EdgeProp, "Sim Lian Group submits record breaking price of $768 psf ppr for EC site at Tampines St 95" (24 Oct 2024): [edgeprop.sg](https://www.edgeprop.sg/property-news/sim-lian-group-submits-top-bid-465-mil-ec-site-tampines-st-95). Land price for Rivelle Tampines.
 12. EdgeProp, "Rivelle Tampines EC 92.5% sold at average $1,893 psf over launch weekend" (22 Mar 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/rivelle-tampines-925-sold-average-1893-psf-over-launch-weekend). Units sold, average psf, unit sizes.
 13. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
@@ -313,14 +311,13 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 18. EdgeProp, "Sim Lian's Aurelle of Tampines EC 90% sold at an average price of $1,766 psf" (9 Mar 2025): [edgeprop.sg](https://www.edgeprop.sg/property-news/sim-lians-aurelle-tampines-ec-90-sold-average-price-1766-psf). Units sold, average psf.
 19. 99.co, "Coastal Cabana EC launch" (Jan 2026): [99.co](https://www.99.co/singapore/insider/coastal-cabana-ec-launch-1734-psf/). Units sold, average psf under the normal payment scheme.
 20. CDL, "84% of units at Norwood Grand snapped up on launch weekend" (20 Oct 2024): [cdl.com.sg](https://www.cdl.com.sg/newsroom/84-of-units-at-norwood-grand-snapped-up-on-launch-weekend-best-performing-new-launch-in-2024). Units sold, average psf.
-21. Stacked Homes, "HDB raises income ceiling to $16K and EC ceiling to $18K" (23 Aug 2026): [stackedhomes.com](https://stackedhomes.com/hdb-raises-income-ceiling-to-16k-and-ec-ceiling-to-18k/). The S$18,000 ceiling applies to EC tenders closing on or after 24 Aug 2026; the Woodlands Drive 17 sites stay at S$16,000.
+21. Dollars and Sense, as in source 23. The S$18,000 EC income ceiling, announced at the National Day Rally in August 2026, applies to the next EC sites tendered; the Woodlands Drive 17 sites stay at S$16,000.
 22. HDB, "Executive Condominium: eligibility": [hdb.gov.sg](https://www.hdb.gov.sg/cs/infoweb/residential/buying-a-flat/executive-condominium/eligibility). Household types, income ceiling, ownership rules, six months to dispose of an HDB flat.
 23. Dollars and Sense, "EC income ceiling rises to $18,000: what is the maximum EC price a household can afford now?": [dollarsandsense.sg](https://dollarsandsense.sg/ec-income-ceiling-rises-to-18000-what-is-the-maximum-ec-price-a-household-can-afford-now/). Maximum loan of S$1,005,414 at S$16,000 (30% MSR, 4% assessment rate, 30 years).
 24. Dollar Bureau, "CPF Housing Grant for executive condos" (Jan 2026): [dollarbureau.com](https://dollarbureau.com/blog/cpf-housing-grant-ec/). Grant amounts by income tier for first-timer families.
 25. 99.co, Bellewoods project page (transactions to Nov 2026): [99.co](https://www.99.co/singapore/condos-apartments/bellewoods). Units, completion, remaining lease, recent resale psf.
-26. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 93.3% at 86 years.
+26. Singapore Land Authority leasehold table (based on Bala's table). 96.0% of freehold value at 99 years, 93.3% at 86 years.
 27. CDL, Wynwood Grand project briefing (Nov 2026; subject to change). Address, lease start, blocks and storeys, units, unit mix and sizes, car park, vacant possession date, deferred payment scheme, facilities, distance to the Seletar Expressway, acoustic blinds, orientation, MRT stops, Sports School relocation.
 28. CDL, Wynwood Grand floor plans (27 Nov 2026). Unit sizes.
 29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
 30. HDB, tender results for Woodlands Drive 17 (Aug 2025), and "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). All five bids and psf ppr; winning tenderer CDL Divine Pte Ltd, S$360,899,000.
-31. PropertyGuru, "Woodlands residential site draws $216m top bid" (10 May 2013) and "Qingjian wins tender for Woodlands EC site" (14 May 2013): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2013/5/49590/woodlands-residential-site-draws-216m-top-bid). EC site at Woodlands Avenue 5 and 6 (later Bellewoods), S$216 million, S$341 psf ppr.
