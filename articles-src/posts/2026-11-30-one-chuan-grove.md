@@ -124,6 +124,8 @@ On OneMap, four primary schools fall within 1km of the site: CHIJ Our Lady of Go
 
 ![Primary schools within 1km (red) and 1 to 2km (blue) of the site, from OneMap's School Query. Indicative only: priority is measured from the official address, which has not been released.[^9]](img/one-chuan-grove-schools-map.jpg)
 
+Being within 1km does not guarantee a place. In the 2026 Primary One registration, Kuo Chuan Presbyterian had 82 applicants for 48 places in Phase 2C and balloted among children living within 1km. Yangzheng balloted at the 1 to 2km band, so everyone within 1km got in. CHIJ Our Lady of Good Counsel had room to spare, with 28 applicants for 89 places.[^10] St Gabriel's was oversubscribed by two, with 85 applicants for 83 places.
+
 **Consider carefully if** you prefer a smaller estate. With 1,056 units, the lifts, the pool and the morning drop-off will be busier, and you may need to book the BBQ pit well in advance. There will also be many similar units competing when you sell or rent out. Also check which stacks face main roads before deciding on a unit.
 
 ## TJ's take
@@ -157,3 +159,4 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 7. 99.co, "GFA harmonisation": [99.co](https://www.99.co/singapore/insider/gfa-harmonisation/). Spaces excluded from saleable area and a worked psf illustration. See also PropertyNet's harmonisation explainer: [propertynet.sg](https://propertynet.sg/new-launch-condo-floor-area-efficiency-2026-gfa-harmonisation/).
 8. Agency project e-book for One Chuan Grove (preliminary information from the developers' marketing materials; subject to change). Preview and booking dates, completion estimate, architect, walking distance.
 9. OneMap School Query, Singapore Land Authority, searched from the site location (Nov 2026). Distances are indicative until the official address is released.
+10. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band, 2026 Primary One registration.

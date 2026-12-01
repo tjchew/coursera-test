@@ -2,7 +2,7 @@
 title: "Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upstairs?"
 seo_title: "Chencharu Central Residences Review: Price, Land Cost, Schools"
 slug: chencharu-central-residences
-date: 2026-12-03
+date: 2026-12-07
 category: New launch
 project: Chencharu Central Residences
 description: "875 homes on top of a bus interchange and a hawker centre, about 500m from Khatib MRT. Launches that paid the same for their land launched at S$2,200 to S$2,550 psf on average. Here is how to tell if that is fair for Yishun."
@@ -169,6 +169,8 @@ By my measurement on OpenStreetMap, Peiying is the only primary school within 1k
 
 ![Primary schools within 1km (red) and 1 to 2km (blue), measured from the centre of the site. Indicative only: MOE uses the official address, which has not been released, and OneMap's school query.[^15]](img/chencharu-schools-map.jpg)
 
+The Primary One ballot is less of a worry here than in most family areas. In the 2026 registration, Peiying had 61 applicants for 120 places in Phase 2C, so there was no ballot. Naval Base was also undersubscribed, with 65 applicants for 79 places. Northland was the exception: 141 applicants for 42 places, with a ballot even for children living within 1km.[^22] At about 1.5km away, Chencharu buyers would have had little chance there.
+
 **Consider carefully if** you are buying mainly to sell in a few years. Your buyers will compare your unit with cheaper resale nearby and with new HDB flats across the road. Also consider carefully if you are sensitive to noise, given the air base and the bus interchange. If you qualify for an EC, the Sembawang Road EC site sold in the same tender round, which analysts expected to launch above S$1,700 psf, may be worth a look too.[^2]
 
 ::: warn Check these before you commit
@@ -220,3 +222,4 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 19. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 94.0% at 88 years.
 20. PropertyGuru, "HDB awards land parcel in Yishun" (27 Jan 2015): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2015/1/81562/hdb-awards-land-parcel-in-yishun). The Wisteria site's award and 99-year lease.
 21. Developer's preliminary project information (Nov 2026; subject to change). Co-developers, lease, retail and hawker centre sizes, distance to Khatib MRT, travel times, estate plans and indicative starting prices.
+22. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band, 2026 Primary One registration.
