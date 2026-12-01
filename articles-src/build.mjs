@@ -75,6 +75,8 @@ function markdown(md) {
       i++;
       if (kind === "stats") { out.push(statsBlock(buf)); continue; }
       if (kind === "bars") { out.push(barsBlock(title, buf)); continue; }
+      if (kind === "line") { out.push(lineBlock(title, buf)); continue; }
+      if (kind === "split") { out.push(splitBlock(title, buf)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -114,6 +116,62 @@ function markdown(md) {
   return { html: out.join("\n"), toc };
 }
 
+const COLS = { hl: "#ff3d7f", c1: "#e0195f", c2: "#7b5cff", c3: "#1f9de0", c4: "#18a878", c5: "#f2a20c", c6: "#8a8273", muted: "#b9b2c9" };
+// ::: line Eyebrow | Caption | Note under chart
+// x | 2015 | 2016 | ...                 (x-axis labels; the first line)
+// format | {v}%                         (optional; {v} is the value, e.g. S${v} or {v}%)
+// gap | Label for the shaded area       (optional; shades the space between the first two series)
+// Series name | colour flag | 37 | 26 | ...   (blank cell = no data that year)
+function lineBlock(head, rows) {
+  const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
+  let xs = [], fmt = "{v}", gap = "", series = [];
+  for (const r of rows.filter(r => r.trim())) {
+    const c = r.split("|").map(x => x.trim());
+    if (c[0] === "x") xs = c.slice(1);
+    else if (c[0] === "format") fmt = c[1];
+    else if (c[0] === "gap") gap = c[1] || "Gap";
+    else series.push({ name: c[0], col: COLS[c[1]] || COLS.c2, v: c.slice(2).map(x => x === "" ? null : Number(x)) });
+  }
+  const all = series.flatMap(s => s.v).filter(v => v != null), dec = all.some(v => v % 1) && Math.max(...all) < 1000 ? 1 : 0;
+  const f = (v, d = dec) => fmt.replace("{v}", v.toLocaleString("en-SG", { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const W = 420, H = 250, m = { l: 14 + 6.6 * f(Math.max(...all), 0).length, r: 14, t: 24, b: 30 };
+  const span = Math.max(...all) - Math.min(...all), raw = span / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(k => k * p10).find(k => k >= raw);
+  const lo = Math.max(0, Math.floor((Math.min(...all) - st * 0.3) / st) * st), hi = Math.ceil(Math.max(...all) / st) * st + (Math.max(...all) % st === 0 ? st * 0.5 : 0);
+  const X = i => m.l + (xs.length < 2 ? 0 : i / (xs.length - 1) * (W - m.l - m.r)), Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  let g = "";
+  for (let t = lo; t <= hi + 1e-9; t += st) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="lg"/><text x="${m.l - 6}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end">${f(t, 0)}</text>`;
+  const every = xs.length > 8 ? 2 : 1;
+  xs.forEach((x, i) => { if ((xs.length - 1 - i) % every === 0) g += `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(/^\d{4}$/.test(x) && xs.length > 6 ? "'" + x.slice(2) : x)}</text>`; });
+  if (gap && series.length >= 2) {
+    const [a, b] = series, idx = xs.map((_, i) => i).filter(i => a.v[i] != null && b.v[i] != null);
+    const d = idx.map((i, k) => `${k ? "L" : "M"}${X(i).toFixed(1)},${Y(a.v[i]).toFixed(1)}`).join("") + idx.slice().reverse().map(i => `L${X(i).toFixed(1)},${Y(b.v[i]).toFixed(1)}`).join("") + "Z";
+    g += `<path d="${d}" fill="${a.col}" opacity=".12"/>`;
+    const li = idx[idx.length - 1], mid = (Y(a.v[li]) + Y(b.v[li])) / 2;
+    g += `<text x="${(X(li) - 6).toFixed(1)}" y="${(mid + 4).toFixed(1)}" text-anchor="end" class="lgap">${esc(gap)} ${f(a.v[li] - b.v[li])}</text>`;
+  }
+  for (const s of series) {
+    const pts = s.v.map((v, i) => v == null ? null : [X(i), Y(v), v]);
+    let d = "", pen = false; pts.forEach(p => { if (!p) { pen = false; return; } d += `${pen ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`; pen = true; });
+    g += `<path d="${d}" fill="none" stroke="${s.col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const ok = pts.filter(Boolean), last = ok[ok.length - 1], peak = ok.reduce((a, b) => b[2] > a[2] ? b : a, ok[0]), low = ok.reduce((a, b) => b[2] < a[2] ? b : a, ok[0]);
+    for (const p of ok) g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#fff" stroke="${s.col}" stroke-width="2"/>`;
+    const near = p => p !== last && Math.abs(p[0] - last[0]) < 60;
+    const lab = new Set([ok[0], last, ...(near(peak) ? [] : [peak]), ...(series.length < 2 && !near(low) && low !== ok[0] ? [low] : [])]);
+    for (const p of lab) { const up = (series.length < 2 && p !== low) || (series.length > 1 && s === series[0]); g += `<text x="${p[0].toFixed(1)}" y="${(p[1] + (up ? -9 : 17)).toFixed(1)}" text-anchor="${p === ok[0] ? "start" : p === ok[ok.length - 1] ? "end" : "middle"}" class="lv" fill="${s.col}">${f(p[2])}</text>`; }
+  }
+  const keys = series.map(s => `<span><i style="background:${s.col}"></i>${inline(s.name)}</span>`).join("");
+  return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}${series.length > 1 ? `<p class="lkeys">${keys}</p>` : ""}<svg class="lchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(caption || eyebrow)}">${g}</svg>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
+}
+// ::: split Eyebrow | Caption | Note
+// Label | value | shown text | colour flag      (one stacked bar showing what a total is made of)
+function splitBlock(head, rows) {
+  const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
+  const it = rows.filter(r => r.trim()).map(r => { const [l, v, sh, fl] = r.split("|").map(x => x.trim()); return { l, v: Number(v), sh: sh || v, col: COLS[fl] || COLS.c2 }; });
+  const tot = it.reduce((a, b) => a + b.v, 0);
+  const seg = it.map(x => `<i style="width:${Math.max(x.v / tot * 100, 1.2).toFixed(1)}%;background:${x.col}"></i>`).join("");
+  const leg = it.map(x => `<li><i style="background:${x.col}"></i><span>${inline(x.l)}</span><b>${inline(x.sh)}</b><em>${Math.round(x.v / tot * 100)}%</em></li>`).join("");
+  return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="split">${seg}</div><ul class="split-l">${leg}</ul>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
+}
 // ::: stats            (one per line: "Big number | label")
 function statsBlock(rows) {
   const items = rows.filter(r => r.trim()).map(r => r.split("|").map(c => c.trim()));
@@ -242,6 +300,10 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .bar-t i.base.bc1{background:#f9c4d6}.bar-t i.base.bc2{background:#ddd4ff}.bar-t i.base.bc3{background:#c6e7f8}.bar-t i.base.bc4{background:#c3eedc}.bar-t i.base.bc5{background:#fde5b5}.bar-t i.base.bc6{background:#e2ddd3}
 .bar-div{border-top:1px dashed rgba(27,20,51,.22);margin:14px 0 10px;padding-top:8px}.bar-div span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .bars>.bar-div:first-child{border-top:0;margin-top:0;padding-top:0}
+.lchart{width:100%;height:auto;display:block;margin:4px 0 6px}.lchart text{font-size:11.5px;fill:var(--muted);font-family:var(--body)}.lchart .lv{font-weight:800;font-size:12.5px}.lchart .lgap{font-weight:700;fill:var(--ink-2);font-size:12px}.lchart .lg{stroke:rgba(27,20,51,.08)}
+.lkeys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px!important;color:var(--ink-2);margin:0 0 4px!important}.lkeys i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.split{display:flex;height:30px;border-radius:9px;overflow:hidden;margin:6px 0 12px}.split i{display:block;height:100%}
+.split-l{list-style:none;padding:0!important;margin:0 0 6px!important}.split-l li{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;font-size:15px!important;margin:0 0 6px!important}.split-l li i{width:12px;height:12px;border-radius:3px}.split-l em{font-style:normal;color:var(--muted);font-size:13px;min-width:34px;text-align:right}
 .chart figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
 .stat{background:linear-gradient(120deg,#e0195f 0%,#f2631c 100%);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px}
@@ -338,7 +400,7 @@ ${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · 
 <h1>${inline(meta.title)}</h1>
 ${meta.cover ? `<figure class="cover"><img src="${imgSrc(meta.cover)}" alt="${esc(meta.cover_alt || "")}" fetchpriority="high"><figcaption>${inline(meta.cover_credit || "")}</figcaption></figure>` : ""}
 <p class="lede">${inline(meta.description)}</p>
-<p class="meta"><span>By TJ Chew</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span>Updated ${fmtDate(meta.updated)}</span>` : ""}<span>${readMins(md)} min read</span></p>
+<p class="meta"><span>By TJ Chew</span><span>${fmtDate(meta.date)}</span>${meta.updated ? `<span><em>Updated ${fmtDate(meta.updated)}</em></span>` : ""}<span>${readMins(md)} min read</span></p>
 ${toc.length > 2 ? (() => {
   // Inline contents box near the top, plus a side panel that follows the reader (wide screens) or a "Contents" button (phones).
   const items = toc.filter(t => t.id !== "sources").map(t => `<li><a href="#${t.id}">${t.txt}</a></li>`).join("");
