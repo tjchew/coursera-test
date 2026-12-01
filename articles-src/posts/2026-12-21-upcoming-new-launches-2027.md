@@ -29,7 +29,7 @@ About 3,900 | New homes, ECs and private condos
 
 ## The calendar
 
-A preview usually runs for about ten days and ends on the Tuesday of booking week. The showflat then closes from Wednesday to Friday, and booking takes place on the Saturday. The two CDL ECs follow their own schedules, with e-applications first and the price list shown just before booking. Four of the seven have fixed dates. Chinese New Year lands on 6 and 7 February, in the middle of it all, so showflat visits will compete with house visits to relatives.[^1]
+A preview usually runs for about ten days and ends on the Tuesday of booking week, with booking on the Saturday. The two CDL ECs follow their own schedules, with e-applications first and the price list shown just before booking. Four of the seven have fixed dates. Chinese New Year lands on 6 and 7 February, in the middle of it all, so showflat visits will compete with house visits to relatives.[^1]
 
 ![Preview periods, price list days and booking days for the seven launches. Developers' schedules as at November 2026, subject to change. Lentor Signature, The River Opus and Fablewoode Residences have no fixed dates yet.[^1]](img/new-launches-2027-calendar.jpg)
 
