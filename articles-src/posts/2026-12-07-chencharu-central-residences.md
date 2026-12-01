@@ -2,7 +2,7 @@
 title: "Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upstairs?"
 seo_title: "Chencharu Central Residences Review: Price, Land Cost, Schools"
 slug: chencharu-central-residences
-date: 2026-12-03
+date: 2026-12-07
 category: New launch
 project: Chencharu Central Residences
 description: "875 homes on top of a bus interchange and a hawker centre, about 500m from Khatib MRT. Launches that paid the same for their land launched at S$2,200 to S$2,550 psf on average. Here is how to tell if that is fair for Yishun."
@@ -26,6 +26,17 @@ S$1.01b | Land price, the highest of three bids
 875 | Homes above a hawker centre and bus interchange
 S$980 | Land cost, psf ppr
 16 Jan 2027 | Target preview date
+:::
+
+::: score Provisional: price list not out yet. Scored on my S$2,380 psf estimate.
+Price vs similar land | 3 | Integrated launches on similar land sold at 2.5 to 2.7 times land cost, about S$2,450 to S$2,650 psf. No price list yet, so this sits in the middle.
+Price vs older homes nearby | 4 | A rebuilt Wisteria would launch at about S$2,380 psf, the same as my estimate for Chencharu: a location premium of about 0%.
+MRT and transport | 5 | Khatib MRT under 500m away, with an air-conditioned bus interchange directly below the homes.
+Schools | 2 | Only one primary school within 1km: Peiying. Naval Base is just outside, at about 1.1km.
+Daily living | 4 | Hawker centre, supermarket and about 12,600 sqm of shops on site. Aircraft noise from Sembawang Air Base is the main trade-off.
+Holding and exit | 3 | Resale buyers will compare you with cheaper older condos and about 10,000 new HDB flats planned in Chencharu.
++ Suits | Families who want transport, food and groceries downstairs, and plan to stay for the long term.
+- Think harder if | You plan to sell within a few years, or you are sensitive to aircraft and bus noise.
 :::
 
 ## The project at a glance
@@ -112,35 +123,41 @@ Using the tentative unit sizes in the marketing materials:[^7]
 
 The developer's indicative starting prices, from S$1.8x million for a 3-bedroom and S$2.3x million for a 4-bedroom, fall inside this range.[^21] Starting prices are usually for the smallest units on the lowest floors, so expect the average to sit higher. I will check the psf properly once the price list is out.
 
-## The Wisteria comparison: harmonisation and the lease
+## The Wisteria comparison: what if it were rebuilt today?
 
-The comparison buyers will raise first is **The Wisteria**, a 216-unit condo above Wisteria Mall, completed in 2019.[^12] It is about 1.3km on foot from Khatib MRT, roughly 15 to 20 minutes.[^15] In 2026, three 3- and 4-bedroom units of about 969 sq ft resold for **S$1,333 to S$1,429 psf**.[^12]
+The comparison buyers will raise first is **The Wisteria**, a 216-unit condo above Wisteria Mall, completed in 2019.[^12] It is about 1.3km on foot from Khatib MRT, roughly 15 to 20 minutes.[^15] In 2026, three 3- and 4-bedroom units of about 969 sq ft resold for **S$1,333 to S$1,429 psf**, a median of **S$1,370 psf**.[^12]
 
-That is about S$1.29 million to S$1.39 million for a home of a similar size to a S$2.2 million new 4-bedroom. Before you decide Chencharu is far too expensive, two adjustments bring the comparison closer to like for like. A third difference, the walk to the MRT, cannot be adjusted with a formula.
+Put that next to a new launch and Chencharu looks expensive. But the two are not the same product: one has today's land, a fresh 99-year lease and a new building, and the other has none of these. The fair question is what The Wisteria would launch at if it were torn down and rebuilt today.
 
-**Harmonisation.** The Wisteria is a pre-harmonised project, so its sizes can include air-con ledges and other non-living space. Chencharu was launched for tender in September 2024, after URA's harmonised floor area rules took effect, so its sizes do not.[^13] On the same home, a harmonised psf looks about **5% higher**.
+**Its land, at today's value.** HDB sold The Wisteria's site in January 2015 for about S$629 psf ppr.[^20][^23] The most recent land sale in the same town is Chencharu itself, at S$980 psf ppr in September 2025.[^1] As a cross-check, S$629 indexed to URA's private property price index (145.5 then, 222.5 in the third quarter of 2026) is about S$962.[^24]
 
-**Lease top-up.** The Wisteria's 99-year lease dates from around January 2015, when HDB awarded the site, so about 88 years remain today.[^20] Chencharu's lease is new. Under SLA's leasehold table, which is based on Bala's table, 88 years is worth about 94.0% of freehold and 99 years about 96.0%.[^19] Topping The Wisteria back up to a fresh 99-year lease would add about **2%** to its value.
+**Add the cost of building.** Construction, financing, fees and the developer's margin come to about S$1,400 psf on top of land, the same figure behind my launch estimate. A rebuilt Wisteria would launch at about **S$2,360 to S$2,380 psf**.
 
-**Distance to the MRT.** Chencharu is about 500m from Khatib MRT, with the bus interchange downstairs. The Wisteria is about 1.3km away on foot.[^15] For a family that commutes daily, that gap counts for more than the lease adjustment does.
-
-::: key The Wisteria, adjusted step by step
-- **As transacted (pre-harmonised):** S$1,333 to S$1,429 psf
-- **Harmonised basis, about +5%:** about S$1,400 to S$1,500 psf
-- **With a lease top-up to 99 years, about +2%:** about **S$1,430 to S$1,530 psf**
-~ Estimates for illustration. A lease top-up for a condo in practice needs a collective application to SLA and a premium; the figure here only values the missing years.
+::: bars Rebuilt today, psf | A rebuilt Wisteria and Chencharu land in the same place | Land plus about S$1,400 psf of development cost. Chencharu is my estimate, not developer pricing.[^1][^12][^24]
+--- The Wisteria (2019)
+Resale today, median (pre-harmonised) | 1370 | S$1,370 | muted
+Rebuilt today (est.) | 2360-2380 | about S$2,360 to S$2,380 | c6
+--- Chencharu Central Residences
+Land S$980 + S$1,400 (est.) | 2380 | about S$2,380 | hl
 :::
 
-::: bars Psf, measured on a fair basis | Even like for like, Chencharu is likely to cost S$700 to S$1,000 psf more | The Wisteria figures are my estimates using a 5% harmonisation and a 2% lease adjustment. Chencharu range is my arithmetic, not developer prices.[^12][^13][^19]
---- The Wisteria (resale, 2026)
-As transacted, pre-harmonised | 1333-1429 | S$1,333 to S$1,429 | muted
-Harmonised basis (est.) | 1400-1500 | about S$1,400 to S$1,500 | c6
-Harmonised, with lease top-up (est.) | 1430-1530 | about S$1,430 to S$1,530 | c6
---- Chencharu Central Residences (new launch)
-Estimate, harmonised | 2200-2610 | about S$2,200 to S$2,610 | hl
+| | The Wisteria, rebuilt today | Chencharu Central Residences |
+|---|---|---|
+| Land, S$ psf ppr (99-year, today) | S$980 | S$980 |
+| + Development cost | S$1,400 | S$1,400 |
+| = Price, S$ psf | **S$2,380** | **S$2,380** (my estimate, not developer pricing) |
+| Location premium | | **about 0%** |
+
+**Is Chencharu fairly priced for Khatib?** At about S$2,380 psf, Chencharu would launch at roughly what a rebuilt Wisteria would. That is fair for the location. At S$2,500 psf the premium would be about 5%, and at the top of my range, S$2,610, about 10%. Above 5%, you are paying for something specific: the shorter walk to the MRT, the bus interchange and the hawker centre downstairs. The Wisteria is about 1.3km from the MRT on foot; Chencharu is about 500m.[^15]
+
+::: key What the S$1,010 psf gap is made of
+- **Lease top-up, about S$20 psf (2%):** The Wisteria has about 88 years left. Under SLA's leasehold table, 88 years is worth 94.0% of freehold and 99 years 96.0%.[^19] On S$980 of land, the missing years are worth about S$20 psf.
+- **New-building premium, about S$990 psf (98%):** a new building, new facilities and staged payments during construction.
+- **Total: about S$1,010 psf (100%).** For reference only, that is about S$92 psf for each of the 11 years of lease used. It is not what the lease costs.
+~ The Wisteria's psf is on its pre-harmonised floor area. On a harmonised basis it would be about 5% higher, about S$1,440 psf, which trims the new-building premium to about S$920.[^13]
 :::
 
-The adjustments narrow the gap only slightly. Lease decay barely moves the value of a condo in its first decade; the bigger difference is that one home is new and the other is not. Newness, a much shorter walk to the MRT, the integration, a full facility deck and staged payments during construction are what the premium buys. Whether that is worth S$700 to S$1,000 psf more is the decision to make before the preview.
+The rebuilt price is a ceiling, not a valuation. No one tears down a 2019 building, so The Wisteria will not trade up to S$2,380. What the comparison shows is that the gap is almost entirely the price of new, not of land or lease.
 
 ## What you are actually paying for
 
@@ -169,6 +186,8 @@ By my measurement on OpenStreetMap, Peiying is the only primary school within 1k
 
 ![Primary schools within 1km (red) and 1 to 2km (blue), measured from the centre of the site. Indicative only: MOE uses the official address, which has not been released, and OneMap's school query.[^15]](img/chencharu-schools-map.jpg)
 
+The Primary One ballot is less of a worry here than in most family areas. In the 2026 registration, Peiying had 61 applicants for 120 places in Phase 2C, so there was no ballot. Naval Base was also undersubscribed, with 65 applicants for 79 places. Northland was the exception: 141 applicants for 42 places, with a ballot even for children living within 1km.[^22] At about 1.5km away, Chencharu buyers would have had little chance there.
+
 **Consider carefully if** you are buying mainly to sell in a few years. Your buyers will compare your unit with cheaper resale nearby and with new HDB flats across the road. Also consider carefully if you are sensitive to noise, given the air base and the bus interchange. If you qualify for an EC, the Sembawang Road EC site sold in the same tender round, which analysts expected to launch above S$1,700 psf, may be worth a look too.[^2]
 
 ::: warn Check these before you commit
@@ -189,13 +208,13 @@ By my measurement on OpenStreetMap, Peiying is the only primary school within 1k
 
 **What I would watch**
 
-- **The price gap with resale.** Even adjusted for harmonisation and lease, The Wisteria works out to about S$1,500 psf.[^12] A launch at S$2,200 psf or more needs good reasons, and you should be able to name them.
+- **The price gap with resale.** The Wisteria resells at about S$1,370 psf. Rebuilt today, it would launch at about S$2,380, so nearly all of the S$1,010 gap is the price of a new building.[^12] Whether new is worth that much to you is the real decision.
 - **Noise and height.** Low-rise blocks near an air base and a bus interchange are not for everyone.[^3]
 - **The land premium.** The developers paid 19.8% more than the next bidder.[^1] I will only know whether that cost is passed on to buyers when the price list comes out.
 
 My view: this is a well-located family project in a format that has already sold well in Tampines. Whether it is worth buying comes down to the price list and the stack you choose. Bring a calculator to the showflat, not just an appetite.
 
-If it helps, I can prepare a side-by-side of the unit type you are considering, against The Wisteria and Lentor Central Residences, adjusted for harmonisation and lease, before the preview.
+If it helps, I can prepare a side-by-side of the unit type you are considering, against The Wisteria and Lentor Central Residences, on a rebuilt-today basis, before the preview.
 
 ## Sources
 
@@ -217,6 +236,9 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 16. EdgeProp, "Hong Leong-led consortium's Lentor Central Residences achieves 93% sales at an average price of $2,200 psf at launch" (9 Mar 2025): [edgeprop.sg](https://www.edgeprop.sg/property-news/hong-leong-led-consortiums-lentor-central-residences-achieves-93-sales-average-price-2200-psf-launch). Units sold, average psf.
 17. EdgeProp, "Hoi Hup-Sunway JV submits top bid of $1,004 psf ppr for Tampines St 94 GLS site" (19 Sep 2024): [edgeprop.sg](https://edgeprop.sg/property-news/hoi-hup-sunway-jv-submits-top-bid-1004-psf-ppr-tampines-st-94-gls-site). Land price for Pinery Residences.
 18. EdgeProp, "Pinery Residences 92.5% sold at $2,546 psf on launch weekend" (29 Mar 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/pinery-residences-925-sold-2546-psf-launch-weekend-continuing-tampines-sales-momentum). Units sold, average psf, MRT link and retail podium.
-19. Stacked Homes, "Freehold or leasehold condo", reproducing SLA's leasehold table: [stackedhomes.com](https://stackedhomes.com/freehold-or-leasehold-condo/). 96.0% at 99 years, 94.0% at 88 years.
+19. Singapore Land Authority's leasehold table, based on Bala's table. 96.0% of freehold value at 99 years, 94.0% at 88 years.
 20. PropertyGuru, "HDB awards land parcel in Yishun" (27 Jan 2015): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2015/1/81562/hdb-awards-land-parcel-in-yishun). The Wisteria site's award and 99-year lease.
 21. Developer's preliminary project information (Nov 2026; subject to change). Co-developers, lease, retail and hawker centre sizes, distance to Khatib MRT, travel times, estate plans and indicative starting prices.
+22. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band, 2026 Primary One registration.
+23. PropertyGuru, "Yishun site attracts $185.09m top bid" (14 Jan 2015): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2015/1/79828/yishun-site-attracts-185-09m-top-bid). About S$6,773 psm of GFA, or about S$629 psf ppr.
+24. URA, "Release of 3rd Quarter 2026 real estate statistics" (23 Oct 2026), Annex A-1: [ura.gov.sg](https://www.ura.gov.sg/news/media/pr26-73/). Private residential price index 222.5 (1Q2009 = 100). The 1Q2015 index of 145.5 is from URA's time series.

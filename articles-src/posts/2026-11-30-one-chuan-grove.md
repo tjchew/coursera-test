@@ -2,6 +2,7 @@
 title: "One Chuan Grove: the developers came back for seconds. Should you?"
 slug: one-chuan-grove
 date: 2026-11-30
+updated: 2026-12-01
 category: New launch
 project: One Chuan Grove
 description: "Two land plots, S$1.33 billion and 1,056 homes beside Lorong Chuan MRT. What the land bill says about the price tag, before the showflat opens."
@@ -22,6 +23,17 @@ S$1.33b | Paid for both plots of land
 1,056 | Homes across five blocks
 S$1,355 | Average land cost, psf ppr
 13 Feb 2027 | Target preview date
+:::
+
+::: score Provisional: price list not out yet. Scored on the analysts' S$2,600 to S$2,800 psf range.
+Price vs similar land | 3 | Analysts expect S$2,600 to S$2,800 psf. Chuan Park, 200m away, launched at about S$2,715 psf on a harmonised basis, so the range sits around it.
+Price vs older homes nearby | 4 | A rebuilt Scala would launch at about S$2,755 psf. The analysts' range is 6% below to 2% above that.
+MRT and transport | 5 | Lorong Chuan MRT (Circle Line) about 250m away, a 3-minute walk.
+Schools | 5 | Four primary schools within 1km: CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian, St Gabriel's and Yangzheng.
+Daily living | 5 | NTP+ and New Tech Park next door, with no major noise source close to the site.
+Holding and exit | 3 | 1,056 units here and Chuan Park's 916 next door mean plenty of similar units when you sell.
++ Suits | Families who want the Circle Line at the doorstep and a real choice of primary schools.
+- Think harder if | You prefer a small estate with fewer neighbours sharing the facilities.
 :::
 
 ## The project at a glance
@@ -116,6 +128,43 @@ One Chuan Grove, analyst estimates (harmonised) | 2600-2800 | S$2,600 to S$2,800
 
 This means a One Chuan Grove price that looks about 5% higher than Chuan Park on psf may be roughly the same price for comparable living space. The psf went up; the home did not shrink.
 
+## The Scala comparison: what if it were rebuilt today?
+
+Chuan Park is new, so it does not tell you what you pay for "new". For that, look at an older neighbour: **The Scala**, a 468-unit condo completed in 2013, a short walk from Lorong Chuan MRT.[^11][^12] Over the 12 months to November 2026, its resales had a median of **S$1,991 psf**, based on URA caveats.[^11] Its 99-year lease started in January 2010, so about 82 years remain.[^12]
+
+The fair question is what The Scala would launch at if it were torn down and rebuilt today, with today's land, a fresh lease and a new building.
+
+**Its land, at today's value.** The two Chuan Grove plots next door sold in 2025 for S$1,376 and S$1,331 psf ppr, about S$1,355 on average.[^1][^2] That is the best guide to what land on this street is worth today.
+
+**Add the cost of building.** Construction, financing, fees and the developer's margin come to about S$1,400 psf on top of land. A rebuilt Scala would launch at about **S$2,755 psf**.
+
+::: bars Rebuilt today, psf | One Chuan Grove's land points to about what a rebuilt Scala would cost | Land plus about S$1,400 psf of development cost. One Chuan Grove is my estimate, not developer pricing.[^1][^2][^11]
+--- The Scala (2013)
+Resale today, median (pre-harmonised) | 1991 | S$1,991 | muted
+Rebuilt today (est.) | 2755 | about S$2,755 | c6
+--- One Chuan Grove
+Land S$1,355 + S$1,400 (est.) | 2755 | about S$2,755 | hl
+Analyst estimates, 2025 | 2600-2800 | S$2,600 to S$2,800 | c2
+:::
+
+| | The Scala, rebuilt today | One Chuan Grove |
+|---|---|---|
+| Land, S$ psf ppr (99-year, today) | S$1,355 | S$1,355 |
+| + Development cost | S$1,400 | S$1,400 |
+| = Price, S$ psf | **S$2,755** | **S$2,755** (my estimate, not developer pricing) |
+| Location premium | | **about 0%** |
+
+**Is One Chuan Grove fairly priced for Lorong Chuan?** At about S$2,755 psf, it would launch at what a rebuilt Scala would, which is fair for the location. The analysts' 2025 range of S$2,600 to S$2,800 psf works out to between 6% below and 2% above a rebuilt Scala. Below 5% under would be good value; more than 5% over would need a reason you can name.
+
+::: key What the S$764 psf gap is made of
+- **Lease top-up, about S$59 psf (8%):** The Scala has about 82 years left. Under SLA's leasehold table, 82 years is worth 91.8% of freehold and 99 years 96.0%.[^13] On S$1,355 of land, the missing years are worth about S$59 psf.
+- **New-building premium, about S$705 psf (92%):** a new building, new facilities and staged payments during construction.
+- **Total: about S$764 psf (100%).** For reference only, that is about S$45 psf for each of the 17 years of lease used. It is not what the lease costs.
+~ The Scala's psf is on its pre-harmonised floor area. On a harmonised basis it would be about 5% higher, about S$2,090 psf, which trims the new-building premium to about S$605.[^7]
+:::
+
+The rebuilt price is a ceiling, not a valuation. No one tears down a sound 2013 building, so The Scala will not trade up to S$2,755. What it shows is that most of what you pay over The Scala is the price of new.
+
 ## Who this may suit
 
 **It may suit you if** you want to live near a Circle Line station with one-stop access to Bishan and Serangoon, your children will be entering primary school, or you prefer a large development with a full range of facilities.[^3]
@@ -123,6 +172,8 @@ This means a One Chuan Grove price that looks about 5% higher than Chuan Park on
 On OneMap, four primary schools fall within 1km of the site: CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian, St Gabriel's and Yangzheng. Within 1 to 2km are Catholic High, First Toa Payoh, Kheng Cheng, Pei Chun Public, St Andrew's (Junior), Teck Ghee and Zhonghua.[^9]
 
 ![Primary schools within 1km (red) and 1 to 2km (blue) of the site, from OneMap's School Query. Indicative only: priority is measured from the official address, which has not been released.[^9]](img/one-chuan-grove-schools-map.jpg)
+
+Being within 1km does not guarantee a place. In the 2026 Primary One registration, Kuo Chuan Presbyterian had 82 applicants for 48 places in Phase 2C and balloted among children living within 1km. Yangzheng balloted at the 1 to 2km band, so everyone within 1km got in. CHIJ Our Lady of Good Counsel had room to spare, with 28 applicants for 89 places.[^10] St Gabriel's was oversubscribed by two, with 85 applicants for 83 places.
 
 **Consider carefully if** you prefer a smaller estate. With 1,056 units, the lifts, the pool and the morning drop-off will be busier, and you may need to book the BBQ pit well in advance. There will also be many similar units competing when you sell or rent out. Also check which stacks face main roads before deciding on a unit.
 
@@ -138,7 +189,6 @@ On OneMap, four primary schools fall within 1km of the site: CHIJ Our Lady of Go
 **What I would watch**
 
 - **1,056 neighbours.** When you sell in ten years, you will not be the only 2-bedder on the market. Pick a stack and floor that stand out, not just the cheapest one on the price list.
-- **The expressway side.** The Central Expressway runs along the west side of the area. If you are sensitive to noise, ask for stacks facing away from it and visit at peak hour.
 - **The harmonisation optics.** The psf will look higher than Chuan Park's. Compare total price and living space before deciding it is expensive or cheap.
 - **The price list itself.** Analyst estimates are a guide, not a promise. I will only know whether the pricing is sharp when the developer releases it.
 
@@ -157,3 +207,7 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 7. 99.co, "GFA harmonisation": [99.co](https://www.99.co/singapore/insider/gfa-harmonisation/). Spaces excluded from saleable area and a worked psf illustration. See also PropertyNet's harmonisation explainer: [propertynet.sg](https://propertynet.sg/new-launch-condo-floor-area-efficiency-2026-gfa-harmonisation/).
 8. Agency project e-book for One Chuan Grove (preliminary information from the developers' marketing materials; subject to change). Preview and booking dates, completion estimate, architect, walking distance.
 9. OneMap School Query, Singapore Land Authority, searched from the site location (Nov 2026). Distances are indicative until the official address is released.
+10. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band, 2026 Primary One registration.
+11. Cashew, The Scala (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/the-scala). Median S$1,991 psf from 13 non-bulk caveats in the 12 months to Nov 2026; 468 units.
+12. RealSmart, The Scala: [realsmart.sg](https://realsmart.sg/p/the-scala). 99-year lease from 6 Jan 2010, completed 2013.
+13. Singapore Land Authority's leasehold table, based on Bala's table. 96.0% of freehold value at 99 years, 91.8% at 82 years.
