@@ -81,6 +81,7 @@ function markdown(md) {
       if (kind === "line") { out.push(lineBlock(title, buf)); continue; }
       if (kind === "split") { out.push(splitBlock(title, buf)); continue; }
       if (kind === "pie") { out.push(pieBlock(title, buf)); continue; }
+      if (kind === "score") { out.push(scoreBlock(title, buf)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -217,6 +218,32 @@ function barsBlock(head, rows) {
   const bars = items.map(x => x.divider ? `<div class="bar-div">${x.label ? `<span>${inline(x.label)}</span>` : ""}</div>` : `<div class="bar-row"><span class="bar-l">${inline(x.label)}<b>${inline(x.shown)}</b></span><span class="bar-t">${x.lo ? `<i class="base${x.cls && x.cls !== "hl" && x.cls !== "mu" ? " b" + x.cls : ""}" style="width:${pct(x.lo)}"></i>` : ""}<i class="${x.cls}" style="width:${pct(x.hi - x.lo)}"></i></span></div>`).join("");
   return `<figure class="chart"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="bars">${bars}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
+// ::: score Status note (optional, e.g. "Provisional: price list due 14 Jan 2027")
+// Criterion | score 1-5 | evidence with numbers | what would change the score (optional)
+// + Suits | who it suits          - Think harder if | who should pause
+// Criteria and thresholds are fixed in SCORE_RUBRIC so every article is scored the same way (see SCORECARD.md).
+const SCORE_RUBRIC = [
+  ["Price vs similar land", "Launch psf against launches that paid about the same for their land (condo, integrated or EC, like for like). 5: more than 5% below their range. 4: below it. 3: within it. 2: up to 5% above. 1: more than 5% above."],
+  ["Price vs older homes nearby", "Condo: location premium over a rebuilt-equivalent of the nearest older condo. 5: below -5%. 4: -5% to +5%. 3: +5% to +10%. 2: +10% to +15%. 1: above +15%. EC: new-building premium for each year of the older EC's age, after harmonisation and lease top-up. 5: under S$25 psf. 4: S$25 to S$40. 3: S$40 to S$55. 2: S$55 to S$70. 1: above S$70."],
+  ["MRT and transport", "Walk to the nearest MRT. 5: up to 400m. 4: up to 600m. 3: up to 900m. 2: up to 1.2km. 1: further. An LRT station counts one point lower. One point more, up to 5, for a bus interchange or MRT link on site."],
+  ["Schools", "Choice of primary schools within 1km, and their latest Phase 2C result. 5: three or more, at most one balloted for residents within 1km. 4: two, or three or more with two or more balloted. 3: two, both balloted. 2: only one. 1: none."],
+  ["Daily living", "Food, groceries and healthcare within a short walk, against noise sources near the blocks (expressway, air base, rail viaduct, bus interchange). 5: on site or within 300m, no major noise source. 4: close by, one manageable noise source. 3: within 1km, or a noise source that affects many stacks. 2 and 1: weaker on both."],
+  ["Holding and exit", "Resale rules (MOP, privatisation), competing supply nearby and who you will sell to. 5: no restriction, little competing supply. 4: a short restriction or modest supply. 3: a long restriction or large supply, including new HDB flats. 2 and 1: both."],
+];
+function scoreBlock(note, rows) {
+  const crit = [], verdict = [];
+  for (const r of rows.filter(r => r.trim())) {
+    const v = r.match(/^([+-])\s*(.*)$/);
+    if (v) { const [label, text] = v[2].split("|").map(c => c.trim()); verdict.push({ good: v[1] === "+", label, text }); continue; }
+    const [label, score, why, change] = r.split("|").map(c => (c || "").trim());
+    crit.push({ label, n: Math.max(1, Math.min(5, Math.round(Number(score)))), why, change });
+  }
+  const total = crit.reduce((a, c) => a + c.n, 0), max = crit.length * 5;
+  const row = c => `<li class="sc-row"><div class="sc-h"><span class="sc-l">${inline(c.label)}</span><span class="sc-pips" role="img" aria-label="${c.n} out of 5">${[1, 2, 3, 4, 5].map(k => `<i${k <= c.n ? ' class="on"' : ""}></i>`).join("")}</span><b class="sc-n">${c.n}</b></div><p class="sc-why">${inline(c.why)}</p>${c.change ? `<p class="sc-if">${inline(c.change)}</p>` : ""}</li>`;
+  return `<section class="score" aria-label="TJ's scorecard"><div class="sc-top"><div><p class="eyebrow">TJ's scorecard</p>${note ? `<p class="sc-note">${inline(note)}</p>` : ""}</div><p class="sc-total"><b>${total}</b><span>/${max}</span></p></div>
+<ul class="sc-list">${crit.map(row).join("")}</ul>${verdict.length ? `<div class="sc-verdict">${verdict.map(v => `<p class="${v.good ? "sc-good" : "sc-pause"}"><b>${inline(v.label)}</b>${inline(v.text || "")}</p>`).join("")}</div>` : ""}
+<details class="sc-how"><summary>How the scores work</summary><ul>${SCORE_RUBRIC.map(([k, d]) => `<li><b>${esc(k)}.</b> ${esc(d)}</li>`).join("")}</ul><p>Every article uses the same thresholds. Scores before the price list are provisional and use my estimate; I re-score when prices are out.</p></details></section>`;
+}
 // Sources: a final "## Sources" section whose list items become numbered, anchorable references.
 function sourcesIds(html) {
   return html.replace(/(<h2 id="sources">[\s\S]*?<ol>)([\s\S]*?)(<\/ol>)/, (_, a, list, c) => {
@@ -349,6 +376,21 @@ a.card{overflow:hidden}
 .search{margin:22px 0 4px}.search input{width:100%;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);color:var(--ink)}.search input:focus{outline:2px solid var(--pink);outline-offset:2px}.search p{margin:12px 4px 0}
 a.card[hidden]{display:none}
 .empty{color:var(--muted)}
+.score{position:relative;overflow:hidden;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px 18px 8px;margin:26px 0}.score:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--sunset)}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sc-note{font-size:13px!important;color:var(--muted);margin:2px 0 0!important;line-height:1.4}
+.sc-total{margin:0!important;font-family:var(--head);line-height:1;white-space:nowrap}.sc-total b{font-size:40px;font-weight:800;letter-spacing:-.02em;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}.sc-total span{font-size:18px;font-weight:800;color:var(--muted)}
+.sc-list{list-style:none;margin:0!important;padding:0!important}
+.sc-row{margin:0!important;padding:12px 0;border-bottom:1px solid var(--line)}
+.sc-h{display:flex;align-items:center;gap:10px}.sc-l{flex:1;font-weight:700;font-size:15.5px;color:var(--ink)}
+.sc-pips{display:flex;gap:4px}.sc-pips i{width:16px;height:8px;border-radius:4px;background:rgba(27,20,51,.1)}.sc-pips i.on{background:var(--pink-d)}
+.sc-n{font-family:var(--head);font-size:18px;min-width:12px;text-align:right}
+.sc-why{font-size:14.5px!important;color:var(--ink-2);margin:5px 0 0!important;line-height:1.5}
+.sc-if{font-size:13px!important;color:var(--muted);margin:4px 0 0!important}.sc-if:before{content:"→ "}
+.sc-verdict{display:grid;gap:8px;padding:12px 0 6px}@media(min-width:620px){.sc-verdict{grid-template-columns:1fr 1fr}}
+.sc-verdict p{margin:0!important;font-size:14.5px!important;line-height:1.45;border-radius:14px;padding:10px 12px}.sc-verdict b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.sc-good{background:#e6f9f1}.sc-good b{color:#0f7a54}.sc-pause{background:#fff1e3}.sc-pause b{color:#b4560a}
+.sc-how{font-size:13.5px;color:var(--ink-2);padding:6px 0 8px}.sc-how summary{cursor:pointer;font-weight:700;color:var(--pink-d);padding:6px 0}.sc-how ul{padding-left:18px;margin:6px 0}.sc-how li{font-size:13.5px!important;margin:0 0 6px}.sc-how p{font-size:13px!important;color:var(--muted)}
 footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 `;
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
