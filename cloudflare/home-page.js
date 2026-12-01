@@ -82,6 +82,118 @@ async function sitemap() {
   xml = xml.replace(/(<urlset[^>]*>\n?)/, `$1${extra}\n`);
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
+// Free checklist book: a rotating 3D book + lead form (name, mobile, email, PDPA consent).
+// The form POSTs to this same Worker (?lead=1). The Worker checks it and forwards it to LEAD_HOOK
+// (a Worker variable: tj's Google Apps Script URL, which adds a row to his sheet and emails him),
+// then hands back the PDF link. Shown on /home-preview only until tj approves.
+const BOOK_PDF = "https://tjchew.github.io/coursera-test/downloads/one-chuan-grove-guide.pdf";
+const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d3a2c;--fb-orange:#c9663a;--fb-serif:"Instrument Serif",Georgia,"Times New Roman",serif}
+#freebook .fb-wrap{background:var(--fb-cream);border-radius:28px;box-shadow:var(--shadow);padding:28px 20px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center;overflow:hidden;position:relative}
+@media(min-width:860px){#freebook .fb-wrap{grid-template-columns:1fr 1.1fr;padding:40px 44px;gap:40px}}
+#freebook .fb-stage{position:relative;height:340px;display:grid;place-items:center;perspective:1100px}
+#freebook .fb-disc{position:absolute;width:250px;height:250px;border-radius:50%;background:var(--fb-green)}
+#freebook .fb-orbit{position:absolute;width:310px;height:310px;border-radius:50%;border:2px dotted rgba(201,102,58,.55);animation:fbSpin 40s linear infinite}
+#freebook .fb-orbit::after{content:"";position:absolute;top:24px;left:40px;width:14px;height:14px;border-radius:50%;background:var(--fb-orange)}
+#freebook .fb-shadow{position:absolute;bottom:22px;width:170px;height:18px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(8px);animation:fbShadow 9s ease-in-out infinite}
+#freebook .fb-book{--w:184px;--h:252px;--d:30px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;animation:fbTurn 9s ease-in-out infinite}
+#freebook .fb-stage:hover .fb-book{animation-play-state:paused}
+#freebook .fb-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 6px 6px 3px;overflow:hidden}
+#freebook .fb-front{transform:translateZ(calc(var(--d)/2));display:flex;flex-direction:column;box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.25)}
+#freebook .fb-back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:var(--fb-green);color:var(--fb-paper);padding:22px 18px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.45}
+#freebook .fb-spine{width:var(--d);left:calc(50% - var(--d)/2);transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:var(--fb-green);border-radius:2px;display:grid;place-items:center}
+#freebook .fb-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--fb-paper)}
+#freebook .fb-pages{width:var(--d);left:calc(50% - var(--d)/2);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 3px));height:calc(var(--h) - 6px);top:3px;background:repeating-linear-gradient(90deg,#fff 0 2px,#e8e2d6 2px 3px);border-radius:0}
+#freebook .fb-top{height:var(--d);top:calc(50% - var(--d)/2);width:calc(var(--w) - 3px);transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:repeating-linear-gradient(0deg,#fff 0 2px,#e8e2d6 2px 3px)}
+#freebook .fb-c-top{flex:0 0 56%;background:var(--fb-paper);padding:12px 14px 0;display:flex;flex-direction:column}
+#freebook .fb-c-meta{display:flex;justify-content:space-between;font:600 6.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6b6b66;border-bottom:1px solid #cfc8bb;padding-bottom:6px}
+#freebook .fb-c-meta b{color:var(--fb-orange);font-weight:600}
+#freebook .fb-c-title{margin:auto 0;font-family:var(--head);font-weight:300;font-size:27px;line-height:.98;letter-spacing:-.01em;color:var(--fb-green);text-transform:uppercase}
+#freebook .fb-c-title strong{font-weight:800}
+#freebook .fb-c-title i{display:block;width:22px;height:2px;background:var(--fb-orange);margin-top:9px}
+#freebook .fb-c-bot{flex:1;background:var(--fb-green);position:relative;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--fb-paper)}
+#freebook .fb-c-bot::before{content:"";position:absolute;top:14px;right:16px;width:22px;height:22px;border-radius:50%;background:var(--fb-orange)}
+#freebook .fb-c-bot::after{content:"";position:absolute;right:-40px;top:-10px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+#freebook .fb-c-sub{font-family:var(--fb-serif);font-style:italic;font-size:25px;line-height:1}
+#freebook .fb-c-foot{display:flex;justify-content:space-between;font:600 6px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;margin-top:10px;opacity:.75}
+#freebook .fb-tag{position:absolute;top:-12px;right:-14px;transform:translateZ(calc(var(--d)/2 + 2px)) rotate(12deg);backface-visibility:hidden;background:var(--fb-orange);color:#fff;font:800 10px/1.1 var(--head);letter-spacing:.04em;text-transform:uppercase;text-align:center;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+#freebook .fb-back h4{margin:0;font-family:var(--fb-serif);font-style:italic;font-weight:400;font-size:20px}
+#freebook .fb-back ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+#freebook .fb-back li::before{content:"☐ ";color:var(--fb-orange)}
+@keyframes fbTurn{0%{transform:rotateX(6deg) rotateY(-28deg)}40%{transform:rotateX(6deg) rotateY(28deg)}50%{transform:rotateX(6deg) rotateY(28deg)}75%{transform:rotateX(6deg) rotateY(208deg)}90%,100%{transform:rotateX(6deg) rotateY(332deg)}}
+@keyframes fbShadow{0%,100%{transform:scaleX(1)}40%,50%{transform:scaleX(.85)}75%{transform:scaleX(.6)}}
+@keyframes fbSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#freebook .fb-book,#freebook .fb-orbit,#freebook .fb-shadow{animation:none}#freebook .fb-book{transform:rotateX(6deg) rotateY(-24deg)}}
+#freebook .fb-copy h2{font-family:var(--head);font-weight:800;color:var(--fb-green);font-size:clamp(32px,6vw,50px);line-height:.98;letter-spacing:-.02em;margin:8px 0 10px;text-transform:uppercase}
+#freebook .fb-copy h2 em{font-family:var(--fb-serif);font-weight:400;text-transform:none;color:var(--fb-orange);font-size:1.15em;letter-spacing:0}
+#freebook .fb-kick{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--fb-orange);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#freebook .fb-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fb-orange)}
+#freebook .fb-lede{font-family:var(--fb-serif);font-style:italic;font-size:21px;line-height:1.3;color:#2b2b28;margin:0 0 16px}
+#freebook form{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){#freebook form{grid-template-columns:1fr 1fr}#freebook .fb-full{grid-column:1/-1}}
+#freebook input[type=text],#freebook input[type=tel],#freebook input[type=email]{font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1px solid #cfc8bb;background:#fff;color:#1b1b18;min-width:0;width:100%;box-sizing:border-box}
+#freebook input:focus{outline:2px solid var(--fb-orange);outline-offset:1px}
+#freebook .fb-consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:#4a4a45}
+#freebook .fb-consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--fb-green);flex:0 0 auto}
+#freebook .fb-btn{font:inherit;font-weight:800;font-size:16px;min-height:52px;border:0;border-radius:999px;background:var(--fb-orange);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;padding:0 24px}
+#freebook .fb-btn:disabled{opacity:.6;cursor:wait}
+#freebook .fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#freebook .fb-msg{font-size:14px;color:#b3261e;min-height:1em}
+#freebook .fb-done{display:none;background:#fff;border-radius:18px;padding:18px;gap:10px;flex-direction:column;align-items:flex-start}
+#freebook .fb-done strong{font-family:var(--head);font-size:20px;color:var(--fb-green)}
+#freebook.sent form{display:none}#freebook.sent .fb-done{display:flex}`;
+const BOOK = `<section class="block" id="freebook"><div class="fb-wrap">
+<div class="fb-stage" aria-hidden="true"><div class="fb-orbit"></div><div class="fb-disc"></div><div class="fb-shadow"></div>
+<div class="fb-book">
+<div class="fb-face fb-front"><div class="fb-c-top"><div class="fb-c-meta"><span>THE PROJECT GUIDE</span><b>E-BOOK</b></div><div class="fb-c-title"><strong>One</strong><br>Chuan<br>Grove<i></i></div></div>
+<div class="fb-c-bot"><div class="fb-c-sub">The Project<br>Guide</div><div class="fb-c-foot"><span>ONE CHUAN GROVE</span><span>DIGITAL EDITION</span></div></div></div>
+<div class="fb-face fb-back"><h4>Inside the guide</h4><ul><li>Location and what's nearby</li><li>Prices compared, like for like</li><li>Payment schemes, explained</li><li>Questions to ask before you book</li></ul></div>
+<div class="fb-face fb-spine"><span>ONE CHUAN GROVE · THE PROJECT GUIDE</span></div>
+<div class="fb-face fb-pages"></div><div class="fb-face fb-top"></div>
+<div class="fb-tag">Free<br>check-<br>list</div>
+</div></div>
+<div class="fb-copy"><span class="fb-kick">Free e-book · digital edition</span>
+<h2>Get your <em>free</em> checklist book</h2>
+<p class="fb-lede">Thinking about One Chuan Grove? Everything I check before a client books a unit, in one guide.</p>
+<form id="fb-form" novalidate>
+<input type="text" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+<input type="tel" name="mobile" placeholder="Mobile, e.g. 9123 4567" autocomplete="tel" inputmode="tel" required aria-label="Mobile number">
+<input class="fb-full" type="email" name="email" placeholder="Email" autocomplete="email" required aria-label="Email">
+<div class="fb-hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+<label class="fb-consent fb-full"><input type="checkbox" name="consent" value="yes" required><span>I agree that TJ Chew may collect, use and keep my name, mobile number and email to send me this guide and to contact me about property matters by call, SMS, WhatsApp or email, in line with the Personal Data Protection Act. I can withdraw my consent at any time.</span></label>
+<button class="fb-btn fb-full" type="submit">Send me the free checklist ↓</button>
+<div class="fb-msg fb-full" role="alert"></div>
+</form>
+<div class="fb-done" role="status"><strong>It's yours. Happy reading!</strong><span>Your download should start on its own. If it doesn't, tap below.</span><a class="fb-btn" href="${BOOK_PDF}" target="_blank" rel="noopener" download>Download the PDF ↓</a></div>
+</div></div>
+<script>(function(){var s=document.getElementById("freebook"),f=document.getElementById("fb-form"),m=f.querySelector(".fb-msg"),b=f.querySelector("button");
+f.addEventListener("submit",function(e){e.preventDefault();m.textContent="";var d=Object.fromEntries(new FormData(f));
+d.mobile=(d.mobile||"").replace(/[\\s-]/g,"").replace(/^\\+?65/,"");
+if(!(d.name||"").trim())return m.textContent="Please tell me your name.";
+if(!/^[3689]\\d{7}$/.test(d.mobile))return m.textContent="Please enter an 8-digit Singapore mobile number.";
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(d.email||""))return m.textContent="Please check your email address.";
+if(!d.consent)return m.textContent="Please tick the consent box so I can send you the guide.";
+b.disabled=true;b.textContent="Sending…";d.page=location.pathname;
+fetch(location.pathname+"?lead=1",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(!j.ok)throw new Error(j.error||"x");s.classList.add("sent");var a=document.createElement("a");a.href=j.url;a.download="";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+if(window.gtag)gtag("event","generate_lead",{form:"free_checklist"});if(window.fbq)fbq("track","Lead");
+}).catch(function(){b.disabled=false;b.textContent="Send me the free checklist ↓";m.textContent="Sorry, that didn't go through. Please try again, or WhatsApp me at 9180 5759.";});});})();</script>
+</section>`;
+async function lead(request, env) {
+  let d = {};
+  try { d = await request.json(); } catch {}
+  const name = String(d.name || "").trim().slice(0, 80), mobile = String(d.mobile || "").replace(/\D/g, "").replace(/^65(?=\d{8}$)/, ""), email = String(d.email || "").trim().slice(0, 120);
+  const bad = msg => new Response(JSON.stringify({ ok: false, error: msg }), { status: 400, headers: { "content-type": "application/json" } });
+  if (d.company) return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json" } }); // bot honeypot
+  if (!name || !/^[3689]\d{7}$/.test(mobile) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== "yes") return bad("invalid");
+  const row = { time: new Date().toISOString(), name, mobile, email, consent: "PDPA consent given", book: "One Chuan Grove guide", page: String(d.page || ""), ip: request.headers.get("cf-connecting-ip") || "" };
+  if (env.LEAD_HOOK) {
+    try {
+      const r = await fetch(env.LEAD_HOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row), redirect: "follow" });
+      if (!r.ok) return bad("hook " + r.status);
+    } catch { return bad("hook"); }
+  } else console.log("LEAD (no LEAD_HOOK set)", JSON.stringify(row));
+  return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -89,6 +201,7 @@ export default {
     if (url.pathname === "/sitemap.xml") return sitemap();
     const preview = url.pathname === "/home-preview";
     if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
+    if (request.method === "POST" && url.searchParams.has("lead")) return lead(request, env);
     const up = new URL(request.url); up.pathname = "/";
     const res = await env.SITE.fetch(new Request(up.toString(), request));
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
@@ -99,10 +212,11 @@ export default {
     } catch {}
     let bio = "";
     const out = new HTMLRewriter()
-      .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); } })
+      .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); if (preview) e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
       .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
       .on("section.hero p.role", { element(e) { e.remove(); } })
       .on("section.hero p.h-bio", { text(t) { bio += t.text; if (t.lastInTextNode) { t.replace(bio.replace("HDB upgraders", "upgraders"), { html: true }); bio = ""; } else t.remove(); } })
+      .on("section.hero", { element(e) { if (preview) e.after(BOOK, { html: true }); } })
       .on("section#reviews", { element(e) { if (preview) e.before(APPROACH, { html: true }); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
       .transform(res);
