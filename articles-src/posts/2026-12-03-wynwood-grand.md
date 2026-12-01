@@ -53,15 +53,15 @@ S$782 | Land cost, psf ppr (Aug 2025)
 
 HDB launched the Woodlands Drive 17 site for tender in April 2025. It closed on 5 August 2025 with five bids and was awarded to CDL on 26 August 2025.[^1][^2]
 
-::: bars Woodlands Drive 17 EC tender, Aug 2025 | CDL won by 0.17%, about S$600,000 on a S$361 million site | Bids in S$ psf ppr. HDB publishes only the winning bid; the runner-up's figure was reported in the press, and the other three amounts were not published.[^1][^2][^30]
+::: bars Woodlands Drive 17 EC tender, Aug 2025 | CDL won by 0.17%, about S$600,000 on a S$361 million site | Bids in S$ psf ppr, from HDB's tender results.[^1][^30]
 CDL | 782 | S$782 (S$360.9m) | hl
-Sim Lian Land and Sim Lian Development | 781 | S$781 (S$360.3m) | c2
-TID Residential | 0 | Lower; amount not published | c2
-Hoi Hup Realty and Sunway Developments | 0 | Lower; amount not published | c2
-EL Development | 0 | Lower; amount not published | c2
+Sim Lian Group | 781 | S$781 (S$360.3m) | c2
+Hong Leong Holdings and TID | 770 | S$770 (S$355.2m) | c2
+Hoi Hup Realty and Sunway Developments | 763 | S$763 (S$352.0m) | c2
+EL Development | 711 | S$711 (S$328.1m) | c2
 :::
 
-That is a very close finish. The two top bidders valued the site almost identically, which tells you the price was not one developer's overreach. It was the market's view in mid-2025.
+That is a very close finish. The top four bids sat within 3% of each other, which tells you the price was not one developer's overreach. It was the market's view in mid-2025.
 
 Sim Lian did not go home empty-handed. In January 2026 it won the second EC site on the same road at **S$794 psf ppr**, for about 560 homes.[^3] Wynwood Grand is the first EC launch in Woodlands since 2016.[^27] After a ten-year wait, the town is getting two on one street.
 
@@ -307,4 +307,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 27. CDL, Wynwood Grand project briefing (Nov 2026; subject to change). Address, lease start, blocks and storeys, units, unit mix and sizes, car park, vacant possession date, deferred payment scheme, facilities, distance to the Seletar Expressway, acoustic blinds, orientation, MRT stops, Sports School relocation.
 28. CDL, Wynwood Grand floor plans (27 Nov 2026). Unit sizes.
 29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
-30. HDB, "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). Winning tenderer CDL Divine Pte Ltd, S$360,899,000, five tenderers.
+30. HDB, tender results for Woodlands Drive 17 (Aug 2025), and "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). All five bids and psf ppr; winning tenderer CDL Divine Pte Ltd, S$360,899,000.
