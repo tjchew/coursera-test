@@ -86,7 +86,7 @@ async function sitemap() {
 // The form POSTs to this same Worker (?lead=1). The Worker checks it and forwards it to LEAD_HOOK
 // (a Worker variable: tj's Google Apps Script URL, which adds a row to his sheet and emails him),
 // then hands back the PDF link. Shown on /home-preview only until tj approves.
-const BOOK_PDF = "https://tjchew.github.io/coursera-test/downloads/one-chuan-grove-guide.pdf";
+const BOOK_PDF = "https://tjchew.github.io/coursera-test/downloads/sellers-checklist.pdf";
 const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d3a2c;--fb-orange:#c9663a;--fb-serif:"Instrument Serif",Georgia,"Times New Roman",serif}
 #freebook .fb-wrap{background:var(--fb-cream);border-radius:28px;box-shadow:var(--shadow);padding:28px 20px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center;overflow:hidden;position:relative}
 @media(min-width:860px){#freebook .fb-wrap{grid-template-columns:1fr 1.1fr;padding:40px 44px;gap:40px}}
@@ -107,7 +107,7 @@ const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d
 #freebook .fb-c-top{flex:0 0 56%;background:var(--fb-paper);padding:12px 14px 0;display:flex;flex-direction:column}
 #freebook .fb-c-meta{display:flex;justify-content:space-between;font:600 6.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6b6b66;border-bottom:1px solid #cfc8bb;padding-bottom:6px}
 #freebook .fb-c-meta b{color:var(--fb-orange);font-weight:600}
-#freebook .fb-c-title{margin:auto 0;font-family:var(--head);font-weight:300;font-size:27px;line-height:.98;letter-spacing:-.01em;color:var(--fb-green);text-transform:uppercase}
+#freebook .fb-c-title{margin:auto 0;font-family:var(--head);font-weight:300;font-size:24px;line-height:.98;letter-spacing:-.01em;color:var(--fb-green);text-transform:uppercase}
 #freebook .fb-c-title strong{font-weight:800}
 #freebook .fb-c-title i{display:block;width:22px;height:2px;background:var(--fb-orange);margin-top:9px}
 #freebook .fb-c-bot{flex:1;background:var(--fb-green);position:relative;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--fb-paper)}
@@ -144,22 +144,22 @@ const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d
 const BOOK = `<section class="block" id="freebook"><div class="fb-wrap">
 <div class="fb-stage" aria-hidden="true"><div class="fb-orbit"></div><div class="fb-disc"></div><div class="fb-shadow"></div>
 <div class="fb-book">
-<div class="fb-face fb-front"><div class="fb-c-top"><div class="fb-c-meta"><span>THE PROJECT GUIDE</span><b>E-BOOK</b></div><div class="fb-c-title"><strong>One</strong><br>Chuan<br>Grove<i></i></div></div>
-<div class="fb-c-bot"><div class="fb-c-sub">The Project<br>Guide</div><div class="fb-c-foot"><span>ONE CHUAN GROVE</span><span>DIGITAL EDITION</span></div></div></div>
-<div class="fb-face fb-back"><h4>Inside the guide</h4><ul><li>Location and what's nearby</li><li>Prices compared, like for like</li><li>Payment schemes, explained</li><li>Questions to ask before you book</li></ul></div>
-<div class="fb-face fb-spine"><span>ONE CHUAN GROVE · THE PROJECT GUIDE</span></div>
+<div class="fb-face fb-front"><div class="fb-c-top"><div class="fb-c-meta"><span>THE SELLER'S CHECKLIST</span><b>E-BOOK</b></div><div class="fb-c-title"><strong>The</strong><br>Seller's<br>Checklist<i></i></div></div>
+<div class="fb-c-bot"><div class="fb-c-sub">Sell, settle,<br>move.</div><div class="fb-c-foot"><span>BY TJ CHEW</span><span>FREE E-BOOK</span></div></div></div>
+<div class="fb-face fb-back"><h4>Inside</h4><ul><li>Selling your flat: 7 steps</li><li>After the sale: 7 steps</li><li>Moving: 6 steps</li><li>From Intent to Sell to moving day</li></ul></div>
+<div class="fb-face fb-spine"><span>THE SELLER'S CHECKLIST · TJ CHEW</span></div>
 <div class="fb-face fb-pages"></div><div class="fb-face fb-top"></div>
 <div class="fb-tag">Free<br>check-<br>list</div>
 </div></div>
 <div class="fb-copy"><span class="fb-kick">Free e-book · digital edition</span>
-<h2>Get your <em>free</em> checklist book</h2>
-<p class="fb-lede">Thinking about One Chuan Grove? Everything I check before a client books a unit, in one guide.</p>
+<h2>Get your <em>free</em> seller's checklist</h2>
+<p class="fb-lede">Selling your flat? Every step from Intent to Sell to moving day, on one page you can tick off.</p>
 <form id="fb-form" novalidate>
 <input type="text" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
 <input type="tel" name="mobile" placeholder="Mobile, e.g. 9123 4567" autocomplete="tel" inputmode="tel" required aria-label="Mobile number">
 <input class="fb-full" type="email" name="email" placeholder="Email" autocomplete="email" required aria-label="Email">
 <div class="fb-hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
-<label class="fb-consent fb-full"><input type="checkbox" name="consent" value="yes" required><span>I agree that TJ Chew may collect, use and keep my name, mobile number and email to send me this guide and to contact me about property matters by call, SMS, WhatsApp or email, in line with the Personal Data Protection Act. I can withdraw my consent at any time.</span></label>
+<label class="fb-consent fb-full"><input type="checkbox" name="consent" value="yes" required><span>I agree that TJ Chew may collect, use and keep my name, mobile number and email to send me this checklist and to contact me about property matters by call, SMS, WhatsApp or email, in line with the Personal Data Protection Act. I can withdraw my consent at any time.</span></label>
 <button class="fb-btn fb-full" type="submit">Send me the free checklist ↓</button>
 <div class="fb-msg fb-full" role="alert"></div>
 </form>
@@ -171,7 +171,7 @@ d.mobile=(d.mobile||"").replace(/[\\s-]/g,"").replace(/^\\+?65/,"");
 if(!(d.name||"").trim())return m.textContent="Please tell me your name.";
 if(!/^[3689]\\d{7}$/.test(d.mobile))return m.textContent="Please enter an 8-digit Singapore mobile number.";
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(d.email||""))return m.textContent="Please check your email address.";
-if(!d.consent)return m.textContent="Please tick the consent box so I can send you the guide.";
+if(!d.consent)return m.textContent="Please tick the consent box so I can send you the checklist.";
 b.disabled=true;b.textContent="Sending…";d.page=location.pathname;
 fetch(location.pathname+"?lead=1",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
 if(!j.ok)throw new Error(j.error||"x");s.classList.add("sent");var a=document.createElement("a");a.href=j.url;a.download="";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
@@ -185,7 +185,7 @@ async function lead(request, env) {
   const bad = msg => new Response(JSON.stringify({ ok: false, error: msg }), { status: 400, headers: { "content-type": "application/json" } });
   if (d.company) return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json" } }); // bot honeypot
   if (!name || !/^[3689]\d{7}$/.test(mobile) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== "yes") return bad("invalid");
-  const row = { time: new Date().toISOString(), name, mobile, email, consent: "PDPA consent given", book: "One Chuan Grove guide", page: String(d.page || ""), ip: request.headers.get("cf-connecting-ip") || "" };
+  const row = { time: new Date().toISOString(), name, mobile, email, consent: "PDPA consent given", book: "Seller's checklist", page: String(d.page || ""), ip: request.headers.get("cf-connecting-ip") || "" };
   if (env.LEAD_HOOK) {
     try {
       const r = await fetch(env.LEAD_HOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row), redirect: "follow" });

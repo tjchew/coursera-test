@@ -34,5 +34,5 @@
 
 - `home-page.js` adds a rotating 3D book + lead form under the hero. The form POSTs to `/?lead=1` on the same Worker,
   which validates it and forwards it to `LEAD_HOOK` (Worker variable) = the Google Apps Script web app URL from
-  `leads-apps-script.gs` (adds a row to tj's Google Sheet and emails tj). The PDF is served from `downloads/` on GitHub Pages.
+  `leads-apps-script.gs` (adds a row to tj's Google Sheet and emails tj). The PDF is `downloads/sellers-checklist.pdf` (generic seller's checklist), served from GitHub Pages.
 - Go live: drop the `if (preview)` checks on the `section.hero` and `head` handlers for BOOK/BOOK_CSS and redeploy.
