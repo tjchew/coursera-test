@@ -63,3 +63,7 @@ Location premium = New launch S$psf ÷ Rebuilt price − 1
 - Rebuilt Wisteria = S$2,350–2,380 psf.
 - Chencharu: S$980 + S$1,400 = ~S$2,380 (estimate; analyst range S$2,100–2,550) → location premium ~0%. At S$2,500 it would be ~+6%.
 - Gap vs Wisteria resale ~S$990 psf: lease top-up ~S$20 (2%), new-building premium ~S$970 (98%). Reference only: ~S$90 per year of lease used (vs the S$50/yr rule of thumb).
+
+## ECs (tj, 1 Dec 2026)
+- EC cost base is S$1,000 to S$1,125 psf above land (recent EC launches: launch average minus land, about S$950 to S$1,125; Rivelle Tampines S$1,125), not S$1,400.
+- When the older comparable is an EC, do not borrow the new launch's land price for it. Compare like for like instead: resale psf, adjusted to a harmonised basis (about +5% if pre-harmonised) and topped up to a fresh 99-year lease (price × (96% ÷ table % − 1)). The remaining gap is the new-building premium; show it per year of age only as a reference.

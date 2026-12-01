@@ -40,12 +40,12 @@ S$782 | Land cost, psf ppr (Aug 2025)
 | Facilities | 50m lap pool, tennis court and a two-storey clubhouse with a gym[^27] |
 | Nearest MRT | Woodlands South (TE3), about a 5-minute walk[^27] |
 | Showflat | Sembawang Vista, shared with CDL's Solano Grand EC[^4] |
-| Preview and booking | Preview and e-application 11 to 27 Dec 2026 (24 Dec 10am to 2pm only; closed 25 Dec). Price display 14 to 15 Jan 2027. Booking 16 Jan 2027. All subject to change[^17] |
+| Preview and booking | Preview from 11 Dec 2026, booking on 16 Jan 2027. See the timeline below[^17] |
 | Completion | Expected TOP in the second quarter of 2030. Vacant possession by 28 February 2032 at the latest[^17][^27] |
 | Payment schemes | Normal payment scheme or deferred payment scheme[^27] |
 | Prices | Price list not released; prices on display from 14 Jan 2027[^17] |
 
-![The site (outlined in red) sits on Woodlands Drive 17, between the Seletar Expressway and Woodlands South MRT, next to Woodlands Healing Garden. Boundary approximate; map for illustration.[^29]](img/wynwood-grand-land-map.jpg)
+![Key dates for Wynwood Grand, from the preview to full privatisation. Launch dates are the developer's schedule and may change; MOP and privatisation years assume TOP in 2030.[^17][^22]](img/wynwood-grand-timeline.jpg)
 
 ![The wider area: Woodlands Central, the MRT lines and the RTS Link to the north. Developer's location map, base map from OneMap; not to scale.[^29]](img/wynwood-grand-site-map.jpg)
 
@@ -61,7 +61,9 @@ Hoi Hup Realty and Sunway Developments | 763 | S$763 (S$352.0m) | c2
 EL Development | 711 | S$711 (S$328.1m) | c2
 :::
 
-That is a very close finish. The top four bids sat within 3% of each other, which tells you the price was not one developer's overreach. It was the market's view in mid-2025.
+That is a very close finish. Even the lowest bid, S$711 psf ppr, was only about 9% below CDL's. On a site of this size, the whole field was separated by S$71 psf ppr, about S$33 million.[^30]
+
+Five developers, working separately, arrived at much the same value. That tells you CDL did not overpay. S$782 was the market's view of this land in mid-2025.
 
 Sim Lian did not go home empty-handed. In January 2026 it won the second EC site on the same road at **S$794 psf ppr**, for about 560 homes.[^3] Wynwood Grand is the first EC launch in Woodlands since 2016.[^27] After a ten-year wait, the town is getting two on one street.
 
@@ -94,6 +96,8 @@ The fairest benchmark is an EC whose land cost about the same and whose launch a
 | Rivelle Tampines (Mar 2026) | S$768[^11] | S$1,893[^12] | 92.5% of 572 | 2.46 times |
 
 The pattern is remarkably tight. Every one of these ECs launched at **2.35 to 2.46 times** its land cost. Apply the same range to S$782 and you get about **S$1,840 to S$1,925 psf**.
+
+A cost check gives the same answer. Taking each EC's launch price minus its land cost, these projects spent about **S$950 to S$1,125 psf** on construction, financing and margin, with the most recent, Rivelle Tampines, at the top of that range. Using an EC cost base of S$1,000 to S$1,125 psf, Wynwood Grand comes to S$782 plus S$1,000 to S$1,125, or about **S$1,780 to S$1,910 psf**.
 
 Rivelle Tampines is the closest match. It paid S$768 psf ppr, launched in March 2026 at S$1,893 psf, and sold 92.5% on launch weekend.[^11][^12] Wynwood Grand paid about 2% more for its land and launches about ten months later.
 
@@ -197,41 +201,37 @@ The catch is timing. The balance is due at TOP, but the money from your HDB sale
 
 First-timer families earning up to S$12,000 a month may receive a CPF Housing Grant of up to S$30,000 for an EC bought from the developer.[^24] Helpful, but small next to a S$1.7 million price tag.
 
-## Bellewoods, rebuilt today
+## Bellewoods: the resale comparison
 
 The comparison buyers will make first is **Bellewoods**, a 561-unit EC on Woodlands Avenue 5, completed in March 2017 with about 86 years of lease left.[^25] Over the last six months, its resale units averaged about **S$1,339 psf**.[^25]
 
-A fair way to compare the two is to ask: if Bellewoods were torn down and rebuilt today, on a fresh 99-year lease, what would it cost? Its land would be worth about what CDL just paid on the same side of town, **S$782 psf ppr**. Sim Lian's bid for the second Woodlands Drive 17 site, S$794, is a close cross-check.[^1][^3] Add about S$1,400 psf for construction, financing and margin, and a rebuilt Bellewoods would cost about **S$2,180 psf**.
+Two things separate a Bellewoods unit from a Wynwood Grand unit before you even look at the building: the way floor area is measured, and the lease. Adjust for both, and whatever gap remains is the price of a new home.
 
-| | Bellewoods (rebuilt today) | Wynwood Grand |
+| | Bellewoods (resale) | Wynwood Grand (new) |
 |---|---|---|
-| Land, S$ psf ppr (99-year, today) | S$782 | S$782 |
-| + development cost | S$1,400 | S$1,400 |
-| = Price, S$ psf | about S$2,180 | about S$2,180 |
-| Expected launch price | not applicable | about S$1,840 to S$1,925 (my estimate, not developer pricing) |
-| Location premium | not applicable | about −12% to −16% |
+| Price, S$ psf | about S$1,339 (pre-harmonised) | about S$1,840 to S$1,925 (my estimate, not developer pricing) |
+| Harmonised basis, about +5% | about S$1,405 | already harmonised |
+| Lease top-up, 86 years back to 99 | about +S$40 | fresh 99-year lease |
+| **Like-for-like price** | **about S$1,445** | **about S$1,840 to S$1,925** |
+| Gap | | about S$395 to S$480 psf, or 27% to 33% |
 
-On a cost basis, Wynwood Grand sits well below what a rebuilt private condo on the same land would cost. As both are ECs, this gap of about S$260 to S$340 psf is roughly the EC discount at work: the developer prices for buyers under the S$16,000 income ceiling, not for the open market.[^22]
+**Harmonisation.** Bellewoods is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about 5% higher.[^13]
 
-So what does the S$840 psf gap between Bellewoods' resale price and its rebuilt price actually pay for?
+**Lease top-up.** Under SLA's leasehold table, 86 years is worth 93.3% of freehold and 99 years 96.0%.[^26] Restoring Bellewoods to a fresh 99-year lease adds about 2.9%, or about S$40 psf.
 
-| Gap between Bellewoods and its rebuilt price | S$ psf | Share |
-|---|---|---|
-| Lease top-up (86 years back to 99) | about S$22 | about 3% |
-| New-building premium | about S$820 | about 97% |
-| Total | about S$840 | 100% |
-
-The lease barely matters. Under SLA's leasehold table, 86 years is worth 93.3% of freehold and 99 years 96.0%, so topping up the lease adds only about S$22 psf.[^26] Almost all of the gap is the premium for a new building. For reference only, that works out to about S$65 psf for each of the 13 years of lease Bellewoods has used so far.
-
-::: bars Price psf, Bellewoods vs Wynwood Grand | A new EC costs less than a rebuilt condo, but much more than Bellewoods resale | Bellewoods resale is the six-month average. The rebuilt price is land plus S$1,400 psf, a ceiling rather than a valuation. Wynwood Grand range is my estimate, not developer pricing.[^1][^25][^26]
-Bellewoods resale, 2026 | 1339 | about S$1,339 | c6
-Bellewoods rebuilt today (est.) | 2182 | about S$2,180 | muted
-Wynwood Grand (est.) | 1840-1925 | about S$1,840 to S$1,925 | hl
+::: bars Price psf, like for like | After harmonisation and a lease top-up, Wynwood Grand still costs about S$400 to S$480 psf more | Bellewoods resale is the six-month average; the adjustments are my estimates. Wynwood Grand range is my estimate, not developer pricing.[^13][^25][^26]
+--- Bellewoods (resale, 2026)
+As transacted, pre-harmonised | 1339 | about S$1,339 | muted
+Harmonised, with lease top-up (est.) | 1445 | about S$1,445 | c6
+--- Wynwood Grand (new launch)
+Estimate, harmonised | 1840-1925 | about S$1,840 to S$1,925 | hl
 :::
 
-Two notes. First, Bellewoods is pre-harmonised, so its psf can include air-con ledges and other non-living space; on a harmonised basis, its resale would look about 5% higher, which trims the new-building premium by about S$65 psf.[^13] Second, the rebuilt price is a ceiling, not a valuation. No one tears down a sound 10-year-old building, so Bellewoods' resale price will not climb to it.
+The lease explains very little of the gap. What remains, about S$400 to S$480 psf, is the premium for a brand-new building over a 10-year-old one, plus the 5-year MOP and deferred payment that come with this launch. Spread over Bellewoods' age, that is about S$40 to S$50 psf for each year since it was completed, in line with the usual rule of thumb of about S$50 per year.
 
-For a buyer, the practical choice is this. Wynwood Grand costs about S$500 to S$590 psf more than Bellewoods resale, and almost all of that pays for a new home, the old EC terms and staged payments. Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25]
+The other half of the story is land. Bellewoods' site cost **S$341 psf ppr** in 2013; Wynwood Grand's cost S$782 in 2025, about 2.3 times as much.[^1][^31] New ECs cost more mainly because EC land does, and Bellewoods' owners bought before that climb.
+
+Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25] For a buyer who wants the old EC terms on a new home, though, Wynwood Grand is the option that still has them.
 
 ## Location: two stops from Johor Bahru
 
@@ -323,3 +323,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 28. CDL, Wynwood Grand floor plans (27 Nov 2026). Unit sizes.
 29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
 30. HDB, tender results for Woodlands Drive 17 (Aug 2025), and "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). All five bids and psf ppr; winning tenderer CDL Divine Pte Ltd, S$360,899,000.
+31. PropertyGuru, "Woodlands residential site draws $216m top bid" (10 May 2013) and "Qingjian wins tender for Woodlands EC site" (14 May 2013): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2013/5/49590/woodlands-residential-site-draws-216m-top-bid). EC site at Woodlands Avenue 5 and 6 (later Bellewoods), S$216 million, S$341 psf ppr.
