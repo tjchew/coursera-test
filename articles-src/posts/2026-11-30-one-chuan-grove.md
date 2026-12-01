@@ -189,7 +189,6 @@ Being within 1km does not guarantee a place. In the 2026 Primary One registratio
 **What I would watch**
 
 - **1,056 neighbours.** When you sell in ten years, you will not be the only 2-bedder on the market. Pick a stack and floor that stand out, not just the cheapest one on the price list.
-- **The expressway side.** The Central Expressway runs along the west side of the area. If you are sensitive to noise, ask for stacks facing away from it and visit at peak hour.
 - **The harmonisation optics.** The psf will look higher than Chuan Park's. Compare total price and living space before deciding it is expensive or cheap.
 - **The price list itself.** Analyst estimates are a guide, not a promise. I will only know whether the pricing is sharp when the developer releases it.
 
