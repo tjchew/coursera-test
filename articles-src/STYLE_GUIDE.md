@@ -45,7 +45,7 @@ Every article follows this format (tj's rules, 30 Nov 2026). Weekly market draft
 - Local images go in `articles-src/img/` and are referenced as `![caption](img/file.jpg)`. Use maps of the land plot and OneMap school queries for project articles.
 
 ## Structure that works
-1. Hook (1 to 3 short paragraphs) and payoff line
+1. Hook (1 to 3 short paragraphs) and payoff line, then the `::: stats` row and **TJ's scorecard** (`::: score`, project articles only; see SCORECARD.md)
 2. Key facts table (for project articles)
 3. 2 to 4 sections that build the one core idea
 4. "Who it suits / who should think harder"

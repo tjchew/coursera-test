@@ -28,6 +28,17 @@ S$980 | Land cost, psf ppr
 16 Jan 2027 | Target preview date
 :::
 
+::: score Provisional: price list not out yet. Scored on my S$2,380 psf estimate.
+Price vs similar land | 3 | Integrated launches on similar land sold at 2.5 to 2.7 times land cost, about S$2,450 to S$2,650 psf. No price list yet, so this sits in the middle.
+Price vs older homes nearby | 4 | A rebuilt Wisteria would launch at about S$2,380 psf, the same as my estimate for Chencharu: a location premium of about 0%.
+MRT and transport | 5 | Khatib MRT under 500m away, with an air-conditioned bus interchange directly below the homes.
+Schools | 2 | Only one primary school within 1km: Peiying. Naval Base is just outside, at about 1.1km.
+Daily living | 4 | Hawker centre, supermarket and about 12,600 sqm of shops on site. Aircraft noise from Sembawang Air Base is the main trade-off.
+Holding and exit | 3 | Resale buyers will compare you with cheaper older condos and about 10,000 new HDB flats planned in Chencharu.
++ Suits | Families who want transport, food and groceries downstairs, and plan to stay for the long term.
+- Think harder if | You plan to sell within a few years, or you are sensitive to aircraft and bus noise.
+:::
+
 ## The project at a glance
 
 | | |

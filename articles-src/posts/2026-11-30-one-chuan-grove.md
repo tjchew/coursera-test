@@ -25,6 +25,17 @@ S$1,355 | Average land cost, psf ppr
 13 Feb 2027 | Target preview date
 :::
 
+::: score Provisional: price list not out yet. Scored on the analysts' S$2,600 to S$2,800 psf range.
+Price vs similar land | 3 | Analysts expect S$2,600 to S$2,800 psf. Chuan Park, 200m away, launched at about S$2,715 psf on a harmonised basis, so the range sits around it.
+Price vs older homes nearby | 4 | A rebuilt Scala would launch at about S$2,755 psf. The analysts' range is 6% below to 2% above that.
+MRT and transport | 5 | Lorong Chuan MRT (Circle Line) about 250m away, a 3-minute walk.
+Schools | 5 | Four primary schools within 1km: CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian, St Gabriel's and Yangzheng.
+Daily living | 5 | NTP+ and New Tech Park next door, with no major noise source close to the site.
+Holding and exit | 3 | 1,056 units here and Chuan Park's 916 next door mean plenty of similar units when you sell.
++ Suits | Families who want the Circle Line at the doorstep and a real choice of primary schools.
+- Think harder if | You prefer a small estate with fewer neighbours sharing the facilities.
+:::
+
 ## The project at a glance
 
 | | |
@@ -178,7 +189,6 @@ Being within 1km does not guarantee a place. In the 2026 Primary One registratio
 **What I would watch**
 
 - **1,056 neighbours.** When you sell in ten years, you will not be the only 2-bedder on the market. Pick a stack and floor that stand out, not just the cheapest one on the price list.
-- **The expressway side.** The Central Expressway runs along the west side of the area. If you are sensitive to noise, ask for stacks facing away from it and visit at peak hour.
 - **The harmonisation optics.** The psf will look higher than Chuan Park's. Compare total price and living space before deciding it is expensive or cheap.
 - **The price list itself.** Analyst estimates are a guide, not a promise. I will only know whether the pricing is sharp when the developer releases it.
 
