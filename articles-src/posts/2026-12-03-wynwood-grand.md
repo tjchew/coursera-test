@@ -27,6 +27,18 @@ S$782 | Land cost, psf ppr (Aug 2025)
 16 Jan 2027 | Booking day (subject to change)
 :::
 
+::: score Provisional: price list out 14 Jan 2027. Scored on my S$1,840 to S$1,925 psf estimate.
+Price vs similar land | 3 | ECs on similar land launched at 2.35 to 2.46 times land cost, which puts Wynwood Grand at about S$1,840 to S$1,925 psf. No price list yet, so this sits in the middle.
+Price vs older homes nearby | 3 | After harmonisation and a lease top-up, Bellewoods is about S$1,445 psf. The gap of S$400 to S$480 psf works out to about S$40 to S$50 for each year of Bellewoods' age.
+MRT and transport | 5 | Woodlands South MRT about 310m away. Two stops from the RTS Link to Johor Bahru.
+Schools | 5 | Three primary schools within 1km: Innova, Woodgrove and Si Ling.
+Daily living | 3 | Woodlands Health Campus about 370m away, but the nearest block is about 52m from the Seletar Expressway (acoustic blinds provided).
+Holding and exit | 4 | Old EC rules: 5-year MOP, fully private after 10 years. Competing supply: a second EC of about 560 homes on the same road.
++ Suits | HDB upgraders who want deferred payment and the 5-year MOP, and second-timers who want a fair chance at launch.
+- Think harder if | Your household earns near the S$16,000 ceiling but cannot put in about S$655,000 cash and CPF for a 3-bedroom.
+:::
+
+
 ## The project at a glance
 
 | | |
