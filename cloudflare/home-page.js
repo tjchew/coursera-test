@@ -97,11 +97,15 @@ export default {
       const r = await fetch(FEED, { cf: { cacheTtl: 300, cacheEverything: true } });
       if (r.ok) posts = ((await r.json()).posts || []).slice(0, 3);
     } catch {}
-    let bio = "";
+    let bio = "", pill = "", src = "";
     const out = new HTMLRewriter()
       .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); } })
       .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
       .on("section.hero p.role", { element(e) { e.remove(); } })
+      // No agency name in the hero (tj, 2 Dec 2026). CEA/agency details stay in the footer.
+      .on("section.hero span.pill", { text(t) { pill += t.text; if (t.lastInTextNode) { t.replace(pill.replace(/\s*·\s*ERA\b/, "")); pill = ""; } else t.remove(); } })
+      .on("section.hero .sticker.s2", { element(e) { e.remove(); } })
+      .on("section.hero a.src", { text(t) { src += t.text; if (t.lastInTextNode) { t.replace(src.replace("my ERA agent profile", "my agent profile")); src = ""; } else t.remove(); } })
       .on("section.hero p.h-bio", { text(t) { bio += t.text; if (t.lastInTextNode) { t.replace(bio.replace("HDB upgraders", "upgraders"), { html: true }); bio = ""; } else t.remove(); } })
       .on("section#reviews", { element(e) { e.before(APPROACH, { html: true }); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
