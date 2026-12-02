@@ -197,7 +197,11 @@ async function lead(request, env) {
       `Subject: =?UTF-8?B?${b64(subj)}?=`, `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@newlaunch.rsvp>`,
       "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(body).replace(/.{76}/g, "$&\r\n")].join("\r\n");
     try { await env.LEAD_MAIL.send(new EmailMessage(LEAD_FROM, env.LEAD_TO, raw)); }
-    catch (err) { console.log("LEAD EMAIL FAILED", String(err), JSON.stringify(row)); return bad("mail"); }
+    catch (err) {
+      // newer Email Service bindings also accept a plain object
+      try { await env.LEAD_MAIL.send({ from: LEAD_FROM, to: env.LEAD_TO, replyTo: email, subject: subj, text: body.replace(/\r\n/g, "\n") }); }
+      catch (err2) { console.log("LEAD EMAIL FAILED", String(err), String(err2), JSON.stringify(row)); return bad("mail"); }
+    }
   } else console.log("LEAD (no LEAD_MAIL/LEAD_TO set)", JSON.stringify(row));
   return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
