@@ -1,0 +1,2760 @@
+{
+ "asOf": "2026-11-02",
+ "projects": [
+  {
+   "name": "W Residences Marina View",
+   "region": "CCR",
+   "d": 1,
+   "launched": "Jul 2025",
+   "tenure": "99 yrs",
+   "top": "Q1 2029",
+   "homes": 683,
+   "sold": 2.2,
+   "left": 666,
+   "from": 1778000,
+   "fromPsf": 2900,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 538,
+     "sqftMax": 570,
+     "priceMin": 1778000,
+     "priceMax": 2418000,
+     "psfMin": 3233,
+     "psfMax": 4242,
+     "left": 171
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 710,
+     "sqftMax": 850,
+     "priceMin": 2166000,
+     "priceMax": 3508000,
+     "psfMin": 3010,
+     "psfMax": 4208,
+     "left": 296
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1195,
+     "sqftMax": 1249,
+     "priceMin": 3466000,
+     "priceMax": 5183000,
+     "psfMin": 2900,
+     "psfMax": 4150,
+     "left": 102
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 2250,
+     "sqftMax": 2250,
+     "priceMin": 8740000,
+     "priceMax": 10723000,
+     "psfMin": 3884,
+     "psfMax": 4766,
+     "left": 31
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 2809,
+     "sqftMax": 2809,
+     "priceMin": 11360000,
+     "priceMax": 14288000,
+     "psfMin": 4044,
+     "psfMax": 5087,
+     "left": 63
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 3
+    }
+   ]
+  },
+  {
+   "name": "Newport Residences",
+   "region": "CCR",
+   "d": 2,
+   "launched": "Jan 2026",
+   "tenure": "Freehold",
+   "top": "Q1 2029",
+   "homes": 246,
+   "sold": 83.3,
+   "left": 41,
+   "from": 1447000,
+   "fromPsf": 3053,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 431,
+     "sqftMax": 581,
+     "priceMin": 1447000,
+     "priceMax": 1830000,
+     "psfMin": 3053,
+     "psfMax": 3422,
+     "left": 18
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 980,
+     "sqftMax": 1206,
+     "priceMin": 3548000,
+     "priceMax": 3792000,
+     "psfMin": 3099,
+     "psfMax": 3620,
+     "left": 5
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 2067,
+     "sqftMax": 2067,
+     "priceMin": 8280000,
+     "priceMax": 9960000,
+     "psfMin": 4006,
+     "psfMax": 4819,
+     "left": 17
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "The Residences at W Singapore Sentosa Cove",
+   "region": "CCR",
+   "d": 4,
+   "launched": "Apr 2024",
+   "tenure": "99 yrs",
+   "top": "Completed",
+   "homes": 228,
+   "sold": 70.2,
+   "left": 62,
+   "from": 2907200,
+   "fromPsf": 1620,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1658,
+     "sqftMax": 2616,
+     "priceMin": 2907200,
+     "priceMax": 4452800,
+     "psfMin": 1620,
+     "psfMax": 1881,
+     "left": 20
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 2067,
+     "sqftMax": 2486,
+     "priceMin": 3560400,
+     "priceMax": 4521800,
+     "psfMin": 1627,
+     "psfMax": 1820,
+     "left": 28
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 2228,
+     "sqftMax": 6297,
+     "priceMin": 4066400,
+     "priceMax": 10856000,
+     "psfMin": 1708,
+     "psfMax": 1831,
+     "left": 14
+    }
+   ]
+  },
+  {
+   "name": "Cape Royale",
+   "region": "CCR",
+   "d": 4,
+   "launched": "May 2022",
+   "tenure": "99 yrs",
+   "top": "Completed",
+   "homes": 302,
+   "sold": 42.4,
+   "left": 96,
+   "from": 3520000,
+   "fromPsf": 1930,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1679,
+     "sqftMax": 2077,
+     "priceMin": 3520000,
+     "priceMax": 4383000,
+     "psfMin": 1930,
+     "psfMax": 2301,
+     "left": 74
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 2508,
+     "sqftMax": 2637,
+     "priceMin": 5380000,
+     "priceMax": 6003000,
+     "psfMin": 2130,
+     "psfMax": 2394,
+     "left": 17
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 2939,
+     "sqftMax": 3391,
+     "priceMin": 6229000,
+     "priceMax": 7195000,
+     "psfMin": 2119,
+     "psfMax": 2122,
+     "left": 5
+    }
+   ]
+  },
+  {
+   "name": "Aurea",
+   "region": "CCR",
+   "d": 7,
+   "launched": "Mar 2025",
+   "tenure": "99 yrs",
+   "top": "Q2 2029",
+   "homes": 188,
+   "sold": 39.4,
+   "left": 112,
+   "from": 1787900,
+   "fromPsf": 2664,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 635,
+     "sqftMax": 710,
+     "priceMin": 1787900,
+     "priceMax": 2166700,
+     "psfMin": 2757,
+     "psfMax": 3267,
+     "left": 36
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1001,
+     "sqftMax": 1001,
+     "priceMin": 2666600,
+     "priceMax": 3225200,
+     "psfMin": 2664,
+     "psfMax": 3222,
+     "left": 13
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1442,
+     "sqftMax": 1798,
+     "priceMin": 4080510,
+     "priceMax": 6192760,
+     "psfMin": 2830,
+     "psfMax": 3444,
+     "left": 47
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 2863,
+     "sqftMax": 3251,
+     "priceMin": 9726890,
+     "priceMax": 11781656,
+     "psfMin": 3397,
+     "psfMax": 3624,
+     "left": 16
+    }
+   ]
+  },
+  {
+   "name": "Duet @ Emily",
+   "region": "CCR",
+   "d": 9,
+   "launched": "Jun 2026",
+   "tenure": "Freehold",
+   "top": "Dec 2028",
+   "homes": 20,
+   "sold": 20.0,
+   "left": 6,
+   "from": 1040000,
+   "fromPsf": 2494,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 506,
+     "sqftMax": 678,
+     "priceMin": 1040000,
+     "priceMax": 1281000,
+     "psfMin": 2532,
+     "psfMax": 2851,
+     "left": null
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 549,
+     "sqftMax": 1335,
+     "priceMin": 1373000,
+     "priceMax": 3359000,
+     "psfMin": 2494,
+     "psfMax": 2811,
+     "left": 6
+    }
+   ]
+  },
+  {
+   "name": "River Green",
+   "region": "CCR",
+   "d": 9,
+   "launched": "Aug 2025",
+   "tenure": "99 yrs",
+   "top": "Q1 2029",
+   "homes": 524,
+   "sold": 95.0,
+   "left": 26,
+   "from": 1433000,
+   "fromPsf": 3412,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 420,
+     "sqftMax": 452,
+     "priceMin": 1433000,
+     "priceMax": 1573000,
+     "psfMin": 3412,
+     "psfMax": 3590,
+     "left": 15
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 603,
+     "sqftMax": 657,
+     "priceMin": 2207000,
+     "priceMax": 2425000,
+     "psfMin": 3660,
+     "psfMax": 3733,
+     "left": 9
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 872,
+     "sqftMax": 872,
+     "priceMin": 3186000,
+     "priceMax": 3223000,
+     "psfMin": 3654,
+     "psfMax": 3696,
+     "left": 2
+    }
+   ]
+  },
+  {
+   "name": "River Modern",
+   "region": "CCR",
+   "d": 9,
+   "launched": "Mar 2026",
+   "tenure": "99 yrs",
+   "top": "Q2 2030",
+   "homes": 455,
+   "sold": 95.4,
+   "left": 21,
+   "from": 1863000,
+   "fromPsf": 3374,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 538,
+     "sqftMax": 646,
+     "priceMin": 1863000,
+     "priceMax": 2298000,
+     "psfMin": 3463,
+     "psfMax": 3608,
+     "left": 15
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 904,
+     "sqftMax": 904,
+     "priceMin": 3375000,
+     "priceMax": 3412000,
+     "psfMin": 3733,
+     "psfMax": 3774,
+     "left": 2
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1830,
+     "sqftMax": 1830,
+     "priceMin": 6174000,
+     "priceMax": 7074000,
+     "psfMin": 3374,
+     "psfMax": 3866,
+     "left": 4
+    }
+   ]
+  },
+  {
+   "name": "The Collective at One Sophia",
+   "region": "CCR",
+   "d": 9,
+   "launched": "Jan 2025",
+   "tenure": "99 yrs",
+   "top": "Dec 2029",
+   "homes": 367,
+   "sold": 27.0,
+   "left": 268,
+   "from": 1175000,
+   "fromPsf": 2600,
+   "units": [
+    {
+     "type": "Studio",
+     "k": "STUDIO",
+     "sqftMin": 452,
+     "sqftMax": 452,
+     "priceMin": 1175000,
+     "priceMax": 1212000,
+     "psfMin": 2600,
+     "psfMax": 2681,
+     "left": 10
+    },
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 484,
+     "sqftMax": 549,
+     "priceMin": 1307000,
+     "priceMax": 1551000,
+     "psfMin": 2700,
+     "psfMax": 2957,
+     "left": 94
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 646,
+     "sqftMax": 764,
+     "priceMin": 1736000,
+     "priceMax": 2198000,
+     "psfMin": 2614,
+     "psfMax": 2877,
+     "left": 132
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1023,
+     "sqftMax": 1249,
+     "priceMin": 2757000,
+     "priceMax": 3539000,
+     "psfMin": 2695,
+     "psfMax": 2884,
+     "left": 32
+    }
+   ]
+  },
+  {
+   "name": "The Robertson Opus",
+   "region": "CCR",
+   "d": 9,
+   "launched": "Jul 2025",
+   "tenure": "999 yrs",
+   "top": "Q2 2030",
+   "homes": 348,
+   "sold": 61.8,
+   "left": 135,
+   "from": 1288000,
+   "fromPsf": 2988,
+   "units": [
+    {
+     "type": "Suite",
+     "k": "SUITE",
+     "sqftMin": 431,
+     "sqftMax": 431,
+     "priceMin": 1288000,
+     "priceMax": 1442000,
+     "psfMin": 2988,
+     "psfMax": 3346,
+     "left": 32
+    },
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 495,
+     "sqftMax": 495,
+     "priceMin": 1508000,
+     "priceMax": 1709000,
+     "psfMin": 3046,
+     "psfMax": 3453,
+     "left": 25
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 689,
+     "sqftMax": 721,
+     "priceMin": 2190000,
+     "priceMax": 2647000,
+     "psfMin": 3037,
+     "psfMax": 3671,
+     "left": 52
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 990,
+     "sqftMax": 1023,
+     "priceMin": 3213000,
+     "priceMax": 3474000,
+     "psfMin": 3199,
+     "psfMax": 3509,
+     "left": 26
+    }
+   ]
+  },
+  {
+   "name": "21 Anderson",
+   "region": "CCR",
+   "d": 10,
+   "launched": "Mar 2025",
+   "tenure": "Freehold",
+   "top": "Completed",
+   "homes": 18,
+   "sold": 88.9,
+   "left": 1,
+   "from": 10000000,
+   "fromPsf": 3128,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 3197,
+     "sqftMax": 3197,
+     "priceMin": 10000000,
+     "priceMax": 10000000,
+     "psfMin": 3128,
+     "psfMax": 3128,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "Amberwood at Holland",
+   "region": "CCR",
+   "d": 10,
+   "launched": "Sep 2026",
+   "tenure": "99 yrs",
+   "top": "Q2 2030",
+   "homes": 212,
+   "sold": 14.6,
+   "left": 159,
+   "from": 2542000,
+   "fromPsf": 2881,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 872,
+     "sqftMax": 958,
+     "priceMin": 2542000,
+     "priceMax": 2948000,
+     "psfMin": 2881,
+     "psfMax": 3150,
+     "left": 47
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1076,
+     "sqftMax": 1259,
+     "priceMin": 3143000,
+     "priceMax": 4065000,
+     "psfMin": 2891,
+     "psfMax": 3146,
+     "left": 54
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1324,
+     "sqftMax": 1572,
+     "priceMin": 3952000,
+     "priceMax": 4868000,
+     "psfMin": 2960,
+     "psfMax": 3140,
+     "left": 58
+    }
+   ]
+  },
+  {
+   "name": "The Giverny Residences",
+   "region": "CCR",
+   "d": 10,
+   "launched": "Dec 2025",
+   "tenure": "99 yrs",
+   "top": "Completed",
+   "homes": 6,
+   "sold": 33.3,
+   "left": 4,
+   "from": 5975000,
+   "fromPsf": 3190,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1841,
+     "sqftMax": 1873,
+     "priceMin": 5975000,
+     "priceMax": 5982000,
+     "psfMin": 3190,
+     "psfMax": 3249,
+     "left": 2
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 2551,
+     "sqftMax": 2734,
+     "priceMin": 9566000,
+     "priceMax": 9979000,
+     "psfMin": 3650,
+     "psfMax": 3750,
+     "left": 2
+    }
+   ]
+  },
+  {
+   "name": "UPPERHOUSE at Orchard Boulevard",
+   "region": "CCR",
+   "d": 10,
+   "launched": "Jul 2025",
+   "tenure": "99 yrs",
+   "top": "Q2 2028",
+   "homes": 301,
+   "sold": 83.1,
+   "left": 51,
+   "from": 1571000,
+   "fromPsf": 3314,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 474,
+     "sqftMax": 474,
+     "priceMin": 1571000,
+     "priceMax": 1715000,
+     "psfMin": 3314,
+     "psfMax": 3618,
+     "left": 25
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 700,
+     "sqftMax": 700,
+     "priceMin": 2500000,
+     "priceMax": 2564000,
+     "psfMin": 3571,
+     "psfMax": 3663,
+     "left": 18
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 2056,
+     "sqftMax": 2056,
+     "priceMin": 7131000,
+     "priceMax": 7853000,
+     "psfMin": 3468,
+     "psfMax": 3820,
+     "left": 8
+    }
+   ]
+  },
+  {
+   "name": "Dunearn House",
+   "region": "CCR",
+   "d": 11,
+   "launched": "Jul 2026",
+   "tenure": "Freehold",
+   "top": "Jun 2027",
+   "homes": 380,
+   "sold": 71.1,
+   "left": 175,
+   "from": 1538000,
+   "fromPsf": 2918,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 527,
+     "sqftMax": 678,
+     "priceMin": 1538000,
+     "priceMax": 2025000,
+     "psfMin": 2918,
+     "psfMax": 3230,
+     "left": 53
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 57
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1184,
+     "sqftMax": 1378,
+     "priceMin": 4037000,
+     "priceMax": 4653000,
+     "psfMin": 3091,
+     "psfMax": 3382,
+     "left": 65
+    }
+   ]
+  },
+  {
+   "name": "The Serra Residences",
+   "region": "CCR",
+   "d": 11,
+   "launched": "Oct 2026",
+   "tenure": "\u2014",
+   "top": "\u2014",
+   "homes": 133,
+   "sold": 18.8,
+   "left": 92,
+   "from": 2266264,
+   "fromPsf": 3191,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 30
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 37
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 24
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "One Marina Gardens",
+   "region": "RCR",
+   "d": 1,
+   "launched": "Apr 2025",
+   "tenure": "99 yrs",
+   "top": "Apr 2029",
+   "homes": 937,
+   "sold": 71.9,
+   "left": 256,
+   "from": 1879900,
+   "fromPsf": 2781,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 646,
+     "sqftMax": 732,
+     "priceMin": 1879900,
+     "priceMax": 2251200,
+     "psfMin": 2828,
+     "psfMax": 3120,
+     "left": 137
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 904,
+     "sqftMax": 1238,
+     "priceMin": 2559300,
+     "priceMax": 3727100,
+     "psfMin": 2781,
+     "psfMax": 3124,
+     "left": 110
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1647,
+     "sqftMax": 1647,
+     "priceMin": 4773400,
+     "priceMax": 5161600,
+     "psfMin": 2898,
+     "psfMax": 3134,
+     "left": 9
+    }
+   ]
+  },
+  {
+   "name": "Union Square Residences",
+   "region": "RCR",
+   "d": 1,
+   "launched": "Nov 2024",
+   "tenure": "99 yrs",
+   "top": "Mar 2031",
+   "homes": 366,
+   "sold": 68.9,
+   "left": 114,
+   "from": 1307000,
+   "fromPsf": 2739,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 463,
+     "sqftMax": 506,
+     "priceMin": 1307000,
+     "priceMax": 1673000,
+     "psfMin": 2800,
+     "psfMax": 3306,
+     "left": 47
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 700,
+     "sqftMax": 743,
+     "priceMin": 2000000,
+     "priceMax": 2164000,
+     "psfMin": 2817,
+     "psfMax": 3091,
+     "left": 40
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1518,
+     "sqftMax": 1518,
+     "priceMin": 4158000,
+     "priceMax": 4765000,
+     "psfMin": 2739,
+     "psfMax": 3139,
+     "left": 26
+    },
+    {
+     "type": "Sky Suite",
+     "k": "SKY SUITE",
+     "sqftMin": 2476,
+     "sqftMax": 2476,
+     "priceMin": 8500000,
+     "priceMax": 8500000,
+     "psfMin": 3433,
+     "psfMax": 3433,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "TMW Maxwell",
+   "region": "RCR",
+   "d": 2,
+   "launched": "Aug 2023",
+   "tenure": "99 yrs",
+   "top": "Jun 2028",
+   "homes": 324,
+   "sold": 1.9,
+   "left": 318,
+   "from": 1316000,
+   "fromPsf": 2640,
+   "units": [
+    {
+     "type": "Studio",
+     "k": "STUDIO",
+     "sqftMin": 474,
+     "sqftMax": 484,
+     "priceMin": 1316000,
+     "priceMax": 1731000,
+     "psfMin": 2776,
+     "psfMax": 3580,
+     "left": 197
+    },
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 517,
+     "sqftMax": 883,
+     "priceMin": 1502000,
+     "priceMax": 2331000,
+     "psfMin": 2640,
+     "psfMax": 3493,
+     "left": 72
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 786,
+     "sqftMax": 872,
+     "priceMin": 2227000,
+     "priceMax": 2805000,
+     "psfMin": 2833,
+     "psfMax": 3222,
+     "left": 49
+    }
+   ]
+  },
+  {
+   "name": "Penrith",
+   "region": "RCR",
+   "d": 3,
+   "launched": "Oct 2025",
+   "tenure": "99 yrs",
+   "top": "Apr 2031",
+   "homes": 462,
+   "sold": 99.1,
+   "left": 3,
+   "from": 1798000,
+   "fromPsf": 2928,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 614,
+     "sqftMax": 614,
+     "priceMin": 1798000,
+     "priceMax": 1902000,
+     "psfMin": 2928,
+     "psfMax": 3098,
+     "left": 3
+    }
+   ]
+  },
+  {
+   "name": "Promenade Peak",
+   "region": "RCR",
+   "d": 3,
+   "launched": "Jul 2025",
+   "tenure": "99 yrs",
+   "top": "Feb 2031",
+   "homes": 596,
+   "sold": 73.7,
+   "left": 146,
+   "from": 1462300,
+   "fromPsf": 2775,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 527,
+     "sqftMax": 527,
+     "priceMin": 1462300,
+     "priceMax": 1662500,
+     "psfMin": 2775,
+     "psfMax": 3155,
+     "left": 37
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 678,
+     "sqftMax": 797,
+     "priceMin": 2058100,
+     "priceMax": 2545600,
+     "psfMin": 2847,
+     "psfMax": 3236,
+     "left": 74
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1033,
+     "sqftMax": 1195,
+     "priceMin": 4059000,
+     "priceMax": 4232500,
+     "psfMin": 3490,
+     "psfMax": 3542,
+     "left": 2
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1421,
+     "sqftMax": 1421,
+     "priceMin": 4634300,
+     "priceMax": 4978600,
+     "psfMin": 3261,
+     "psfMax": 3504,
+     "left": 18
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1884,
+     "sqftMax": 1884,
+     "priceMin": 6436800,
+     "priceMax": 6867900,
+     "psfMin": 3417,
+     "psfMax": 3645,
+     "left": 15
+    }
+   ]
+  },
+  {
+   "name": "Zyon Grand",
+   "region": "RCR",
+   "d": 3,
+   "launched": "Oct 2025",
+   "tenure": "99 yrs",
+   "top": "Sep 2032",
+   "homes": 706,
+   "sold": 90.2,
+   "left": 68,
+   "from": 1453000,
+   "fromPsf": 3065,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 474,
+     "sqftMax": 474,
+     "priceMin": 1453000,
+     "priceMax": 1527000,
+     "psfMin": 3065,
+     "psfMax": 3222,
+     "left": 27
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 721,
+     "sqftMax": 721,
+     "priceMin": 2383000,
+     "priceMax": 2419000,
+     "psfMin": 3305,
+     "psfMax": 3355,
+     "left": 9
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 818,
+     "sqftMax": 818,
+     "priceMin": 2792000,
+     "priceMax": 2811000,
+     "psfMin": 3413,
+     "psfMax": 3436,
+     "left": 3
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1615,
+     "sqftMax": 1615,
+     "priceMin": 5395000,
+     "priceMax": 5714000,
+     "psfMin": 3341,
+     "psfMax": 3538,
+     "left": 10
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1819,
+     "sqftMax": 1819,
+     "priceMin": 6018000,
+     "priceMax": 6369000,
+     "psfMin": 3308,
+     "psfMax": 3501,
+     "left": 18
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 2756,
+     "sqftMax": 2756,
+     "priceMin": 11000000,
+     "priceMax": 11000000,
+     "psfMin": 3991,
+     "psfMax": 3991,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "Hudson Place Residences",
+   "region": "RCR",
+   "d": 5,
+   "launched": "May 2026",
+   "tenure": "99 yrs",
+   "top": "Sep 2029",
+   "homes": 327,
+   "sold": 76.2,
+   "left": 66,
+   "from": 1723000,
+   "fromPsf": 2468,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 646,
+     "sqftMax": 689,
+     "priceMin": 1723000,
+     "priceMax": 1882000,
+     "psfMin": 2667,
+     "psfMax": 2745,
+     "left": 23
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1023,
+     "sqftMax": 1055,
+     "priceMin": 2627000,
+     "priceMax": 2791000,
+     "psfMin": 2528,
+     "psfMax": 2645,
+     "left": 6
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1432,
+     "sqftMax": 1432,
+     "priceMin": 3534000,
+     "priceMax": 3915000,
+     "psfMin": 2468,
+     "psfMax": 2734,
+     "left": 37
+    }
+   ]
+  },
+  {
+   "name": "Terra Hill",
+   "region": "RCR",
+   "d": 5,
+   "launched": "Feb 2023",
+   "tenure": "Freehold",
+   "top": "Q1 2028",
+   "homes": 270,
+   "sold": 91.9,
+   "left": 16,
+   "from": 4003000,
+   "fromPsf": 2151,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1830,
+     "sqftMax": 1894,
+     "priceMin": 4003000,
+     "priceMax": 4736000,
+     "psfMin": 2151,
+     "psfMax": 2501,
+     "left": 10
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 2120,
+     "sqftMax": 3035,
+     "priceMin": 4738000,
+     "priceMax": 7280000,
+     "psfMin": 2189,
+     "psfMax": 2399,
+     "left": 6
+    }
+   ]
+  },
+  {
+   "name": "The Hillshore",
+   "region": "RCR",
+   "d": 5,
+   "launched": "Apr 2024",
+   "tenure": "Freehold",
+   "top": "Q2 2027",
+   "homes": 59,
+   "sold": 23.7,
+   "left": 43,
+   "from": 1788000,
+   "fromPsf": 2266,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 743,
+     "sqftMax": 850,
+     "priceMin": 1788000,
+     "priceMax": 2388000,
+     "psfMin": 2277,
+     "psfMax": 2676,
+     "left": 9
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1055,
+     "sqftMax": 1109,
+     "priceMin": 2488000,
+     "priceMax": 3402000,
+     "psfMin": 2266,
+     "psfMax": 2825,
+     "left": 21
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1475,
+     "sqftMax": 1475,
+     "priceMin": 3919000,
+     "priceMax": 4230000,
+     "psfMin": 2348,
+     "psfMax": 2774,
+     "left": 3
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 904,
+     "sqftMax": 1776,
+     "priceMin": 2187000,
+     "priceMax": 4230000,
+     "psfMin": 2348,
+     "psfMax": 2568,
+     "left": 10
+    }
+   ]
+  },
+  {
+   "name": "Canninghill Piers",
+   "region": "RCR",
+   "d": 6,
+   "launched": "Nov 2021",
+   "tenure": "99 yrs",
+   "top": "Jun 2027",
+   "homes": 696,
+   "sold": 99.4,
+   "left": 3,
+   "from": 1317000,
+   "fromPsf": 3214,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 409,
+     "sqftMax": 538,
+     "priceMin": 1317000,
+     "priceMax": 1729000,
+     "psfMin": 3214,
+     "psfMax": 3220,
+     "left": 2
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 2788,
+     "sqftMax": 2788,
+     "priceMin": 8963000,
+     "priceMax": 8963000,
+     "psfMin": 3215,
+     "psfMax": 3215,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "The Ranz",
+   "region": "RCR",
+   "d": 8,
+   "launched": "Jul 2025",
+   "tenure": "\u2014",
+   "top": "Dec 2026",
+   "homes": 17,
+   "sold": 76.5,
+   "left": 3,
+   "from": 1565000,
+   "fromPsf": 2227,
+   "units": [
+    {
+     "type": "2-bedroom + study",
+     "k": "2",
+     "sqftMin": 689,
+     "sqftMax": 732,
+     "priceMin": 1565000,
+     "priceMax": 1696000,
+     "psfMin": 2227,
+     "psfMax": 2317,
+     "left": 3
+    }
+   ]
+  },
+  {
+   "name": "The Arcady at Boon Keng",
+   "region": "RCR",
+   "d": 12,
+   "launched": "Jan 2024",
+   "tenure": "Freehold",
+   "top": "Dec 2028",
+   "homes": 172,
+   "sold": 65.7,
+   "left": 52,
+   "from": 1952000,
+   "fromPsf": 2540,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 678,
+     "sqftMax": 764,
+     "priceMin": 1952000,
+     "priceMax": 2197000,
+     "psfMin": 2599,
+     "psfMax": 2879,
+     "left": 23
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1087,
+     "sqftMax": 1281,
+     "priceMin": 2778000,
+     "priceMax": 3521000,
+     "psfMin": 2540,
+     "psfMax": 2749,
+     "left": 27
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 2433,
+     "sqftMax": 2583,
+     "priceMin": 6500000,
+     "priceMax": 6899000,
+     "psfMin": 2671,
+     "psfMax": 2672,
+     "left": 2
+    }
+   ]
+  },
+  {
+   "name": "The Orie",
+   "region": "RCR",
+   "d": 12,
+   "launched": "Jan 2025",
+   "tenure": "99 yrs",
+   "top": "Q2 2028",
+   "homes": 777,
+   "sold": 95.8,
+   "left": 33,
+   "from": 1467000,
+   "fromPsf": 2838,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 517,
+     "sqftMax": 517,
+     "priceMin": 1467000,
+     "priceMax": 1580000,
+     "psfMin": 2838,
+     "psfMax": 3056,
+     "left": 28
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 5
+    }
+   ]
+  },
+  {
+   "name": "Gems Ville",
+   "region": "RCR",
+   "d": 14,
+   "launched": "Feb 2023",
+   "tenure": "Freehold",
+   "top": "Completed",
+   "homes": 24,
+   "sold": 58.3,
+   "left": 10,
+   "from": 1578000,
+   "fromPsf": 1892,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 797,
+     "sqftMax": 797,
+     "priceMin": 1578000,
+     "priceMax": 1628000,
+     "psfMin": 1980,
+     "psfMax": 2043,
+     "left": 4
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1130,
+     "sqftMax": 1216,
+     "priceMin": 2138000,
+     "priceMax": 2438000,
+     "psfMin": 1892,
+     "psfMax": 2005,
+     "left": 6
+    }
+   ]
+  },
+  {
+   "name": "OCHO",
+   "region": "RCR",
+   "d": 14,
+   "launched": "Jun 2025",
+   "tenure": "Freehold",
+   "top": "Q1 2028",
+   "homes": 20,
+   "sold": 10.0,
+   "left": 18,
+   "from": 1483762,
+   "fromPsf": 1813,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 700,
+     "sqftMax": 700,
+     "priceMin": 1483762,
+     "priceMax": 1575891,
+     "psfMin": 2120,
+     "psfMax": 2251,
+     "left": 7
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 840,
+     "sqftMax": 1205,
+     "priceMin": 1861100,
+     "priceMax": 2286464,
+     "psfMin": 1813,
+     "psfMax": 2251,
+     "left": 9
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1205,
+     "sqftMax": 1205,
+     "priceMin": 2245299,
+     "priceMax": 2245299,
+     "psfMin": 1863,
+     "psfMax": 1863,
+     "left": 2
+    }
+   ]
+  },
+  {
+   "name": "Ardor Residence",
+   "region": "RCR",
+   "d": 15,
+   "launched": "Mar 2024",
+   "tenure": "Freehold",
+   "top": "Oct 2026",
+   "homes": 35,
+   "sold": 97.1,
+   "left": 1,
+   "from": 3463000,
+   "fromPsf": 2680,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1292,
+     "sqftMax": 1292,
+     "priceMin": 3463000,
+     "priceMax": 3463000,
+     "psfMin": 2680,
+     "psfMax": 2680,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "Claydence",
+   "region": "RCR",
+   "d": 15,
+   "launched": "Feb 2023",
+   "tenure": "Freehold",
+   "top": "Q3 2025",
+   "homes": 28,
+   "sold": 75.0,
+   "left": 7,
+   "from": 1657800,
+   "fromPsf": 2600,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 614,
+     "sqftMax": 614,
+     "priceMin": 1657800,
+     "priceMax": 1719200,
+     "psfMin": 2700,
+     "psfMax": 2800,
+     "left": 2
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1313,
+     "sqftMax": 1313,
+     "priceMin": 3413800,
+     "priceMax": 3982500,
+     "psfMin": 2600,
+     "psfMax": 2700,
+     "left": 1
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 980,
+     "sqftMax": 2185,
+     "priceMin": 2744000,
+     "priceMax": 5681000,
+     "psfMin": 2600,
+     "psfMax": 2800,
+     "left": 4
+    }
+   ]
+  },
+  {
+   "name": "Grand Dunman",
+   "region": "RCR",
+   "d": 15,
+   "launched": "Jul 2023",
+   "tenure": "99 yrs",
+   "top": "Completed",
+   "homes": 1008,
+   "sold": 93.0,
+   "left": 68,
+   "from": 1352000,
+   "fromPsf": 2197,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 549,
+     "sqftMax": 710,
+     "priceMin": 1352000,
+     "priceMax": 1599000,
+     "psfMin": 2197,
+     "psfMax": 2805,
+     "left": 50
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 2131,
+     "sqftMax": 2217,
+     "priceMin": 5607000,
+     "priceMax": 6096000,
+     "psfMin": 2529,
+     "psfMax": 2750,
+     "left": 14
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 2433,
+     "sqftMax": 2756,
+     "priceMin": 6248000,
+     "priceMax": 7497000,
+     "psfMin": 2426,
+     "psfMax": 2720,
+     "left": 4
+    }
+   ]
+  },
+  {
+   "name": "Meyer Blue",
+   "region": "RCR",
+   "d": 15,
+   "launched": "Sep 2024",
+   "tenure": "Freehold",
+   "top": "Dec 2028",
+   "homes": 226,
+   "sold": 78.8,
+   "left": 44,
+   "from": 3551000,
+   "fromPsf": 2983,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1141,
+     "sqftMax": 1141,
+     "priceMin": 3551000,
+     "priceMax": 3551000,
+     "psfMin": 3112,
+     "psfMax": 3112,
+     "left": 1
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1518,
+     "sqftMax": 1733,
+     "priceMin": 4528000,
+     "priceMax": 5838000,
+     "psfMin": 2983,
+     "psfMax": 3443,
+     "left": 33
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1905,
+     "sqftMax": 1905,
+     "priceMin": 5780000,
+     "priceMax": 6012000,
+     "psfMin": 3034,
+     "psfMax": 3156,
+     "left": 10
+    }
+   ]
+  },
+  {
+   "name": "Artisan 8",
+   "region": "RCR",
+   "d": 20,
+   "launched": "Aug 2025",
+   "tenure": "Freehold",
+   "top": "Jun 2027",
+   "homes": 42,
+   "sold": 61.9,
+   "left": 13,
+   "from": 1275000,
+   "fromPsf": 2249,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 495,
+     "sqftMax": 506,
+     "priceMin": 1275000,
+     "priceMax": 1342000,
+     "psfMin": 2520,
+     "psfMax": 2653,
+     "left": 4
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 732,
+     "sqftMax": 786,
+     "priceMin": 1860000,
+     "priceMax": 1887000,
+     "psfMin": 2401,
+     "psfMax": 2541,
+     "left": 2
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1023,
+     "sqftMax": 1023,
+     "priceMin": 2490000,
+     "priceMax": 2490000,
+     "psfMin": 2434,
+     "psfMax": 2434,
+     "left": 1
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1313,
+     "sqftMax": 2174,
+     "priceMin": 3156000,
+     "priceMax": 5019000,
+     "psfMin": 2249,
+     "psfMax": 2404,
+     "left": 5
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1884,
+     "sqftMax": 1884,
+     "priceMin": 4458000,
+     "priceMax": 4458000,
+     "psfMin": 2366,
+     "psfMax": 2366,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "8@BT",
+   "region": "RCR",
+   "d": 21,
+   "launched": "Sep 2024",
+   "tenure": "99 yrs",
+   "top": "Q4 2027",
+   "homes": 158,
+   "sold": 77.9,
+   "left": 34,
+   "from": 1473000,
+   "fromPsf": 2508,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 517,
+     "sqftMax": 517,
+     "priceMin": 1473000,
+     "priceMax": 1527000,
+     "psfMin": 2849,
+     "psfMax": 2954,
+     "left": 2
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 624,
+     "sqftMax": 829,
+     "priceMin": 1904000,
+     "priceMax": 2206000,
+     "psfMin": 2574,
+     "psfMax": 3117,
+     "left": 10
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1356,
+     "sqftMax": 1593,
+     "priceMin": 3732000,
+     "priceMax": 4459000,
+     "psfMin": 2508,
+     "psfMax": 2847,
+     "left": 20
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 1356,
+     "sqftMax": 1593,
+     "priceMin": 4443000,
+     "priceMax": 5308000,
+     "psfMin": 3277,
+     "psfMax": 3332,
+     "left": 2
+    }
+   ]
+  },
+  {
+   "name": "Nava Grove",
+   "region": "RCR",
+   "d": 21,
+   "launched": "Nov 2024",
+   "tenure": "99 yrs",
+   "top": "Nov 2028",
+   "homes": 552,
+   "sold": 99.8,
+   "left": 1,
+   "from": 2194900,
+   "fromPsf": 2792,
+   "units": [
+    {
+     "type": "2-bedroom + study",
+     "k": "2",
+     "sqftMin": 786,
+     "sqftMax": 786,
+     "priceMin": 2194900,
+     "priceMax": 2194900,
+     "psfMin": 2792,
+     "psfMax": 2792,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "The Sen",
+   "region": "RCR",
+   "d": 21,
+   "launched": "Nov 2025",
+   "tenure": "99 yrs",
+   "top": "Aug 2030",
+   "homes": 347,
+   "sold": 52.5,
+   "left": 155,
+   "from": 1546000,
+   "fromPsf": 2258,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 678,
+     "sqftMax": 775,
+     "priceMin": 1546000,
+     "priceMax": 1983000,
+     "psfMin": 2258,
+     "psfMax": 2755,
+     "left": 78
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 872,
+     "sqftMax": 1259,
+     "priceMin": 2261000,
+     "priceMax": 3250000,
+     "psfMin": 2363,
+     "psfMax": 2726,
+     "left": 43
+    },
+    {
+     "type": "4-bedroom + study",
+     "k": "4",
+     "sqftMin": 1453,
+     "sqftMax": 1453,
+     "priceMin": 3450000,
+     "priceMax": 3785000,
+     "psfMin": 2374,
+     "psfMax": 2605,
+     "left": 34
+    }
+   ]
+  },
+  {
+   "name": "ELTA",
+   "region": "OCR",
+   "d": 5,
+   "launched": "Feb 2025",
+   "tenure": "99 yrs",
+   "top": "Q1 2028",
+   "homes": 501,
+   "sold": 86.4,
+   "left": 65,
+   "from": 1404000,
+   "fromPsf": 2318,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 506,
+     "sqftMax": 506,
+     "priceMin": 1404000,
+     "priceMax": 1427000,
+     "psfMin": 2775,
+     "psfMax": 2820,
+     "left": 4
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 926,
+     "sqftMax": 926,
+     "priceMin": 2713000,
+     "priceMax": 2713000,
+     "psfMin": 2930,
+     "psfMax": 2930,
+     "left": 1
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1184,
+     "sqftMax": 1507,
+     "priceMin": 3330000,
+     "priceMax": 4082000,
+     "psfMin": 2457,
+     "psfMax": 2883,
+     "left": 42
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1776,
+     "sqftMax": 1776,
+     "priceMin": 4116000,
+     "priceMax": 4609000,
+     "psfMin": 2318,
+     "psfMax": 2595,
+     "left": 18
+    }
+   ]
+  },
+  {
+   "name": "Faber Residence",
+   "region": "OCR",
+   "d": 5,
+   "launched": "Oct 2025",
+   "tenure": "99 yrs",
+   "top": "Q1 2029",
+   "homes": 399,
+   "sold": 96.7,
+   "left": 18,
+   "from": 2799000,
+   "fromPsf": 2249,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1216,
+     "sqftMax": 1270,
+     "priceMin": 2799000,
+     "priceMax": 2928000,
+     "psfMin": 2295,
+     "psfMax": 2408,
+     "left": 8
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1485,
+     "sqftMax": 1485,
+     "priceMin": 3340000,
+     "priceMax": 3476000,
+     "psfMin": 2249,
+     "psfMax": 2341,
+     "left": 5
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": null,
+     "sqftMax": null,
+     "priceMin": null,
+     "priceMax": null,
+     "psfMin": null,
+     "psfMax": null,
+     "left": 5
+    }
+   ]
+  },
+  {
+   "name": "Bagnall Haus",
+   "region": "OCR",
+   "d": 16,
+   "launched": "Jan 2025",
+   "tenure": "Freehold",
+   "top": "Dec 2028",
+   "homes": 115,
+   "sold": 97.4,
+   "left": 3,
+   "from": 1367000,
+   "fromPsf": 2707,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 495,
+     "sqftMax": 495,
+     "priceMin": 1367000,
+     "priceMax": 1385000,
+     "psfMin": 2762,
+     "psfMax": 2798,
+     "left": 2
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1249,
+     "sqftMax": 1249,
+     "priceMin": 3381000,
+     "priceMax": 3381000,
+     "psfMin": 2707,
+     "psfMax": 2707,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "Pinery Residences",
+   "region": "OCR",
+   "d": 16,
+   "launched": "Mar 2026",
+   "tenure": "99 yrs",
+   "top": "Q4 2029",
+   "homes": 588,
+   "sold": 94.1,
+   "left": 35,
+   "from": 2972000,
+   "fromPsf": 2426,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1195,
+     "sqftMax": 1389,
+     "priceMin": 2972000,
+     "priceMax": 3629000,
+     "psfMin": 2487,
+     "psfMax": 2784,
+     "left": 31
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1475,
+     "sqftMax": 1475,
+     "priceMin": 3579000,
+     "priceMax": 3904000,
+     "psfMin": 2426,
+     "psfMax": 2647,
+     "left": 4
+    }
+   ]
+  },
+  {
+   "name": "Vela Bay",
+   "region": "OCR",
+   "d": 16,
+   "launched": "Apr 2026",
+   "tenure": "99 yrs",
+   "top": "Q4 2029",
+   "homes": 515,
+   "sold": 76.1,
+   "left": 89,
+   "from": 1466000,
+   "fromPsf": 2721,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 484,
+     "sqftMax": 484,
+     "priceMin": 1466000,
+     "priceMax": 1553000,
+     "psfMin": 3209,
+     "psfMax": 3209,
+     "left": 6
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 592,
+     "sqftMax": 689,
+     "priceMin": 1695000,
+     "priceMax": 2087000,
+     "psfMin": 2743,
+     "psfMax": 3029,
+     "left": 11
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 883,
+     "sqftMax": 1033,
+     "priceMin": 2589000,
+     "priceMax": 3093000,
+     "psfMin": 2742,
+     "psfMax": 3031,
+     "left": 39
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1173,
+     "sqftMax": 1173,
+     "priceMin": 3192000,
+     "priceMax": 4362000,
+     "psfMin": 2721,
+     "psfMax": 3165,
+     "left": 32
+    },
+    {
+     "type": "Penthouse",
+     "k": "PH",
+     "sqftMin": 1765,
+     "sqftMax": 1765,
+     "priceMin": 5735000,
+     "priceMax": 5735000,
+     "psfMin": 3249,
+     "psfMax": 3249,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "Kassia",
+   "region": "OCR",
+   "d": 17,
+   "launched": "Jul 2024",
+   "tenure": "Freehold",
+   "top": "Nov 2027",
+   "homes": 276,
+   "sold": 85.5,
+   "left": 40,
+   "from": 1584000,
+   "fromPsf": 1989,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 753,
+     "sqftMax": 775,
+     "priceMin": 1584000,
+     "priceMax": 1649000,
+     "psfMin": 2104,
+     "psfMax": 2128,
+     "left": 3
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1055,
+     "sqftMax": 1055,
+     "priceMin": 2145000,
+     "priceMax": 2216000,
+     "psfMin": 2033,
+     "psfMax": 2100,
+     "left": 16
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1345,
+     "sqftMax": 1345,
+     "priceMin": 2675000,
+     "priceMax": 2765000,
+     "psfMin": 1989,
+     "psfMax": 2056,
+     "left": 21
+    }
+   ]
+  },
+  {
+   "name": "The Shorefront",
+   "region": "OCR",
+   "d": 17,
+   "launched": "Sep 2023",
+   "tenure": "999 yrs",
+   "top": "Dec 2026",
+   "homes": 23,
+   "sold": 73.9,
+   "left": 6,
+   "from": 1555000,
+   "fromPsf": 1869,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 775,
+     "sqftMax": 818,
+     "priceMin": 1555000,
+     "priceMax": 1622000,
+     "psfMin": 1983,
+     "psfMax": 2006,
+     "left": 2
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 926,
+     "sqftMax": 980,
+     "priceMin": 1800000,
+     "priceMax": 1943000,
+     "psfMin": 1944,
+     "psfMax": 1983,
+     "left": 3
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1572,
+     "sqftMax": 1572,
+     "priceMin": 2938000,
+     "priceMax": 2938000,
+     "psfMin": 1869,
+     "psfMax": 1869,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "Parktown Residences",
+   "region": "OCR",
+   "d": 18,
+   "launched": "Feb 2025",
+   "tenure": "99 yrs",
+   "top": "Jun 2030",
+   "homes": 1193,
+   "sold": 98.3,
+   "left": 19,
+   "from": 3322000,
+   "fromPsf": 2221,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1485,
+     "sqftMax": 1496,
+     "priceMin": 3322000,
+     "priceMax": 3677000,
+     "psfMin": 2221,
+     "psfMax": 2458,
+     "left": 13
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1679,
+     "sqftMax": 1679,
+     "priceMin": 3858000,
+     "priceMax": 4073000,
+     "psfMin": 2298,
+     "psfMax": 2426,
+     "left": 6
+    }
+   ]
+  },
+  {
+   "name": "J'den",
+   "region": "OCR",
+   "d": 22,
+   "launched": "Nov 2023",
+   "tenure": "99 yrs",
+   "top": "Nov 2028",
+   "homes": 368,
+   "sold": 98.9,
+   "left": 3,
+   "from": 3847000,
+   "fromPsf": 2591,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1485,
+     "sqftMax": 1485,
+     "priceMin": 3847000,
+     "priceMax": 3887000,
+     "psfMin": 2591,
+     "psfMax": 2618,
+     "left": 3
+    }
+   ]
+  },
+  {
+   "name": "Lucerne Grand",
+   "region": "OCR",
+   "d": 22,
+   "launched": "Oct 2026",
+   "tenure": "99 yrs",
+   "top": "Dec 2031",
+   "homes": 570,
+   "sold": 70.5,
+   "left": 133,
+   "from": 1503000,
+   "fromPsf": 2270,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 624,
+     "sqftMax": 710,
+     "priceMin": 1503000,
+     "priceMax": 1853000,
+     "psfMin": 2403,
+     "psfMax": 2610,
+     "left": 64
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 872,
+     "sqftMax": 1001,
+     "priceMin": 2004000,
+     "priceMax": 2510000,
+     "psfMin": 2270,
+     "psfMax": 2650,
+     "left": 58
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1163,
+     "sqftMax": 1345,
+     "priceMin": 2826000,
+     "priceMax": 3601000,
+     "psfMin": 2378,
+     "psfMax": 2538,
+     "left": 11
+    }
+   ]
+  },
+  {
+   "name": "Sora",
+   "region": "OCR",
+   "d": 22,
+   "launched": "Jul 2024",
+   "tenure": "99 yrs",
+   "top": "Oct 2028",
+   "homes": 440,
+   "sold": 55.0,
+   "left": 198,
+   "from": 1685000,
+   "fromPsf": 2033,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 667,
+     "sqftMax": 915,
+     "priceMin": 1685000,
+     "priceMax": 2093000,
+     "psfMin": 2223,
+     "psfMax": 2667,
+     "left": 34
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 936,
+     "sqftMax": 1410,
+     "priceMin": 2148000,
+     "priceMax": 3135000,
+     "psfMin": 2085,
+     "psfMax": 2550,
+     "left": 135
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1529,
+     "sqftMax": 1787,
+     "priceMin": 3107888,
+     "priceMax": 3869000,
+     "psfMin": 2033,
+     "psfMax": 2383,
+     "left": 13
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1679,
+     "sqftMax": 1938,
+     "priceMin": 3412888,
+     "priceMax": 4190000,
+     "psfMin": 2033,
+     "psfMax": 2345,
+     "left": 16
+    }
+   ]
+  },
+  {
+   "name": "Narra Residences",
+   "region": "OCR",
+   "d": 23,
+   "launched": "Jan 2026",
+   "tenure": "99 yrs",
+   "top": "Q1 2029",
+   "homes": 544,
+   "sold": 43.9,
+   "left": 140,
+   "from": 1339000,
+   "fromPsf": 2040,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 560,
+     "sqftMax": 646,
+     "priceMin": 1339000,
+     "priceMax": 1816000,
+     "psfMin": 2096,
+     "psfMax": 2519,
+     "left": 23
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 872,
+     "sqftMax": 1023,
+     "priceMin": 2059000,
+     "priceMax": 2695000,
+     "psfMin": 2040,
+     "psfMax": 2459,
+     "left": 70
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1152,
+     "sqftMax": 1378,
+     "priceMin": 2448000,
+     "priceMax": 3363000,
+     "psfMin": 2125,
+     "psfMax": 2440,
+     "left": 47
+    }
+   ]
+  },
+  {
+   "name": "The Myst",
+   "region": "OCR",
+   "d": 23,
+   "launched": "Jul 2023",
+   "tenure": "99 yrs",
+   "top": "Q2 2027",
+   "homes": 408,
+   "sold": 99.0,
+   "left": 3,
+   "from": 3660000,
+   "fromPsf": 2008,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1518,
+     "sqftMax": 1851,
+     "priceMin": 3716000,
+     "priceMax": 3716000,
+     "psfMin": 2008,
+     "psfMax": 2008,
+     "left": 1
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1690,
+     "sqftMax": 2034,
+     "priceMin": 3660000,
+     "priceMax": 4084000,
+     "psfMin": 2008,
+     "psfMax": 2166,
+     "left": 2
+    }
+   ]
+  },
+  {
+   "name": "Norwood Grand",
+   "region": "OCR",
+   "d": 25,
+   "launched": "Oct 2024",
+   "tenure": "99 yrs",
+   "top": "Mar 2030",
+   "homes": 348,
+   "sold": 95.4,
+   "left": 16,
+   "from": 2643000,
+   "fromPsf": 2003,
+   "units": [
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1313,
+     "sqftMax": 1335,
+     "priceMin": 2643000,
+     "priceMax": 2877000,
+     "psfMin": 2003,
+     "psfMax": 2163,
+     "left": 16
+    }
+   ]
+  },
+  {
+   "name": "Lentor Gardens Residences",
+   "region": "OCR",
+   "d": 26,
+   "launched": "Jul 2026",
+   "tenure": "99 yrs",
+   "top": "Q3 2029",
+   "homes": 499,
+   "sold": 65.9,
+   "left": 164,
+   "from": 1594900,
+   "fromPsf": 2326,
+   "units": [
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 646,
+     "sqftMax": 732,
+     "priceMin": 1594900,
+     "priceMax": 1887000,
+     "psfMin": 2372,
+     "psfMax": 2583,
+     "left": 130
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 969,
+     "sqftMax": 1012,
+     "priceMin": 2254800,
+     "priceMax": 2353900,
+     "psfMin": 2326,
+     "psfMax": 2348,
+     "left": 9
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1184,
+     "sqftMax": 1356,
+     "priceMin": 2779100,
+     "priceMax": 3426200,
+     "psfMin": 2347,
+     "psfMax": 2527,
+     "left": 25
+    }
+   ]
+  },
+  {
+   "name": "Lentoria",
+   "region": "OCR",
+   "d": 26,
+   "launched": "Mar 2024",
+   "tenure": "99 yrs",
+   "top": "Q2 2027",
+   "homes": 267,
+   "sold": 95.1,
+   "left": 13,
+   "from": 1288000,
+   "fromPsf": 2394,
+   "units": [
+    {
+     "type": "1-bedroom",
+     "k": "1",
+     "sqftMin": 538,
+     "sqftMax": 538,
+     "priceMin": 1288000,
+     "priceMax": 1288000,
+     "psfMin": 2394,
+     "psfMax": 2394,
+     "left": 5
+    },
+    {
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 700,
+     "sqftMax": 732,
+     "priceMin": 1800000,
+     "priceMax": 1830000,
+     "psfMin": 2459,
+     "psfMax": 2586,
+     "left": 5
+    },
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 936,
+     "sqftMax": 1119,
+     "priceMin": 2279000,
+     "priceMax": 2355000,
+     "psfMin": 2435,
+     "psfMax": 2516,
+     "left": 3
+    }
+   ]
+  },
+  {
+   "name": "Springleaf Residence",
+   "region": "OCR",
+   "d": 26,
+   "launched": "Aug 2025",
+   "tenure": "99 yrs",
+   "top": "Q2 2029",
+   "homes": 941,
+   "sold": 98.8,
+   "left": 4,
+   "from": 2732000,
+   "fromPsf": 2170,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 1259,
+     "sqftMax": 1259,
+     "priceMin": 2732000,
+     "priceMax": 2806000,
+     "psfMin": 2170,
+     "psfMax": 2229,
+     "left": null
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1453,
+     "sqftMax": 1475,
+     "priceMin": 3224000,
+     "priceMax": 3506000,
+     "psfMin": 2219,
+     "psfMax": 2413,
+     "left": 4
+    }
+   ]
+  },
+  {
+   "name": "Canberra Crescent Residences",
+   "region": "OCR",
+   "d": 27,
+   "launched": "Aug 2025",
+   "tenure": "99 yrs",
+   "top": "Completed",
+   "homes": 376,
+   "sold": 93.9,
+   "left": 20,
+   "from": 2025700,
+   "fromPsf": 2045,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 990,
+     "sqftMax": 990,
+     "priceMin": 2025700,
+     "priceMax": 2156500,
+     "psfMin": 2046,
+     "psfMax": 2178,
+     "left": 13
+    },
+    {
+     "type": "4-bedroom",
+     "k": "4",
+     "sqftMin": 1163,
+     "sqftMax": 1324,
+     "priceMin": 2499200,
+     "priceMax": 2740900,
+     "psfMin": 2045,
+     "psfMax": 2070,
+     "left": 7
+    }
+   ]
+  },
+  {
+   "name": "Coastal Cabana",
+   "region": "EC",
+   "d": 17,
+   "launched": "Jan 2025",
+   "tenure": "99 yrs",
+   "top": "Mar 2029",
+   "homes": 748,
+   "sold": 85.0,
+   "left": 111,
+   "from": 1542000,
+   "fromPsf": 1717,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 872,
+     "sqftMax": 915,
+     "priceMin": 1542000,
+     "priceMax": 1679000,
+     "psfMin": 1717,
+     "psfMax": 1843,
+     "left": 110
+    },
+    {
+     "type": "5-bedroom",
+     "k": "5",
+     "sqftMin": 1367,
+     "sqftMax": 1367,
+     "priceMin": 2411000,
+     "priceMax": 2411000,
+     "psfMin": 1764,
+     "psfMax": 1764,
+     "left": 1
+    }
+   ]
+  },
+  {
+   "name": "North Gaia",
+   "region": "EC",
+   "d": 27,
+   "launched": "2022",
+   "tenure": "99 yrs",
+   "top": "Completed",
+   "homes": null,
+   "sold": null,
+   "left": null,
+   "from": 1530000,
+   "fromPsf": 1579,
+   "units": [
+    {
+     "type": "3-bedroom",
+     "k": "3",
+     "sqftMin": 969,
+     "sqftMax": 969,
+     "priceMin": 1530000,
+     "priceMax": 1530000,
+     "psfMin": 1579,
+     "psfMax": 1579,
+     "left": null
+    }
+   ]
+  }
+ ]
+}
