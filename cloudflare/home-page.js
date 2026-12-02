@@ -84,7 +84,7 @@ async function sitemap() {
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
 // Free checklist book: a rotating 3D book + lead form (name, mobile, email, PDPA consent).
-// The form POSTs to this same Worker (?lead=1). The Worker checks it, emails the lead to tj through
+// The form POSTs (JSON, no query string) to this same Worker. The Worker checks it, emails the lead to tj through
 // Cloudflare Email Routing (binding LEAD_MAIL, variable LEAD_TO), then hands back the PDF link. Shown on /home-preview only until tj approves.
 const BOOK_PDF = "https://tjchew.github.io/coursera-test/downloads/sellers-checklist.pdf";
 const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d3a2c;--fb-orange:#c9663a;--fb-serif:"Instrument Serif",Georgia,"Times New Roman",serif}
@@ -173,7 +173,7 @@ if(!/^[3689]\\d{7}$/.test(d.mobile))return m.textContent="Please enter an 8-digi
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(d.email||""))return m.textContent="Please check your email address.";
 if(!d.consent)return m.textContent="Please tick the consent box so I can send you the checklist.";
 b.disabled=true;b.textContent="Sending…";d.page=location.pathname;
-fetch(location.pathname+"?lead=1",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+fetch(location.pathname,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
 if(!j.ok)throw new Error(j.error||"x");s.classList.add("sent");var a=document.createElement("a");a.href=j.url;a.download="";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 if(window.gtag)gtag("event","generate_lead",{form:"free_checklist"});if(window.fbq)fbq("track","Lead");
 }).catch(function(){b.disabled=false;b.textContent="Send me the free checklist ↓";m.textContent="Sorry, that didn't go through. Please try again, or WhatsApp me at 9180 5759.";});});})();</script>
@@ -212,7 +212,7 @@ export default {
     if (url.pathname === "/sitemap.xml") return sitemap();
     const preview = url.pathname === "/home-preview";
     if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
-    if (request.method === "POST" && url.searchParams.has("lead")) return lead(request, env);
+    if (request.method === "POST") return lead(request, env); // no query string: Worker routes skip URLs that have one
     const up = new URL(request.url); up.pathname = "/";
     const res = await env.SITE.fetch(new Request(up.toString(), request));
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
