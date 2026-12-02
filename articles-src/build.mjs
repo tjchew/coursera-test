@@ -46,6 +46,10 @@ function inline(s) {
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
     const ext = /^https?:/.test(u);
+    // A link to one of our articles that is not live yet shows as plain text on the live site;
+    // it turns into a link on the next build after that article is published.
+    const own = u.match(/^\/articles\/([a-z0-9-]+)\/?(#.*)?$/);
+    if (own && !PREVIEW && typeof posts !== "undefined" && !posts.some(p => p.meta.slug === own[1] && p.meta.status === "published")) return t;
     return `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
   });
   s = s.replace(/\[\^(\d+)\]/g, '<sup class="cite"><a href="#src-$1">[$1]</a></sup>');
@@ -84,6 +88,8 @@ function markdown(md) {
       if (kind === "score") { out.push(scoreBlock(title, buf)); continue; }
       if (kind === "cols") { out.push(colsBlock(title, buf)); continue; }
       if (kind === "tiles") { out.push(tilesBlock(title, buf)); continue; }
+      if (kind === "projects") { out.push(projectsBlock(title)); continue; }
+      if (kind === "finder") { out.push(finderBlock(title)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -237,6 +243,47 @@ function colsBlock(head, rows) {
 }
 // ::: tiles Heading (optional)                          (icon cards in a grid)
 // icon | colour flag | small label | big title | text   icons: ec, family, train, city, river, calendar, tag, key, lock, coins, home, leaf
+// Price guide: `::: projects data/file.json OCR` renders one region's project table from a JSON data file;
+// `::: finder data/file.json` renders a filterable unit finder (one row per unit type). All article tables are sortable (script in shell()).
+const dataCache = {};
+const loadData = f => dataCache[f] || (dataCache[f] = JSON.parse(readFileSync(join(ROOT, "articles-src", f), "utf8")));
+const money = v => v == null ? "–" : v >= 1e7 ? `S$${(v / 1e6).toFixed(1)}m` : `S$${(v / 1e6).toFixed(2)}m`;
+const num = v => v == null ? "–" : v.toLocaleString("en-SG");
+const tdv = (txt, sortVal) => `<td data-v="${sortVal ?? ""}">${txt}</td>`;
+function projectsBlock(arg) {
+  const [file, region] = arg.trim().split(/\s+/);
+  const ps = loadData(file).projects.filter(p => p.region === region).sort((a, b) => a.fromPsf - b.fromPsf);
+  const rows = ps.map(p => {
+    const bits = [`D${p.d}`];
+    if (!/^99 yrs|^—/.test(p.tenure)) bits.push(p.tenure.toLowerCase());
+    bits.push(p.top === "Completed" ? "completed" : p.top && p.top !== "—" ? `TOP ${p.top}` : "TOP not announced");
+    return `<tr>${tdv(`<strong>${esc(p.name)}</strong> <span class="sub">(${bits.join(", ")})</span>`, esc(p.name.toLowerCase()))}${tdv(p.left == null ? "Last few" : num(p.left), p.left)}${tdv(p.sold == null ? "–" : Math.round(p.sold) + "%", p.sold)}${tdv(money(p.from), p.from)}${tdv("S$" + num(p.fromPsf), p.fromPsf)}</tr>`;
+  }).join("");
+  return `<div class="tbl"><table class="sortable"><thead><tr><th>Project</th><th>Left</th><th>Sold</th><th>From</th><th>From psf</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function finderBlock(arg) {
+  const d = loadData(arg.trim());
+  const rows = [];
+  for (const p of d.projects) for (const u of p.units) {
+    const size = u.sqftMin == null ? "–" : u.sqftMin === u.sqftMax ? num(u.sqftMin) : `${num(u.sqftMin)}–${num(u.sqftMax)}`;
+    const price = u.priceMin == null ? "Not listed" : u.priceMax && u.priceMax !== u.priceMin ? `${money(u.priceMin)}–${money(u.priceMax).replace("S$", "")}` : money(u.priceMin);
+    const psf = u.psfMin == null ? "–" : `S$${num(u.psfMin)}`;
+    const k = /^\d$/.test(u.k) ? (+u.k >= 5 ? "5" : u.k) : u.k === "PH" ? "PH" : /STUDIO|SUITE/.test(u.k) && u.k !== "SKY SUITE" ? "1" : "other";
+    const typeOrder = { STUDIO: 0, SUITE: 0, PH: 7, "SKY SUITE": 8 }[u.k] ?? (+u.k || 6);
+    rows.push(`<tr data-r="${p.region}" data-k="${k}" data-q="${esc((p.name + " d" + p.d + " " + p.region).toLowerCase())}">${tdv(`<strong>${esc(p.name)}</strong><br><span class="sub">${esc(u.type.replace(/-bedroom/, "-bed"))} · ${p.region === "EC" ? "EC" : p.region} D${p.d}</span>`, esc(p.name.toLowerCase()))}${tdv(size, u.sqftMin)}${tdv(price, u.priceMin)}${tdv(psf, u.psfMin)}${tdv(u.left == null ? "–" : num(u.left), u.left)}</tr>`);
+  }
+  const chip = (g, v, l, on) => `<button type="button" class="chip${on ? " on" : ""}" data-g="${g}" data-v="${v}">${l}</button>`;
+  return `<div class="finder" id="finder"><div class="fchips"><span>Region</span>${chip("r", "", "All", 1)}${chip("r", "CCR", "CCR")}${chip("r", "RCR", "RCR")}${chip("r", "OCR", "OCR")}${chip("r", "EC", "EC")}</div>
+<div class="fchips"><span>Type</span>${chip("k", "", "All", 1)}${chip("k", "1", "Studio / 1-bed")}${chip("k", "2", "2-bed")}${chip("k", "3", "3-bed")}${chip("k", "4", "4-bed")}${chip("k", "5", "5-bed +")}${chip("k", "PH", "Penthouse")}</div>
+<div class="frow"><input type="search" id="fq" placeholder="Search a project or district, e.g. Sora or D15" aria-label="Search projects"><label>Budget up to <select id="fmax"><option value="">Any</option><option value="1500000">S$1.5m</option><option value="2000000">S$2m</option><option value="2500000">S$2.5m</option><option value="3000000">S$3m</option><option value="4000000">S$4m</option></select></label></div>
+<p class="fcount" id="fcount"></p>
+<div class="tbl tall"><table class="sortable" id="ftable"><thead><tr><th>Unit</th><th>Sq ft</th><th>Price</th><th>psf</th><th>Left</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></div>
+<script>(()=>{const f=document.getElementById("finder"),rows=[...f.querySelectorAll("tbody tr")],q=f.querySelector("#fq"),mx=f.querySelector("#fmax"),c=f.querySelector("#fcount"),st={r:"",k:""};
+const run=()=>{const w=q.value.toLowerCase().trim(),m=+mx.value||0;let n=0;rows.forEach(r=>{const p=+r.children[2].dataset.v||0;const ok=(!st.r||r.dataset.r===st.r)&&(!st.k||r.dataset.k===st.k)&&(!w||r.dataset.q.includes(w))&&(!m||(p>0&&p<=m));r.hidden=!ok;if(ok)n++});c.textContent=n+" unit type"+(n===1?"":"s")+" shown. Tap a column heading to sort."};
+f.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st[b.dataset.g]=b.dataset.v;f.querySelectorAll('.chip[data-g="'+b.dataset.g+'"]').forEach(x=>x.classList.toggle("on",x===b));run()});
+q.addEventListener("input",run);mx.addEventListener("change",run);run()})()</script>`;
+}
+
 const ICONS = {
   ec: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
   home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
@@ -352,6 +399,9 @@ blockquote{margin:22px 0;padding:4px 0 4px 18px;border-left:4px solid var(--oran
 .box-warn{border-left:5px solid var(--orange)}.box-note{border-left:5px solid var(--sky)}.box-key{border-left:5px solid var(--mint)}
 .tbl{overflow-x:auto;margin:0 0 22px;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-size:15px}
+table.sortable th{cursor:pointer;user-select:none;white-space:nowrap}table.sortable th::after{content:" ↕";opacity:.35;font-size:.85em}table.sortable th[data-dir=asc]::after{content:" ↑";opacity:1}table.sortable th[data-dir=desc]::after{content:" ↓";opacity:1}
+td .sub{color:#6b6680;font-size:.88em}.tbl.tall{max-height:75vh;overflow:auto}.tbl.tall thead th{position:sticky;top:0;background:#fff;z-index:1}
+.finder{margin:18px 0}.fchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.fchips span{font-size:13px;color:#6b6680;width:52px}.chip{border:1px solid #d9d3e6;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:inherit}.chip.on{background:#1d1530;color:#fff;border-color:#1d1530}.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.frow input{flex:1 1 220px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1px solid #d9d3e6;border-radius:12px}.frow select{font:inherit;padding:7px;border-radius:10px;border:1px solid #d9d3e6;margin-left:4px}.frow label{font-size:14px}.fcount{font-size:13px;color:#6b6680;margin:4px 0}#ftable{font-size:13.5px}#ftable td,#ftable th{padding:8px 6px}#ftable td:first-child{min-width:120px}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:700;background:rgba(255,138,31,.08)}tr:last-child td{border-bottom:0}
 figure{margin:24px 0}figure img{border-radius:18px}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
@@ -499,6 +549,8 @@ side.querySelector(".toc-up").addEventListener("click",e=>{e.preventDefault();sc
 document.addEventListener("click",e=>{if(!side.contains(e.target)&&e.target!==btn)close()});
 const tick=()=>{let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))};
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick()})()</script>
+<script>(()=>{const val=c=>{const d=c.dataset.v;if(d!==undefined)return d===""?null:isNaN(+d)?d:+d;const t=c.textContent.trim();if(!t||t==="–")return null;const m=t.replace(/,/g,"").match(/-?\\d+(\\.\\d+)?/);if(!m||!/^(S\\$|-?\\d)/.test(t))return t.toLowerCase();let v=+m[0];if(/^S\\$[\\d.]+m/.test(t))v*=1e6;return v};
+document.querySelectorAll("article .tbl table").forEach(tb=>{const body=tb.tBodies[0];if(!body||body.rows.length<3||!tb.tHead)return;tb.classList.add("sortable");const ths=[...tb.tHead.rows[0].cells];ths.forEach((th,i)=>{th.tabIndex=0;const go=()=>{const dir=th.dataset.dir==="asc"?"desc":"asc";ths.forEach(x=>{delete x.dataset.dir;x.removeAttribute("aria-sort")});th.dataset.dir=dir;th.setAttribute("aria-sort",dir==="asc"?"ascending":"descending");const rs=[...body.rows];rs.sort((a,b)=>{const x=val(a.cells[i]),y=val(b.cells[i]);if((x===null)!==(y===null))return x===null?1:-1;return(x<y?-1:x>y?1:0)*(dir==="asc"?1:-1)});rs.forEach(r=>body.appendChild(r))};th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})})})()</script>
 </body>
 </html>
 `;
