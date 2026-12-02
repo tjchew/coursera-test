@@ -8,6 +8,9 @@ hub: true
 description: "Every new launch still selling, on one page: the cheapest unit left, its psf, how much is sold and when it completes. CCR, RCR, OCR and ECs. Updated every month."
 seo_description: "Singapore new launch condo prices, Nov 2026: entry price, entry psf, % sold and completion date for every project still selling in the CCR, RCR, OCR and ECs."
 keywords: new launch condo prices, new launch price list Singapore, new launch psf, cheapest new launch condo, OCR new launch price, RCR new launch price, CCR new launch price, new EC price, Lucerne Grand price, Narra Residences price, Lentor Gardens Residences price, Amberwood at Holland price, W Residences Marina View price
+cover: img/new-launch-prices-2026-11.jpg
+cover_alt: "New launch price guide, November 2026: entry psf of every project still selling, coloured by region"
+cover_credit: "Graphic: TJ Chew, from developers' price lists (November 2026)."
 status: published
 ---
 
