@@ -3,12 +3,14 @@
 // Usage: node articles-src/make-price-guide-cover.cjs "November 2026" img/new-launch-prices-2026-11.jpg
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
-const [label = "November 2026", out = "img/new-launch-prices-cover.jpg"] = process.argv.slice(2);
+const [label = "November 2026", out = "img/new-launch-prices-cover.jpg", bg] = process.argv.slice(2);
+// Optional 3rd arg: a background photo (e.g. img/cover-bg-construction.jpg). With it the skyline is drawn as a slim strip.
+const bgUrl = bg ? "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, bg)).toString("base64") : null;
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "data/price-guide.json"), "utf8"));
 const col = { OCR: "#2fb27a", RCR: "#f2a93b", CCR: "#e4577a", EC: "#5b8def" };
 const ps = data.projects.filter(p => p.fromPsf).sort((a, b) => a.fromPsf - b.fromPsf);
 const max = Math.max(...ps.map(p => p.fromPsf));
-const W = 1600, H = 900, baseY = 860, top = 500, bw = (W - 120) / ps.length;
+const W = 1600, H = 900, baseY = 860, top = bgUrl ? 720 : 500, bw = (W - 120) / ps.length;
 const bars = ps.map((p, i) => {
   const h = (p.fromPsf / max) * (baseY - top), x = 60 + i * bw, y = baseY - h;
   const win = [];
@@ -17,7 +19,7 @@ const bars = ps.map((p, i) => {
 }).join("");
 const legend = ["OCR", "RCR", "CCR", "EC"].map(r => `<span><i style="background:${col[r]}"></i>${r}</span>`).join("");
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;width:${W}px;height:${H}px;font-family:"Helvetica Neue",Arial,sans-serif;background:radial-gradient(ellipse at 20% 0%,#3a2a63 0%,#1d1530 55%,#120c1f 100%);color:#fff;position:relative;overflow:hidden}
+body{margin:0;${bgUrl ? `background:linear-gradient(90deg,rgba(18,12,31,.92) 0%,rgba(18,12,31,.75) 45%,rgba(18,12,31,.15) 80%),linear-gradient(0deg,rgba(18,12,31,.85) 0%,rgba(18,12,31,0) 35%),url(${bgUrl}) center/cover !important;` : ""}width:${W}px;height:${H}px;font-family:"Helvetica Neue",Arial,sans-serif;background:radial-gradient(ellipse at 20% 0%,#3a2a63 0%,#1d1530 55%,#120c1f 100%);color:#fff;position:relative;overflow:hidden}
 svg{position:absolute;left:0;top:0}
 .t{position:absolute;left:80px;top:96px;width:1400px}
 .k{font-size:26px;letter-spacing:.18em;text-transform:uppercase;color:#c9b8f0;margin:0 0 18px}
@@ -36,6 +38,6 @@ h1{max-width:1000px;font-size:96px;line-height:1.02;margin:0 0 22px;font-weight:
 </body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
-  await p.setContent(html); await p.screenshot({ path: path.join(__dirname, out), type: "jpeg", quality: 88 });
+  await p.setContent(html); await p.screenshot({ path: path.isAbsolute(out) ? out : path.join(__dirname, out), type: "jpeg", quality: 88 });
   await b.close(); console.log("wrote", out);
 })();
