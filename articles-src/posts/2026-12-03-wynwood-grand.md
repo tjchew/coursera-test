@@ -11,7 +11,7 @@ keywords: Wynwood Grand, Wynwood Grand EC, Woodlands Drive 17 EC, Woodlands Sout
 cover: img/wynwood-grand-cover.jpg
 cover_alt: Artist's impression of Wynwood Grand's eight-storey blocks around a long pool at dusk
 cover_credit: "Artist's impression: City Developments Limited."
-status: draft
+status: published
 ---
 
 In May 2026, the Government made new ECs a lot less flexible. The minimum occupation period doubled to 10 years, the deferred payment scheme was scrapped, and second-timers were pushed to the back of the queue.[^9]
