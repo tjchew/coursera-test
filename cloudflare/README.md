@@ -15,7 +15,9 @@
 
 # newlaunch.rsvp/ (homepage wrapper)
 
-- `home-page` Worker (`home-page.js`) is on route `newlaunch.rsvp/` (and `newlaunch.rsvp/home-preview` for previews).
+- `home-page` Worker (`home-page.js`) is on route `newlaunch.rsvp/` (and `newlaunch.rsvp/home-preview` for previews), plus
+  `newlaunch.rsvp/*` (fail open, added 4 Dec 2026) because exact routes skip URLs with a query string (?fbclid, ?utm_...).
+  More specific routes (/articles*, /tj/*, /huathappens*) still win; other paths pass straight through to SITE.
   It calls the `huathappens` Worker through a service binding named `SITE` (so the homepage files are unchanged) and adds
   the Articles link and the latest-articles row from `articles/index.json`.
 - Rollback: point the `newlaunch.rsvp/` route back to `huathappens`.
