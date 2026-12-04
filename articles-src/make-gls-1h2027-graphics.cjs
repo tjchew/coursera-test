@@ -65,20 +65,21 @@ h1{position:absolute;left:48px;top:30px;margin:0;font-size:40px;font-weight:800;
 
 const cover = () => {
   const W = 1600, H = 900;
-  const chips = sites.map(([n, r, u, , , , , col]) => `<div class="chip"><i style="background:${col}"></i><b>${n.replace(" (EC)", "")}</b><span>${r} · ${u.toLocaleString("en-SG")}</span></div>`).join("");
+  const bg = "data:image/jpeg;base64," + require("fs").readFileSync(path.join(__dirname, "img/cover-bg-construction.jpg")).toString("base64");
   return { W, H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#1d1638 0%,#35205a 55%,#6a2a62 100%);padding:80px 90px;position:relative;overflow:hidden}
-.k{font-size:26px;letter-spacing:.2em;font-weight:800;color:#ffcf3f;margin:0 0 24px}
-h1{font-size:104px;line-height:1.0;margin:0 0 22px;font-weight:800;letter-spacing:-.03em}
-.s{font-size:32px;color:#e3dcf3;margin:0 0 44px}
-.chips{display:flex;flex-wrap:wrap;gap:14px;max-width:1420px}
-.chip{background:rgba(255,255,255,.1);border-radius:40px;padding:13px 24px 13px 18px;display:flex;align-items:center;gap:12px;font-size:25px}
-.chip i{width:20px;height:20px;border-radius:50%;display:block}.chip span{color:#cfc5e6;font-size:21px}
+*{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(90deg,rgba(10,24,52,.94) 0%,rgba(10,24,52,.78) 36%,rgba(10,24,52,.12) 62%,rgba(10,24,52,0) 100%),
+linear-gradient(0deg,rgba(10,24,52,.7) 0%,rgba(10,24,52,0) 30%),url(${bg}) right -200px center/1820px auto no-repeat,#0a1834}
+.t{position:absolute;left:86px;top:130px;width:900px}
+.k{font-size:24px;letter-spacing:.2em;font-weight:800;color:#ffcf3f;margin:0 0 22px}
+h1{font-size:84px;line-height:1.0;margin:0 0 26px;font-weight:800;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.s{font-size:30px;color:#dbe6f7;margin:0;line-height:1.35}
+.f{position:absolute;left:86px;bottom:70px;display:flex;gap:16px}
+.f div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px 22px}
+.f b{display:block;font-size:34px}.f span{font-size:18px;color:#cfdcf2}
 </style></head><body>
-<p class="k">GOVERNMENT LAND SALES · FIRST HALF 2027</p>
-<h1>4,760 more homes.<br>No discount in sight.</h1>
-<p class="s">The land sold in 2027 sets the condo prices of 2028.</p>
-<div class="chips">${chips}</div>
+<div class="t"><p class="k">GOVERNMENT LAND SALES · 1H2027</p><h1>4,760 more homes.<br>No discount in sight.</h1><p class="s">The land sold in 2027 sets the condo prices of 2028.</p></div>
+<div class="f"><div><b>10</b><span>sites</span></div><div><b>S$1,500</b><span>typical land, psf ppr</span></div><div><b>2028</b><span>likely launches</span></div></div>
 </body></html>` };
 };
 
