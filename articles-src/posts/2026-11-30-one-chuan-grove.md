@@ -5,6 +5,9 @@ date: 2026-11-30
 updated: 2026-12-01
 category: New launch
 project: One Chuan Grove
+seo_title: "One Chuan Grove Review: Land Price, Likely PSF, Lorong Chuan MRT"
+seo_description: "One Chuan Grove (Chuan Grove, D19): 1,056 units by Sing Holdings and Sunway beside Lorong Chuan MRT. S$1.33b land bill, likely launch psf, Chuan Park comparison."
+keywords: One Chuan Grove, Chuan Grove condo, Lorong Chuan new launch, Lorong Chuan MRT condo, Sing Holdings Sunway, D19 new launch, Serangoon new launch 2026
 description: "Two land plots, S$1.33 billion and 1,056 homes beside Lorong Chuan MRT. What the land bill says about the price tag, before the showflat opens."
 cover: img/one-chuan-grove-cover.jpg
 cover_alt: Singapore residential skyline at dusk
