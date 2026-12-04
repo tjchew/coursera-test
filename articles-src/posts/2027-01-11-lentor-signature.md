@@ -6,7 +6,7 @@ date: 2027-01-11
 category: New launch
 project: Lentor Signature
 description: "The GuocoLand consortium paid S$1,278 psf ppr for this Lentor plot, a record for the estate. Here is where the price is likely to land, how it compares with Lentor Modern next door, and what a 3-bedder from below S$2 million probably means."
-seo_description: "Lentor Signature (Lentor Central, D26): 553 three- and four-bedroom homes, about 500m from Lentor MRT. Land at S$1,278 psf ppr, likely launch psf, Lentor Modern comparison, schools."
+seo_description: "Lentor Signature (Lentor Central, D26): 553 three- and four-bedroom homes, about 250m from Lentor MRT at Lentor Modern. Land at S$1,278 psf ppr, likely launch psf, Lentor Modern comparison, schools."
 keywords: Lentor Signature, Lentor Central, Lentor condo, Lentor new launch, Lentor MRT condo, D26 new launch, GuocoLand
 cover: img/lentor-signature-cover.jpg
 cover_alt: Lentor MRT station and the landed estate beside it, seen from the cleared land that is now the Lentor condo estate, December 2021
@@ -30,9 +30,9 @@ Feb 2027 | Expected preview, not yet confirmed
 ::: score Provisional: price list not out yet. Scored on my S$2,600 to S$2,750 psf estimate.
 Price vs similar land | 3 | Lentor launches in 2024 to 2026 sold at S$1,215 to S$1,430 psf above their land cost. My estimate is S$1,320 to S$1,470 above, inside that range.
 Price vs older homes nearby | 4 | A rebuilt Lentor Modern would launch at about S$2,680 psf, the middle of my estimate: a location premium of about 0%.
-MRT and transport | 4 | Lentor MRT (Thomson-East Coast Line) about 500m away, a 6-minute walk.
+MRT and transport | 5 | Lentor MRT (Thomson-East Coast Line) about 250m away, through Lentor Modern mall next door.
 Schools | 2 | One primary school at about the 1km line: Anderson Primary, about 1.0km from the centre of the site.
-Daily living | 4 | Lentor Modern mall, with a supermarket, about 250m away. Tagore Industrial Estate sits across Tagore Road.
+Daily living | 5 | Lentor Modern mall next door, about 250m away, with a supermarket and more than 20 food outlets. No expressway or rail viaduct beside the site.
 Holding and exit | 3 | About 4,000 new private homes across eight Lentor projects, all completing between 2025 and about 2031.
 + Suits | Families who want a 3- or 4-bedroom on the Thomson-East Coast Line and plan to stay for the long term.
 - Think harder if | You want a 1- or 2-bedroom, or you plan to rent out to singles and couples.
@@ -43,18 +43,18 @@ Holding and exit | 3 | About 4,000 new private homes across eight Lentor project
 | | |
 |---|---|
 | Developer | GuocoLand (Singapore), Intrepid Investments and TID Residential[^1] |
-| Location | Lentor Central, off Tagore Road, District 26 (OCR)[^1] |
+| Location | Lentor Central, next to Lentor Modern, District 26 (OCR)[^1] |
 | Tenure | 99-year leasehold from March 2026[^1] |
 | Site area | About 171,400 sq ft, plot ratio 3.0[^2][^3] |
 | Size | 553 homes in three towers of 26 to 27 storeys[^3] |
 | Unit types | 3-bedroom (about 77%) and 4-bedroom (about 23%). No 1- or 2-bedroom units. Sizes not released[^3] |
-| Nearest MRT | Lentor (TE5), Thomson-East Coast Line, about 500m[^4][^17] |
+| Nearest MRT | Lentor (TE5), Thomson-East Coast Line, about 250m via Lentor Modern mall[^5][^17] |
 | Preview and booking | February 2027 expected, not confirmed. One listing shows booking on 27 Feb; the developer's sales platform has shown March[^3][^4] |
 | Estimated completion | Around 2030 to 2031 (our estimate). Not announced |
 | Architect | ADDP Architects, with Ortus Design for landscape[^3] |
 | Prices | Price list not released. Early marketing: 3-bedroom from below S$2 million[^3] |
 
-![The site sits off Lentor Central, about 250m from Lentor Modern mall and about 500m on foot from Lentor MRT. Map for illustration.[^17]](img/lentor-signature-map.jpg)
+![The site sits off Lentor Central, about 250m from Lentor Modern mall, where Lentor MRT sits below. Map for illustration.[^17]](img/lentor-signature-map.jpg)
 
 ## Five bids, and one developer who knows the street
 
@@ -68,7 +68,7 @@ China Overseas Land and Investment | 1052 | S$1,052
 Kheng Leong | 950 | S$950 (S$488.3m)
 :::
 
-The winner is not new to Lentor. GuocoLand and its partners have now won six of the eight Lentor plots sold, including Lentor Modern, Lentor Hills Residences, Lentor Mansion and Lentor Central Residences.[^2] Few people know what Lentor buyers will pay better than the team that has sold them most of the estate.
+The winner is not new to Lentor. GuocoLand and its partners have now won six of the eight Lentor plots sold: Lentor Modern, Lentor Hills Residences, Lentoria, Lentor Mansion, Lentor Central Residences and now Lentor Signature. Lentoria went to TID on its own, but TID is a partner in this consortium.[^2] The two exceptions are Hillock Green and Lentor Gardens Residences. Few people know what Lentor buyers will pay better than the team that has sold them most of the estate.
 
 That cuts both ways. A developer who has already tested the market here is unlikely to overpay by accident. It is also unlikely to leave money on the table.
 
@@ -167,7 +167,7 @@ Land S$1,278 + S$1,400 (est.) | 2680 | about S$2,680 | hl
 | = Price, S$ psf | **S$2,680** | **S$2,680** (our estimate, not developer pricing) |
 | Location premium | | **about 0%** |
 
-**Is Lentor Signature fairly priced for its location?** At about S$2,680 psf, it would launch at what a rebuilt Lentor Modern would. That is fair on paper. At S$2,600 the premium is about −3%, and at S$2,750 about +3%. But Lentor Modern sits on the MRT station with a supermarket downstairs; Lentor Signature is about 500m away.[^17] For a location one notch further from the station, we feel the lower half of our range is the fairer half.
+**Is Lentor Signature fairly priced for its location?** At about S$2,680 psf, it would launch at what a rebuilt Lentor Modern would. That is fair on paper. At S$2,600 the premium is about −3%, and at S$2,750 about +3%. But Lentor Modern sits directly on the MRT station with a supermarket downstairs; Lentor Signature is next door, about 250m away.[^17] For a site one short walk from the station, we feel the middle of our range is fair, and the top end is not.
 
 ::: pie What the S$280 psf gap is made of | Almost all of it is the price of new | Lentor Modern's resale price against the same condo rebuilt on today's land.[^1][^5][^19] | S$280 psf gap
 New building, pay in stages | 270 | about S$270 psf | hl
@@ -193,7 +193,7 @@ The developer has not confirmed dates. One mortgage portal lists booking on **Sa
 
 ## What you are actually paying for
 
-**The Thomson-East Coast Line.** Lentor MRT is about 500m away, with a direct ride to Orchard and the city.[^4][^17] Bright Hill, two stops south, will become an interchange with the Cross Island Line.[^3]
+**The Thomson-East Coast Line.** Lentor MRT is about 250m away, below Lentor Modern mall next door, with a direct ride to Orchard and the city.[^5][^17] Bright Hill, two stops south, will become an interchange with the Cross Island Line.[^3]
 
 **An estate that is now mostly built.** Lentor Modern's mall, with a Cold Storage supermarket and more than 20 food outlets, is about 250m away.[^3][^17] Hillock Park and the linear park run beside the estate.[^3]
 
@@ -218,7 +218,7 @@ In the 2026 Primary One registration, Anderson had 101 applicants for 77 places 
 ::: warn Check these before you commit
 - The final price list, against the S$2,600 to S$2,750 psf range above
 - The actual size of the 3-bedroom from below S$2 million, and its floor
-- Which towers face Tagore Industrial Estate, Lentor Central or the landed estate
+- Which towers face the landed estate, the reservoirs or Lentor Modern
 - Whether your block's official address falls within 1km of Anderson Primary
 - The expected TOP date, and how it fits the sale of your current home
 :::
@@ -246,8 +246,8 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 1. Urban Redevelopment Authority, "Tender award for URA sale site at Lentor Central" (6 Mar 2026): [ura.gov.sg](https://www.ura.gov.sg/news/media/pr26-15/). Award to GuocoLand (Singapore), Intrepid Investments and TID Residential; 99-year lease.
 2. EdgeProp, "Lentor Central GLS site's highest bidder is GuocoLand, Intrepid, TID consortium with $1,278 psf ppr offer" (3 Mar 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/lentor-central-gls-sites-highest-bidder-guocoland-intrepid-tid-consortium-1278-psf-ppr-offer). All five bids, site area, planned towers, views, six of eight Lentor plots won by GuocoLand and partners.
 3. PropertyNet, "Lentor Signature first look" (16 Nov 2026, citing the developer's briefing of 22 Oct 2026): [propertynet.sg](https://propertynet.sg/new-launch-condos/lentor-signature/). Units, towers and storeys, unit mix, architect, indicative 3-bedroom starting price, nearby amenities, Lentor supply, launch timing. Preliminary and subject to change.
-4. Cashew, Lentor Signature launch listing (updated 27 Nov 2026): [cashew.sg](https://www.cashew.sg/new-launches/lentor-signature). Booking date (27 Feb 2027), walking time to Lentor MRT.
-5. Cashew, Lentor Modern (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/lentor-modern). Typical S$2,399 psf from 65 non-bulk caveats in the 12 months to Nov 2026; recent 3-bedroom sales; completed 2025.
+4. Cashew, Lentor Signature launch listing (updated 27 Nov 2026): [cashew.sg](https://www.cashew.sg/new-launches/lentor-signature). Booking date (27 Feb 2027), launch timing.
+5. Cashew, Lentor Modern (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/lentor-modern). Typical S$2,399 psf from 65 non-bulk caveats in the 12 months to Nov 2026; recent 3-bedroom sales; completed 2025; Lentor MRT a 2-minute walk.
 6. EdgeProp, "GuocoLand sells 84% of units at Lentor Modern on launch day" (Sep 2022): [edgeprop.sg](https://www.edgeprop.sg/property-news/guocoland-sells-84-units-lentor-modern-launch-day). Units sold; land prices for Lentor Modern (S$1,204), Lentor Hills Road Parcel A (S$1,060), Lentor Hills Road Parcel B (S$1,130) and Lentor Central (S$1,108).
 7. EdgeProp, "Lentor Hills Residences is 50% sold on launch weekend at an average price of $2,080 psf" (Jul 2023): [edgeprop.sg](https://edgeprop.sg/property-news/lentor-hills-residences-50-sold-launch-weekend-average-price-2080-psf).
 8. EdgeProp via Yahoo Finance, "Hillock Green is 27.6% sold at an average price of $2,108 psf" (Nov 2023): [sg.finance.yahoo.com](https://sg.finance.yahoo.com/news/hillock-green-27-6-sold-150222840.html).
@@ -259,7 +259,7 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 14. EdgeProp, "Lentor Gardens Residences sells 54% of its units on launch day at average of $2,350 psf" (Jul 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/lentor-gardens-residences-sells-54-units-launch-day-average-2350-psf). Units sold, average psf, land at S$920 psf ppr (Apr 2025).
 15. EdgeProp, "Lentor Modern records early sub-sale gains following TOP": [edgeprop.sg](https://www.edgeprop.sg/amp/property-news/lentor-modern-records-early-subsale-gains-21-following-top). Completion in 2025.
 16. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
-17. OpenStreetMap (© OpenStreetMap contributors, ODbL): site outline, school, station and mall locations. Straight-line distances measured by TJ Chew in Dec 2026 from the centre of the site (station about 500m, mall about 250m, Anderson Primary about 1.0km, CHIJ St Nicholas Girls' about 1.5km, Mayflower about 1.6km, Ang Mo Kio Primary about 2.1km).
+17. OpenStreetMap (© OpenStreetMap contributors, ODbL): site outline, school, station and mall locations. Straight-line distances measured by TJ Chew in Dec 2026 from the centre of the site (Lentor Modern mall and its MRT link about 250m, station centre about 500m, Anderson Primary about 1.0km, CHIJ St Nicholas Girls' about 1.5km, Mayflower about 1.6km, Ang Mo Kio Primary about 2.1km).
 18. sgschooling.com, school ballot histories, 2026 Primary One registration: [Anderson](https://sgschooling.com/school/anderson), [CHIJ St Nicholas Girls'](https://sgschooling.com/school/chij-st-nicholas-girls), [Mayflower](https://sgschooling.com/school/mayflower), [Ang Mo Kio](https://sgschooling.com/school/ang-mo-kio). Phase 2C applicants, places and balloting by distance band.
 19. Singapore Land Authority's leasehold table, based on Bala's table. 96.0% of freehold value at 99 years; about 95.2% at 94 years (interpolated).
 20. newlaunch.rsvp, [new launch price guide, November 2026](/articles/new-launch-prices/). Lentor Gardens Residences' remaining 3-bedroom sizes and prices as at 2 Nov 2026.

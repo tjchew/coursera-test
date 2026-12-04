@@ -35,14 +35,14 @@ const locationMap = () => {
   const s = px(17, c, SITE).map((v, i) => v - [cx, cy][i]), t = px(17, c, STN).map((v, i) => v - [cx, cy][i]), m = px(17, c, MALL).map((v, i) => v - [cx, cy][i]);
   return { W, H, html: `<!doctype html><html><head><meta charset="utf-8"><style>${css}body{width:${W}px;height:${H}px}.bg{left:${-cx}px;top:${-cy}px}</style></head><body>
 <img class="bg" src="${img(p17)}"><svg width="${W}" height="${H}">
-<path d="M${s[0] + 40},${s[1] + 30} Q${s[0] + 170},${s[1] + 160} ${t[0]},${t[1]}" fill="none" stroke="#13294b" stroke-width="3" stroke-dasharray="7 6"/>
-<text x="${(s[0] + t[0]) / 2 + 30}" y="${(s[1] + t[1]) / 2 + 60}" font-size="16" font-weight="800" fill="#13294b" stroke="#fff" stroke-width="4" paint-order="stroke">about 500m walk</text>
+<path d="M${s[0] + 40},${s[1] + 30} Q${s[0] + 120},${s[1] + 90} ${m[0] - 8},${m[1] - 6}" fill="none" stroke="#13294b" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="${(s[0] + m[0]) / 2 - 10}" y="${(s[1] + m[1]) / 2 + 70}" font-size="16" font-weight="800" fill="#13294b" stroke="#fff" stroke-width="4" paint-order="stroke">about 250m to the mall and MRT</text>
 <circle cx="${s[0]}" cy="${s[1]}" r="62" fill="#1f6fd1" fill-opacity=".35" stroke="#13294b" stroke-width="4"/><circle cx="${s[0]}" cy="${s[1]}" r="6" fill="#13294b"/>
 <line x1="140" y1="${H - 90}" x2="${s[0] - 20}" y2="${s[1] + 58}" stroke="#13294b" stroke-width="2"/>
 <circle cx="${m[0]}" cy="${m[1]}" r="9" fill="#ffb21f" stroke="#fff" stroke-width="3"/>
 <circle cx="${t[0]}" cy="${t[1]}" r="11" fill="#d42e12" stroke="#fff" stroke-width="3"/></svg>
 <div class="lab" style="left:${t[0] + 16}px;top:${t[1] - 14}px">Lentor MRT (TE5)<small>Thomson-East Coast Line</small></div>
-<div class="lab" style="left:${m[0] + 14}px;top:${m[1] - 40}px">Lentor Modern mall<small>about 250m</small></div>
+<div class="lab" style="left:${m[0] + 14}px;top:${m[1] - 40}px">Lentor Modern mall<small>MRT link below</small></div>
 <div class="card" style="left:20px;top:${H - 90}px"><b>Lentor Signature</b><span>553 homes · land S$1,278 psf ppr</span></div>
 <div class="n">▲<br>N</div><div class="att">Map data © OpenStreetMap contributors (ODbL). Site position approximate.</div></body></html>` };
 };
