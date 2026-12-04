@@ -85,7 +85,7 @@ async function sitemap() {
 }
 // Free checklist book: a rotating 3D book + lead form (name, mobile, email, PDPA consent).
 // The form POSTs (JSON, no query string) to this same Worker. The Worker checks it, emails the lead to tj through
-// Cloudflare Email Routing (binding LEAD_MAIL, variable LEAD_TO), then hands back the PDF link. Shown on /home-preview only until tj approves.
+// Cloudflare Email Routing (binding LEAD_MAIL, variable LEAD_TO), then hands back the PDF link. Live since 4 Dec 2026 (tj approved).
 const BOOK_PDF = "https://tjchew.github.io/coursera-test/downloads/sellers-checklist.pdf";
 const BOOK_CSS = `#freebook{--fb-cream:#efe9df;--fb-paper:#f7f3ec;--fb-green:#1d3a2c;--fb-orange:#c9663a;--fb-serif:"Instrument Serif",Georgia,"Times New Roman",serif}
 #freebook .fb-wrap{background:var(--fb-cream);border-radius:28px;box-shadow:var(--shadow);padding:28px 20px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center;overflow:hidden;position:relative}
@@ -180,7 +180,7 @@ if(window.gtag)gtag("event","generate_lead",{form:"free_checklist"});if(window.f
 </section>`;
 const LEAD_FROM = "leads@newlaunch.rsvp";
 const b64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
-async function lead(request, env) {
+async function lead(request, env, ctx) {
   let d = {};
   try { d = await request.json(); } catch {}
   const name = String(d.name || "").trim().slice(0, 80), mobile = String(d.mobile || "").replace(/\D/g, "").replace(/^65(?=\d{8}$)/, ""), email = String(d.email || "").trim().slice(0, 120);
@@ -196,23 +196,27 @@ async function lead(request, env) {
     const raw = [`From: newlaunch.rsvp leads <${LEAD_FROM}>`, `To: ${env.LEAD_TO}`, `Reply-To: ${email.replace(/[\r\n<>,]/g, "")}`,
       `Subject: =?UTF-8?B?${b64(subj)}?=`, `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@newlaunch.rsvp>`,
       "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(body).replace(/.{76}/g, "$&\r\n")].join("\r\n");
-    try { await env.LEAD_MAIL.send(new EmailMessage(LEAD_FROM, env.LEAD_TO, raw)); }
-    catch (err) {
-      // newer Email Service bindings also accept a plain object
-      try { await env.LEAD_MAIL.send({ from: LEAD_FROM, to: env.LEAD_TO, replyTo: email, subject: subj, text: body.replace(/\r\n/g, "\n") }); }
-      catch (err2) { console.log("LEAD EMAIL FAILED", String(err), String(err2), JSON.stringify(row)); return bad("mail"); }
-    }
+    // Send in the background so the visitor gets the PDF instantly; a failure is logged with the full lead.
+    const send = async () => {
+      try { await env.LEAD_MAIL.send(new EmailMessage(LEAD_FROM, env.LEAD_TO, raw)); }
+      catch (err) {
+        // newer Email Service bindings also accept a plain object
+        try { await env.LEAD_MAIL.send({ from: LEAD_FROM, to: env.LEAD_TO, replyTo: email, subject: subj, text: body.replace(/\r\n/g, "\n") }); }
+        catch (err2) { console.log("LEAD EMAIL FAILED", String(err), String(err2), JSON.stringify(row)); }
+      }
+    };
+    ctx.waitUntil(send());
   } else console.log("LEAD (no LEAD_MAIL/LEAD_TO set)", JSON.stringify(row));
   return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (url.pathname === "/sitemap.xml") return sitemap();
     const preview = url.pathname === "/home-preview";
     if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
-    if (request.method === "POST") return lead(request, env); // no query string: Worker routes skip URLs that have one
+    if (request.method === "POST") return lead(request, env, ctx); // no query string: Worker routes skip URLs that have one
     const up = new URL(request.url); up.pathname = "/";
     const res = await env.SITE.fetch(new Request(up.toString(), request));
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
@@ -223,7 +227,7 @@ export default {
     } catch {}
     let bio = "", pill = "", src = "";
     const out = new HTMLRewriter()
-      .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); if (preview) e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
+      .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
       .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
       .on("section.hero p.role", { element(e) { e.remove(); } })
       // No agency name in the hero (tj, 2 Dec 2026). CEA/agency details stay in the footer.
@@ -231,7 +235,7 @@ export default {
       .on("section.hero .sticker.s2", { element(e) { e.remove(); } })
       .on("section.hero a.src", { text(t) { src += t.text; if (t.lastInTextNode) { t.replace(src.replace("my ERA agent profile", "my agent profile")); src = ""; } else t.remove(); } })
       .on("section.hero p.h-bio", { text(t) { bio += t.text; if (t.lastInTextNode) { t.replace(bio.replace("HDB upgraders", "upgraders"), { html: true }); bio = ""; } else t.remove(); } })
-      .on("section.hero", { element(e) { if (preview) e.after(BOOK, { html: true }); } })
+      .on("section.hero", { element(e) { e.after(BOOK, { html: true }); } })
       .on("section#reviews", { element(e) { e.before(APPROACH, { html: true }); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
       .transform(res);

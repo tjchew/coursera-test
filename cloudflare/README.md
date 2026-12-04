@@ -32,9 +32,8 @@
   replaced, keep the HTMLRewriter step, or every live article drops out of Google.
 - `build.mjs` compresses `articles/img/` with `articles-src/optimize-images.py` (python3 + Pillow). Sources in `articles-src/img/` stay as uploaded.
 
-## Free checklist book (homepage, /home-preview only until approved)
+## Free checklist book (homepage, live since 4 Dec 2026)
 
 - `home-page.js` adds a rotating 3D book + lead form under the hero. The form POSTs JSON to `/` (or `/home-preview`) on the same Worker, without a query string (Worker routes skip URLs with one),
   which validates it and emails tj via Cloudflare Email Routing (send_email binding `LEAD_MAIL`,
   plain-text variable `LEAD_TO` = tj's verified destination address, sender leads@newlaunch.rsvp). No sheet (tj chose email only, 2 Dec). The PDF is `downloads/sellers-checklist.pdf` (generic seller's checklist), served from GitHub Pages.
-- Go live: drop the `if (preview)` checks on the `section.hero` and `head` handlers for BOOK/BOOK_CSS and redeploy.
