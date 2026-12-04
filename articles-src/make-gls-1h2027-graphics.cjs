@@ -35,10 +35,10 @@ const timeline = () => {
   }).join("");
   const H = 150 + sites.length * 58 + 210;
   return { W, H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:#fff7ec;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#1d1530;position:relative}
+*{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:#e6f0fb;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#1d1530;position:relative}
 h1{position:absolute;left:48px;top:30px;margin:0;font-size:40px;font-weight:800;letter-spacing:-.01em}
 .sub{position:absolute;left:48px;top:82px;margin:0;font-size:19px;color:#5b5170}
-.card{position:absolute;left:32px;right:32px;top:112px;height:${sites.length * 58 + 64}px;background:#fff;border-radius:22px;box-shadow:0 4px 18px rgba(60,40,90,.06)}
+.card{position:absolute;left:32px;right:32px;top:112px;height:${sites.length * 58 + 64}px;background:#fff;border-radius:22px;box-shadow:0 4px 18px rgba(30,70,130,.08)}
 .yr{position:absolute;top:120px;font-size:15px;font-weight:800;color:#7a56d6;padding-left:4px}
 .m{position:absolute;top:138px;text-align:center;font-size:12px;color:#8a809c;font-weight:600}
 .g{position:absolute;top:156px;height:${sites.length * 58 + 4}px;border-left:1px solid #f1ebe2}.gy{border-left:2px solid #d9cdf5}
