@@ -310,6 +310,14 @@ function backlinks(meta) {
     && (p.meta.status === "published" || PREVIEW) && p.body.includes(`/articles/${meta.slug}/`));
   return hubs.map(h => `<aside class="box box-note related"><p class="box-t">Comparing launches?</p><p>See how ${esc(meta.project || "this project")} lines up against the other launches on our calendar: <a href="/articles/${h.meta.slug}/">${inline(h.meta.title)}</a>.</p></aside>`).join("");
 }
+// "Keep reading": every article links to the newest other published articles, so Google (and readers) can reach
+// each article from every other one, not only from /articles/. Older articles pick up new ones on each rebuild.
+function keepReading(meta) {
+  const others = (typeof posts === "undefined" ? [] : posts).filter(p => p.meta.status === "published" && p.meta.slug !== meta.slug)
+    .sort((a, b) => b.meta.date.localeCompare(a.meta.date)).slice(0, 3);
+  if (!others.length) return "";
+  return `<nav class="keep" aria-label="More articles"><p class="keep-h">Keep reading</p><ul>${others.map(({ meta: m }) => `<li><a href="/articles/${m.slug}/"><span class="k">${esc(m.category || "Article")} · ${fmtDate(m.date)}</span><strong>${inline(m.title)}</strong></a></li>`).join("")}</ul><a class="keep-all" href="/articles/">All articles →</a></nav>`;
+}
 // ::: score Status note (optional, e.g. "Provisional: price list due 14 Jan 2027")
 // Criterion | score 1-5 | evidence with numbers | what would change the score (optional)
 // + Suits | who it suits          - Think harder if | who should pause
@@ -425,6 +433,7 @@ h2[id]{scroll-margin-top:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn.wa{background:#25d366;color:#08331b}
 .disc{font-size:12.5px;color:var(--muted);line-height:1.6;margin:28px 0 0}
+.keep{margin:34px 0 8px;padding:18px 22px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}.keep-h{font-weight:800;margin:0 0 8px}.keep ul{list-style:none;margin:0;padding:0}.keep li{border-top:1px solid rgba(0,0,0,.07)}.keep li:first-child{border-top:0}.keep li a{display:block;padding:10px 0;text-decoration:none;color:inherit}.keep li a:hover strong{text-decoration:underline}.keep .k{display:block;font-size:.8em;opacity:.7}.keep-all{display:inline-block;margin-top:8px;font-weight:700}
 .cards{display:grid;grid-template-columns:1fr;gap:18px;margin:26px 0 10px}
 @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
 a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px;transition:transform .15s,box-shadow .15s}
@@ -591,6 +600,7 @@ ${(() => {
   const bl = backlinks(meta);
   return h.includes('<h2 id="sources">') ? h.replace('<h2 id="sources">', bl + cta + '\n<h2 id="sources">') : h + bl + cta;
 })()}
+${keepReading(meta)}
 ${DISCLAIMER}
 </article></div>`;
   const image = absImg(meta.cover);
