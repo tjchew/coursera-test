@@ -271,7 +271,7 @@ First-timer families earning up to S$12,000 a month may receive a CPF Housing Gr
 
 **Consider carefully if** your household income is near the ceiling but your savings and HDB sale proceeds are modest. The loan cap above will decide your budget before the price list does. Also note that about 560 more EC homes are coming next door on the Sim Lian site, likely in 2027.[^3] That is more choice for you now, and more competition when you sell.
 
-If you do not qualify for an EC, Woodlands and the north still have options. My article on Chencharu Central Residences, a private launch in Khatib that previews in January, is out on 7 December.
+If you do not qualify for an EC, Woodlands and the north still have options. My article on [Chencharu Central Residences](/articles/chencharu-central-residences/) covers a private launch in Khatib that previews in January.
 
 ::: warn Check these before you commit
 - The final price list, against the S$1,840 to S$1,925 psf range above
