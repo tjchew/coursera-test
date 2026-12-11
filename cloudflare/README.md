@@ -15,7 +15,9 @@
 
 # newlaunch.rsvp/ (homepage wrapper)
 
-- `home-page` Worker (`home-page.js`) is on route `newlaunch.rsvp/` (and `newlaunch.rsvp/home-preview` for previews).
+- `home-page` Worker (`home-page.js`) is on route `newlaunch.rsvp/` (and `newlaunch.rsvp/home-preview` for previews), plus
+  `newlaunch.rsvp/*` (fail open, added 4 Dec 2026) because exact routes skip URLs with a query string (?fbclid, ?utm_...).
+  More specific routes (/articles*, /tj/*, /huathappens*) still win; other paths pass straight through to SITE.
   It calls the `huathappens` Worker through a service binding named `SITE` (so the homepage files are unchanged) and adds
   the Articles link and the latest-articles row from `articles/index.json`.
 - Rollback: point the `newlaunch.rsvp/` route back to `huathappens`.
@@ -29,3 +31,9 @@
   so the tjchew.github.io copy stays out of Google. `articles-page.js` removes that tag on newlaunch.rsvp. If that Worker is ever
   replaced, keep the HTMLRewriter step, or every live article drops out of Google.
 - `build.mjs` compresses `articles/img/` with `articles-src/optimize-images.py` (python3 + Pillow). Sources in `articles-src/img/` stay as uploaded.
+
+## Free checklist book (homepage, live since 4 Dec 2026)
+
+- `home-page.js` adds a rotating 3D book + lead form under the hero. The form POSTs JSON to `/` (or `/home-preview`) on the same Worker, without a query string (Worker routes skip URLs with one),
+  which validates it and emails tj via Cloudflare Email Routing (send_email binding `LEAD_MAIL`,
+  plain-text variable `LEAD_TO` = tj's verified destination address, sender leads@newlaunch.rsvp). No sheet (tj chose email only, 2 Dec). The PDF is `downloads/sellers-checklist.pdf` (generic seller's checklist), served from GitHub Pages.
