@@ -10,7 +10,7 @@ keywords: new launch vs resale, new launch premium, condo price growth Singapore
 cover: img/new-launch-premium-cover.jpg
 cover_alt: Chart graphic showing the new-launch premium over resale rising from 26% in 2016 to 58% in 2023 and easing to 45% in 2026
 cover_credit: "Graphic: TJ Chew, from URA caveat records to September 2026."
-status: draft
+status: published
 ---
 
 In 2016, a new condo cost about **26% more** per square foot than an older condo in the same district. By 2023, that gap had more than doubled to **58%**. This year it is still about **45%**.[^1]
