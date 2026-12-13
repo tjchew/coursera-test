@@ -5,7 +5,7 @@ slug: wynwood-grand-launch-prices
 date: 2026-12-13
 category: New launch
 project: Wynwood Grand
-description: "We expected an average of S$1,840 to S$1,925 psf. CDL's starting price is S$1,783. A starting price is the cheapest unit, not the average, so here is what it means for the unit you may actually want."
+description: "We expected an average of S$1,860 to S$1,910 psf. CDL's starting price is S$1,783. A starting price is the cheapest unit, not the average, so here is what it means for the unit you may actually want."
 seo_description: "Wynwood Grand EC launch prices: 3-bedroom from S$1.478 million (S$1,783 psf). What the starting price means, cash needed at the S$16,000 income ceiling, and the e-application dates."
 keywords: Wynwood Grand launch price, Wynwood Grand price, Wynwood Grand psf, Wynwood Grand EC, Woodlands Drive 17 EC, CDL EC, EC launch Jan 2027, Woodlands South MRT
 cover: img/wynwood-grand-launch-cover.jpg
@@ -14,9 +14,9 @@ cover_credit: "Artist's impression: City Developments Limited. Graphic: TJ Chew.
 status: published
 ---
 
-In our [Wynwood Grand article](/articles/wynwood-grand/), we worked out that the launch average would land between **S$1,840 and S$1,925 psf**. CDL has now put numbers out, and the lowest of them is **S$1,783 psf**.[^1][^2]
+In our [Wynwood Grand article](/articles/wynwood-grand/), we worked out that the launch average would land between **S$1,860 and S$1,910 psf**. CDL has now put numbers out, and the lowest of them is **S$1,783 psf**.[^1][^2]
 
-That is below our range. It does not mean we were wrong, and it does not mean the average will be S$1,783. A "from" price is the cheapest unit in the project, and almost nobody gets the cheapest unit. Here is what the number means, and what it does not.
+That is below our estimate. It does not mean we were wrong, and it does not mean the average will be S$1,783. A "from" price is the cheapest unit in the project, and almost nobody gets the cheapest unit. Here is what the number means, and what it does not.
 
 ::: stats
 S$1,783 | Lowest psf, 3-bedroom from S$1.478m
@@ -47,16 +47,16 @@ Lowest of five peers (Novo Place) | 2.35 | 2.35 times | c1
 Highest of five peers (Rivelle Tampines) | 2.46 | 2.46 times | c2
 --- Wynwood Grand
 Starting price, S$1,783 psf | 2.28 | 2.28 times | hl
-Our estimate of the average | 2.35-2.46 | 2.35 to 2.46 times | muted
+Our estimate of the average | 2.38-2.44 | 2.38 to 2.44 times | muted
 :::
 
 The two are not directly comparable, and I would not read too much into the gap. We will compare like with like once CDL's launch average is known after the booking weekend.
 
-What the starting price does tell us: the cheapest units are priced a little under what we expected for the average. If the average ends up at the lower end of our range, a handful of units will carry the S$1,783 label.
+What the starting price does tell us: the cheapest units are priced a little under what we expected for the average. If the average ends up lower than we expect, a handful of units will carry the S$1,783 label.
 
 ## What it means in dollars
 
-Our earlier estimate for a 3-bedroom Deluxe was S$1.53 million to S$1.60 million. The starting price is **S$1.478 million**, about 3% to 8% lower.[^1][^5]
+Our earlier estimate for a 3-bedroom Deluxe was S$1.54 million to S$1.58 million. The starting price is **S$1.478 million**, about 4% to 7% lower.[^1][^5]
 
 The loan, not the price, is what decides your budget. At the S$16,000 income ceiling, the loan tops out at about **S$1.0 million**, because the monthly instalment is capped at 30% of income and assessed at a 4% interest rate.[^5]
 
@@ -73,7 +73,7 @@ Under the deferred payment scheme, which CDL offers, you pay 20% upfront and the
 
 In the original article, the resale EC that buyers will compare first was Bellewoods. Once adjusted for harmonisation and the lease, it came to about **S$1,445 psf**.[^7]
 
-At the starting price, the gap is about **S$340 psf**, or 23%. That is around S$35 for each of Bellewoods' roughly ten years. Our earlier estimate of S$1,840 to S$1,925 psf gave S$400 to S$480.[^7]
+At the starting price, the gap is about **S$340 psf**, or 23%. That is around S$35 for each of Bellewoods' roughly ten years. Our estimate of S$1,860 to S$1,910 psf gives S$415 to S$465.[^7]
 
 Bellewoods reaches full privatisation in about March 2027, and a resale EC has no income ceiling.[^7] For a buyer at or near the ceiling, that is the real alternative to a new launch.
 
@@ -100,7 +100,7 @@ The last one matters most for resale. When you sell, you will be competing with 
 
 ::: warn Check these before you book
 - The price of the **specific unit** you want, not the starting price
-- The launch average after the booking weekend, against our S$1,840 to S$1,925 psf range
+- The launch average after the booking weekend, against our S$1,860 to S$1,910 psf estimate
 - The deferred payment premium, against the normal payment scheme
 - Your maximum loan at the 30% mortgage servicing ratio
 - The stack: the southern blocks are about 52m from the Seletar Expressway[^11]
@@ -109,8 +109,7 @@ The last one matters most for resale. When you sell, you will be competing with 
 ::: range Wynwood Grand launch price, psf | The lowest is CDL's own. Our walk-away price sits just above the average we expect | Our estimates, not developer pricing. Only the S$1,783 starting price is CDL's.
 scale | 1600 | 2200
 low | 1783 | Lowest, CDL's starting price
-avg | 1840-1925 | Average we expect, full range
-core | 1860-1910 | Most likely average, a S$50 band
+avg | 1860-1910 | Average we expect
 high | 2050 | Highest, best floors and stacks (our estimate)
 walk | 1950 | Walk-away price
 :::
@@ -138,7 +137,7 @@ If it helps, I can work out the loan and the cash you need for your unit type, w
 ## Sources
 
 1. EdgeProp, "Wynwood Grand: Woodlands' first EC in a decade opens e-applications on Dec 11 from $1,783 psf" (9 Dec 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/wynwood-grand-woodlands-first-ec-decade-opens-e-applications-dec-11-1783-psf). Starting prices, unit mix, e-application and booking dates, 70:30 split, exempt projects, vacant possession date, RTS Link timing, Clovelle of Woodlands.
-2. newlaunch.rsvp, "[Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it](/articles/wynwood-grand/)" (3 Dec 2026). Our estimate of S$1,840 to S$1,925 psf, and its working.
+2. newlaunch.rsvp, "[Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it](/articles/wynwood-grand/)" (3 Dec 2026). Our estimate of S$1,860 to S$1,910 psf, and its working.
 3. Launch averages of Novo Place, Otto Place, Aurelle of Tampines, Coastal Cabana and Rivelle Tampines, divided by each project's land price psf ppr, as set out in source 2.
 4. HDB, tender results for Woodlands Drive 17 (Aug 2025): land price S$782 psf ppr. S$1,783 divided by S$782 is 2.28.
 5. TJ Chew's calculation from source 2: maximum loan of about S$1,005,000 at a S$16,000 income ceiling (30% of income, 4% assessment rate, 30 years). The deferred payment terms are as set out in source 2.

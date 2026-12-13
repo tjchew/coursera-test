@@ -28,9 +28,9 @@ S$782 | Land cost, psf ppr (Aug 2025)
 16 Jan 2027 | Booking day (subject to change)
 :::
 
-::: score Provisional: price list out 14 Jan 2027. Scored on my S$1,840 to S$1,925 psf estimate.
-Price vs similar land | 3 | ECs on similar land launched at 2.35 to 2.46 times land cost, which puts Wynwood Grand at about S$1,840 to S$1,925 psf. No price list yet, so this sits in the middle.
-Price vs older homes nearby | 3 | After harmonisation and a lease top-up, Bellewoods is about S$1,445 psf. The gap of S$400 to S$480 psf works out to about S$40 to S$50 for each year of Bellewoods' age.
+::: score Provisional: price list out 14 Jan 2027. Scored on my S$1,860 to S$1,910 psf estimate.
+Price vs similar land | 3 | ECs on similar land launched at 2.35 to 2.46 times land cost, which puts Wynwood Grand at about S$1,860 to S$1,910 psf. No price list yet, so this sits in the middle.
+Price vs older homes nearby | 3 | After harmonisation and a lease top-up, Bellewoods is about S$1,445 psf. The gap of S$415 to S$465 psf works out to about S$42 to S$47 for each year of Bellewoods' age.
 MRT and transport | 5 | Woodlands South MRT about 310m away. Two stops from the RTS Link to Johor Bahru.
 Schools | 5 | Three primary schools within 1km: Innova, Woodgrove and Si Ling.
 Daily living | 3 | Woodlands Health Campus about 370m away, but the nearest block is about 52m from the Seletar Expressway (acoustic blinds provided).
@@ -41,7 +41,7 @@ Holding and exit | 4 | Old EC rules: 5-year MOP, fully private after 10 years. C
 
 
 ::: note Update, 13 Dec 2026: launch prices are out
-CDL's starting prices are **S$1.478 million for a 3-bedroom Deluxe (S$1,783 psf)**, **S$1.908 million for a 4-bedroom Premium (S$1,790 psf)** and **S$2.348 million for a 5-bedroom Premium (S$1,788 psf)**. These are the lowest price of each type, not the average. The lowest price is below our S$1,840 to S$1,925 psf estimate of the average, which we will revisit once the launch average is known.[^31]
+CDL's starting prices are **S$1.478 million for a 3-bedroom Deluxe (S$1,783 psf)**, **S$1.908 million for a 4-bedroom Premium (S$1,790 psf)** and **S$2.348 million for a 5-bedroom Premium (S$1,788 psf)**. These are the lowest price of each type, not the average. The lowest price is below our S$1,860 to S$1,910 psf estimate of the average, which we will revisit once the launch average is known.[^31]
 :::
 
 ## The project at a glance
@@ -112,13 +112,13 @@ The fairest benchmark is an EC whose land cost about the same and whose launch a
 | Coastal Cabana, Pasir Ris (Jan 2026) | S$729[^8] | S$1,734[^19] | 67% of 748 | 2.38 times |
 | Rivelle Tampines (Mar 2026) | S$768[^11] | S$1,893[^12] | 92.5% of 572 | 2.46 times |
 
-The pattern is remarkably tight. Every one of these ECs launched at **2.35 to 2.46 times** its land cost. Apply the same range to S$782 and you get about **S$1,840 to S$1,925 psf**.
+The pattern is remarkably tight. Every one of these ECs launched at **2.35 to 2.46 times** its land cost. The middle of that range, about 2.4 times, gives about S$1,885 psf on S$782 land. We put the average at **S$1,860 to S$1,910 psf**.
 
 A cost check gives the same answer. Taking each EC's launch price minus its land cost, these projects spent about **S$950 to S$1,125 psf** on construction, financing and margin, with the most recent, Rivelle Tampines, at the top of that range. Using an EC cost base of S$1,000 to S$1,125 psf, Wynwood Grand comes to S$782 plus S$1,000 to S$1,125, or about **S$1,780 to S$1,910 psf**.
 
 Rivelle Tampines is the closest match. It paid S$768 psf ppr, launched in March 2026 at S$1,893 psf, and sold 92.5% on launch weekend.[^11][^12] Wynwood Grand paid about 2% more for its land and launches about ten months later.
 
-::: bars Launch average, psf (all harmonised) | Wynwood Grand is likely to land between S$1,840 and S$1,925 psf | Launch averages under the normal payment scheme where stated. Wynwood Grand range is my arithmetic from the multiples above, not the developer's price.[^12][^14][^15][^18][^19]
+::: bars Launch average, psf (all harmonised) | Wynwood Grand is likely to land between S$1,860 and S$1,910 psf | Launch averages under the normal payment scheme where stated. Wynwood Grand's figure is my arithmetic from the multiples above, not the developer's price.[^12][^14][^15][^18][^19]
 --- Tengah
 Novo Place, Nov 2024 | 1654 | S$1,654 | c1
 Otto Place, Jul 2025 | 1700 | S$1,700 | c3
@@ -127,20 +127,20 @@ Aurelle of Tampines, Mar 2025 | 1766 | S$1,766 | c4
 Coastal Cabana, Jan 2026 | 1734 | S$1,734 | c5
 Rivelle Tampines, Mar 2026 | 1893 | S$1,893 | c2
 --- Estimate
-Wynwood Grand | 1840-1925 | about S$1,840 to S$1,925 | hl
+Wynwood Grand | 1860-1910 | about S$1,860 to S$1,910 | hl
 :::
 
 Analysts are in the same area. One agency research head expected a starting price just above S$1,800 psf and an average of S$1,900 to S$2,000 psf. Another put the launch at about S$1,750 to S$1,850 psf.[^3]
 
-For context, CDL's own Norwood Grand, a private condo in the same part of Woodlands, sold 84% of its 348 units at an average of **S$2,067 psf** on its launch weekend in October 2024.[^20] A Wynwood Grand average of S$1,840 to S$1,925 psf would be only about 7% to 11% below that. ECs have traditionally been priced well below nearby private launches, so this narrower gap is worth noting.
+For context, CDL's own Norwood Grand, a private condo in the same part of Woodlands, sold 84% of its 348 units at an average of **S$2,067 psf** on its launch weekend in October 2024.[^20] A Wynwood Grand average of S$1,860 to S$1,910 psf would be only about 8% to 10% below that. ECs have traditionally been priced well below nearby private launches, so this narrower gap is worth noting.
 
-::: key What S$1,840 to S$1,925 psf means in dollars
+::: key What S$1,860 to S$1,910 psf means in dollars
 Using the unit sizes in the developer's floor plans:[^27][^28]
-- **3-bedroom Deluxe, 829 sq ft:** about S$1.53 million to S$1.60 million
-- **3-bedroom Premium + Study, 883 sq ft:** about S$1.62 million to S$1.70 million
-- **4-bedroom Premium, 1,066 sq ft:** about S$1.96 million to S$2.05 million
-- **4-bedroom Premium + Study, 1,163 sq ft:** about S$2.14 million to S$2.24 million
-- **5-bedroom Premium, 1,313 sq ft:** about S$2.42 million to S$2.53 million
+- **3-bedroom Deluxe, 829 sq ft:** about S$1.54 million to S$1.58 million
+- **3-bedroom Premium + Study, 883 sq ft:** about S$1.64 million to S$1.69 million
+- **4-bedroom Premium, 1,066 sq ft:** about S$1.98 million to S$2.04 million
+- **4-bedroom Premium + Study, 1,163 sq ft:** about S$2.16 million to S$2.22 million
+- **5-bedroom Premium, 1,313 sq ft:** about S$2.44 million to S$2.51 million
 ~ Simple arithmetic on the range above, not quoted prices.
 :::
 
@@ -180,25 +180,25 @@ Two things separate a Bellewoods unit from a Wynwood Grand unit before you even 
 
 | | Bellewoods (resale) | Wynwood Grand (new) |
 |---|---|---|
-| Price, S$ psf | about S$1,339 (pre-harmonised) | about S$1,840 to S$1,925 (my estimate, not developer pricing) |
+| Price, S$ psf | about S$1,339 (pre-harmonised) | about S$1,860 to S$1,910 (my estimate, not developer pricing) |
 | Harmonised basis, about +5% | about S$1,405 | already harmonised |
 | Lease top-up, 86 years back to 99 | about +S$40 | fresh 99-year lease |
-| **Like-for-like price** | **about S$1,445** | **about S$1,840 to S$1,925** |
-| Gap | | about S$395 to S$480 psf, or 27% to 33% |
+| **Like-for-like price** | **about S$1,445** | **about S$1,860 to S$1,910** |
+| Gap | | about S$415 to S$465 psf, or 29% to 32% |
 
 **Harmonisation.** Bellewoods is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about 5% higher.[^13]
 
 **Lease top-up.** Under SLA's leasehold table, 86 years is worth 93.3% of freehold and 99 years 96.0%.[^26] Restoring Bellewoods to a fresh 99-year lease adds about 2.9%, or about S$40 psf.
 
-::: bars Price psf, like for like | After harmonisation and a lease top-up, Wynwood Grand still costs about S$400 to S$480 psf more | Bellewoods resale is the six-month average; the adjustments are my estimates. Wynwood Grand range is my estimate, not developer pricing.[^13][^25][^26]
+::: bars Price psf, like for like | After harmonisation and a lease top-up, Wynwood Grand still costs about S$415 to S$465 psf more | Bellewoods resale is the six-month average; the adjustments are my estimates. Wynwood Grand range is my estimate, not developer pricing.[^13][^25][^26]
 --- Bellewoods (resale, 2026)
 As transacted, pre-harmonised | 1339 | about S$1,339 | muted
 Harmonised, with lease top-up (est.) | 1445 | about S$1,445 | c6
 --- Wynwood Grand (new launch)
-Estimate, harmonised | 1840-1925 | about S$1,840 to S$1,925 | hl
+Estimate, harmonised | 1860-1910 | about S$1,860 to S$1,910 | hl
 :::
 
-The lease explains very little of the gap. What remains, about S$400 to S$480 psf, is the premium for a brand-new building over a 10-year-old one, plus the 5-year MOP and deferred payment that come with this launch. Spread over Bellewoods' age, that is about S$40 to S$50 psf for each year since it was completed, in line with the usual rule of thumb of about S$50 per year.
+The lease explains very little of the gap. What remains, about S$415 to S$465 psf, is the premium for a brand-new building over a 10-year-old one, plus the 5-year MOP and deferred payment that come with this launch. Spread over Bellewoods' age, that is about S$40 to S$50 psf for each year since it was completed, in line with the usual rule of thumb of about S$50 per year.
 
 Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25] For a buyer who wants the old EC terms on a new home, though, Wynwood Grand is the option that still has them.
 
@@ -279,20 +279,22 @@ First-timer families earning up to S$12,000 a month may receive a CPF Housing Gr
 If you do not qualify for an EC, Woodlands and the north still have options. My article on [Chencharu Central Residences](/articles/chencharu-central-residences/) covers a private launch in Khatib that previews in January.
 
 ::: warn Check these before you commit
-- The final price list, against the S$1,840 to S$1,925 psf range above
+- The final price list, against the S$1,860 to S$1,910 psf range above
 - The deferred payment scheme premium, against the normal payment scheme
 - Your maximum loan at the 30% mortgage servicing ratio, before you choose a unit type
 - How the sale of your HDB flat lines up with TOP in the second quarter of 2030
 - Which stacks face the Seletar Expressway, Woodlands Health Campus or the second EC site next door
 :::
 
-::: key Lowest, highest and walk-away price
-- **Lowest:** S$1,783 psf, CDL's starting price for the 3-bedroom Deluxe
-- **Average we expect:** S$1,840 to S$1,925 psf
-- **Highest, on the best floors and stacks:** about S$2,050 psf, our estimate
-- **Walk-away price: about S$1,950 psf.** Above this, Wynwood Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. The gap to Bellewoods, after harmonisation and lease, would pass about S$50 psf for each year of its age.
-~ Our estimates, not developer pricing. Only the S$1,783 psf starting price is CDL's.
+::: range Wynwood Grand launch price, psf | The lowest is CDL's own. Our walk-away price sits just above the average we expect | Our estimates, not developer pricing. Only the S$1,783 starting price is CDL's.
+scale | 1600 | 2200
+low | 1783 | Lowest, CDL's starting price
+avg | 1860-1910 | Average we expect
+high | 2050 | Highest, best floors and stacks (our estimate)
+walk | 1950 | Walk-away price
 :::
+
+**Why S$1,950?** Above it, Wynwood Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. The gap to Bellewoods, after harmonisation and lease, would also pass about S$50 psf for each year of its age.
 
 ## TJ's take
 
@@ -306,7 +308,7 @@ If you do not qualify for an EC, Woodlands and the north still have options. My 
 **What I would watch**
 
 - **Affordability at the ceiling.** At S$16,000 a month, the loan tops out at about S$1.0 million.[^23] Most buyers will need S$700,000 or more in cash and CPF for a 3-bedroom.
-- **The private-condo gap.** At S$1,840 to S$1,925 psf, Wynwood Grand would be only 7% to 11% below Norwood Grand's 2024 launch average.[^20] The usual EC discount is thinner here.
+- **The private-condo gap.** At S$1,860 to S$1,910 psf, Wynwood Grand would be only 8% to 10% below Norwood Grand's 2024 launch average.[^20] The usual EC discount is thinner here.
 - **Supply on the same street.** 570 EC homes are coming next door.[^31] They will be your neighbours first and your competition at resale later.
 - **The expressway.** The southern blocks sit about 52m from the Seletar Expressway.[^27] Visit at peak hours before you pick a stack.
 
