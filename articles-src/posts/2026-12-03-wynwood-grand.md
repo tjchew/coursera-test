@@ -11,6 +11,7 @@ keywords: Wynwood Grand, Wynwood Grand EC, Woodlands Drive 17 EC, Woodlands Sout
 cover: img/wynwood-grand-cover.jpg
 cover_alt: Artist's impression of Wynwood Grand's eight-storey blocks around a long pool at dusk
 cover_credit: "Artist's impression: City Developments Limited."
+updated: 2026-12-13
 status: published
 ---
 
@@ -33,11 +34,15 @@ Price vs older homes nearby | 3 | After harmonisation and a lease top-up, Bellew
 MRT and transport | 5 | Woodlands South MRT about 310m away. Two stops from the RTS Link to Johor Bahru.
 Schools | 5 | Three primary schools within 1km: Innova, Woodgrove and Si Ling.
 Daily living | 3 | Woodlands Health Campus about 370m away, but the nearest block is about 52m from the Seletar Expressway (acoustic blinds provided).
-Holding and exit | 4 | Old EC rules: 5-year MOP, fully private after 10 years. Competing supply: a second EC of about 560 homes on the same road.
+Holding and exit | 4 | Old EC rules: 5-year MOP, fully private after 10 years. Competing supply: a second EC of 570 homes on the same road.
 + Suits | HDB upgraders who want deferred payment and the 5-year MOP, and second-timers who want a fair chance at launch.
 - Think harder if | Your household earns near the S$16,000 ceiling but cannot put in about S$655,000 cash and CPF for a 3-bedroom.
 :::
 
+
+::: note Update, 13 Dec 2026: launch prices are out
+CDL's starting prices are **S$1.478 million for a 3-bedroom Deluxe (S$1,783 psf)**, **S$1.908 million for a 4-bedroom Premium (S$1,790 psf)** and **S$2.348 million for a 5-bedroom Premium (S$1,788 psf)**. These are the lowest price of each type, not the average. The lowest price is below our S$1,840 to S$1,925 psf estimate of the average, which we will revisit once the launch average is known.[^31]
+:::
 
 ## The project at a glance
 
@@ -269,7 +274,7 @@ First-timer families earning up to S$12,000 a month may receive a CPF Housing Gr
 
 **It also suits second-timers.** Under the old rules, you can still compete at launch. On the next wave of ECs, you would wait two years.[^9][^10]
 
-**Consider carefully if** your household income is near the ceiling but your savings and HDB sale proceeds are modest. The loan cap above will decide your budget before the price list does. Also note that about 560 more EC homes are coming next door on the Sim Lian site, likely in 2027.[^3] That is more choice for you now, and more competition when you sell.
+**Consider carefully if** your household income is near the ceiling but your savings and HDB sale proceeds are modest. The loan cap above will decide your budget before the price list does. Also note that 570 more EC homes are coming next door on the Sim Lian site, likely in 2027.[^3] That is more choice for you now, and more competition when you sell.
 
 If you do not qualify for an EC, Woodlands and the north still have options. My article on [Chencharu Central Residences](/articles/chencharu-central-residences/) covers a private launch in Khatib that previews in January.
 
@@ -294,7 +299,7 @@ If you do not qualify for an EC, Woodlands and the north still have options. My 
 
 - **Affordability at the ceiling.** At S$16,000 a month, the loan tops out at about S$1.0 million.[^23] Most buyers will need S$700,000 or more in cash and CPF for a 3-bedroom.
 - **The private-condo gap.** At S$1,840 to S$1,925 psf, Wynwood Grand would be only 7% to 11% below Norwood Grand's 2024 launch average.[^20] The usual EC discount is thinner here.
-- **Supply on the same street.** About 560 EC homes are coming next door.[^3] They will be your neighbours first and your competition at resale later.
+- **Supply on the same street.** 570 EC homes are coming next door.[^31] They will be your neighbours first and your competition at resale later.
 - **The expressway.** The southern blocks sit about 52m from the Seletar Expressway.[^27] Visit at peak hours before you pick a stack.
 
 My view: Wynwood Grand is one of the last few chances for an upgrader to buy a new EC with deferred payment and a 5-year MOP, near an MRT station, in a town that has not had a new EC in years. Whether it works for you comes down to the loan you can take and the cash you can raise, more than the showflat.
@@ -333,3 +338,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 28. CDL, Wynwood Grand floor plans (27 Nov 2026). Unit sizes.
 29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
 30. HDB, tender results for Woodlands Drive 17 (Aug 2025), and "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). All five bids and psf ppr; winning tenderer CDL Divine Pte Ltd, S$360,899,000.
+31. EdgeProp, "Wynwood Grand: Woodlands' first EC in a decade opens e-applications on Dec 11 from $1,783 psf" (9 Dec 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/wynwood-grand-woodlands-first-ec-decade-opens-e-applications-dec-11-1783-psf). Starting prices by unit type; Clovelle of Woodlands, 570 units, expected 2Q2027.
