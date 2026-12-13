@@ -101,8 +101,8 @@ Here is what that looks like for a 3-bedroom.
 
 ::: tiles EC 3-bedroom, about 900 sq ft
 tag | c3 | Fablewoode Residences | S$1.47m to S$1.53m | Lowest land cost of the three ECs, low-rise
-tag | c2 | Solano Grand | S$1.63m to S$1.71m | Bukit Panjang, by Jelapang LRT
-tag | c1 | Wynwood Grand | S$1.66m to S$1.73m | Woodlands, by Woodlands South MRT
+tag | c2 | Solano Grand | S$1.65m to S$1.69m | Bukit Panjang, by Jelapang LRT
+tag | c1 | Wynwood Grand | S$1.67m to S$1.72m | Woodlands, by Woodlands South MRT
 :::
 
 ::: tiles Private 3-bedroom, about 950 sq ft
