@@ -27,9 +27,9 @@ S$771 | Land cost, psf ppr (Aug 2025)
 13 Feb 2027 | Booking day (subject to change)
 :::
 
-::: score Provisional: price list out 11 Feb 2027. Scored on my S$1,810 to S$1,900 psf estimate.
-Price vs similar land | 3 | ECs on similar land launched at 2.35 to 2.46 times land cost, which puts Solano Grand at about S$1,810 to S$1,900 psf. No price list yet, so this sits in the middle.
-Price vs older homes nearby | 4 | After harmonisation and a lease top-up, Blossom Residences is about S$1,409 psf. The gap of S$400 to S$490 psf works out to about S$33 to S$40 for each year of Blossom's age.
+::: score Provisional: price list out 11 Feb 2027. Scored on my S$1,830 to S$1,880 psf estimate.
+Price vs similar land | 3 | ECs on similar land launched at 2.35 to 2.46 times land cost, which puts Solano Grand at about S$1,830 to S$1,880 psf. No price list yet, so this sits in the middle.
+Price vs older homes nearby | 4 | After harmonisation and a lease top-up, Blossom Residences is about S$1,409 psf. The gap of S$420 to S$470 psf works out to about S$35 to S$39 for each year of Blossom's age.
 MRT and transport | 4 | Jelapang LRT about 365m away, two stops from the Downtown Line at Bukit Panjang. LRT, not MRT, so one point lower.
 Schools | 5 | Three primary schools within 1km: West Spring, Greenridge and West View.
 Daily living | 4 | Sheng Siong about 166m away and Senja Hawker Centre a short walk. A temple is planned next door, and the Kranji Expressway runs beside the site.
@@ -105,13 +105,13 @@ The fairest benchmark is an EC whose land cost about the same and whose launch a
 | Coastal Cabana, Pasir Ris (Jan 2026) | S$729[^21] | S$1,734[^27] | 67% of 748 | 2.38 times |
 | Rivelle Tampines (Mar 2026) | S$768[^22] | S$1,893[^23] | 92.5% of 572 | 2.46 times |
 
-Every one of these ECs launched at **2.35 to 2.46 times** its land cost. Apply the same range to S$771 and you get about **S$1,810 to S$1,900 psf**.
+Every one of these ECs launched at **2.35 to 2.46 times** its land cost. The middle of that range, about 2.4 times, gives about S$1,855 psf on S$771 land. We put the average at **S$1,830 to S$1,880 psf**.
 
 The cost check agrees. Recent ECs spent about S$1,000 to S$1,125 psf on top of land for construction, financing and margin. Add that to S$771 and you get about **S$1,770 to S$1,895 psf**.
 
 Rivelle Tampines is the closest match. It paid S$768 psf ppr, launched at S$1,893 psf and sold 92.5% on its launch weekend.[^22][^23] Solano Grand's land cost is practically identical. An agency research head also expects an average above S$1,800 psf.[^1]
 
-::: bars Launch average, psf (all harmonised) | Solano Grand is likely to land between S$1,810 and S$1,900 psf | Launch averages under the normal payment scheme where stated. Solano Grand range is my arithmetic from the multiples above, not the developer's price.[^23][^24][^25][^26][^27]
+::: bars Launch average, psf (all harmonised) | Solano Grand is likely to land between S$1,830 and S$1,880 psf | Launch averages under the normal payment scheme where stated. Solano Grand's figure is my arithmetic from the multiples above, not the developer's price.[^23][^24][^25][^26][^27]
 --- Tengah
 Novo Place, Nov 2024 | 1654 | S$1,654 | c1
 Otto Place, Jul 2025 | 1700 | S$1,700 | c3
@@ -120,16 +120,16 @@ Aurelle of Tampines, Mar 2025 | 1766 | S$1,766 | c4
 Coastal Cabana, Jan 2026 | 1734 | S$1,734 | c5
 Rivelle Tampines, Mar 2026 | 1893 | S$1,893 | c2
 --- Estimate
-Solano Grand | 1810-1900 | about S$1,810 to S$1,900 | hl
+Solano Grand | 1830-1880 | about S$1,830 to S$1,880 | hl
 :::
 
-For context, the nearest private launches are well above that. The Myst, CDL's own condo near Cashew MRT, averages about **S$2,106 psf** in transactions, and Narra Residences at Dairy Farm about **S$2,184 psf**.[^7] An EC at S$1,810 to S$1,900 psf would be about 10% to 17% cheaper. That is a real discount, though not the 25% or more that EC buyers used to enjoy.
+For context, the nearest private launches are well above that. The Myst, CDL's own condo near Cashew MRT, averages about **S$2,106 psf** in transactions, and Narra Residences at Dairy Farm about **S$2,184 psf**.[^7] An EC at S$1,830 to S$1,880 psf would be about 11% to 16% cheaper. That is a real discount, though not the 25% or more that EC buyers used to enjoy.
 
-::: key What S$1,810 to S$1,900 psf means in dollars
+::: key What S$1,830 to S$1,880 psf means in dollars
 Floor plans are not out yet, so these use typical EC sizes:
-- **3-bedroom, about 950 sq ft:** about S$1.72 million to S$1.81 million
-- **3-bedroom + study, about 1,050 sq ft:** about S$1.90 million to S$2.00 million
-- **4-bedroom, about 1,200 sq ft:** about S$2.17 million to S$2.28 million
+- **3-bedroom, about 950 sq ft:** about S$1.74 million to S$1.79 million
+- **3-bedroom + study, about 1,050 sq ft:** about S$1.92 million to S$1.97 million
+- **4-bedroom, about 1,200 sq ft:** about S$2.20 million to S$2.26 million
 ~ Simple arithmetic on the range above, not quoted prices. I will update this with the actual unit sizes once CDL releases them.
 :::
 
@@ -165,25 +165,25 @@ Two things separate a Blossom unit from a Solano Grand unit before you even look
 
 | | Blossom Residences (resale) | Solano Grand (new) |
 |---|---|---|
-| Price, S$ psf | about S$1,289 (pre-harmonised) | about S$1,810 to S$1,900 (my estimate, not developer pricing) |
+| Price, S$ psf | about S$1,289 (pre-harmonised) | about S$1,830 to S$1,880 (my estimate, not developer pricing) |
 | Harmonised basis, about +5% | about S$1,353 | already harmonised |
 | Lease top-up, 83 years back to 99 | about +S$56 | fresh 99-year lease |
-| **Like-for-like price** | **about S$1,409** | **about S$1,810 to S$1,900** |
-| Gap | | about S$400 to S$490 psf, or 28% to 35% |
+| **Like-for-like price** | **about S$1,409** | **about S$1,830 to S$1,880** |
+| Gap | | about S$420 to S$470 psf, or 30% to 33% |
 
 **Harmonisation.** Blossom is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about 5% higher.[^14]
 
 **Lease top-up.** Under SLA's leasehold table, 83 years is worth 92.2% of freehold and 99 years 96.0%.[^13] Restoring Blossom to a fresh 99-year lease adds about 4.1%, or about S$56 psf.
 
-::: bars Price psf, like for like | After harmonisation and a lease top-up, Solano Grand still costs about S$400 to S$490 psf more | Blossom resale is the six-month average to Mar 2026; the adjustments are my estimates. Solano Grand range is my estimate, not developer pricing.[^11][^13][^14]
+::: bars Price psf, like for like | After harmonisation and a lease top-up, Solano Grand still costs about S$420 to S$470 psf more | Blossom resale is the six-month average to Mar 2026; the adjustments are my estimates. Solano Grand's figure is my estimate, not developer pricing.[^11][^13][^14]
 --- Blossom Residences (resale, 2026)
 As transacted, pre-harmonised | 1289 | about S$1,289 | muted
 Harmonised, with lease top-up (est.) | 1409 | about S$1,409 | c6
 --- Solano Grand (new launch)
-Estimate, harmonised | 1810-1900 | about S$1,810 to S$1,900 | hl
+Estimate, harmonised | 1830-1880 | about S$1,830 to S$1,880 | hl
 :::
 
-What remains, about S$400 to S$490 psf, is the premium for a brand-new building over a 12-year-old one, plus the fresh 5-year MOP and deferred payment. Spread over Blossom's age, that is about S$33 to S$40 psf for each year since it was completed. That is below the usual rule of thumb of about S$50 per year, so the new-building premium here is not stretched.
+What remains, about S$420 to S$470 psf, is the premium for a brand-new building over a 12-year-old one, plus the fresh 5-year MOP and deferred payment. Spread over Blossom's age, that is about S$35 to S$39 psf for each year since it was completed. That is below the usual rule of thumb of about S$50 per year, so the new-building premium here is not stretched.
 
 Put another way: a 1,055 sq ft 3-bedroom at Blossom changed hands for S$1.35 million in early 2026.[^11] A smaller, brand-new 3-bedroom at Solano Grand will likely cost about S$400,000 more. You are paying for 12 years of age, a new lease and a fresh MOP clock.
 
@@ -264,20 +264,22 @@ First-timer families earning up to S$12,000 a month may also receive a CPF Housi
 If you are comparing ECs, my article on [Wynwood Grand](/articles/wynwood-grand/), CDL's other old-rules EC in Woodlands, covers the same questions for the north.
 
 ::: warn Check these before you commit
-- The final price list, against the S$1,810 to S$1,900 psf range above
+- The final price list, against the S$1,830 to S$1,880 psf range above
 - The deferred payment scheme premium, against the normal payment scheme
 - Your maximum loan at the 30% mortgage servicing ratio, before you choose a unit type
 - How the sale of your HDB flat lines up with TOP around 2030
 - Which stacks face the planned temple next door
 :::
 
-::: key Lowest, highest and walk-away price
-- **Lowest, our estimate:** about S$1,750 psf
-- **Average we expect:** S$1,810 to S$1,900 psf
-- **Highest, on the best floors and stacks, our estimate:** about S$2,000 psf
-- **Walk-away price: about S$1,930 psf.** Above this, Solano Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. At that price a 950 sq ft 3-bedroom is about S$1.83 million, and a household at the S$16,000 ceiling needs about S$830,000 in cash and CPF.
-~ Our estimates, not developer pricing. Price list on display from 11 Feb 2027.
+::: range Solano Grand launch price, psf | Our walk-away price sits just above the average we expect | Our estimates, not developer pricing. Price list on display from 11 Feb 2027.
+scale | 1600 | 2100
+low | 1750 | Lowest, our estimate
+avg | 1830-1880 | Average we expect
+high | 2000 | Highest, best floors and stacks (our estimate)
+walk | 1930 | Walk-away price
 :::
+
+**Why S$1,930?** Above it, Solano Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. At that price a 950 sq ft 3-bedroom is about S$1.83 million, and a household at the S$16,000 ceiling needs about S$830,000 in cash and CPF.
 
 ## TJ's take
 
@@ -285,7 +287,7 @@ If you are comparing ECs, my article on [Wynwood Grand](/articles/wynwood-grand/
 
 - **The old rules.** A 5-year MOP, deferred payment, privatisation after 10 years, and room for second-timers.[^6][^9] Newer ECs will not have any of these.
 - **Scarcity.** Bukit Panjang upgraders have waited since 2011 for a new EC nearby.[^1] Pent-up local demand is real.
-- **The new-building premium is reasonable.** After adjusting Blossom for harmonisation and lease, the gap works out to about S$33 to S$40 psf per year of age, below the usual S$50 rule of thumb.
+- **The new-building premium is reasonable.** After adjusting Blossom for harmonisation and lease, the gap works out to about S$35 to S$39 psf per year of age, below the usual S$50 rule of thumb.
 - **A close land-price peer sold well.** Rivelle Tampines paid S$768 psf ppr and sold 92.5% at S$1,893 psf.[^22][^23]
 
 **What I would watch**
