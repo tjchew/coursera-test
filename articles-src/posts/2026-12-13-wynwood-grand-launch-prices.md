@@ -2,7 +2,7 @@
 title: "Wynwood Grand starts at S$1,783 psf. Here is what 'starts at' leaves out"
 seo_title: "Wynwood Grand EC Launch Prices: S$1,783 psf Starting Price Explained"
 slug: wynwood-grand-launch-prices
-date: 2026-12-28
+date: 2026-12-13
 category: New launch
 project: Wynwood Grand
 description: "We expected an average of S$1,840 to S$1,925 psf. CDL's starting price is S$1,783. A starting price is the cheapest unit, not the average, so here is what it means for the unit you may actually want."
@@ -11,7 +11,7 @@ keywords: Wynwood Grand launch price, Wynwood Grand price, Wynwood Grand psf, Wy
 cover: img/wynwood-grand-launch-cover.jpg
 cover_alt: Artist's impression of Wynwood Grand's eight-storey blocks beside the pool at dusk, with the starting price of S$1,783 psf
 cover_credit: "Artist's impression: City Developments Limited. Graphic: TJ Chew."
-status: draft
+status: published
 ---
 
 In our [Wynwood Grand article](/articles/wynwood-grand/), we worked out that the launch average would land between **S$1,840 and S$1,925 psf**. CDL has now put numbers out, and the lowest of them is **S$1,783 psf**.[^1][^2]
