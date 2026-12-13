@@ -27,9 +27,9 @@ S$692 | Land cost, psf ppr (Sep 2025)
 Mar 2027 | Target preview and booking
 :::
 
-::: score Provisional: price list not out yet. Scored on my S$1,700 to S$1,800 psf estimate.
-Price vs similar land | 3 | ECs on similar land, adjusted for today's building costs, point to about S$1,690 to S$1,820 psf. My estimate of S$1,700 to S$1,800 sits inside that range.
-Price vs older homes nearby | 5 | After harmonisation and a lease top-up, The Brownstone is about S$1,645 psf. The gap of S$55 to S$155 psf is about S$6 to S$17 for each year of its age.
+::: score Provisional: price list not out yet. Scored on my S$1,725 to S$1,775 psf estimate.
+Price vs similar land | 3 | ECs on similar land, adjusted for today's building costs, point to about S$1,690 to S$1,820 psf. My estimate of S$1,725 to S$1,775 sits inside that range.
+Price vs older homes nearby | 5 | After harmonisation and a lease top-up, The Brownstone is about S$1,645 psf. The gap of S$80 to S$130 psf is about S$9 to S$14 for each year of its age.
 MRT and transport | 3 | Canberra MRT is about 800m on foot from the site's nearest edge, along the park connector.
 Schools | 4 | Two primary schools within 1km: Ahmad Ibrahim (about 0.7km) and Yishun (about 0.8km).
 Daily living | 3 | Sembawang Shopping Centre about 0.6km and Chong Pang City about 0.7km away. Nothing on site.
@@ -117,11 +117,11 @@ Rivelle Tampines, Mar 2026 | 1125 | S$1,125 | c6
 
 A multiple works well when land prices are similar. When the land is cheaper, as it is here, it understates the price, because the bricks cost the same whatever the land cost. Adding today's S$1,000 to S$1,125 to S$692 gives about **S$1,690 to S$1,820 psf**.
 
-We estimate Fablewoode's average at **S$1,700 to S$1,800 psf**, before the deferred payment premium. That would make it the cheapest of the five old-rules ECs on a psf basis.
+We estimate Fablewoode's average at **S$1,725 to S$1,775 psf**, before the deferred payment premium. That would make it the cheapest of the five old-rules ECs on a psf basis.
 
 Do not expect low-rise blocks to mean a lower price. With fewer high floors to charge a premium on, a developer tends to spread its costs across the lower floors instead.
 
-::: bars Launch average, psf (all harmonised) | Fablewoode is likely to land between S$1,700 and S$1,800 psf | Launch averages under the normal payment scheme where stated. Fablewoode range is my estimate, not the developer's price.[^19][^21][^23][^24][^26][^28]
+::: bars Launch average, psf (all harmonised) | Fablewoode is likely to land between S$1,725 and S$1,775 psf | Launch averages under the normal payment scheme where stated. Fablewoode's figure is my estimate, not the developer's price.[^19][^21][^23][^24][^26][^28]
 --- ECs on similar land
 Lumina Grand, Jan 2024 | 1464 | S$1,464 | c1
 Novo Place, Nov 2024 | 1654 | S$1,654 | c2
@@ -130,16 +130,16 @@ Otto Place, Jul 2025 | 1700 | S$1,700 | c4
 Coastal Cabana, Jan 2026 | 1734 | S$1,734 | c5
 Rivelle Tampines, Mar 2026 | 1893 | S$1,893 | c6
 --- Estimate
-Fablewoode Residences | 1700-1800 | about S$1,700 to S$1,800 | hl
+Fablewoode Residences | 1725-1775 | about S$1,725 to S$1,775 | hl
 :::
 
-For context, Canberra Crescent Residences, a private condo about 1.3km away, launched in August 2025 at an average of **S$1,974 psf**.[^7][^29] An EC at S$1,700 to S$1,800 psf would be about 9% to 14% cheaper.
+For context, Canberra Crescent Residences, a private condo about 1.3km away, launched in August 2025 at an average of **S$1,974 psf**.[^7][^29] An EC at S$1,725 to S$1,775 psf would be about 10% to 13% cheaper.
 
-::: key What S$1,700 to S$1,800 psf means in dollars
+::: key What S$1,725 to S$1,775 psf means in dollars
 Floor plans are not out yet, so these use estimated unit sizes, to be confirmed:[^7]
-- **3-bedroom, about 950 sq ft:** about S$1.62 million to S$1.71 million
-- **4-bedroom, about 1,150 sq ft:** about S$1.96 million to S$2.07 million
-- **5-bedroom, about 1,450 sq ft:** about S$2.47 million to S$2.61 million
+- **3-bedroom, about 950 sq ft:** about S$1.64 million to S$1.69 million
+- **4-bedroom, about 1,150 sq ft:** about S$1.98 million to S$2.04 million
+- **5-bedroom, about 1,450 sq ft:** about S$2.50 million to S$2.57 million
 ~ Simple arithmetic on the range above, not quoted prices. I will update this with the actual unit sizes once the developer releases them.
 :::
 
@@ -175,25 +175,25 @@ Two things separate a Brownstone unit from a Fablewoode unit before you even loo
 
 | | The Brownstone (resale) | Fablewoode Residences (new) |
 |---|---|---|
-| Price, S$ psf | about S$1,529 (pre-harmonised) | about S$1,700 to S$1,800 (my estimate) |
+| Price, S$ psf | about S$1,529 (pre-harmonised) | about S$1,725 to S$1,775 (my estimate) |
 | Harmonised basis, about +5% | about S$1,605 | already harmonised |
 | Lease top-up, 87 years back to 99 | about +S$41 | fresh 99-year lease |
-| **Like-for-like price** | **about S$1,645** | **about S$1,700 to S$1,800** |
-| Gap | | about S$55 to S$155 psf, or 3% to 9% |
+| **Like-for-like price** | **about S$1,645** | **about S$1,725 to S$1,775** |
+| Gap | | about S$80 to S$130 psf, or 5% to 8% |
 
 **Harmonisation.** The Brownstone is pre-harmonised, so its sizes can include air-con ledges and other non-living space. On the same home, a harmonised psf looks about 5% higher.[^18]
 
 **Lease top-up.** Under SLA's leasehold table, 87 years is worth about 93.6% of freehold and 99 years 96.0%.[^32] Restoring The Brownstone to a fresh 99-year lease adds about 2.6%, or about S$41 psf.
 
-::: bars Price psf, like for like | After the adjustments, Fablewoode costs only about S$55 to S$155 psf more than The Brownstone | Brownstone resale is the six-month average to Nov 2026; the adjustments are my estimates. Fablewoode range is my estimate.[^18][^31][^32]
+::: bars Price psf, like for like | After the adjustments, Fablewoode costs only about S$80 to S$130 psf more than The Brownstone | Brownstone resale is the six-month average to Nov 2026; the adjustments are my estimates. Fablewoode's figure is my estimate.[^18][^31][^32]
 --- The Brownstone (resale, 2026)
 As transacted, pre-harmonised | 1529 | about S$1,529 | muted
 Harmonised, with lease top-up (est.) | 1645 | about S$1,645 | c6
 --- Fablewoode Residences (new launch)
-Estimate, harmonised | 1700-1800 | about S$1,700 to S$1,800 | hl
+Estimate, harmonised | 1725-1775 | about S$1,725 to S$1,775 | hl
 :::
 
-That gap is small. Spread over The Brownstone's nine years, it is about **S$6 to S$17 psf** for each year since completion. In Wynwood Grand's case the same sum came to about S$40 to S$50 a year, and in Solano Grand's about S$33 to S$40.[^33][^34] Here, the new building, the fresh MOP and deferred payment come at a much smaller premium.
+That gap is small. Spread over The Brownstone's nine years, it is about **S$9 to S$14 psf** for each year since completion. In Wynwood Grand's case the same sum came to about S$42 to S$47 a year, and in Solano Grand's about S$35 to S$39.[^33][^34] Here, the new building, the fresh MOP and deferred payment come at a much smaller premium.
 
 There are reasons The Brownstone holds its price. It is about 350m from the MRT, against about 800m for Fablewoode. It becomes fully private in late 2027, so it can soon be sold to foreigners.[^31][^12]
 
@@ -201,7 +201,7 @@ Another difference is who sets the price. A resale EC has no income ceiling on i
 
 Still, the numbers point one way: if the price list lands near S$1,750 psf, buyers will be paying close to what a nine-year-old EC nearby already costs, like for like.
 
-Put another way: a 958 sq ft 3-bedroom at The Brownstone sold for S$1.495 million in November 2026.[^31] A brand-new 950 sq ft 3-bedroom at Fablewoode would likely cost about S$1.62 million to S$1.71 million, about S$125,000 to S$215,000 more.
+Put another way: a 958 sq ft 3-bedroom at The Brownstone sold for S$1.495 million in November 2026.[^31] A brand-new 950 sq ft 3-bedroom at Fablewoode would likely cost about S$1.64 million to S$1.69 million, about S$145,000 to S$190,000 more.
 
 ## Deferred payment: one of the last chances
 
@@ -275,20 +275,22 @@ First-timer families earning up to S$12,000 a month may also receive a CPF Housi
 **If you do not qualify for an EC,** my article on [Chencharu Central Residences](/articles/chencharu-central-residences/) covers the condo site in Yishun that was sold in the same tender round, with a bus interchange and hawker centre downstairs. If you are comparing ECs, see [Wynwood Grand](/articles/wynwood-grand/) and [Solano Grand](/articles/solano-grand/), the two other old-rules ECs launching this season.
 
 ::: warn Check these before you commit
-- The final price list, against the S$1,700 to S$1,800 psf range above
+- The final price list, against the S$1,725 to S$1,775 psf range above
 - The deferred payment premium, against the normal payment scheme
 - Your maximum loan at the 30% mortgage servicing ratio, before you choose a unit type
 - Your walking time to Canberra MRT from the block you pick, not from the site's nearest corner
 - Which stacks face the landed homes, the park connector, or the Sembawang Road junction
 :::
 
-::: key Lowest, highest and walk-away price
-- **Lowest, our estimate:** about S$1,650 psf
-- **Average we expect:** S$1,700 to S$1,800 psf
-- **Highest, on the best floors and stacks, our estimate:** about S$1,900 psf
-- **Walk-away price: about S$1,820 psf.** That is the land cost plus the top of the S$1,000 to S$1,125 psf that recent ECs have added, and it is 2.63 times land cost because cheaper land does not make bricks cheaper. At that price a 950 sq ft 3-bedroom is about S$1.73 million, and a household at the S$16,000 ceiling needs about S$724,000 in cash and CPF.
-~ Our estimates, not developer pricing.
+::: range Fablewoode launch price, psf | Our walk-away price sits above the average we expect | Our estimates, not developer pricing.
+scale | 1500 | 2000
+low | 1650 | Lowest, our estimate
+avg | 1725-1775 | Average we expect
+high | 1900 | Highest, best floors and stacks (our estimate)
+walk | 1820 | Walk-away price
 :::
+
+**Why S$1,820?** It is the land cost plus the top of the S$1,000 to S$1,125 psf that recent ECs have added, which is 2.63 times land cost, because cheaper land does not make bricks cheaper. At that price a 950 sq ft 3-bedroom is about S$1.73 million, and a household at the S$16,000 ceiling needs about S$724,000 in cash and CPF.
 
 ## TJ's take
 
@@ -296,7 +298,7 @@ First-timer families earning up to S$12,000 a month may also receive a CPF Housi
 
 - **The land price.** At S$692 psf ppr, it is the cheapest of the five old-rules ECs, and S$133 psf ppr below the next EC site at Canberra Drive.[^1][^2]
 - **The old rules.** A 5-year MOP, deferred payment and privatisation after 10 years, none of which the next EC in Sembawang will have.[^1][^12]
-- **A thin new-building premium.** Like for like, my estimate sits only about S$55 to S$155 psf above The Brownstone's resale price.[^31]
+- **A thin new-building premium.** Like for like, my estimate sits only about S$80 to S$130 psf above The Brownstone's resale price.[^31]
 - **The setting.** Low-rise blocks, landed homes behind and a park connector along the edge.[^9]
 
 **What I would watch**
