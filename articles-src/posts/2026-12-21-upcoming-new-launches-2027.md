@@ -87,8 +87,8 @@ None of the seven has a price list yet. These are our estimates, worked out from
 ::: bars Our estimated launch average, psf | ECs from the S$1,600s; OCR private condos from about S$2,400 | Our estimates from land cost and the launch prices of projects that paid similar land prices (see each project article). Not developer pricing. No estimate yet for The River Opus.[^1][^2][^4][^8][^9][^10]
 --- ECs
 Fablewoode Residences | 1630-1700 | S$1,630 to S$1,700 | c3
-Solano Grand | 1810-1900 | S$1,810 to S$1,900 | c2
-Wynwood Grand | 1840-1925 | S$1,840 to S$1,925 | c1
+Solano Grand | 1830-1880 | S$1,830 to S$1,880 | c2
+Wynwood Grand | 1860-1910 | S$1,860 to S$1,910 | c1
 --- OCR private condos
 Chencharu Central Residences | 2380 | About S$2,380 | c4
 Lentor Signature | 2600-2750 | S$2,600 to S$2,750 | c6
