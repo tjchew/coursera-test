@@ -282,6 +282,14 @@ First-timer families earning up to S$12,000 a month may also receive a CPF Housi
 - Which stacks face the landed homes, the park connector, or the Sembawang Road junction
 :::
 
+::: key Lowest, highest and walk-away price
+- **Lowest, our estimate:** about S$1,650 psf
+- **Average we expect:** S$1,700 to S$1,800 psf
+- **Highest, on the best floors and stacks, our estimate:** about S$1,900 psf
+- **Walk-away price: about S$1,820 psf.** That is the land cost plus the top of the S$1,000 to S$1,125 psf that recent ECs have added, and it is 2.63 times land cost because cheaper land does not make bricks cheaper. At that price a 950 sq ft 3-bedroom is about S$1.73 million, and a household at the S$16,000 ceiling needs about S$724,000 in cash and CPF.
+~ Our estimates, not developer pricing.
+:::
+
 ## TJ's take
 
 **What I like**
