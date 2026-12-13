@@ -82,6 +82,7 @@ function markdown(md) {
       i++;
       if (kind === "stats") { out.push(statsBlock(buf)); continue; }
       if (kind === "bars") { out.push(barsBlock(title, buf)); continue; }
+      if (kind === "range") { out.push(rangeBlock(title, buf)); continue; }
       if (kind === "line") { out.push(lineBlock(title, buf)); continue; }
       if (kind === "split") { out.push(splitBlock(title, buf)); continue; }
       if (kind === "pie") { out.push(pieBlock(title, buf)); continue; }
@@ -208,6 +209,22 @@ function pieBlock(head, rows) {
 function statsBlock(rows) {
   const items = rows.filter(r => r.trim()).map(r => r.split("|").map(c => c.trim()));
   return `<div class="stats">${items.map(([n, l]) => `<div class="stat"><b>${inline(n)}</b><span>${inline(l || "")}</span></div>`).join("")}</div>`;
+}
+// ::: range Eyebrow | Caption | Note
+// Lines: scale | min | max ; low | value | label ; high | value | label ; avg | lo-hi | label ; walk | value | label
+// Draws one price track: the lowest-to-highest span, the expected average band, and a walk-away marker.
+function rangeBlock(head, rows) {
+  const [eyebrow, caption, note] = head.split("|").map(c => (c || "").trim());
+  const d = {};
+  rows.filter(r => r.trim()).forEach(r => { const [k, v, l] = r.split("|").map(c => c.trim()); d[k] = { v, l }; });
+  const [min, max] = [Number(d.scale.v), Number(d.scale.l)];
+  const pos = v => ((Number(v) - min) / (max - min) * 100).toFixed(2);
+  const [alo, ahi] = d.avg.v.split("-").map(Number);
+  const fmt = v => "S$" + Number(v).toLocaleString("en-SG");
+  const core = d.core ? d.core.v.split("-").map(Number) : null;
+  const legend = [["lo", "low", fmt(d.low.v)], ["av", "avg", `${fmt(alo)} to ${fmt(ahi)}`], ...(core ? [["co", "core", `${fmt(core[0])} to ${fmt(core[1])}`]] : []), ["hi", "high", fmt(d.high.v)], ["wk", "walk", fmt(d.walk.v)]]
+    .map(([c, k, val]) => `<div class="rg-i ${c}"><i></i><span>${inline(d[k].l)}</span><b>${val}</b></div>`).join("");
+  return `<figure class="chart rg"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="rg-t"><span class="rg-span" style="left:${pos(d.low.v)}%;width:${(pos(d.high.v) - pos(d.low.v)).toFixed(2)}%"></span><span class="rg-avg" style="left:${pos(alo)}%;width:${(pos(ahi) - pos(alo)).toFixed(2)}%"></span>${core ? `<span class="rg-core" style="left:${pos(core[0])}%;width:${(pos(core[1]) - pos(core[0])).toFixed(2)}%"></span>` : ""}<span class="rg-dot lo" style="left:${pos(d.low.v)}%"></span><span class="rg-dot hi" style="left:${pos(d.high.v)}%"></span><span class="rg-walk" style="left:${pos(d.walk.v)}%"><em>${fmt(d.walk.v)}</em></span></div><div class="rg-ax"><span>${fmt(min)}</span><span>psf</span><span>${fmt(max)}</span></div><div class="rg-l">${legend}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
 // ::: bars Eyebrow | Caption | Note under chart
 // Label | value or low-high | shown text | flags (optional): hl (sunset highlight), muted (hatched), c1..c6 (one colour per project)
@@ -456,6 +473,19 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .bar-t i.base{background:#ffe1c4;border-radius:7px 0 0 7px}.bar-t i.base+i{border-radius:0 7px 7px 0}.bar-t i.hl{background:var(--sunset)}.bar-t i.mu{background:repeating-linear-gradient(135deg,#ffd9b0 0 6px,#ffe9d2 6px 12px)}
 .bar-t i.c1{background:#e0195f}.bar-t i.c2{background:#7b5cff}.bar-t i.c3{background:#1f9de0}.bar-t i.c4{background:#18a878}.bar-t i.c5{background:#f2a20c}.bar-t i.c6{background:#8a8273}
 .bar-t i.base.bc1{background:#f9c4d6}.bar-t i.base.bc2{background:#ddd4ff}.bar-t i.base.bc3{background:#c6e7f8}.bar-t i.base.bc4{background:#c3eedc}.bar-t i.base.bc5{background:#fde5b5}.bar-t i.base.bc6{background:#e2ddd3}
+.rg-t{position:relative;height:30px;margin:34px 0 4px;background:rgba(27,20,51,.05);border-radius:9px}
+.rg-span{position:absolute;top:11px;height:8px;border-radius:4px;background:#c9c3dc}
+.rg-avg{position:absolute;top:4px;height:22px;border-radius:6px;background:#8fcdf0}
+.rg-core{position:absolute;top:4px;height:22px;border-radius:6px;background:#1566a8}
+.rg-dot{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#18a878;border:3px solid #fff;box-shadow:0 0 0 1px rgba(27,20,51,.25)}
+.rg-dot.hi{background:#7b5cff}
+.rg-walk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:#e0195f;border-radius:2px}
+.rg-walk em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;font-style:normal;font-size:12px;font-weight:700;color:#e0195f}
+.rg-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:0 0 14px}
+.rg-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.rg-i{display:grid;grid-template-columns:14px 1fr;column-gap:8px;align-items:center;font-size:13px;color:var(--ink-2);line-height:1.3}
+.rg-i i{width:12px;height:12px;border-radius:50%;background:#18a878;grid-row:span 2}.rg-i.av i{background:#8fcdf0;border-radius:3px}.rg-i.co i{background:#1566a8;border-radius:3px}.rg-i.hi i{background:#7b5cff}.rg-i.wk i{background:#e0195f;border-radius:2px;width:4px;height:14px;justify-self:center}
+.rg-i b{color:var(--ink);font-size:14px}
 .bar-div{border-top:1px dashed rgba(27,20,51,.22);margin:14px 0 10px;padding-top:8px}.bar-div span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .bars>.bar-div:first-child{border-top:0;margin-top:0;padding-top:0}
 .lchart{width:100%;height:auto;display:block;margin:4px 0 6px}.lchart text{font-size:11.5px;fill:var(--muted);font-family:var(--body)}.lchart .lv{font-weight:800;font-size:12.5px}.lchart .lgap{font-weight:800;fill:#e0195f;font-size:10px}.lchart .lg{stroke:rgba(27,20,51,.08)}
