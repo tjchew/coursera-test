@@ -82,7 +82,7 @@ Cheaper land does not guarantee the cheapest price list, though. With fewer stor
 
 ## Where we expect prices to land
 
-None of the seven has a price list yet. These are our estimates, worked out from what similar land has sold for. Treat them as a reference point, not a fortune-telling session: the developers have the final word, and they are not known for undercharging.
+Only Wynwood Grand has put numbers out so far: its starting price is **S$1,783 psf**, and a starting price is the cheapest unit, not the average (see [our Wynwood Grand launch article](/articles/wynwood-grand-launch-prices/)). For the rest, these are our estimates, worked out from what similar land has sold for. Treat them as a reference point, not a fortune-telling session: the developers have the final word, and they are not known for undercharging.
 
 ::: bars Our estimated launch average, psf | ECs from the S$1,600s; OCR private condos from about S$2,400 | Our estimates from land cost and the launch prices of projects that paid similar land prices (see each project article). Not developer pricing. No estimate yet for The River Opus.[^1][^2][^4][^8][^9][^10]
 --- ECs
@@ -97,21 +97,21 @@ One Chuan Grove | 2600-2800 | S$2,600 to S$2,800 | c5
 
 We estimate Fablewoode at **S$1,630 to S$1,700 psf**, using the same land-to-launch ratios as Wynwood Grand and Solano Grand (2.35 to 2.46 times land cost). We estimate Lentor Signature at **S$2,600 to S$2,750 psf**, about the same as One Chuan Grove, on land that cost about 6% less.
 
-Here is what that looks like for a 3-bedroom.
+Here is what that looks like for a 3-bedroom, using the unit size from each project's own article.
 
-::: tiles EC 3-bedroom, about 900 sq ft
-tag | c3 | Fablewoode Residences | S$1.47m to S$1.53m | Lowest land cost of the three ECs, low-rise
-tag | c2 | Solano Grand | S$1.65m to S$1.69m | Bukit Panjang, by Jelapang LRT
-tag | c1 | Wynwood Grand | S$1.67m to S$1.72m | Woodlands, by Woodlands South MRT
+::: tiles EC 3-bedroom
+tag | c3 | Fablewoode Residences · 900 sq ft (assumed) | S$1.47m to S$1.53m | Lowest land cost of the three ECs, low-rise
+tag | c2 | Solano Grand · 950 sq ft (assumed) | S$1.74m to S$1.79m | Bukit Panjang, by Jelapang LRT
+tag | c1 | Wynwood Grand · 829 sq ft | S$1.54m to S$1.58m | Woodlands, by Woodlands South MRT
 :::
 
-::: tiles Private 3-bedroom, about 950 sq ft
-tag | c4 | Chencharu Central Residences | About S$2.26m | Bus interchange and hawker centre downstairs
-tag | c6 | Lentor Signature | S$2.47m to S$2.61m | Thomson-East Coast Line, Lentor
-tag | c5 | One Chuan Grove | S$2.47m to S$2.66m | Circle Line, Lorong Chuan
+::: tiles Private 3-bedroom
+tag | c4 | Chencharu Central Residences · 807 sq ft | About S$1.92m | Bus interchange and hawker centre downstairs
+tag | c6 | Lentor Signature · 950 sq ft (assumed) | S$2.47m to S$2.61m | Thomson-East Coast Line, Lentor
+tag | c5 | One Chuan Grove · 1,001 sq ft | S$2.60m to S$2.80m | Circle Line, Lorong Chuan
 :::
 
-~ Our estimates only. Floor and stack can move a unit's price by 10% or more.
+~ Our estimates only. Unit sizes differ by project, so compare the psf figures above, not the totals. Floor and stack can move a unit's price by 10% or more.
 
 ## The order problem: you book before you compare
 
