@@ -27,8 +27,8 @@ About 610m | To Great World MRT, nearest exit
 19 Feb 2027 | Target preview date
 :::
 
-::: score Provisional: price list not out yet. Scored on my S$3,150 to S$3,350 psf estimate.
-Price vs similar land | 3 | River Valley launches from 2025 to 2026 averaged S$3,130 to S$3,360 psf at launch. My estimate of S$3,150 to S$3,350 is within that range.
+::: score Provisional: price list not out yet. Scored on my S$3,225 to S$3,275 psf estimate.
+Price vs similar land | 3 | River Valley launches from 2025 to 2026 averaged S$3,130 to S$3,360 psf at launch. My estimate of S$3,225 to S$3,275 is within that range.
 Price vs older homes nearby | 5 | A rebuilt Valley Park next door would launch at about S$3,625 psf. At S$3,250, the location premium is about −10%.
 MRT and transport | 3 | Great World MRT (Thomson-East Coast Line), Exit 2, about 610m. Tiong Bahru MRT (East-West Line), Exit B, about 740m.
 Schools | 4 | Two primary schools within 1km: Alexandra Primary (about 400m) and Zhangde Primary (about 960m). River Valley Primary at about 1.0km.
@@ -109,7 +109,7 @@ In other words, buyers in River Valley have paid about **3% to 7% more** for 999
 
 ## Is 5% to 7% a lot for 999 years?
 
-Not really, if you are buying for the long term. Take a 3-bedroom of about 925 sq ft at S$3,250 psf, about S$3.0 million. A 6% premium for 999 years comes to about **S$170,000**.
+Not really, if you are buying for the long term. Take a 3-bedroom of about 925 sq ft at S$3,250 psf, about S$3.0 million. A 6% premium for 999 years comes to about **S$180,000**.
 
 Now look forward 40 years, roughly when a home bought today passes to the next generation.
 
@@ -127,7 +127,7 @@ So the 5% to 7% is paid once, today. On the leasehold table, what it protects ag
 
 River Green and River Modern launched at S$3,130 to S$3,266 psf, right beside Great World MRT. Add 5% to 7% for 999 years and you get about S$3,300 to S$3,500.
 
-Then take some back. The River Opus is a 610m walk from the MRT, and The Robertson Opus showed that buyers do not rush at S$3,360. We estimate a launch average of **S$3,150 to S$3,350 psf**, with about **S$3,250** most likely: about the same psf as its 99-year neighbours, with the longer lease thrown in. That is our estimate, not developer pricing.
+Then take some back. The River Opus is a 610m walk from the MRT, and The Robertson Opus showed that buyers do not rush at S$3,360. We estimate a launch average of **S$3,225 to S$3,275 psf**, or about **S$3,250**: about the same psf as its 99-year neighbours, with the longer lease thrown in. That is our estimate, not developer pricing.
 
 ::: bars Launch average, psf | We expect The River Opus to price in line with its neighbours | Launch averages as reported at launch. The River Opus is our estimate, not developer pricing.[^5][^7][^9]
 --- 99-year
@@ -135,15 +135,15 @@ River Green, Aug 2025 | 3130 | S$3,130 | c1
 River Modern, Mar 2026 | 3266 | S$3,266 | c2
 --- 999-year
 The Robertson Opus, Jul 2025 | 3360 | S$3,360 | c4
-The River Opus (est.) | 3150-3350 | S$3,150 to S$3,350 | hl
+The River Opus (est.) | 3225-3275 | S$3,225 to S$3,275 | hl
 :::
 
-::: key What S$3,150 to S$3,350 psf means in dollars
+::: key What S$3,225 to S$3,275 psf means in dollars
 Sizes from the developer's preliminary unit mix; prices are simple arithmetic on our estimate:
-- **1-bedroom + study, 527 sq ft:** about S$1.66 million to S$1.77 million
-- **2-bedroom premium, 700 sq ft:** about S$2.21 million to S$2.35 million
-- **3-bedroom, 925 sq ft:** about S$2.91 million to S$3.10 million
-- **4-bedroom, 1,370 sq ft:** about S$4.32 million to S$4.59 million
+- **1-bedroom + study, 527 sq ft:** about S$1.70 million to S$1.73 million
+- **2-bedroom premium, 700 sq ft:** about S$2.26 million to S$2.29 million
+- **3-bedroom, 925 sq ft:** about S$2.98 million to S$3.03 million
+- **4-bedroom, 1,370 sq ft:** about S$4.42 million to S$4.49 million
 ~ Not quoted prices. Actual prices will differ by stack, floor and facing.
 :::
 
@@ -177,7 +177,7 @@ Our estimate, middle | 3250 | about S$3,250 | hl
 | Our launch estimate, S$ psf | | **S$3,250** (our estimate, not developer pricing) |
 | Location premium | | **about −10%** |
 
-**Is The River Opus fairly priced for its location?** At S$3,250, it would launch about 10% below a rebuilt Valley Park: on paper, good value. At S$3,150 the gap is about −13%; at S$3,350 about −8%. There are two reasons it can price below land plus cost. Frasers has no 2026 land bid to recover, since it has held the site for decades. And the site is a 610m walk from the MRT, which buyers will not pay full River Valley prices for. A developer that had just paid S$1,800 psf ppr for this plot would need close to S$3,600.
+**Is The River Opus fairly priced for its location?** At S$3,250, it would launch about 10% below a rebuilt Valley Park: on paper, good value. There are two reasons it can price below land plus cost. Frasers has no 2026 land bid to recover, since it has held the site for decades. And the site is a 610m walk from the MRT, which buyers will not pay full River Valley prices for. A developer that had just paid S$1,800 psf ppr for this plot would need close to S$3,600.
 
 ::: key How the S$1,390 psf gap breaks down
 - **Lease top-up, about S$0:** Valley Park and The River Opus both hold 999-year leases with more than 800 years left. The leasehold table treats both as freehold.[^15]
@@ -225,12 +225,28 @@ In the 2026 Primary One registration, Alexandra had 86 applicants for 55 places 
 **Consider carefully if** you want to be on top of an MRT station, need a big 3-bedroom for a family of five, or plan to sell within a few years, when the area's 99-year launches will be your competition. If you prefer a new home at a lower psf, [Lentor Signature](/articles/lentor-signature/) and [One Chuan Grove](/articles/one-chuan-grove/) book a week earlier. Our [new launch price guide](/articles/new-launch-prices/) lists what is still unsold in River Valley.
 
 ::: warn Check these before you commit
-- The final price list, against the S$3,150 to S$3,350 psf range above
+- The final price list, against the S$3,225 to S$3,275 psf average above, and against the S$3,700 walk-away price
 - Whether the floor areas are harmonised or not
 - Which towers face Alexandra Canal, and which face River Valley Road
 - Whether your block's official address falls within 1km of Alexandra Primary
 - The remaining River Modern and The Robertson Opus units of the same size, at their current prices
 :::
+
+## Lowest, highest and walk-away price
+
+::: range The River Opus launch price, psf | We expect an average of about S$3,250. Our walk-away price sits well above it, so most units pass | Our estimates, not developer pricing. There is no starting price yet.
+scale | 2800 | 4000
+low | 3000 | Lowest, smallest units on low floors (our estimate)
+avg | 3225-3275 | Average we expect
+high | 3800 | Highest, sky villas and top floors (our estimate)
+walk | 3700 | Walk-away price
+:::
+
+**Why S$3,700?** Three tests, and the strictest sets it. On a 925 sq ft 3-bedroom:
+
+- **Land cost multiple:** River Green and River Modern launched at 2.30 to 2.36 times their land cost.[^5][^6][^7][^8] On Parcel C's S$1,730, that allows up to about S$4,080 psf. This test is not the one that binds.
+- **Resale gap per year:** against Valley Park, on a harmonised basis, the gap would reach about S$50 psf for each of its 29 years at S$3,800 psf.[^11][^14] Above that, you would be paying more than the usual rate for newness.
+- **Cash needed:** at S$3,700 psf, a 925 sq ft home costs about S$3.42 million. The 25% downpayment and Buyer's Stamp Duty come to about S$1.0 million in cash and CPF, before legal fees.[^20] Above that, most upgraders will find the cash, not the price list, sets their budget. At our average of S$3,250, the same home needs about S$870,000.
 
 ## TJ's take
 
@@ -243,7 +259,7 @@ In the 2026 Primary One registration, Alexandra had 86 applicants for 55 places 
 
 **What I would watch**
 
-- **The Robertson Opus's sales.** It is still 38% unsold after 16 months, at about the same price level.[^10] If The River Opus prices above S$3,350, buyers may take their time.
+- **The Robertson Opus's sales.** It is still 38% unsold after 16 months, at about the same price level.[^10] If The River Opus averages well above S$3,300, buyers may take their time.
 - **The walk.** About 610m to the nearest MRT exit, while its 99-year neighbours have the station at their door.[^17]
 - **The neighbours' leftover units.** River Modern and River Green's last units are priced above S$3,400 psf.[^10] Compare per unit, not per square foot, before you choose.
 
@@ -272,3 +288,4 @@ If it helps, I can prepare a side-by-side of the unit you are considering agains
 17. OpenStreetMap (© OpenStreetMap contributors, ODbL): site outline, streets, Alexandra Canal and the Singapore River. Land Transport Authority, MRT station exit locations; school locations from MOE addresses. Straight-line distances measured by TJ Chew in Dec 2026 from Valley Point's address point: Great World Exit 2 about 610m, Tiong Bahru Exit B about 740m, Havelock Exit 3 about 840m, Kim Seng Park (canal mouth) about 700m, Alexandra Primary about 400m, Zhangde Primary about 960m, River Valley Primary about 1.0km, Gan Eng Seng Primary about 1.5km.
 18. Developer's preliminary information (Dec 2026). Target preview date of 19 Feb 2027. Subject to change.
 19. CPF Board, "How much CPF savings can I use to buy a property if its lease does not cover the youngest buyer to age 95?": [cpf.gov.sg](https://www.cpf.gov.sg/service/article/how-much-cpf-savings-can-i-use-to-buy-a-property-if-its-lease-does-not-cover-the-youngest-buyer-to-age-95). CPF use is pro-rated if the remaining lease does not cover the youngest buyer to age 95.
+20. Inland Revenue Authority of Singapore, Buyer's Stamp Duty rates for residential property from 15 Feb 2023: [iras.gov.sg](https://www.iras.gov.sg/quick-links/tax-rates/stamp-duty). 1%, 2%, 3%, 4%, 5% and 6% bands; 5% cash and 20% cash or CPF for a 75% loan. Cash figures are our arithmetic on the midpoint price and exclude legal fees.
