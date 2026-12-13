@@ -271,6 +271,14 @@ If you are comparing ECs, my article on [Wynwood Grand](/articles/wynwood-grand/
 - Which stacks face the planned temple next door
 :::
 
+::: key Lowest, highest and walk-away price
+- **Lowest, our estimate:** about S$1,750 psf
+- **Average we expect:** S$1,810 to S$1,900 psf
+- **Highest, on the best floors and stacks, our estimate:** about S$2,000 psf
+- **Walk-away price: about S$1,930 psf.** Above this, Solano Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. At that price a 950 sq ft 3-bedroom is about S$1.83 million, and a household at the S$16,000 ceiling needs about S$830,000 in cash and CPF.
+~ Our estimates, not developer pricing. Price list on display from 11 Feb 2027.
+:::
+
 ## TJ's take
 
 **What I like**
