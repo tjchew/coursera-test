@@ -91,11 +91,11 @@ Solano Grand | 1830-1880 | S$1,830 to S$1,880 | c2
 Wynwood Grand | 1860-1910 | S$1,860 to S$1,910 | c1
 --- OCR private condos
 Chencharu Central Residences | 2380 | About S$2,380 | c4
-Lentor Signature | 2600-2750 | S$2,600 to S$2,750 | c6
+Lentor Signature | 2650-2700 | S$2,650 to S$2,700 | c6
 One Chuan Grove | 2600-2800 | S$2,600 to S$2,800 | c5
 :::
 
-We estimate Fablewoode at **S$1,725 to S$1,775 psf**. The land-to-launch ratios behind Wynwood Grand and Solano Grand (2.35 to 2.46 times land cost) point to about S$1,620 to S$1,700, but they understate the price when the land is cheap, because the building costs the same whatever the land cost. We estimate Lentor Signature at **S$2,600 to S$2,750 psf**, about the same as One Chuan Grove, on land that cost about 6% less.
+We estimate Fablewoode at **S$1,725 to S$1,775 psf**. The land-to-launch ratios behind Wynwood Grand and Solano Grand (2.35 to 2.46 times land cost) point to about S$1,620 to S$1,700, but they understate the price when the land is cheap, because the building costs the same whatever the land cost. We estimate Lentor Signature at **S$2,650 to S$2,700 psf**, about the same as One Chuan Grove, on land that cost about 6% less.
 
 Here is what that looks like for a 3-bedroom, using the unit size from each project's own article.
 
@@ -107,7 +107,7 @@ tag | c1 | Wynwood Grand · 829 sq ft | S$1.54m to S$1.58m | Woodlands, by Woodl
 
 ::: tiles Private 3-bedroom
 tag | c4 | Chencharu Central Residences · 807 sq ft | About S$1.92m | Bus interchange and hawker centre downstairs
-tag | c6 | Lentor Signature · about 950 sq ft | S$2.47m to S$2.61m | Thomson-East Coast Line, Lentor
+tag | c6 | Lentor Signature · about 950 sq ft | S$2.52m to S$2.57m | Thomson-East Coast Line, Lentor
 tag | c5 | One Chuan Grove · 1,001 sq ft | S$2.60m to S$2.80m | Circle Line, Lorong Chuan
 :::
 
