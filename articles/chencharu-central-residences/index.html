@@ -172,6 +172,14 @@ a.card .card-img{width:calc(100% + 44px);margin:-22px -22px 6px;aspect-ratio:16/
 a.card{overflow:hidden}
 .search{margin:22px 0 4px}.search input{width:100%;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);color:var(--ink)}.search input:focus{outline:2px solid var(--pink);outline-offset:2px}.search p{margin:12px 4px 0}
 a.card[hidden]{display:none}
+.search.big{position:relative}.search.big svg{position:absolute;left:20px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--muted);pointer-events:none}.search.big input{padding:18px 22px 18px 54px;font-size:17px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.tabs a small{margin-left:7px;font-size:12px;color:var(--muted)}.tabs a:hover{border-color:var(--pink)}.tabs a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fff}.tabs a[aria-current=page] small{color:#cfc9e6}
+.regions,.projects{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.lbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{font:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2);cursor:pointer}.chip:hover{border-color:var(--pink)}.chip[aria-pressed=true],.chip[aria-current=page]{background:var(--pink);border-color:var(--pink);color:#fff}
+.tx{display:flex;flex-direction:column;gap:8px;flex:1}.count{margin:14px 4px 0;font-size:14px;color:var(--muted);min-height:1px}
+@media(min-width:720px){a.card.feat{grid-column:1/-1;flex-direction:row;align-items:stretch;gap:26px;padding:0}a.card.feat .card-img{width:46%;margin:0;aspect-ratio:auto;min-height:260px;object-fit:cover;border-radius:26px 0 0 26px;flex:none}a.card.feat .tx{padding:26px 26px 26px 0;justify-content:center}a.card.feat h3{font-size:30px}}
 .empty{color:var(--muted)}
 .score{position:relative;overflow:hidden;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px 18px 8px;margin:26px 0}.score:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--sunset)}
 .sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -201,7 +209,7 @@ footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-s
 </div>
 <main><div class="wrap narrow"><article>
 
-<p><a class="pill" href="/articles/"><span class="dot"></span>New launch</a></p>
+<p><a class="pill" href="/articles/topic/new-launch/"><span class="dot"></span>New launch</a></p>
 <h1>Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upstairs?</h1>
 <figure class="cover"><img src="/articles/img/chencharu-cover.jpg" alt="Khatib MRT station on the North-South Line with Yishun HDB blocks behind it" fetchpriority="high"><figcaption>Photo: Fanz226, <a href="https://commons.wikimedia.org/wiki/File:View_of_Yishun_202411_3.jpg" target="_blank" rel="noopener">View of Yishun 202411</a>, via Wikimedia Commons, CC BY-SA 4.0. The Khatib area, not the project site.</figcaption></figure>
 <p class="lede">875 homes on top of a bus interchange and a hawker centre, about 500m from Khatib MRT. Launches that paid the same for their land launched at S$2,200 to S$2,550 psf on average. Here is how to tell if that is fair for Yishun.</p>
