@@ -513,6 +513,14 @@ a.card .card-img{width:calc(100% + 44px);margin:-22px -22px 6px;aspect-ratio:16/
 a.card{overflow:hidden}
 .search{margin:22px 0 4px}.search input{width:100%;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);color:var(--ink)}.search input:focus{outline:2px solid var(--pink);outline-offset:2px}.search p{margin:12px 4px 0}
 a.card[hidden]{display:none}
+.search.big{position:relative}.search.big svg{position:absolute;left:20px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--muted);pointer-events:none}.search.big input{padding:18px 22px 18px 54px;font-size:17px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.tabs a small{margin-left:7px;font-size:12px;color:var(--muted)}.tabs a:hover{border-color:var(--pink)}.tabs a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fff}.tabs a[aria-current=page] small{color:#cfc9e6}
+.regions,.projects{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.lbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{font:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2);cursor:pointer}.chip:hover{border-color:var(--pink)}.chip[aria-pressed=true],.chip[aria-current=page]{background:var(--pink);border-color:var(--pink);color:#fff}
+.tx{display:flex;flex-direction:column;gap:8px;flex:1}.count{margin:14px 4px 0;font-size:14px;color:var(--muted);min-height:1px}
+@media(min-width:720px){a.card.feat{grid-column:1/-1;flex-direction:row;align-items:stretch;gap:26px;padding:0}a.card.feat .card-img{width:46%;margin:0;aspect-ratio:auto;min-height:260px;object-fit:cover;border-radius:26px 0 0 26px;flex:none}a.card.feat .tx{padding:26px 26px 26px 0;justify-content:center}a.card.feat h3{font-size:30px}}
 .empty{color:var(--muted)}
 .score{position:relative;overflow:hidden;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px 18px 8px;margin:26px 0}.score:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--sunset)}
 .sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -597,13 +605,14 @@ function imgSrc(src) {
 }
 const DISCLAIMER = `<p class="disc">This article is general information, not financial, legal or tax advice, and not an offer or invitation to buy. Figures are from the sources cited and may change; prices, availability and timelines are set by the developer and are subject to change. Please verify details with the developer's official materials and get advice for your own situation.</p>`;
 
+const articleTopicHref = meta => { const t = facets(meta).topic; return TOPICS.some(([k]) => k === t) ? `/articles/topic/${t}/` : "/articles/"; };
 function articlePage(meta, md) {
   const url = `${SITE}/articles/${meta.slug}/`;
   const { html, toc } = markdown(md);
   const draft = meta.status !== "published";
   const body = `<div class="wrap narrow"><article>
 ${draft ? `<p class="pill" style="background:#ffe7a3">DRAFT · not published · for review</p>` : ""}
-<p><a class="pill" href="/articles/"><span class="dot"></span>${esc(meta.category || "Articles")}</a></p>
+<p><a class="pill" href="${articleTopicHref(meta)}"><span class="dot"></span>${esc(meta.category || "Articles")}</a></p>
 <h1>${inline(meta.title)}</h1>
 ${meta.cover ? `<figure class="cover"><img src="${imgSrc(meta.cover)}" alt="${esc(meta.cover_alt || "")}" fetchpriority="high"><figcaption>${inline(meta.cover_credit || "")}</figcaption></figure>` : ""}
 <p class="lede">${inline(meta.description)}</p>
@@ -643,32 +652,79 @@ ${DISCLAIMER}
     ],
   });
 }
-function indexPage(posts) {
-  const url = `${SITE}/articles/`;
-  const cards = posts.map(({ meta, body }) => `<a class="card" href="/articles/${meta.slug}/" data-search="${esc(searchText(meta, body))}">${meta.cover ? `<img class="card-img" src="${imgSrc(meta.cover)}" alt="" loading="lazy">` : ""}<span class="k">${esc(meta.category || "Article")} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></a>`).join("\n");
+// ---------- browse taxonomy (topic / region / project) ----------
+const TOPICS = [["new-launch", "New launch"], ["ec", "EC"], ["resale", "Resale"], ["market", "Market"], ["guides", "Guides"]];
+const TOPIC_BLURB = { "new-launch": "Reviews of condo launches: land cost, likely launch prices and who each one suits.", ec: "Executive condominium launches and rules, with resale and harmonisation comparisons.", resale: "Older condos and resale homes: what to pay and what to check.", market: "Prices, premiums and trends across the Singapore property market.", guides: "Reference pages you can come back to, such as the monthly new launch price guide." };
+const REGION_NOTE = { CCR: "Core Central Region: prime districts 9, 10, 11 and the city centre", RCR: "Rest of Central Region: city fringe", OCR: "Outside Central Region: suburban estates" };
+let TAXO = {};
+try { TAXO = JSON.parse(readFileSync(join(ROOT, "articles-src", "data", "taxonomy.json"), "utf8")); } catch {}
+const catTopic = c => ({ "new launch": "new-launch", ec: "ec", resale: "resale", market: "market", guide: "guides", guides: "guides" })[String(c || "").toLowerCase()] || "market";
+function facets(meta) {
+  const t = TAXO[meta.slug] || {};
+  const region = String(meta.region || t.region || "").toUpperCase();
+  return { topic: meta.topic || t.topic || catTopic(meta.category), region: REGION_NOTE[region] ? region : "", project: meta.project || t.project || "" };
+}
+const projSlug = p => slugify(p);
+function indexPage(allPosts, view = {}) {
+  // view: {} = all articles | {topic} = one topic | {project} = one project
+  const fx = new Map(allPosts.map(p => [p.meta.slug, facets(p.meta)]));
+  const posts = allPosts.filter(p => (!view.topic || fx.get(p.meta.slug).topic === view.topic) && (!view.project || projSlug(fx.get(p.meta.slug).project) === view.project));
+  const path = view.topic ? `/articles/topic/${view.topic}/` : view.project ? `/articles/project/${view.project}/` : "/articles/";
+  const url = SITE + path;
+  const topicName = Object.fromEntries(TOPICS);
+  const usedTopics = TOPICS.filter(([k]) => allPosts.some(p => fx.get(p.meta.slug).topic === k));
+  const count = k => allPosts.filter(p => fx.get(p.meta.slug).topic === k).length;
+  const regions = ["CCR", "RCR", "OCR"].filter(r => posts.some(p => fx.get(p.meta.slug).region === r));
+  // Projects with 2+ articles get their own page; single-article projects chip straight to the article.
+  const projMap = new Map();
+  for (const p of allPosts) { const n = fx.get(p.meta.slug).project; if (n) (projMap.get(n) || projMap.set(n, []).get(n)).push(p); }
+  const projChips = [...projMap].map(([n, ps]) => `<a class="chip" href="${ps.length > 1 ? `/articles/project/${projSlug(n)}/` : `/articles/${ps[0].meta.slug}/`}"${view.project === projSlug(n) ? ' aria-current="page"' : ""}>${esc(n)}</a>`).join("");
+  const card = ({ meta, body }, big) => { const f = fx.get(meta.slug); return `<a class="card${big ? " feat" : ""}" href="/articles/${meta.slug}/" data-region="${f.region}" data-search="${esc(searchText(meta, body))}">${meta.cover ? `<img class="card-img" src="${imgSrc(meta.cover)}" alt="" loading="${big ? "eager" : "lazy"}">` : ""}<div class="tx"><span class="k">${esc(topicName[f.topic] || "Article")}${f.region ? ` · ${f.region}` : ""} · ${fmtDate(meta.date)}</span><h3>${inline(meta.title)}</h3><p>${inline(meta.description)}</p><span class="more">Read · ${readMins(body)} min →</span></div></a>`; };
+  const head = view.topic ? topicName[view.topic] : view.project ? (projMap.get([...projMap.keys()].find(n => projSlug(n) === view.project)) ? [...projMap.keys()].find(n => projSlug(n) === view.project) : "Project") : "";
+  const h1 = view.topic ? `${head}: <span class="grad">articles</span>` : view.project ? `${esc(head)}: <span class="grad">everything we have written</span>` : `Singapore property, <span class="grad">explained straight.</span>`;
+  const lede = view.topic ? TOPIC_BLURB[view.topic] : view.project ? "All our articles on this project, newest first." : "Plain-English breakdowns of new launches, resale homes and the wider market: what the numbers say, who a home suits, and what to check before you sign anything.";
+  const tabs = `<nav class="tabs" aria-label="Topics"><a href="/articles/"${!view.topic && !view.project ? ' aria-current="page"' : ""}>All<small>${allPosts.length}</small></a>${usedTopics.map(([k, n]) => `<a href="/articles/topic/${k}/"${view.topic === k ? ' aria-current="page"' : ""}>${n}<small>${count(k)}</small></a>`).join("")}</nav>`;
+  const regionRow = regions.length > 1 ? `<div class="regions" role="group" aria-label="Filter by region"><span class="lbl">Region</span>${regions.map(r => `<button type="button" class="chip" data-r="${r}" aria-pressed="false" title="${REGION_NOTE[r]}">${r}</button>`).join("")}</div>` : "";
+  const list = view.topic || view.project ? posts.map(p => card(p, false)).join("\n") : posts.map((p, i) => card(p, i === 0)).join("\n");
   const body = `<div class="wrap"><section style="padding:18px 0 10px">
-<span class="pill"><span class="dot"></span>Articles</span>
-<h1>Singapore property, <span class="grad">explained straight.</span></h1>
-<p class="lede" style="max-width:640px">Plain-English breakdowns of new launches, resale homes and the wider market: what the numbers say, who a home suits, and what to check before you sign anything.</p>
-${posts.length ? `<div class="search"><input id="q" type="search" placeholder="Search articles, e.g. Lorong Chuan, harmonisation, schools" aria-label="Search articles" autocomplete="off"><p id="q-none" class="empty" hidden>No articles match that yet. Try another word, or <a href="${WA}">ask TJ on WhatsApp</a>.</p></div>` : ""}
-<div class="cards" id="cards">${cards || `<p class="empty">First articles coming soon.</p>`}</div>
+<span class="pill"><span class="dot"></span>${view.topic ? `<a href="/articles/" style="text-decoration:none">Articles</a> · ${esc(head)}` : view.project ? `<a href="/articles/" style="text-decoration:none">Articles</a> · Project` : "Articles"}</span>
+<h1>${h1}</h1>
+<p class="lede" style="max-width:640px">${lede}</p>
+${allPosts.length ? `<form class="search big" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search ${view.topic ? esc(head) + " articles" : "articles"}, e.g. Lorong Chuan, harmonisation, schools" aria-label="Search articles" autocomplete="off"></form>` : ""}
+${tabs}
+${regionRow}
+${!view.project && projChips ? `<div class="projects"><span class="lbl">Projects</span>${projChips}</div>` : ""}
+<p id="q-count" class="count" aria-live="polite"></p>
+<p id="q-none" class="empty" hidden>No articles match that yet. Try another word, clear the region, or <a href="${WA}">ask TJ on WhatsApp</a>.</p>
+<div class="cards" id="cards">${list || `<p class="empty">First articles coming soon.</p>`}</div>
 <script>
-(function(){var q=document.getElementById("q");if(!q)return;var cards=[].slice.call(document.querySelectorAll("#cards .card")),none=document.getElementById("q-none");
-function run(){var words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),shown=0;cards.forEach(function(c){var t=c.getAttribute("data-search");var ok=words.every(function(w){return t.indexOf(w)>-1});c.hidden=!ok;if(ok)shown++});none.hidden=shown>0;
-try{var u=new URL(location.href);if(q.value)u.searchParams.set("q",q.value);else u.searchParams.delete("q");history.replaceState(null,"",u)}catch(e){}}
-q.addEventListener("input",run);try{var v=new URLSearchParams(location.search).get("q");if(v){q.value=v;run()}}catch(e){}})();
+(function(){var q=document.getElementById("q");if(!q)return;var cards=[].slice.call(document.querySelectorAll("#cards .card")),none=document.getElementById("q-none"),cnt=document.getElementById("q-count"),btns=[].slice.call(document.querySelectorAll(".regions .chip")),reg="";
+function run(){var words=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),shown=0;cards.forEach(function(c){var t=c.getAttribute("data-search");var ok=words.every(function(w){return t.indexOf(w)>-1})&&(!reg||c.getAttribute("data-region")===reg);c.hidden=!ok;c.classList.remove("feat");if(ok)shown++});
+if(!q.value&&!reg){var f=cards[0];if(f&&${view.topic || view.project ? "false" : "true"})f.classList.add("feat")}
+none.hidden=shown>0;cnt.textContent=(q.value||reg)?shown+(shown===1?" article":" articles"):"";
+try{var u=new URL(location.href);q.value?u.searchParams.set("q",q.value):u.searchParams.delete("q");reg?u.searchParams.set("region",reg):u.searchParams.delete("region");history.replaceState(null,"",u)}catch(e){}}
+q.addEventListener("input",run);btns.forEach(function(b){b.addEventListener("click",function(){reg=reg===b.dataset.r?"":b.dataset.r;btns.forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.r===reg))});run()})});
+try{var p=new URLSearchParams(location.search),v=p.get("q"),r=p.get("region");if(r){var m=btns.filter(function(b){return b.dataset.r===r.toUpperCase()})[0];if(m){reg=m.dataset.r;m.setAttribute("aria-pressed","true")}}if(v)q.value=v;if(v||reg)run()}catch(e){}})();
 </script>
 ${DISCLAIMER}
 </section></div>`;
-  return shell({ title: "Singapore new launch reviews and property articles | TJ Chew", description: "Plain-English reviews of Singapore new launches, resale homes and the property market: land prices, likely launch prices, harmonised psf comparisons, schools and who each home suits. By TJ Chew.", url, body,
-    jsonld: { "@context": "https://schema.org", "@type": "Blog", name: SITE_NAME, url, inLanguage: "en-SG", author: { "@type": "Person", name: "TJ Chew", url: SITE + "/" },
-      blogPost: posts.map(({ meta }) => ({ "@type": "BlogPosting", headline: meta.title.slice(0, 110), url: `${SITE}/articles/${meta.slug}/`, datePublished: meta.date })) } });
+  const title = view.topic ? `${head} articles: Singapore property | TJ Chew` : view.project ? `${head}: all articles | TJ Chew` : "Singapore new launch reviews and property articles | TJ Chew";
+  const desc = view.topic || view.project ? lede : "Plain-English reviews of Singapore new launches, resale homes and the property market: land prices, likely launch prices, harmonised psf comparisons, schools and who each home suits. By TJ Chew.";
+  const crumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Articles", item: SITE + "/articles/" }].concat(view.topic || view.project ? [{ "@type": "ListItem", position: 3, name: head, item: url }] : []);
+  return shell({ title, description: desc, url, body,
+    jsonld: [{ "@context": "https://schema.org", "@type": "Blog", name: SITE_NAME, url, inLanguage: "en-SG", author: { "@type": "Person", name: "TJ Chew", url: SITE + "/" },
+      blogPost: posts.map(({ meta }) => ({ "@type": "BlogPosting", headline: meta.title.slice(0, 110), url: `${SITE}/articles/${meta.slug}/`, datePublished: meta.date })) },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }] });
 }
 const absImg = src => !src ? null : /^https?:/.test(src) ? src : SITE + "/articles/" + src;
 const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // sitemap.xml lives at /articles/sitemap.xml (the Worker only serves /articles*). Submit it in Google Search Console.
 function sitemap(posts) {
-  const urls = [{ loc: `${SITE}/articles/`, lastmod: posts.map(p => p.meta.updated || p.meta.date).sort().pop() }]
+  const lm = posts.map(p => p.meta.updated || p.meta.date).sort().pop();
+  const pc = {}; for (const p of posts) { const n = facets(p.meta).project; if (n) pc[projSlug(n)] = (pc[projSlug(n)] || 0) + 1; }
+  const urls = [{ loc: `${SITE}/articles/`, lastmod: lm }]
+    .concat([...new Set(posts.map(p => facets(p.meta).topic))].map(t => ({ loc: `${SITE}/articles/topic/${t}/`, lastmod: lm })))
+    .concat(Object.keys(pc).filter(k => pc[k] > 1).map(k => ({ loc: `${SITE}/articles/project/${k}/`, lastmod: lm })))
     .concat(posts.map(({ meta }) => ({ loc: `${SITE}/articles/${meta.slug}/`, lastmod: meta.updated || meta.date, img: absImg(meta.cover) })));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -716,6 +772,11 @@ if (pv > -1) {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true });
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "index.html"), indexPage(live));
+  const used = new Set(live.map(p => facets(p.meta).topic));
+  for (const [k] of TOPICS) if (used.has(k)) { mkdirSync(join(OUT, "topic", k), { recursive: true }); writeFileSync(join(OUT, "topic", k, "index.html"), indexPage(live, { topic: k })); }
+  const projCount = {};
+  for (const p of live) { const n = facets(p.meta).project; if (n) projCount[projSlug(n)] = (projCount[projSlug(n)] || 0) + 1; }
+  for (const [k, n] of Object.entries(projCount)) if (n > 1) { mkdirSync(join(OUT, "project", k), { recursive: true }); writeFileSync(join(OUT, "project", k, "index.html"), indexPage(live, { project: k })); }
   writeFileSync(join(OUT, "index.json"), feed(live));
   cpSync(join(ROOT, "articles-src", "img"), join(OUT, "img"), { recursive: true });
   // Compress the live copies (articles-src/img stays untouched, so open article PRs never conflict over image bytes).
