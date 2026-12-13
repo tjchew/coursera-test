@@ -12,6 +12,7 @@ cover: img/chencharu-cover.jpg
 cover_alt: Khatib MRT station on the North-South Line with Yishun HDB blocks behind it
 cover_credit: "Photo: Fanz226, [View of Yishun 202411](https://commons.wikimedia.org/wiki/File:View_of_Yishun_202411_3.jpg), via Wikimedia Commons, CC BY-SA 4.0. The Khatib area, not the project site."
 status: published
+updated: 2027-02-15
 ---
 
 
@@ -188,7 +189,7 @@ By my measurement on OpenStreetMap, Peiying is the only primary school within 1k
 
 The Primary One ballot is less of a worry here than in most family areas. In the 2026 registration, Peiying had 61 applicants for 120 places in Phase 2C, so there was no ballot. Naval Base was also undersubscribed, with 65 applicants for 79 places. Northland was the exception: 141 applicants for 42 places, with a ballot even for children living within 1km.[^22] At about 1.5km away, Chencharu buyers would have had little chance there.
 
-**Consider carefully if** you are buying mainly to sell in a few years. Your buyers will compare your unit with cheaper resale nearby and with new HDB flats across the road. Also consider carefully if you are sensitive to noise, given the air base and the bus interchange. If you qualify for an EC, the Sembawang Road EC site sold in the same tender round, which we estimate will launch above S$1,700 psf, may be worth a look too.[^2]
+**Consider carefully if** you are buying mainly to sell in a few years. Your buyers will compare your unit with cheaper resale nearby and with new HDB flats across the road. Also consider carefully if you are sensitive to noise, given the air base and the bus interchange. If you qualify for an EC, the Sembawang Road EC site sold in the same tender round, which we estimate will launch above S$1,700 psf, may be worth a look too. I cover it in my [Fablewoode Residences](/articles/fablewoode-residences/) article.[^2]
 
 ::: warn Check these before you commit
 - The final price list, against the S$2,200 to S$2,610 psf range above
