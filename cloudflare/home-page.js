@@ -247,8 +247,8 @@ export default {
     } catch {}
     let bio = "", pill = "", src = "";
     const out = new HTMLRewriter()
-      .on("head", { element(e) { e.append(`<style>${CSS}${preview ? LAYOUT_CSS : ""}</style>`, { html: true }); e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
-      .on("nav.top-links", { element(e) { e.prepend(preview ? `<a class="art-nav" href="/articles/">Articles</a><a href="#approach">My approach</a>` : `<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
+      .on("head", { element(e) { e.append(`<style>${CSS}${LAYOUT_CSS}</style>`, { html: true }); e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
+      .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a><a href="#approach">My approach</a>`, { html: true }); } })
       .on("section.hero p.role", { element(e) { e.remove(); } })
       // No agency name in the hero (tj, 2 Dec 2026). CEA/agency details stay in the footer.
       .on("section.hero span.pill", { text(t) { pill += t.text; if (t.lastInTextNode) { t.replace(pill.replace(/\s*·\s*ERA\b/, "")); pill = ""; } else t.remove(); } })
@@ -258,7 +258,7 @@ export default {
       .on("section.hero", { element(e) { e.after(BOOK, { html: true }); } })
       .on("section#reviews", { element(e) { e.before(APPROACH, { html: true }); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
-      .on("body", { element(e) { if (preview) e.append(FAB, { html: true }); } })
+      .on("body", { element(e) { e.append(FAB, { html: true }); } })
       .transform(res);
     const headers = new Headers(out.headers);
     if (preview) { headers.set("x-robots-tag", "noindex"); headers.set("cache-control", "no-store"); }
