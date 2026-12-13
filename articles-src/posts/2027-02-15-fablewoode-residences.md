@@ -44,14 +44,14 @@ Holding and exit | 4 | Old EC rules: 5-year MOP, fully private after 10 years. A
 |---|---|
 | Developer | Oriental Pacific Development, from the group behind The Commodore on Canberra Drive[^2][^4][^5] |
 | Location | Sembawang Road, at Yishun Avenue 7, District 27 (OCR)[^6][^7] |
-| Tenure | 99-year leasehold; lease start date to be confirmed[^2] |
+| Tenure | 99-year leasehold[^2] |
 | Site area | About 204,170 sq ft, plot ratio 1.4, so about 285,800 sq ft of floor area[^2][^8] |
-| Size | About 265 homes in low-rise blocks. HDB's site plan keeps the blocks within about 40 to 45m above sea level[^2][^9] |
-| Unit types | 3-bedroom to 5-bedroom, about 950 to 1,550 sq ft (marketing estimates, to be confirmed)[^7] |
+| Size | About 265 homes in low-rise blocks[^2][^9] |
+| Unit types | 3-bedroom to 5-bedroom, about 950 to 1,550 sq ft (to be confirmed)[^7] |
 | Next door | Sembawang Springs, a landed estate, to the north; the Sungei Simpang Kanan Park Connector along the south-east edge[^9][^10] |
 | Nearest MRT | Canberra (NS12), about 800m on foot from the nearest edge of the site[^10] |
 | Preview and booking | Target preview and booking in March 2027 (subject to change). See the calendar below[^11] |
-| Completion | Estimated 2030 to 2031 (marketing materials). No TOP date announced yet[^6][^7] |
+| Completion | Estimated 2030 to 2031 (to be confirmed). No TOP date announced yet[^6][^7] |
 | Payment schemes | Normal payment scheme, or deferred payment under the old EC rules[^12][^13] |
 | Prices | Price list not released[^6] |
 
@@ -136,7 +136,7 @@ Fablewoode Residences | 1700-1800 | about S$1,700 to S$1,800 | hl
 For context, Canberra Crescent Residences, a private condo about 1.3km away, launched in August 2025 at an average of **S$1,974 psf**.[^7][^29] An EC at S$1,700 to S$1,800 psf would be about 9% to 14% cheaper.
 
 ::: key What S$1,700 to S$1,800 psf means in dollars
-Floor plans are not out yet, so these use the marketing estimates of unit sizes:[^7]
+Floor plans are not out yet, so these use estimated unit sizes, to be confirmed:[^7]
 - **3-bedroom, about 950 sq ft:** about S$1.62 million to S$1.71 million
 - **4-bedroom, about 1,150 sq ft:** about S$1.96 million to S$2.07 million
 - **5-bedroom, about 1,450 sq ft:** about S$2.47 million to S$2.61 million
@@ -147,7 +147,7 @@ Floor plans are not out yet, so these use the marketing estimates of unit sizes:
 
 ![The site (pink) sits between the Sembawang Springs landed estate and the Sungei Simpang Kanan Park Connector. Dashed circle: 1km from the site. Distances are straight-line from the site, except the walk to the MRT.[^10]](img/fablewoode-location-map.jpg)
 
-**The MRT.** Canberra MRT is about **800m** on foot from the nearest edge of the site, roughly 10 to 11 minutes along the park connector.[^10] Marketing materials say about 10 minutes.[^7] It is a pleasant walk, but it is not the doorstep, and blocks at the far end of the site will add a few more minutes. Bring an umbrella in the monsoon season.
+**The MRT.** Canberra MRT is about **800m** on foot from the nearest edge of the site, roughly 10 to 11 minutes along the park connector.[^10] It is not the nearest EC to the station, since The Brownstone and other homes along Canberra Drive are closer, but the walk is not too far either. It is a pleasant, flat stroll beside the water, though blocks at the far end of the site will add a few more minutes. Bring an umbrella in the monsoon season.
 
 **Into town.** Canberra is on the North-South Line. It is one stop to Sembawang and three to Yishun, where Northpoint City sits next to the station. Yishun MRT is also about 1.2km from the site by road.[^7]
 
@@ -175,7 +175,7 @@ Two things separate a Brownstone unit from a Fablewoode unit before you even loo
 
 | | The Brownstone (resale) | Fablewoode Residences (new) |
 |---|---|---|
-| Price, S$ psf | about S$1,529 (pre-harmonised) | about S$1,700 to S$1,800 (my estimate, not developer pricing) |
+| Price, S$ psf | about S$1,529 (pre-harmonised) | about S$1,700 to S$1,800 (my estimate) |
 | Harmonised basis, about +5% | about S$1,605 | already harmonised |
 | Lease top-up, 87 years back to 99 | about +S$41 | fresh 99-year lease |
 | **Like-for-like price** | **about S$1,645** | **about S$1,700 to S$1,800** |
@@ -185,7 +185,7 @@ Two things separate a Brownstone unit from a Fablewoode unit before you even loo
 
 **Lease top-up.** Under SLA's leasehold table, 87 years is worth about 93.6% of freehold and 99 years 96.0%.[^32] Restoring The Brownstone to a fresh 99-year lease adds about 2.6%, or about S$41 psf.
 
-::: bars Price psf, like for like | After the adjustments, Fablewoode costs only about S$55 to S$155 psf more than The Brownstone | Brownstone resale is the six-month average to Nov 2026; the adjustments are my estimates. Fablewoode range is my estimate, not developer pricing.[^18][^31][^32]
+::: bars Price psf, like for like | After the adjustments, Fablewoode costs only about S$55 to S$155 psf more than The Brownstone | Brownstone resale is the six-month average to Nov 2026; the adjustments are my estimates. Fablewoode range is my estimate.[^18][^31][^32]
 --- The Brownstone (resale, 2026)
 As transacted, pre-harmonised | 1529 | about S$1,529 | muted
 Harmonised, with lease top-up (est.) | 1645 | about S$1,645 | c6
@@ -195,7 +195,11 @@ Estimate, harmonised | 1700-1800 | about S$1,700 to S$1,800 | hl
 
 That gap is small. Spread over The Brownstone's nine years, it is about **S$6 to S$17 psf** for each year since completion. In Wynwood Grand's case the same sum came to about S$40 to S$50 a year, and in Solano Grand's about S$33 to S$40.[^33][^34] Here, the new building, the fresh MOP and deferred payment come at a much smaller premium.
 
-There are reasons The Brownstone holds its price. It is about 350m from the MRT, against about 800m for Fablewoode. It becomes fully private in late 2027, so it can soon be sold to foreigners, and resale ECs carry no income ceiling.[^31][^12] Still, the numbers point one way: if the price list lands near S$1,750 psf, buyers will be paying close to what a nine-year-old EC nearby already costs, like for like.
+There are reasons The Brownstone holds its price. It is about 350m from the MRT, against about 800m for Fablewoode. It becomes fully private in late 2027, so it can soon be sold to foreigners.[^31][^12]
+
+Another difference is who sets the price. A resale EC has no income ceiling on its buyers, so sellers can ask whatever they feel the market will pay. The restrictions are lighter, and the price has more room to move with demand. A new launch is priced by the developer, with its buyers capped at S$16,000 a month.[^12]
+
+Still, the numbers point one way: if the price list lands near S$1,750 psf, buyers will be paying close to what a nine-year-old EC nearby already costs, like for like.
 
 Put another way: a 958 sq ft 3-bedroom at The Brownstone sold for S$1.495 million in November 2026.[^31] A brand-new 950 sq ft 3-bedroom at Fablewoode would likely cost about S$1.62 million to S$1.71 million, about S$125,000 to S$215,000 more.
 
