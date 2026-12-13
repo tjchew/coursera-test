@@ -106,13 +106,16 @@ The last one matters most for resale. When you sell, you will be competing with 
 - The stack: the southern blocks are about 52m from the Seletar Expressway[^11]
 :::
 
-::: key Lowest, highest and walk-away price
-- **Lowest:** S$1,783 psf, CDL's starting price for the 3-bedroom Deluxe
-- **Average we expect:** S$1,840 to S$1,925 psf
-- **Highest, on the best floors and stacks:** about S$2,050 psf, our estimate
-- **Walk-away price: about S$1,950 psf.** Above this, Wynwood Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. The gap to Bellewoods, after harmonisation and lease, would pass about S$50 psf for each year of its age.
-~ Our estimates, not developer pricing. Only the S$1,783 psf starting price is CDL's.
+::: range Wynwood Grand launch price, psf | The lowest is CDL's own. Our walk-away price sits just above the average we expect | Our estimates, not developer pricing. Only the S$1,783 starting price is CDL's.
+scale | 1600 | 2200
+low | 1783 | Lowest, CDL's starting price
+avg | 1840-1925 | Average we expect, full range
+core | 1860-1910 | Most likely average, a S$50 band
+high | 2050 | Highest, best floors and stacks (our estimate)
+walk | 1950 | Walk-away price
 :::
+
+**Why S$1,950?** Above it, Wynwood Grand would cost more than 2.5 times its land cost, higher than the 2.46 times Rivelle Tampines launched at. The gap to Bellewoods, after harmonisation and lease, would also pass about S$50 psf for each year of its age.
 
 ## TJ's take
 
