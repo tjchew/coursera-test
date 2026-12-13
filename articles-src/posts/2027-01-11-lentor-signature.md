@@ -27,9 +27,9 @@ S$1,278 | Land cost psf ppr, a record for Lentor
 Feb 2027 | Expected preview, not yet confirmed
 :::
 
-::: score Provisional: price list not out yet. Scored on my S$2,600 to S$2,750 psf estimate.
-Price vs similar land | 3 | Lentor launches in 2024 to 2026 sold at S$1,215 to S$1,430 psf above their land cost. My estimate is S$1,320 to S$1,470 above, inside that range.
-Price vs older homes nearby | 4 | A rebuilt Lentor Modern would launch at about S$2,680 psf, the middle of my estimate: a location premium of about 0%.
+::: score Provisional: price list not out yet. Scored on my S$2,650 to S$2,700 psf estimate.
+Price vs similar land | 3 | Lentor launches in 2024 to 2026 sold at S$1,215 to S$1,430 psf above their land cost. My estimate is S$1,372 to S$1,422 above, inside that range.
+Price vs older homes nearby | 4 | A rebuilt Lentor Modern would launch at about S$2,680 psf, inside my estimate: a location premium of about 0%.
 MRT and transport | 5 | Lentor MRT (Thomson-East Coast Line) about 250m away, through Lentor Modern mall next door.
 Schools | 2 | One primary school at about the 1km line: Anderson Primary, about 1.0km from the centre of the site.
 Daily living | 5 | Lentor Modern mall next door, about 250m away, with a supermarket and more than 20 food outlets. No expressway or rail viaduct beside the site.
@@ -118,29 +118,50 @@ Part of the jump in 2024 is a change of ruler, not of price. GLS sites put up fo
 
 ## Where we expect the price to land
 
-Add the latest figure, about S$1,400 psf above land, to Lentor Signature's S$1,278 and you get about **S$2,680 psf**. We estimate a launch average of **S$2,600 to S$2,750 psf**. That is our estimate, not developer pricing.
+Add the latest figure, about S$1,400 psf above land, to Lentor Signature's S$1,278 and you get about **S$2,680 psf**. We estimate a launch average of **S$2,650 to S$2,700 psf**. That is our estimate, not developer pricing.
 
-::: bars Launch average, psf | Lentor Signature would launch about S$300 to S$400 psf above the last Lentor launch | Launch averages as reported at launch. Lentor Signature is our estimate.[^6][^11][^13][^14]
+::: bars Launch average, psf | Lentor Signature would launch about S$300 to S$350 psf above the last Lentor launch | Launch averages as reported at launch. Lentor Signature is our estimate.[^6][^11][^13][^14]
 --- Earlier Lentor launches
 Lentor Modern, Sep 2022 (pre-harmonised) | 2106 | S$2,106 | c1
 Lentor Mansion, Mar 2024 | 2200 | above S$2,200 | c5
 Lentor Central Residences, Mar 2025 | 2200 | S$2,200 | c6
 Lentor Gardens Residences, Jul 2026 | 2350 | S$2,350 | muted
 --- Estimate
-Lentor Signature | 2600-2750 | S$2,600 to S$2,750 | hl
+Lentor Signature | 2650-2700 | S$2,650 to S$2,700 | hl
 :::
 
 So how does a 3-bedroom come in below S$2 million? Mostly by being small.
 
-::: key What S$2,600 to S$2,750 psf means in dollars
+::: key What S$2,650 to S$2,700 psf means in dollars
 The developer has not released unit sizes, so these sizes are for illustration:
-- **Compact 3-bedroom, 750 sq ft:** about S$1.95 million to S$2.06 million
-- **Typical 3-bedroom, 950 sq ft:** about S$2.47 million to S$2.61 million
-- **4-bedroom, 1,200 sq ft:** about S$3.12 million to S$3.30 million
+- **Compact 3-bedroom, 750 sq ft:** about S$1.99 million to S$2.03 million
+- **Typical 3-bedroom, 950 sq ft:** about S$2.52 million to S$2.57 million
+- **4-bedroom, 1,200 sq ft:** about S$3.18 million to S$3.24 million
 ~ Simple arithmetic on our estimate, not quoted prices. Actual prices will differ by stack, floor and facing.
 :::
 
-At our estimate, a 3-bedroom under S$2 million would be about **750 sq ft or smaller**, probably on a low floor. For comparison, Lentor Gardens Residences' remaining 3-bedrooms are 969 to 1,012 sq ft, at S$2.25 million to S$2.35 million, as at November 2026.[^20] Compare total price and size, not just the headline figure. Bring a measuring tape to the showflat.
+At our estimate, a 3-bedroom under S$2 million would be about **780 sq ft or smaller**, and probably on a low floor. For comparison, Lentor Gardens Residences' remaining 3-bedrooms are 969 to 1,012 sq ft, at S$2.25 million to S$2.35 million, as at November 2026.[^20] Compare total price and size, not just the headline figure. Bring a measuring tape to the showflat.
+
+::: range Lentor Signature launch price, psf | Our lowest and highest are placeholders. Our walk-away price sits just above the average we expect | Our estimates, not developer pricing. No price list yet: the lowest and highest are placeholders, set at about 5% below and 10% above our average, as earlier Lentor launches priced their cheapest and dearest units.[^11][^13][^14][^20]
+scale | 2400 | 3100
+low | 2550 | Lowest, lower floors (our estimate)
+avg | 2650-2700 | Average we expect
+high | 2950 | Highest, best floors and stacks (our estimate)
+walk | 2750 | Walk-away price
+:::
+
+**Why S$2,750?** Two tests, using what Lentor buyers have already paid.
+
+**Test 1: price above land cost.** The most any Lentor launch has charged above its land cost is S$1,430 psf, at Lentor Gardens Residences in July 2026.[^14] Add that to Lentor Signature's S$1,278 and you get about S$2,710. Above it, Lentor Signature would carry a bigger premium over its land than any Lentor launch before it. Measuring against land cost in dollars is fairer than using a multiple: Lentor Gardens' 2.55 times land cost came from cheap land, at S$920, and the multiple falls as land gets dearer.
+
+**Test 2: the gap to Lentor Modern.** Lentor Modern's resale price, adjusted to harmonised floor areas and a fresh 99-year lease, is about S$2,540 psf.[^5][^16][^19] At S$2,750, Lentor Signature would be about S$210 psf above it. That is about S$38 for each of the 5.5 years of lease Lentor Modern has used, still under our S$50 rule of thumb. The S$50 line is only crossed at about S$2,815, so the first test is the one that binds.
+
+::: key Cash needed at S$2,750 psf
+A 950 sq ft 3-bedroom at S$2,750 psf is about S$2.61 million.
+- **Down payment, 25%:** about S$653,000 from cash and CPF, of which at least 5%, about S$131,000, must be cash. Stamp duty and legal fees come on top.
+- **Loan, 75%:** about S$1.96 million. At the 4% interest rate the banks test against, over 30 years, that needs household income of about S$17,000 a month under the 55% total debt servicing limit, with no other loans.
+~ Our arithmetic on the standard 75% loan-to-value limit for a first housing loan. Your own loan, CPF and stamp duty will depend on your situation.
+:::
 
 ## The Lentor Modern comparison: what if it were rebuilt today?
 
@@ -167,7 +188,7 @@ Land S$1,278 + S$1,400 (est.) | 2680 | about S$2,680 | hl
 | = Price, S$ psf | **S$2,680** | **S$2,680** (our estimate, not developer pricing) |
 | Location premium | | **about 0%** |
 
-**Is Lentor Signature fairly priced for its location?** At about S$2,680 psf, it would launch at what a rebuilt Lentor Modern would. That is fair on paper. At S$2,600 the premium is about −3%, and at S$2,750 about +3%. But Lentor Modern sits directly on the MRT station with a supermarket downstairs; Lentor Signature is next door, about 250m away.[^17] For a site one short walk from the station, we feel the middle of our range is fair, and the top end is not.
+**Is Lentor Signature fairly priced for its location?** At about S$2,680 psf, it would launch at what a rebuilt Lentor Modern would. That is fair on paper: at S$2,650 the premium is about −1%, and at S$2,700 about +1%. Lentor Modern sits directly on the MRT station with a supermarket downstairs; Lentor Signature is next door, about 250m away.[^17] The location gives no reason to pay more than a rebuilt Lentor Modern.
 
 ::: pie What the S$280 psf gap is made of | Almost all of it is the price of new | Lentor Modern's resale price against the same condo rebuilt on today's land.[^1][^5][^19] | S$280 psf gap
 New building, pay in stages | 270 | about S$270 psf | hl
@@ -216,7 +237,7 @@ In the 2026 Primary One registration, Anderson had 101 applicants for 77 places 
 **Consider carefully if** you want a 1- or 2-bedroom, or you are buying mainly to rent out. Also consider carefully if you plan to sell within a few years: your buyers can choose from seven other Lentor condos. If the Circle Line suits you better, [One Chuan Grove](/articles/one-chuan-grove/) launches in the same month. If you want to see where land prices for the next round of launches are heading, our [2027 land sales article](/articles/gls-1h2027-land-sales/) covers it.
 
 ::: warn Check these before you commit
-- The final price list, against the S$2,600 to S$2,750 psf range above
+- The final price list, against the S$2,650 to S$2,700 psf average and S$2,750 walk-away price above
 - The actual size of the 3-bedroom from below S$2 million, and its floor
 - Which towers face the landed estate, the reservoirs or Lentor Modern
 - Whether your block's official address falls within 1km of Anderson Primary
@@ -233,7 +254,7 @@ In the 2026 Primary One registration, Anderson had 101 applicants for 77 places 
 
 **What I would watch**
 
-- **The "below S$2 million" headline.** At our estimate, that buys a compact 3-bedder of about 750 sq ft. Compare size, not just price.
+- **The "below S$2 million" headline.** At our estimate, that buys a compact 3-bedder of about 780 sq ft or less. Compare size, not just price.
 - **The record land price.** S$1,278 psf ppr has to be paid back somewhere.[^1] Next to Lentor Gardens Residences, which launched at S$2,350, Lentor Signature will look expensive on psf.[^14]
 - **Resale competition.** Eight projects, about 4,000 homes, most of them priced lower per square foot.[^3] Pick a stack that stands out.
 
