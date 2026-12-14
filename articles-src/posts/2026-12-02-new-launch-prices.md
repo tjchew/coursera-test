@@ -152,9 +152,9 @@ None of these has a price list yet. These are our estimates from land cost and t
 
 | Project | Region | Booking | Land cost (psf ppr) | Our estimate (psf) |
 |---|---|---|---|---|
-| [Wynwood Grand](/articles/wynwood-grand/) (EC) | OCR | Sat 16 Jan | S$782 | S$1,840 to S$1,925 |
+| [Wynwood Grand](/articles/wynwood-grand/) (EC) | OCR | Sat 16 Jan | S$782 | S$1,860 to S$1,910 |
 | [Chencharu Central Residences](/articles/chencharu-central-residences/) | OCR | Sat 30 Jan | S$980 | About S$2,380 |
-| [Solano Grand](/articles/solano-grand/) (EC) | OCR | Sat 13 Feb | S$771 | S$1,810 to S$1,900 |
+| [Solano Grand](/articles/solano-grand/) (EC) | OCR | Sat 13 Feb | S$771 | S$1,830 to S$1,880 |
 | [One Chuan Grove](/articles/one-chuan-grove/) | OCR | Sat 27 Feb | S$1,355 | S$2,600 to S$2,800 |
 | Lentor Signature | OCR | Feb (TBC) | S$1,278 | S$2,600 to S$2,750 |
 | Fablewoode Residences (EC) | OCR | Mar (TBC) | S$692 | S$1,630 to S$1,700 |

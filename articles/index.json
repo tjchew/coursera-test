@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-03T08:51:28.659Z",
+ "updated": "2026-12-13T02:53:29.026Z",
  "posts": [
+  {
+   "title": "Wynwood Grand starts at S$1,783 psf. Here is what 'starts at' leaves out",
+   "description": "We expected an average of S$1,860 to S$1,910 psf. CDL's starting price is S$1,783. A starting price is the cheapest unit, not the average, so here is what it means for the unit you may actually want.",
+   "category": "New launch",
+   "date": "2026-12-13",
+   "dateLabel": "13 December 2026",
+   "url": "/articles/wynwood-grand-launch-prices/",
+   "cover": "/articles/img/wynwood-grand-launch-cover.jpg",
+   "readMins": 8
+  },
+  {
+   "title": "New launch, 45% more: are you paying for a new home or prepaying your profit?",
+   "description": "A new condo now costs about 45% more per square foot than an older one nearby. We looked at 104 past launches: the ones that cost the most over resale rose the least afterwards.",
+   "category": "Market",
+   "date": "2026-12-10",
+   "dateLabel": "10 December 2026",
+   "url": "/articles/new-launch-premium/",
+   "cover": "/articles/img/new-launch-premium-cover.jpg",
+   "readMins": 10
+  },
+  {
+   "title": "Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upstairs?",
+   "description": "875 homes on top of a bus interchange and a hawker centre, about 500m from Khatib MRT. Launches that paid the same for their land launched at S$2,200 to S$2,550 psf on average. Here is how to tell if that is fair for Yishun.",
+   "category": "New launch",
+   "date": "2026-12-07",
+   "dateLabel": "7 December 2026",
+   "url": "/articles/chencharu-central-residences/",
+   "cover": "/articles/img/chencharu-cover.jpg",
+   "readMins": 16
+  },
   {
    "title": "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it",
    "description": "One of the last few ECs sold under the old rules: 5-year MOP, deferred payment and the S$16,000 income ceiling. ECs that paid about the same for their land launched at S$1,650 to S$1,900 psf. Here is what that means for Woodlands Drive 17.",
@@ -9,7 +39,7 @@
    "dateLabel": "3 December 2026",
    "url": "/articles/wynwood-grand/",
    "cover": "/articles/img/wynwood-grand-cover.jpg",
-   "readMins": 22
+   "readMins": 23
   },
   {
    "title": "What a new condo costs right now: the new launch price guide, November 2026",
