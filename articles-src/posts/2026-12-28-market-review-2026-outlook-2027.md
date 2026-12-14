@@ -8,9 +8,9 @@ description: "Private home prices rose about 2.8% in the first nine months of 20
 seo_description: "Singapore private home prices rose about 2.8% in the first nine months of 2026 on thin supply. What 14,800 launches in 2027 mean for prices, rents and buyers."
 keywords: Singapore property outlook 2027, private home prices 2026, new launch 2027, condo prices Singapore, URA statistics, HDB resale 2027, property market review
 cover: img/market-review-2026-cover.jpg
-cover_alt: Chart graphic showing new private home launches of about 11,500 in 2025, about 6,800 in 2026 and an expected 14,800 in 2027
-cover_credit: "Graphic: TJ Chew, from URA statistics and published launch pipeline figures."
-status: draft
+cover_alt: Two condo towers under construction with tower cranes, with the expected 14,800 new private home launches in 2027
+cover_credit: "Photo: Johan Jönsson, [Konstruktion, Singapore, augusti 2023](https://commons.wikimedia.org/wiki/File:Konstruktion,_Singapore,_augusti_2023.jpg), via Wikimedia Commons, CC BY-SA 4.0. Illustrative."
+status: published
 ---
 
 In the third quarter of 2026, developers sold only **1,183 new homes**, the fewest of any quarter this year.[^1] Prices still rose that quarter, by **1.4%**.[^1]
@@ -81,7 +81,7 @@ The government is also adding land. The 1H2027 land sales list, which we covered
 
 ## What more supply does to prices
 
-We estimate private home prices to rise about **2% to 3.5%** in 2027, a little slower than 2026, with the suburbs cooling the most.
+We estimate private home prices to rise about **2% to 3%** in 2027, a little slower than 2026, with the suburbs cooling the most.
 
 Our reasoning is simple. In 2026, buyers who wanted a suburban home had very few launches to choose from, so those few could be priced firmly. In 2027, a buyer in the OCR may have several launches to compare within a few months. Developers can still hold their prices, as they have done for three years, but they cannot all do it at once without watching sales slow.
 
