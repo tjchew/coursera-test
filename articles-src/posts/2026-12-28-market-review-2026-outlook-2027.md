@@ -8,8 +8,8 @@ description: "Private home prices rose about 2.8% in the first nine months of 20
 seo_description: "Singapore private home prices rose about 2.8% in the first nine months of 2026 on thin supply. What 14,800 launches in 2027 mean for prices, rents and buyers."
 keywords: Singapore property outlook 2027, private home prices 2026, new launch 2027, condo prices Singapore, URA statistics, HDB resale 2027, property market review
 cover: img/market-review-2026-cover.jpg
-cover_alt: Two condo towers under construction with tower cranes, with the expected 14,800 new private home launches in 2027
-cover_credit: "Photo: Johan Jönsson, [Konstruktion, Singapore, augusti 2023](https://commons.wikimedia.org/wiki/File:Konstruktion,_Singapore,_augusti_2023.jpg), via Wikimedia Commons, CC BY-SA 4.0. Illustrative."
+cover_alt: Singapore skyline and Marina Bay at dusk, with the expected 14,800 new private home launches in 2027
+cover_credit: "Photo: Basile Morin, [Skylines of the Central Business District, Singapore at dusk](https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg), via Wikimedia Commons, CC BY-SA 4.0. Illustrative."
 status: published
 ---
 
