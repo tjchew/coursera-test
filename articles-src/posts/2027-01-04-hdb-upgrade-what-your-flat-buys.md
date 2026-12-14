@@ -9,8 +9,8 @@ description: "HDB prices slipped three quarters in a row while private prices ro
 seo_description: "HDB upgrader guide for 2027: what a S$1m flat sale leaves you, and what a resale condo, EC or new launch you can afford at S$10,000 to S$16,000 household income."
 keywords: HDB upgrader, HDB to condo upgrade, HDB upgrade 2027, sell HDB buy condo, EC income ceiling, HDB resale price 2026, TDSR upgrader, how much can I afford condo
 cover: img/hdb-upgrade-cover.jpg
-cover_alt: Graphic showing a S$1 million HDB flat sale leaving about S$826,000 in cash and CPF, and what household income buys
-cover_credit: "Graphic: TJ Chew."
+cover_alt: Night view of HDB blocks and condos in Toa Payoh, with a chart of the highest price a household can pay by income
+cover_credit: "Photo: Orderinchaos, [Toa Payoh view over residential 1](https://commons.wikimedia.org/wiki/File:Toa_Payoh_view_over_residential_1.jpg), via Wikimedia Commons, CC BY-SA 4.0. Graphic overlay: TJ Chew."
 status: draft
 ---
 
