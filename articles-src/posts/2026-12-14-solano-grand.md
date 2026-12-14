@@ -11,7 +11,7 @@ keywords: Solano Grand, Solano Grand EC, Senja Close EC, Bukit Panjang EC, Jelap
 cover: img/solano-grand-cover.jpg
 cover_alt: Artist's impression of Solano Grand's two residential towers beside the Kranji Expressway
 cover_credit: "Artist's impression: City Developments Limited."
-status: draft
+status: published
 ---
 
 The last time Bukit Panjang got a new EC, it was 2011. Blossom Residences launched that year on land that cost **S$271 psf ppr**.[^1]
