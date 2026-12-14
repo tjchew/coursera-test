@@ -111,7 +111,7 @@ That is the premium we looked at in [New launch, 45% more](/articles/new-launch-
 
 You usually buy first, then sell the flat. The rules decide how long you have.
 
-For a resale condo, the flat generally has to be sold within about **six months** of buying. For a new launch, the clock runs from completion, which can be around three years away.[^13] For an EC, HDB gives six months to dispose of the flat.[^9] We covered the EC steps in our [Solano Grand article](/articles/solano-grand/).
+The window is about **six months**, but it starts from different dates. For an EC, HDB gives six months to dispose of the flat.[^9] For a private condo, the ABSD rules set the deadline, and for a new launch it runs from completion, which can be around three years away.[^13] We covered the EC steps in our [Solano Grand article](/articles/solano-grand/).
 
 A new launch gives the most time to sell the flat. It also leaves you holding two properties on paper for longer, so the cash buffer matters more.
 
@@ -133,7 +133,7 @@ Waiting only pays if you expect flats to outrun condos. If you already have a ho
 - Your **cash and CPF** after loan, CPF refund and fees, worked out for your own flat
 - Your **household income** and any other loans, since these set the loan
 - Your **age**: the 75% loan limit needs your age plus the loan tenure to be 65 or under, otherwise the limit drops to 55%[^8]
-- The **sale-timing rules** for the home you plan to buy
+- The **sale-timing rules** for the home you plan to buy, and the date the clock starts from
 - Whether you can carry **both mortgages** if the flat sale takes longer than planned
 - A **renovation and moving budget** on top
 :::
@@ -170,5 +170,5 @@ If it helps, I can work out your proceeds and the highest price your income supp
 10. Dollars and Sense, "[EC income ceiling rises to $18,000: what is the maximum EC price a household can afford now?](https://dollarsandsense.sg/ec-income-ceiling-rises-to-18000-what-is-the-maximum-ec-price-a-household-can-afford-now/)". Maximum loan of S$1,005,414 at S$16,000.
 11. Buyer's stamp duty at IRAS rates: 1% on the first S$180,000, 2% on the next S$180,000, 3% on the next S$640,000, 4% on the next S$500,000, 5% on the next S$1.5 million.
 12. newlaunch.rsvp, "[Chencharu Central Residences](/articles/chencharu-central-residences/)" (7 Dec 2026), "[Wynwood Grand](/articles/wynwood-grand/)", "[Solano Grand](/articles/solano-grand/)" and "[One Chuan Grove](/articles/one-chuan-grove/)". Prices are our estimates, not developer pricing. The Wisteria's 969 sq ft resale average of S$1,370 psf and the S$1,010 psf rebuilt-today gap are from the Chencharu article.
-13. IRAS, ABSD remission rules for owners who dispose of their other residential property within the set period. Timing differs between resale and uncompleted homes; confirm your own case with IRAS or your lawyer before you buy.
+13. IRAS, ABSD remission rules for owners who dispose of their other residential property within the set period. The start date differs between resale and uncompleted homes; confirm your own case with IRAS or your lawyer before you buy.
 14. TJ Chew's arithmetic: S$1.9 million at 2% and 3% is S$38,000 and S$57,000; as a share of S$1.0 million, 3.8% and 5.7%.
