@@ -7,6 +7,7 @@ import { EmailMessage } from "cloudflare:email";
 //         newlaunch.rsvp/robots.txt and newlaunch.rsvp/sitemap.xml (SEO, see below).
 // Rollback: point the newlaunch.rsvp/ route back to the "huathappens" Worker.
 const FEED = "https://tjchew.github.io/coursera-test/articles/index.json";
+const BUILD_ORIGIN = "https://tjchew.github.io/coursera-test/building/";
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #articles .art-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
@@ -88,6 +89,7 @@ function section(posts) {
 const ROBOTS = `User-agent: *
 Allow: /
 Disallow: /home-preview
+Disallow: /building
 
 Sitemap: https://newlaunch.rsvp/sitemap.xml
 `;
@@ -234,6 +236,15 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (url.pathname === "/sitemap.xml") return sitemap();
+    // /building = the 3D tower homepage preview (noindex). Static files live on GitHub Pages (building/); same lead form endpoint as the homepage.
+    if (url.pathname === "/building" || url.pathname.startsWith("/building/")) {
+      if (url.pathname === "/building") return Response.redirect(url.origin + "/building/" + url.search, 302);
+      if (request.method === "POST") return lead(request, env, ctx);
+      const sub = url.pathname.slice("/building/".length) || "index.html";
+      const r = await fetch(BUILD_ORIGIN + sub, { cf: { cacheTtl: 120, cacheEverything: true } });
+      const h = new Headers(r.headers); h.set("x-robots-tag", "noindex"); h.set("cache-control", "public, max-age=120");
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     const preview = url.pathname === "/home-preview";
     if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
     if (request.method === "POST") return lead(request, env, ctx); // no query string: Worker routes skip URLs that have one
