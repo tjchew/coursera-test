@@ -11,7 +11,7 @@ keywords: upcoming new launch 2027, new launch condo 2027, new EC 2027, Singapor
 cover: img/new-launches-2027-cover.jpg
 cover_alt: Graphic listing seven new launches from January to March 2027 with their booking dates
 cover_credit: "Graphic: TJ Chew, from developers' launch schedules (Nov 2026; subject to change)."
-status: draft
+status: published
 ---
 
 If you book [Wynwood Grand](/articles/wynwood-grand/) on 16 January, you will have seen one EC price list: Wynwood Grand's. [Solano Grand](/articles/solano-grand/) shows its prices on 11 February. Fablewoode Residences comes in March.[^1]
