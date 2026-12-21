@@ -5,6 +5,7 @@ import { goToStop } from "./scroll";
 
 const onSite = typeof location !== "undefined" && /(^|\.)newlaunch\.rsvp$/.test(location.hostname);
 export const abs = u => (u && u.startsWith("/") && !onSite ? "https://newlaunch.rsvp" + u : u);
+const hide = e => { e.currentTarget.style.visibility = "hidden"; };
 const FEED = "https://tjchew.github.io/coursera-test/articles/index.json";
 const WaIcon = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>;
 
@@ -42,7 +43,7 @@ function Roof() {
           <a className="src" href="https://91805759.eraagent.sg/" target="_blank" rel="noopener">From my agent profile ↗</a>
         </div>
       </div>
-      <img className="portrait" src={abs("/tj/tj-chew-tall.webp")} width="900" height="1032" alt="TJ Chew" fetchPriority="high" />
+      <img className="portrait" src={abs("/tj/tj-chew-tall.webp")} width="900" height="1032" alt="TJ Chew" fetchPriority="high" onError={hide} />
       <div className="hint" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i /></div>
     </div>
   );
@@ -60,7 +61,7 @@ function Articles() {
       <div className="art-grid">
         {posts.map((p, i) => (
           <a className="art" href={p.url} key={p.url} style={{ "--d": 18 + i * 10 + "px" }}>
-            <div className="art-img">{p.cover && <img src={abs(p.cover)} alt="" loading="lazy" />}<span>{p.category}</span></div>
+            <div className="art-img">{p.cover && <img src={abs(p.cover)} alt="" loading="lazy" onError={hide} />}<span>{p.category}</span></div>
             <div className="art-body"><small>{p.dateLabel}</small><h3>{p.title}</h3><p>{p.description}</p><em>Read · {p.readMins} min →</em></div>
           </a>
         ))}
@@ -110,7 +111,7 @@ function Door({ href, img, badge, time, title, text, go, cls, pixel }) {
   const leave = () => { ref.current.style.setProperty("--rx", "0deg"); ref.current.style.setProperty("--ry", "0deg"); };
   return (
     <a ref={ref} className={"door " + cls} href={href} onPointerMove={move} onPointerLeave={leave}>
-      <div className="door-img"><img className={pixel ? "pixel" : ""} src={abs(img)} alt="" loading="lazy" /><span className="badge">{badge}</span><span className="time">{time}</span></div>
+      <div className="door-img"><img className={pixel ? "pixel" : ""} src={abs(img)} alt="" loading="lazy" onError={hide} /><span className="badge">{badge}</span><span className="time">{time}</span></div>
       <div className="door-body"><h3>{title}</h3><p>{text}</p><span className="go">{go} <i>→</i></span></div>
       <u className="sheen" />
     </a>
