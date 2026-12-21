@@ -5,7 +5,7 @@ import { goToStop } from "./scroll";
 
 const onSite = typeof location !== "undefined" && /(^|\.)newlaunch\.rsvp$/.test(location.hostname);
 export const abs = u => (u && u.startsWith("/") && !onSite ? "https://newlaunch.rsvp" + u : u);
-const hide = e => { e.currentTarget.style.visibility = "hidden"; };
+const hide = e => { e.currentTarget.style.visibility = "hidden"; e.currentTarget.parentElement.classList.add("noimg"); };
 const FEED = "https://tjchew.github.io/coursera-test/articles/index.json";
 const WaIcon = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>;
 
@@ -19,15 +19,23 @@ function useArticles() {
   useEffect(() => { fetch(FEED).then(r => r.json()).then(j => j.posts && j.posts.length && set(j.posts.slice(0, 3))).catch(() => {}); }, []);
   return a;
 }
-const Eyebrow = ({ lvl, children }) => <div className="eyebrow"><b>{lvl}</b><i />{children}</div>;
+const Eyebrow = ({ children }) => <div className="eyebrow"><i />{children}</div>;
 
+const IC = {
+  "Effective negotiation": <path d="M7 11l3 3 4-4 3 3M3 12l4-4 3 1 3-3 4 1 4 4-7 7-3-1-2 1-3-3-3-3zM2 11l2-2m16 2l2 2" />,
+  "High responsiveness": <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
+  "Local market knowledge": <><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.6" /></>,
+  "Attention to detail": <><circle cx="10.5" cy="10.5" r="6.5" /><path d="M20 20l-4.8-4.8M8 10.5l2 2 3.5-4" /></>,
+  "Problem-solving": <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />
+};
+const Icon = ({ k }) => <svg className="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{IC[k]}</svg>;
 // ---------- ROOFTOP ----------
 function Roof() {
   const st = useStats();
   return (
     <div className="roof">
       <div className="roof-copy" style={{ "--d": "46px" }}>
-        <div className="eyebrow"><b>ROOFTOP</b><i />@ASKTJCHEW</div>
+        <div className="eyebrow"><i />@ASKTJCHEW</div>
         <h1>TJ<span> </span>CHEW</h1>
         <p className="bio">{BIO}</p>
         <dl className="stats">
@@ -55,7 +63,7 @@ function Articles() {
   return (
     <div className="glass wide">
       <div className="head">
-        <div><Eyebrow lvl="LEVEL 07">ARTICLES</Eyebrow><h2>Singapore property, explained straight</h2><p className="lede">Plain-English breakdowns of new launches, resale homes and the market, with the numbers that matter.</p></div>
+        <div><Eyebrow>ARTICLES</Eyebrow><h2>Singapore property, explained straight</h2><p className="lede">Plain-English breakdowns of new launches, resale homes and the market, with the numbers that matter.</p></div>
         <div className="head-r"><form action="/articles/" method="get" role="search" className="search"><input type="search" name="q" placeholder="Search articles" aria-label="Search articles" /><button type="submit" aria-label="Search">↗</button></form><a className="btn line sm" href="/articles/">All articles →</a></div>
       </div>
       <div className="art-grid">
@@ -74,7 +82,7 @@ function Articles() {
 function Approach() {
   return (
     <div className="glass wide">
-      <div className="head"><div><Eyebrow lvl="LEVEL 06">MY APPROACH</Eyebrow><h2>Your property journey, with me beside you</h2><p className="lede">Buying or upgrading is a few months of big decisions. Here's how we'll walk through it together, from our first chat to the day you get your keys, and after.</p></div></div>
+      <div className="head"><div><Eyebrow>MY APPROACH</Eyebrow><h2>Your property journey, with me beside you</h2><p className="lede">Buying or upgrading is a few months of big decisions. Here's how we'll walk through it together, from our first chat to the day you get your keys, and after.</p></div></div>
       <ol className="steps">
         {STEPS.map(([w, h, p], i) => (
           <li key={i} className="step" data-i={i} style={{ "--i": i }}><span className="n">{i + 1}</span><small>{w}</small><h3>{h}</h3><p>{p}</p></li>
@@ -90,10 +98,10 @@ function Why() {
   return (
     <div className="glass wide why">
       <div className="why-l">
-        <Eyebrow lvl="LEVEL 05">WHY WORK WITH TJ</Eyebrow>
+        <Eyebrow>WHY WORK WITH TJ</Eyebrow>
         <h2>Straight answers, fast replies</h2>
         <p className="lede">What clients count on me for:</p>
-        <ul className="plaques">{CHIPS.map(c => <li key={c}>{c}</li>)}</ul>
+        <ul className="plaques">{CHIPS.map(c => <li key={c}><Icon k={c} /><span>{c}</span></li>)}</ul>
       </div>
       <div className="why-r">
         {REVIEWS.map(([q, who], i) => (
@@ -120,7 +128,7 @@ function Door({ href, img, badge, time, title, text, go, cls, pixel }) {
 function Start() {
   return (
     <div className="glass wide">
-      <div className="head"><div><Eyebrow lvl="LEVEL 04">START HERE</Eyebrow><h2>Two ways to get started</h2><p className="lede">No property jargon. No hard sell.</p></div></div>
+      <div className="head"><div><Eyebrow>START HERE</Eyebrow><h2>Two ways to get started</h2><p className="lede">No property jargon. No hard sell.</p></div></div>
       <div className="doors">
         <Door cls="d1" href="/solanogrand" img="/tj/solano-grand.jpg" badge="New EC · Q4 2026" time="⏱ 45 sec" title="Solano Grand" text="The next EC launch in the west, about 5 minutes' walk to Jelapang LRT. Answer a few quick questions and see if it fits your budget and plans." go="Take the EC Fit Check" />
         <Door cls="d2" href="/huathappens" img="/tj/huathappens-scene.png" pixel badge="🎮 Free game" time="Leaderboard" title="Huat Happens?" text="A Singapore property life game. Buy, sell, hold or rent your way to retirement with real HDB, CPF, ABSD and SSD rules. How rich can you retire?" go="Play now" />
@@ -159,7 +167,7 @@ function Book() {
           </div></div>
       </div>
       <div className="book-r">
-        <Eyebrow lvl="LEVEL 03">FREE E-BOOK · DIGITAL EDITION</Eyebrow>
+        <Eyebrow>FREE E-BOOK · DIGITAL EDITION</Eyebrow>
         <h2>Get your <em>free</em> seller's checklist</h2>
         <p className="lede">Selling your flat? Every step from Intent to Sell to moving day, on one page you can tick off.</p>
         <ul className="learn"><li>Selling your flat: 7 steps</li><li>After the sale: 7 steps</li><li>Moving: 6 steps</li></ul>
@@ -193,7 +201,7 @@ function Tiktok() {
   return (
     <div className="glass wide studio">
       <div className="studio-l">
-        <Eyebrow lvl="LEVEL 02">ON TIKTOK</Eyebrow>
+        <Eyebrow>ON TIKTOK</Eyebrow>
         <h2>Property, explained in 60 seconds</h2>
         <p className="lede">Money maths, new launches and HDB-to-EC upgrade numbers, in plain English.</p>
         <div className="onair"><span className="rec" />@asktjchew</div>
@@ -211,7 +219,7 @@ function Tiktok() {
 function Ground() {
   return (
     <div className="glass ground">
-      <Eyebrow lvl="GROUND FLOOR">GOT A PROPERTY QUESTION?</Eyebrow>
+      <Eyebrow>Got a property question?</Eyebrow>
       <p className="quote">Every property journey starts somewhere.</p>
       <h2>Let's work out your next move.</h2>
       <div className="cta">

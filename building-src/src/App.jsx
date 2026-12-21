@@ -8,7 +8,8 @@ import { WA } from "./data";
 const Scene = lazy(() => import("./Scene"));
 const hasGL = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
 const q = new URLSearchParams(location.search);
-S.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || q.has("calm");
+S.reduced = q.has("calm"); // the OS setting only softens autonomous motion (see styles.css); camera follows the scroll smoothly either way
+S.osReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 S.mobile = matchMedia("(max-width: 760px)").matches || q.has("mobile");
 S.lowPower = S.mobile || q.has("lite");
 const gl = hasGL() && !q.has("static");

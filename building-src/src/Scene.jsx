@@ -59,7 +59,7 @@ function Rig() {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
     scene.background = new THREE.Color("#2a2030"); scene.fog = new THREE.Fog(FOG, 45, 300);
     const mv = e => { mouse.current.x = (e.clientX / innerWidth - 0.5) * 2; mouse.current.y = (e.clientY / innerHeight - 0.5) * 2; };
-    if (!S.mobile && !S.reduced) addEventListener("pointermove", mv);
+    if (!S.mobile && !S.reduced && !S.osReduced) addEventListener("pointermove", mv);
     window.__gl = gl; S.ready = true; document.documentElement.classList.add("gl-ready");
     return () => removeEventListener("pointermove", mv);
   }, [gl, scene]);
@@ -77,7 +77,7 @@ function Rig() {
     // dolly back a little while travelling between floors (never on the stops)
     const travel = Math.sin(Math.PI * Math.min(Math.max(t, 0), 1)); d *= 1 + 0.16 * travel * travel;
     const visH = 2 * d * th;
-    const drift = S.reduced ? 0 : Math.sin(S.p * 9) * 0.35;
+    const drift = S.reduced || S.osReduced ? 0 : Math.sin(S.p * 9) * 0.35;
     const px = S.mobile ? Math.sin(S.f * 2.2) * 1.4 : m.sx * 0.6 + drift;
     const py = S.mobile ? 0 : -m.sy * 0.18;
     // on phones the content sheet covers the lower half: push the floor up the screen
@@ -106,7 +106,7 @@ export default function Scene() {
     <Canvas
       className="stage"
       shadows={!lowPower}
-      dpr={[1, S.mobile ? 1.5 : 1.75]}
+      dpr={[1, S.mobile ? 1.5 : 1.5]}
       camera={{ fov: 32, near: 0.5, far: 900, position: [0, ROOF + 1.7, 20] }}
       gl={{ antialias: !lowPower, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.1 }}
       onCreated={({ gl }) => { gl.shadowMap.type = THREE.PCFSoftShadowMap; }}
@@ -129,6 +129,6 @@ function SunWithShadow() {
     l.current.position.set(-9, y + 9, 22); l.current.target.position.set(0, y - 1, 0); l.current.target.updateMatrixWorld();
   });
   return (
-    <directionalLight ref={l} color="#ffe0bd" intensity={0.9} castShadow={!S.lowPower} shadow-mapSize={[2048, 2048]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-camera-near={1} shadow-camera-far={70} shadow-bias={-0.0004} shadow-normalBias={0.03} />
+    <directionalLight ref={l} color="#ffe0bd" intensity={0.9} castShadow={!S.lowPower} shadow-mapSize={[1024, 1024]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-camera-near={1} shadow-camera-far={70} shadow-bias={-0.0004} shadow-normalBias={0.03} />
   );
 }

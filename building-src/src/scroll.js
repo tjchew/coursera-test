@@ -5,7 +5,7 @@ import { S, emit } from "./store";
 import { STOPS } from "./geo";
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-export const DW = 0.27; // share of each side of a stop where the camera rests and the content is fully readable
+export const DW = 0.2; // share of each side of a stop where the camera rests and the content is fully readable
 const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * x * (x * (x * 6 - 15) + 10); };
 const seg = STOPS.slice(1).map(s => s.w);
 const totalW = seg.reduce((a, b) => a + b, 0);
@@ -30,7 +30,7 @@ export function goToStop(i) {
 
 export function initScroll({ spacer, panels, root }) {
   const vh = () => innerHeight;
-  const L = () => (S.mobile ? 1.2 : 1.35);
+  const L = () => (S.mobile ? 1.0 : 1.1);
   const size = () => { spacer.style.height = (totalW * L() * vh() + vh()) + "px"; };
   size(); ScrollTrigger.config({ ignoreMobileResize: true });
   const st = ScrollTrigger.create({ trigger: spacer, start: "top top", end: "bottom bottom", onUpdate: self => { S.target = self.progress; } });
@@ -41,7 +41,7 @@ export function initScroll({ spacer, panels, root }) {
   let last = -1, lastStep = -1;
   const tick = (time, dtms) => {
     const dt = Math.min(dtms / 1000, 0.1);
-    S.p = S.reduced ? S.target : S.p + (S.target - S.p) * (1 - Math.exp(-dt * 6.5));
+    S.p = S.reduced ? S.target : S.p + (S.target - S.p) * (1 - Math.exp(-dt * 4.2));
     if (Math.abs(S.p - S.target) < 0.00005) S.p = S.target;
     const { f, g } = pos(S.p);
     S.f = f; S.g = g;
@@ -58,7 +58,7 @@ export function initScroll({ spacer, panels, root }) {
     if (step !== lastStep) { lastStep = step; root.style.setProperty("--step", step); root.dataset.step = step; }
     root.style.setProperty("--p", S.p.toFixed(4));
   };
-  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0); gsap.ticker.add(tick);
   S.slotVisited = 0;
   return () => { gsap.ticker.remove(tick); st.kill(); };
 }
