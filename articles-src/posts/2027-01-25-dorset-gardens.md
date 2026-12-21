@@ -11,7 +11,7 @@ keywords: Dorset Gardens, Dorset Road, Farrer Park condo, D8 new launch, UOL new
 cover: img/dorset-gardens-cover.jpg
 cover_alt: Map of Farrer Park showing the Dorset Road site, Farrer Park MRT and Piccadilly Grand
 cover_credit: "Map data © OpenStreetMap contributors (ODbL). Cover photo to be supplied."
-status: draft
+status: published
 ---
 
 Nine developers bid for the Dorset Road site, and the top three bids landed within **1.8%** of each other.[^1] When that many developers agree on the land, the interesting question moves to the buyers: do they agree on the price?
