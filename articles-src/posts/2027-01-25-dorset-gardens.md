@@ -6,7 +6,7 @@ date: 2027-01-25
 category: New launch
 project: Dorset Gardens
 description: "Nine developers bid for the Dorset Road site and the top three landed within 1.8% of each other. We estimate the average launch price at S$2,900 to S$2,950 psf, about S$450 above what Piccadilly Grand resells for today."
-seo_description: "Dorset Gardens (Farrer Park, D8): about 428 homes by UOL, Singapore Land Group and Kheng Leong. Land at S$1,338 psf ppr, estimated launch prices, comparison with Piccadilly Grand, schools within 1km."
+seo_description: "Dorset Gardens (Farrer Park, D8): 425 homes by UOL, Singapore Land Group and Kheng Leong. Land at S$1,338 psf ppr, estimated launch prices, comparison with Piccadilly Grand, schools within 1km."
 keywords: Dorset Gardens, Dorset Road, Farrer Park condo, D8 new launch, UOL new launch, RCR new launch, Piccadilly Grand
 cover: img/dorset-gardens-cover.jpg
 cover_alt: Map of Farrer Park showing the Dorset Road site, Farrer Park MRT and Piccadilly Grand
@@ -22,9 +22,9 @@ By the end of this article, you will have a launch price range, a walk-away pric
 
 ::: stats
 S$524m | Land price, the highest of nine bids
-About 428 | Homes in two towers of 27 to 28 storeys
+425 | Homes in two towers of 28 storeys
 S$1,338 | Land cost, psf ppr
-1H 2027 | Launch target, dates to be confirmed
+Mar 2027 | Target preview, dates to be confirmed
 :::
 
 ::: score Provisional: price list not out yet. Scored on our S$2,925 psf estimate.
@@ -46,15 +46,16 @@ Holding and exit | 4 | No restriction on resale. Resale supply nearby from Picca
 | Location | Dorset Road, Farrer Park, District 8 (RCR)[^1][^3] |
 | Tenure | 99-year leasehold; lease start date to be confirmed[^1] |
 | Site area | 111,934 sq ft (10,399 sqm); maximum GFA about 391,775 sq ft (36,397 sqm), plot ratio 3.5[^2][^3] |
-| Size | About 428 homes in two towers of 27 to 28 storeys (figures differ between sources; to be confirmed)[^1][^2][^10] |
+| Size | 425 homes in two blocks of 28 storeys (preliminary)[^12] |
 | Unit types | To be confirmed. Unit mix and sizes are not out yet |
 | Nearest MRT | Farrer Park (NE8, North East Line)[^2][^3] |
 | Schools within 1km | Farrer Park Primary, St. Joseph's Institution Junior, Hong Wen School[^3] |
-| Launch | UOL targets 1H 2027. Dates to be confirmed[^2][^10] |
-| Estimated completion | Around 2030 (our estimate). No TOP date announced yet |
+| Launch | Target preview March 2027. Dates to be confirmed[^12] |
+| Estimated completion | 2Q 2030 (preliminary estimate)[^12] |
+| Architect and builder | P&T Consultants and United Tec Construction[^12] |
 | Prices | Price list not released |
 
-![Key dates for Dorset Gardens. Dates are our estimate; UOL has not announced them. TOP is also our estimate.](img/dorset-gardens-timeline.jpg)
+![Key dates for Dorset Gardens. Dates are our estimate; UOL has not announced them. TOP is the developer's preliminary estimate.](img/dorset-gardens-timeline.jpg)
 
 ![The Dorset Road site (orange) sits between Dorset Road and Farrer Park MRT. Map for illustration.[^11]](img/dorset-gardens-land-map.jpg)
 
@@ -75,6 +76,21 @@ SL Capital (9) | 1123 | S$1,123
 :::
 
 The tight top end tells you that several developers ran the numbers and landed on almost the same answer for what they could sell the homes for. UOL said the site was the only city-fringe site on the 2025 Confirmed List, at the edge of the Core Central Region.[^1] Scarcity, in other words, was part of the price.
+
+## The sites that came after paid more
+
+Dorset Road was the first sizable Farrer Park site in about four years.[^12] The Central Region sites sold since then cost more. Most of the RCR sites below are due to launch in 2027, so they are also Dorset Gardens' competition.[^12]
+
+::: bars RCR land sold in 2026, psf ppr | Every RCR site sold after Dorset Road paid S$77 to S$274 psf more | Tender results, with month of tender close. Dorset Gardens closed in Oct 2025.[^12]
+Dorset Gardens (Oct 2025) | 1338 | S$1,338 | c1
+Kallang Close (Apr 2026) | 1415 | S$1,415
+Tanjong Rhu Road (Feb 2026) | 1455 | S$1,455
+Berlayar Drive (Aug 2026) | 1515 | S$1,515
+Dover Drive (Mar 2026) | 1556 | S$1,556
+Lorong Puntong (Sep 2026) | 1612 | S$1,612
+:::
+
+Land is only part of a launch price, but developers who pay more for the next site will not price against Dorset Gardens' cheaper land. That is one reason we do not expect the launch to be cheap.
 
 ## What launches with similar land costs sold for
 
@@ -164,9 +180,9 @@ The rebuilt price is a ceiling, not a valuation. No one tears down a 2026 buildi
 
 **Scarcity.** UOL called it the only city-fringe site on the 2025 Confirmed List.[^1] Supply at this edge of the city is thin, which is part of what you are paying for.
 
-**Two tall towers.** The plan is two towers of 27 to 28 storeys, with about 428 homes.[^1][^2] Higher floors usually carry the premium. Low-floor units in the shadow of the other tower will not.
+**Two tall towers.** The plan is two blocks of 28 storeys, with 425 homes.[^12] Higher floors usually carry the premium. Low-floor units in the shadow of the other tower will not.
 
-**The wait.** Completion is around 2030 on our estimate. Piccadilly Grand is ready now.
+**The wait.** Completion is estimated for the second quarter of 2030.[^12] Piccadilly Grand is ready now.
 
 ## Who this may suit
 
@@ -189,6 +205,7 @@ By our measurement, three primary schools fall within 1km: Farrer Park Primary a
 
 - **Walk to the MRT, walk to a school.** Farrer Park MRT is about 250m from the centre of the site, and Farrer Park Primary is about 300m away without a ballot in 2026.[^3][^7]
 - **The land price is well supported.** Nine bids, with the top three within 1.8%.[^1] No one paid a premium out of enthusiasm.
+- **A developer that sells.** UOL's Thomson Reserve sold 1,143 of 1,268 units on its October 2026 launch weekend.[^12] That is a track record for the pace of sales, not for Dorset Gardens' price.
 - **The comparison is clean.** Piccadilly Grand is the same neighbourhood, the same MRT, and sold 77% on launch weekend in 2022.[^4]
 
 **What I would watch**
@@ -212,5 +229,6 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 7. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band.
 8. Urban Redevelopment Authority, Circular URA/PB/2022/09, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
 9. Singapore Land Authority's leasehold table, based on Bala's table. About 95% of freehold value at 94 years, 96.0% at 99 years.
-10. 99.co, Dorset Gardens project page: [99.co](https://www.99.co/singapore/condos-apartments/dorset-gardens). Units, towers, launch quarter (2027-Q1 listed; 1H 2027 in the description).
+10. 99.co, Dorset Gardens project page: [99.co](https://www.99.co/singapore/condos-apartments/dorset-gardens). Listing details.
 11. OpenStreetMap (© OpenStreetMap contributors, ODbL): site and station locations.
+12. Developer's preliminary project information (27 Nov 2026; subject to change). Units, blocks, TOP, architect and builder, target preview, 2026 Central Region land prices and Thomson Reserve sales.

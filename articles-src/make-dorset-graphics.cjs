@@ -8,11 +8,11 @@ const map = "data:image/jpeg;base64," + fs.readFileSync(process.argv[2]).toStrin
 const calendar = () => {
   const W = 1200, H = 1000;
   const dows = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-  // April 2027 starts on a Thursday
+  // March 2027 starts on a Monday
   const cells = [];
-  for (let i = 0; i < 4; i++) cells.push("");
-  for (let d = 1; d <= 30; d++) cells.push(d);
-  const cls = d => d >= 3 && d <= 13 ? "pv" : d >= 14 && d <= 16 ? "cl" : d === 17 ? "bk" : "";
+  for (let i = 0; i < 1; i++) cells.push("");
+  for (let d = 1; d <= 31; d++) cells.push(d);
+  const cls = d => d >= 6 && d <= 16 ? "pv" : d >= 17 && d <= 19 ? "cl" : d === 20 ? "bk" : "";
   const grid = cells.map(d => `<div class="c ${d ? cls(d) : ""}">${d || ""}</div>`).join("");
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:#e6f0fb;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#10264d;position:relative}
@@ -33,17 +33,17 @@ h1{position:absolute;left:48px;top:34px;margin:0;font-size:44px;font-weight:800;
 .a small{display:block;font-size:15px;color:#6d82a3}.a b{display:block;font-size:24px;margin:2px 0}.a span{font-size:16px;color:#456089}
 .src{position:absolute;left:48px;right:48px;bottom:30px;margin:0;font-size:15px;color:#6d82a3}
 </style></head><body>
-<h1>Dorset Gardens: key dates</h1><p class="sub">Our estimate. UOL targets 1H 2027 and has not announced dates.</p>
-<div class="card"><h2>April 2027</h2><div class="g">${dows.map(d => `<div class="dw">${d}</div>`).join("")}${grid}</div></div>
+<h1>Dorset Gardens: key dates</h1><p class="sub">Our estimate. The developer's target is a March 2027 preview.</p>
+<div class="card"><h2>March 2027</h2><div class="g">${dows.map(d => `<div class="dw">${d}</div>`).join("")}${grid}</div></div>
 <div class="leg">
-<div class="l"><i style="background:#9cc3f0"></i><div><b>Preview</b><span>Sat 3 to Tue 13 Apr 2027</span></div></div>
-<div class="l"><i style="background:#d6e6f8"></i><div><b>Showflat closed</b><span>Wed 14 to Fri 16 Apr 2027</span></div></div>
-<div class="l"><i style="background:#0f4fb3"></i><div><b>Booking day</b><span>Sat 17 Apr 2027</span></div></div>
+<div class="l"><i style="background:#9cc3f0"></i><div><b>Preview</b><span>Sat 6 to Tue 16 Mar 2027</span></div></div>
+<div class="l"><i style="background:#d6e6f8"></i><div><b>Showflat closed</b><span>Wed 17 to Fri 19 Mar 2027</span></div></div>
+<div class="l"><i style="background:#0f4fb3"></i><div><b>Booking day</b><span>Sat 20 Mar 2027</span></div></div>
 </div>
 <div class="after"><p>AFTER YOU BUY</p><div class="row">
-<div class="a"><small>Around 2030 (our estimate)</small><b>TOP and keys</b><span>No TOP date announced yet</span></div>
+<div class="a"><small>2Q 2030 (developer's estimate)</small><b>TOP and keys</b><span>Preliminary, subject to change</span></div>
 </div></div>
-<p class="src">Preview and booking dates are our estimate from the usual launch pattern (preview of about 10 days, showflat closed on the days before booking, booking on a Saturday). TOP is our estimate.</p>
+<p class="src">Preview and booking dates are our estimate from the usual launch pattern (preview of about 10 days, showflat closed on the days before booking, booking on a Saturday). TOP is the developer's preliminary estimate.</p>
 </body></html>`;
   return { W, H, html };
 };
@@ -62,7 +62,7 @@ h1{font-size:84px;line-height:1.02;margin:0 0 26px;font-weight:800;letter-spacin
 .f b{display:block;font-size:34px}.f span{font-size:18px;color:#cfdcf2}
 </style></head><body>
 <div class="t"><p class="k">FARRER PARK · DISTRICT 8</p><h1>Dorset Gardens:<br>S$450 psf above<br>Piccadilly Grand?</h1><p class="s">Nine developers agreed on the land. Will buyers agree on the price?</p></div>
-<div class="f"><div><b>S$1,338</b><span>land cost, psf ppr</span></div><div><b>S$2,900 to 2,950</b><span>our average estimate, psf</span></div><div><b>About 428</b><span>homes</span></div></div>
+<div class="f"><div><b>S$1,338</b><span>land cost, psf ppr</span></div><div><b>S$2,900 to 2,950</b><span>our average estimate, psf</span></div><div><b>425</b><span>homes</span></div></div>
 </body></html>`;
   return { W, H, html };
 };

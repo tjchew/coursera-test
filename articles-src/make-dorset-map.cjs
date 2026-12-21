@@ -25,7 +25,7 @@ svg{position:absolute;inset:0}
 <circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#3db8ff" stroke="#fff" stroke-width="3"/></svg>
 <div class="lab" style="left:${t[0] + 18}px;top:${t[1] - 16}px">Farrer Park MRT (NE8)</div>
 <div class="lab" style="left:${p[0] + 16}px;top:${p[1] - 14}px">Piccadilly Grand</div>
-<div class="card"><b>Dorset Road site</b><span>Sold Oct 2025 at S$1,338 psf ppr · about 428 homes</span></div>
+<div class="card"><b>Dorset Road site</b><span>Sold Oct 2025 at S$1,338 psf ppr · 425 homes</span></div>
 <div class="n">▲<br>N</div><div class="att">Map data © OpenStreetMap contributors (ODbL). Site position approximate.</div></body></html>`;
   const pg2 = await b.newPage({ viewport: { width: W, height: H } });
   await pg2.setContent(html); await pg2.waitForTimeout(300);
