@@ -83,11 +83,25 @@ The price index through the first three quarters rose about **2.8%**.[^7] The fo
 
 [TBC 1 Jan: two or three sentences on which region moved most, and whether Thomson Reserve's October sales show up in the OCR figure.]
 
+## Our forecast for 2027
+
+We estimate private home prices to rise about **2% to 3%** in 2027, a little slower than 2026's **[TBC 1 Jan]%**.
+
+::: key What sits behind the estimate
+- **More to choose from.** About **14,800** launches are expected, against **6,825** in the first eleven months of 2026.[^8][^1]
+- **A firm floor.** Developers who paid today's land prices cannot sell below land plus construction cost without losing money.
+- **More completions.** About **8,900** private homes complete in 2027, up from about **7,800** in 2026, which can soften rents.[^8]
+- **Suburbs cool the most.** The OCR rose fastest in 2026, and it is where most 2027 launches sit.[^8][^7]
+~ Our own estimate, not a forecast by URA or any developer. We will revisit it when the first 2027 launches report their sales.
+:::
+
+The risk to this estimate is on the upside if launches sell out quickly, and on the downside if several OCR projects compete for the same buyers in the same months. [TBC 1 Jan: revisit the range once the flash figure is in.]
+
 ## What it means for the January and February launches
 
 Thin stock does not guarantee higher prices. It does mean developers launching in early 2027 are not carrying a heavy unsold pile from the year before.
 
-We feel that is why launch prices for the next batch are unlikely to be cut. If you are comparing, read our [seven launches by March 2027](/articles/upcoming-new-launches-2027/) for the calendar, and the [2026 review and 2027 outlook](/articles/property-market-2026-review-2027-outlook/) for why we estimate prices rising about 2% to 3% this year.
+We feel that is why launch prices for the next batch are unlikely to be cut. If you are comparing, read our [seven launches by March 2027](/articles/upcoming-new-launches-2027/) for the calendar, and the [2026 review and 2027 outlook](/articles/property-market-2026-review-2027-outlook/) for the full reasoning behind the 2% to 3% estimate.
 
 It also helps to know what you are paying over resale. The [new-launch premium](/articles/new-launch-premium/) is still about 45%.
 
