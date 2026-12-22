@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TJ Chew tower ride</title>
+<meta name="claude:search" content="A scroll-driven homepage for a Singapore property agent, set in a rendered tower by the bay. Scrolling rides a lift from a sunrise rooftop billboard down eight floors to a lobby at dusk. Each floor has one card: articles, approach, reviews, tools, a free checklist form, TikTok and contact buttons. A floor panel jumps to any floor, similar to an Apple product scroll page.">
+<meta name="description" content="TJ Chew, Singapore property agent (@asktjchew). Ride the lift down, floor by floor: articles, how I work, reviews, the EC Fit Check, Huat Happens?, a free seller's checklist and TikTok.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff6ec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="tower.css">
+</head>
+<body>
+<a class="skip" href="#articles">Skip to content</a>
+
+<div id="stage" aria-hidden="true"><canvas id="film"></canvas></div>
+
+<header class="bar">
+  <a class="logo" href="#roof">TJ <span>Chew</span></a>
+  <nav aria-label="Sections">
+    <a href="#articles">Articles</a><a href="#approach">My approach</a><a href="#reviews">Reviews</a><a href="#start">Start here</a><a href="#checklist">Free checklist</a><a href="#tiktok">TikTok</a>
+  </nav>
+  <a class="plain" href="/">Skip the ride</a>
+  <a class="btn wa sm" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp me</a>
+</header>
+
+<nav id="lift" aria-label="Lift: go to a floor"></nav>
+
+<main>
+<section id="roof" data-floor="R" data-name="Rooftop">
+  <!-- Laid exactly over the billboard in the render, so its text stays sharp and clickable. On phones it becomes a normal card. -->
+  <div id="board">
+    <div class="copy">
+      <span class="pill"><i></i>@ASKTJCHEW</span>
+      <h1>Hi, I'm <em>TJ.</em></h1>
+      <p>I help <b>upgraders, first-time buyers, investors and sellers</b> make their next property move with clear numbers, not sales talk. I break down the CPF, loan and timeline maths in plain English, then negotiate hard for you from the first viewing to key collection.</p>
+      <div class="row"><a class="btn wa" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp TJ</a><a class="btn white" href="tel:+6591805759">9180 5759</a></div>
+      <div class="stats">
+        <button type="button" data-pop="transactions" style="--c:#7b5cff"><b data-stat="transactions">161</b><span>transactions<br>(past 2 years)</span></button>
+        <button type="button" data-pop="awards" style="--c:#e0195f"><b data-stat="awards">36</b><span>awards</span></button>
+        <button type="button" data-pop="trainings" style="--c:#0f8fd6"><b data-stat="trainings">77</b><span>trainings<br>attended</span></button>
+      </div>
+    </div>
+    <div class="disc" aria-hidden="true"></div>
+    <img class="me" src="img/tj-diecut.webp" alt="TJ Chew, smiling, in a black denim jacket" width="700" height="1070">
+  </div>
+  <a class="ride" href="#articles">Take the lift down <span aria-hidden="true">↓</span></a>
+</section>
+
+<section id="articles" data-floor="7" data-name="Articles"><div class="card">
+  <h2>Singapore property, explained straight</h2>
+  <p class="lede">Plain-English breakdowns of new launches, resale homes and the market, with the numbers that matter.</p>
+  <form class="search" action="/articles/" method="get" role="search"><input id="q" type="search" name="q" placeholder="Search articles, e.g. Lorong Chuan" aria-label="Search articles"><button class="btn ink sm">Search</button></form>
+  <div id="posts"></div>
+  <a class="btn white" href="/articles/">See all articles</a>
+</div></section>
+
+<section id="approach" data-floor="6" data-name="My approach"><div class="card">
+  <h2>Your property journey, with me beside you</h2>
+  <p class="lede">Buying or upgrading is a few months of big decisions. Here's how we'll walk through it together, from our first chat to the day you get your keys, and after.</p>
+  <div id="steps"></div>
+  <div class="note"><p><b>We check in, even when you're not buying.</b> New baby, new job, loan lock-in ending? We sit down, rerun the numbers and adjust the plan.</p><a class="btn white" href="https://wa.me/6591805759" target="_blank" rel="noopener">Start my journey</a></div>
+</div></section>
+
+<section id="reviews" data-floor="5" data-name="Reviews"><div class="card">
+  <h2>Straight answers, fast replies</h2>
+  <p class="lede">What clients count on me for:</p>
+  <ul class="chips"><li>Effective negotiation</li><li>High responsiveness</li><li>Local market knowledge</li><li>Attention to detail</li><li>Problem-solving</li></ul>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Very professional, responsive, and knowledgeable about the entire process. From viewing to completion, everything was handled smoothly.</blockquote><figcaption>Shin, resale HDB</figcaption></figure>
+  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Patiently guiding us throughout the entire process. Will definitely recommend to my friends.</blockquote><figcaption>TK, HDB purchase</figcaption></figure>
+</div></section>
+
+<section id="start" data-floor="4" data-name="Start here"><div class="card">
+  <h2>Two ways to get started</h2>
+  <p class="lede">No property jargon. No hard sell.</p>
+  <div class="doors">
+    <a href="/solanogrand"><img src="img/solano-grand.jpg" alt="" width="1000" height="435" loading="lazy"><small>New EC, 45 seconds</small><h3>Solano Grand</h3><p>The next EC launch in the west, about 5 minutes' walk to Jelapang LRT. Answer a few quick questions and see if it fits your budget and plans.</p><span class="btn ink sm">Take the EC Fit Check</span></a>
+    <a href="/huathappens"><img src="img/huathappens-scene.png" alt="" width="960" height="450" loading="lazy" class="pixel"><small>Free game with a leaderboard</small><h3>Huat Happens?</h3><p>A Singapore property life game. Buy, sell, hold or rent your way to retirement with real HDB, CPF, ABSD and SSD rules. How rich can you retire?</p><span class="btn ink sm">Play now</span></a>
+  </div>
+</div></section>
+
+<section id="checklist" data-floor="3" data-name="Free checklist"><div class="card">
+  <h2>Get your free seller's checklist</h2>
+  <p class="lede">Selling your flat? Every step from Intent to Sell to moving day, on one page you can tick off.</p>
+  <ul class="ticks"><li>Selling your flat: 7 steps</li><li>After the sale: 7 steps</li><li>Moving: 6 steps</li></ul>
+  <form id="lead" novalidate>
+    <input id="lead-name" type="text" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+    <input id="lead-mobile" type="tel" name="mobile" placeholder="Mobile, e.g. 9123 4567" autocomplete="tel" inputmode="tel" required aria-label="Mobile number">
+    <input id="lead-email" class="full" type="email" name="email" placeholder="Email" autocomplete="email" required aria-label="Email">
+    <div class="hp" aria-hidden="true"><input id="lead-company" type="text" name="company" tabindex="-1" autocomplete="off"></div>
+    <label class="full"><input id="lead-consent" type="checkbox" name="consent" value="yes" required><span>I agree that TJ Chew may collect, use and keep my name, mobile number and email to send me this checklist and to contact me about property matters by call, SMS, WhatsApp or email, in line with the Personal Data Protection Act. I can withdraw my consent at any time.</span></label>
+    <button class="btn hot full">Send me the free checklist</button>
+    <p class="msg full" role="alert"></p>
+  </form>
+  <div id="sent" role="status" hidden><h3>It's yours. Happy reading!</h3><p>Your download should start on its own. If it doesn't, tap below.</p><a class="btn hot" href="https://tjchew.github.io/coursera-test/downloads/sellers-checklist.pdf" target="_blank" rel="noopener">Download the PDF</a></div>
+</div></section>
+
+<section id="tiktok" data-floor="2" data-name="TikTok"><div class="card">
+  <h2>Property, explained in 60 seconds</h2>
+  <p class="lede">Money maths, new launches and HDB-to-EC upgrade numbers, in plain English.</p>
+  <p class="big">6M+ <span>views online</span></p>
+  <div id="tt"></div>
+  <a class="btn ink" href="https://www.tiktok.com/@asktjchew" target="_blank" rel="noopener">Follow @asktjchew on TikTok</a>
+</div></section>
+
+<section id="contact" data-floor="G" data-name="Lobby"><div class="card">
+  <h2>Let's work out your next move</h2>
+  <p class="lede">Every property journey starts somewhere. Send me your question and I'll reply on WhatsApp.</p>
+  <div class="row"><a class="btn wa" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp TJ</a><a class="btn white" href="tel:+6591805759">Call 9180 5759</a></div>
+  <nav class="soc" aria-label="Social links"><a href="https://instagram.com/asktjchew" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@asktjchew" target="_blank" rel="noopener">TikTok</a><a href="https://facebook.com/asktjchew" target="_blank" rel="noopener">Facebook</a><a href="https://linkedin.com/in/tj-chew" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <footer>TJ Chew, CEA Reg. R067711F<br>ERA Realty Network Pte Ltd, CEA Licence L3002382K</footer>
+  <a class="plain" href="#roof">Back to the rooftop</a>
+</div></section>
+</main>
+
+<div class="dock"><button type="button" id="dock-floor" aria-expanded="false" aria-controls="lift"><b>R</b><span>Rooftop</span></button><a class="btn wa" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp TJ</a></div>
+
+<dialog id="pop" aria-labelledby="pop-t"><button type="button" class="x" aria-label="Close">Close</button><p class="big" id="pop-n"></p><h3 id="pop-t"></h3><p id="pop-p"></p><p class="todo" id="pop-todo" hidden></p><a class="btn ink" href="https://91805759.eraagent.sg/" target="_blank" rel="noopener">See my agent profile</a></dialog>
+
+<script src="tower.js"></script>
+</body>
+</html>
