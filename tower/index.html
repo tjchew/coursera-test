@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>TJ Chew tower ride</title>
-<meta name="claude:search" content="A scroll-driven homepage for a Singapore property agent, set in a rendered tower by the bay. Scrolling rides a lift from a sunrise rooftop billboard down eight floors to a lobby at dusk. Each floor has one card: articles, approach, reviews, tools, a free checklist form, TikTok and contact buttons. A floor panel jumps to any floor, similar to an Apple product scroll page.">
+<meta name="claude:search" content="A scroll-driven homepage for a Singapore property agent, set in a rendered tower by the bay. It opens on the Singapore skyline, zooms in to a rooftop billboard, then a lift rides down to a lobby at dusk by scroll or by a next-level button. Each floor has one card: articles, a journey map, reviews and award photos, tools, a free checklist form, TikTok and contact buttons. A floor panel jumps to any floor, similar to an Apple product scroll page.">
 <meta name="description" content="TJ Chew, Singapore property agent (@asktjchew). Ride the lift down, floor by floor: articles, how I work, reviews, the EC Fit Check, Huat Happens?, a free seller's checklist and TikTok.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -41,35 +41,41 @@
         <button type="button" data-pop="transactions" style="--c:#7b5cff"><b data-stat="transactions">161</b><span>transactions<br>(past 2 years)</span></button>
         <button type="button" data-pop="awards" style="--c:#e0195f"><b data-stat="awards">36</b><span>awards</span></button>
         <button type="button" data-pop="trainings" style="--c:#0f8fd6"><b data-stat="trainings">77</b><span>trainings<br>attended</span></button>
+        <a href="#tiktok" style="--c:#c2500a"><b>6M+</b><span>views<br>online</span></a>
       </div>
     </div>
     <div class="disc" aria-hidden="true"></div>
     <img class="me" src="img/tj-diecut.webp" alt="TJ Chew, smiling, in a black denim jacket" width="700" height="1070">
   </div>
-  <a class="ride" href="#articles">Take the lift down <span aria-hidden="true">↓</span></a>
 </section>
 
 <section id="articles" data-floor="7" data-name="Articles"><div class="card">
   <h2>Singapore property, explained straight</h2>
-  <p class="lede">Plain-English breakdowns of new launches, resale homes and the market, with the numbers that matter.</p>
-  <form class="search" action="/articles/" method="get" role="search"><input id="q" type="search" name="q" placeholder="Search articles, e.g. Lorong Chuan" aria-label="Search articles"><button class="btn ink sm">Search</button></form>
+  <div class="split"><p class="lede">Plain-English breakdowns of new launches, resale homes and the market, with the numbers that matter.</p>
+  <form class="search" action="/articles/" method="get" role="search"><input id="q" type="search" name="q" placeholder="Search articles, e.g. Lorong Chuan" aria-label="Search articles"><button class="btn ink sm">Search</button></form></div>
   <div id="posts"></div>
   <a class="btn white" href="/articles/">See all articles</a>
 </div></section>
 
 <section id="approach" data-floor="6" data-name="My approach"><div class="card">
   <h2>Your property journey, with me beside you</h2>
-  <p class="lede">Buying or upgrading is a few months of big decisions. Here's how we'll walk through it together, from our first chat to the day you get your keys, and after.</p>
-  <div id="steps"></div>
+  <p class="lede">From our first chat to the day you get your keys, and after.</p>
+  <div class="road"><svg aria-hidden="true"><defs><linearGradient id="sun" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3d7f"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffc21f"/></linearGradient></defs><path class="line" stroke="url(#sun)"/><g class="heads"></g></svg><ol id="steps"></ol></div>
   <div class="note"><p><b>We check in, even when you're not buying.</b> New baby, new job, loan lock-in ending? We sit down, rerun the numbers and adjust the plan.</p><a class="btn white" href="https://wa.me/6591805759" target="_blank" rel="noopener">Start my journey</a></div>
 </div></section>
 
 <section id="reviews" data-floor="5" data-name="Reviews"><div class="card">
   <h2>Straight answers, fast replies</h2>
-  <p class="lede">What clients count on me for:</p>
-  <ul class="chips"><li>Effective negotiation</li><li>High responsiveness</li><li>Local market knowledge</li><li>Attention to detail</li><li>Problem-solving</li></ul>
-  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Very professional, responsive, and knowledgeable about the entire process. From viewing to completion, everything was handled smoothly.</blockquote><figcaption>Shin, resale HDB</figcaption></figure>
-  <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Patiently guiding us throughout the entire process. Will definitely recommend to my friends.</blockquote><figcaption>TK, HDB purchase</figcaption></figure>
+  <ul class="chips" aria-label="What clients count on me for"><li>Effective negotiation</li><li>High responsiveness</li><li>Local market knowledge</li><li>Attention to detail</li><li>Problem-solving</li></ul>
+  <div class="quotes">
+    <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Very professional, responsive, and knowledgeable about the entire process. From viewing to completion, everything was handled smoothly.</blockquote><figcaption>Shin, resale HDB</figcaption></figure>
+    <figure><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Patiently guiding us throughout the entire process. Will definitely recommend to my friends.</blockquote><figcaption>TK, HDB purchase</figcaption></figure>
+  </div>
+  <ul class="wall" aria-label="Awards">
+    <li><img src="img/award-young.jpg" alt="TJ on stage holding a trophy and flowers" width="900" height="720" loading="lazy"><span>Top 200 YoungERA of the Year 2025</span></li>
+    <li><img src="img/award-top300.jpg" alt="TJ on stage holding a framed award and flowers" width="900" height="720" loading="lazy"><span>Top 300 Achievers of the Year 2025</span></li>
+    <li><img src="img/award-trainer.jpg" alt="TJ on stage receiving a trophy" width="900" height="720" loading="lazy"><span>Top Trainer 2025, Digital Marketing</span></li>
+  </ul>
 </div></section>
 
 <section id="start" data-floor="4" data-name="Start here"><div class="card">
@@ -81,7 +87,18 @@
   </div>
 </div></section>
 
-<section id="checklist" data-floor="3" data-name="Free checklist"><div class="card">
+<section id="checklist" data-floor="3" data-name="Free checklist"><div class="card two">
+  <!-- The rotating book from the live homepage (cloudflare/home-page.js) -->
+  <div class="fb-stage" aria-hidden="true"><div class="fb-orbit"></div><div class="fb-disc"></div><div class="fb-shadow"></div>
+<div class="fb-book">
+<div class="fb-face fb-front"><div class="fb-c-top"><div class="fb-c-meta"><span>THE SELLER'S CHECKLIST</span><b>E-BOOK</b></div><div class="fb-c-title"><strong>The</strong><br>Seller's<br>Checklist<i></i></div></div>
+<div class="fb-c-bot"><div class="fb-c-sub">Sell, settle,<br>move.</div><div class="fb-c-foot"><span>BY TJ CHEW</span><span>FREE E-BOOK</span></div></div></div>
+<div class="fb-face fb-back"><h4>Inside</h4><ul><li>Selling your flat: 7 steps</li><li>After the sale: 7 steps</li><li>Moving: 6 steps</li><li>From Intent to Sell to moving day</li></ul></div>
+<div class="fb-face fb-spine"><span>THE SELLER'S CHECKLIST · TJ CHEW</span></div>
+<div class="fb-face fb-pages"></div><div class="fb-face fb-top"></div>
+<div class="fb-tag">Free<br>check-<br>list</div>
+</div></div>
+  <div class="side">
   <h2>Get your free seller's checklist</h2>
   <p class="lede">Selling your flat? Every step from Intent to Sell to moving day, on one page you can tick off.</p>
   <ul class="ticks"><li>Selling your flat: 7 steps</li><li>After the sale: 7 steps</li><li>Moving: 6 steps</li></ul>
@@ -95,14 +112,13 @@
     <p class="msg full" role="alert"></p>
   </form>
   <div id="sent" role="status" hidden><h3>It's yours. Happy reading!</h3><p>Your download should start on its own. If it doesn't, tap below.</p><a class="btn hot" href="https://tjchew.github.io/coursera-test/downloads/sellers-checklist.pdf" target="_blank" rel="noopener">Download the PDF</a></div>
+  </div>
 </div></section>
 
 <section id="tiktok" data-floor="2" data-name="TikTok"><div class="card">
-  <h2>Property, explained in 60 seconds</h2>
-  <p class="lede">Money maths, new launches and HDB-to-EC upgrade numbers, in plain English.</p>
-  <p class="big">6M+ <span>views online</span></p>
-  <div id="tt"></div>
-  <a class="btn ink" href="https://www.tiktok.com/@asktjchew" target="_blank" rel="noopener">Follow @asktjchew on TikTok</a>
+  <div class="split"><div><h2>Property, explained in 60 seconds</h2><p class="lede">Money maths, new launches and HDB-to-EC upgrade numbers, in plain English.</p></div><p class="big">6M+ <span>views online</span></p></div>
+  <div class="slider"><ul id="tt" tabindex="0" aria-label="Recent TikTok videos"></ul></div>
+  <div class="row"><a class="btn ink" href="https://www.tiktok.com/@asktjchew" target="_blank" rel="noopener">Follow @asktjchew on TikTok</a><span class="arrows"><button type="button" class="btn white" data-slide="-1" aria-label="Earlier videos in the row">←</button><button type="button" class="btn white" data-slide="1" aria-label="More videos">→</button></span></div>
 </div></section>
 
 <section id="contact" data-floor="G" data-name="Lobby"><div class="card">
@@ -111,13 +127,14 @@
   <div class="row"><a class="btn wa" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp TJ</a><a class="btn white" href="tel:+6591805759">Call 9180 5759</a></div>
   <nav class="soc" aria-label="Social links"><a href="https://instagram.com/asktjchew" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@asktjchew" target="_blank" rel="noopener">TikTok</a><a href="https://facebook.com/asktjchew" target="_blank" rel="noopener">Facebook</a><a href="https://linkedin.com/in/tj-chew" target="_blank" rel="noopener">LinkedIn</a></nav>
   <footer>TJ Chew, CEA Reg. R067711F<br>ERA Realty Network Pte Ltd, CEA Licence L3002382K</footer>
-  <a class="plain" href="#roof">Back to the rooftop</a>
 </div></section>
 </main>
 
-<div class="dock"><button type="button" id="dock-floor" aria-expanded="false" aria-controls="lift"><b>R</b><span>Rooftop</span></button><a class="btn wa" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp TJ</a></div>
+<div id="next"><button type="button" class="up" aria-label="Go up one level">↑</button><button type="button" class="down"></button></div>
 
-<dialog id="pop" aria-labelledby="pop-t"><button type="button" class="x" aria-label="Close">Close</button><p class="big" id="pop-n"></p><h3 id="pop-t"></h3><p id="pop-p"></p><p class="todo" id="pop-todo" hidden></p><a class="btn ink" href="https://91805759.eraagent.sg/" target="_blank" rel="noopener">See my agent profile</a></dialog>
+<div class="dock"><button type="button" id="dock-floor" aria-expanded="false" aria-controls="lift"><b>R</b><span>Rooftop</span></button><button type="button" id="dock-next" aria-label="Down one level">↓</button><a class="btn wa" href="https://wa.me/6591805759" target="_blank" rel="noopener">WhatsApp TJ</a></div>
+
+<dialog id="pop" aria-labelledby="pop-t"><button type="button" class="x" aria-label="Close">Close</button><p class="big" id="pop-n"></p><h3 id="pop-t"></h3><p id="pop-p"></p><div id="pop-pics"></div><p class="todo" id="pop-todo" hidden></p><a class="btn ink" href="https://91805759.eraagent.sg/" target="_blank" rel="noopener">See my agent profile</a></dialog>
 
 <script src="tower.js"></script>
 </body>
