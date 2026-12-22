@@ -80,7 +80,7 @@ function measure() {
   const vh = innerHeight;
   // A floor holds still while its card is on screen; the lift moves in the gaps.
   marks = floors.map(s => { const y = s.offsetTop, h = s.offsetHeight, lead = tall ? vh * .12 : vh * .08; return [y - lead, Math.max(y + lead, y + h - vh * (tall ? .7 : .92))]; });
-  marks[0][0] = 0; drawn = ""; scroll();
+  marks[0][0] = 0; marks[7][0] = Math.min(marks[7][0], root.scrollHeight - vh - 30); drawn = ""; scroll();
 }
 function fit(im, k) { // cover the stage, keeping the chosen part in view
   const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
