@@ -64,12 +64,12 @@ const setFloor = i => {
 };
 // One press moves one level. The scroll is animated here so the lift ride can be seen on the way.
 const down = $("#next .down"), up = $("#next .up"), dockNext = $("#dock-next");
-let riding = 0;
-const stopRide = () => { cancelAnimationFrame(riding); riding = 0; };
+let riding = 0, glide = 0, quiet = 0;
+const stopRide = () => { cancelAnimationFrame(riding); riding = 0; root.classList.remove("riding"); };
 function rideTo(i) {
-  stopRide(); skipIntro();
+  stopRide(); skipIntro(); root.classList.add("riding");
   const from = scrollY, to = floors[i].offsetTop, far = Math.abs(i - here), t0 = performance.now(), ms = Math.min(3200, 1300 + 320 * Math.max(0, far - 1));
-  const done = () => { riding = 0; floors[i].focus({ preventScroll: true }); };
+  const done = () => { riding = 0; root.classList.remove("riding"); if (glide) { glide = 0; quiet = performance.now() + 500; } floors[i].focus({ preventScroll: true }); };
   if (calm) { scrollTo({ top: to, behavior: "instant" }); return done(); }
   const step = now => {
     const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
@@ -85,7 +85,16 @@ document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#"]'), i = a ? floors.findIndex(s => "#" + s.id === a.hash) : -1;
   if (i >= 0 && !e.ctrlKey && !e.metaKey) { e.preventDefault(); rideTo(i); }
 });
-for (const t of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(t, () => { if (riding) stopRide(); }, { passive: true, capture: true });
+for (const t of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(t, () => { if (riding && !(glide && t === "wheel")) stopRide(); }, { passive: true, capture: true });
+// On wide screens one scroll rides one level, and the rest of that flick is swallowed. Without this, scroll snapping pulls a mouse wheel back to the same floor.
+addEventListener("wheel", e => {
+  if (tall || e.ctrlKey || $("#pop").open || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  if ((riding && glide) || performance.now() < quiet) return e.preventDefault();
+  const dir = Math.sign(e.deltaY), r = floors[here].getBoundingClientRect(), to = here + dir;
+  if (dir > 0 ? r.bottom > innerHeight + 5 : r.top < -5) return; // a card taller than the window scrolls normally first
+  if (!floors[to]) return;
+  e.preventDefault(); rideTo(to); glide = 1;
+}, { passive: false });
 
 // ---------- opening shot: the bay at sunrise, then in to the billboard ----------
 let intro = null;
@@ -167,7 +176,7 @@ function measure() {
   root.classList.toggle("tall", tall);
   if (tall !== wasTall) { set = tall ? "m" : "d"; imgs = []; loadAll(); }
   const box = $("#stage").getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
-  W = box.width; H = box.height; film.width = W * dpr; film.height = H * dpr;
+  W = box.width; H = box.height; const fw = Math.round(W * dpr), fh = Math.round(H * dpr); if (film.width !== fw || film.height !== fh) { film.width = fw; film.height = fh; }
   const vh = innerHeight;
   // A floor holds still while its card is on screen; the lift moves in the gaps.
   marks = floors.map(s => { const y = s.offsetTop, h = s.offsetHeight, lead = tall ? vh * .12 : vh * .08; return [y - lead, Math.max(y + lead, y + h - vh * (tall ? .7 : .92))]; });
