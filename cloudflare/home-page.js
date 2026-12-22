@@ -7,7 +7,7 @@ import { EmailMessage } from "cloudflare:email";
 //         newlaunch.rsvp/robots.txt and newlaunch.rsvp/sitemap.xml (SEO, see below).
 // Rollback: point the newlaunch.rsvp/ route back to the "huathappens" Worker.
 const FEED = "https://tjchew.github.io/coursera-test/articles/index.json";
-const BUILD_ORIGIN = "https://tjchew.github.io/coursera-test/building/";
+const BUILD_ORIGIN = "https://tjchew.github.io/coursera-test/tower/";
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #articles .art-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
@@ -236,7 +236,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (url.pathname === "/sitemap.xml") return sitemap();
-    // /building = the 3D tower homepage preview (noindex). Static files live on GitHub Pages (building/); same lead form endpoint as the homepage.
+    // /building = the tower ride homepage preview (noindex). Static files live on GitHub Pages (tower/); same lead form endpoint as the homepage.
     if (url.pathname === "/building" || url.pathname.startsWith("/building/")) {
       if (url.pathname === "/building") return Response.redirect(url.origin + "/building/" + url.search, 302);
       if (request.method === "POST") return lead(request, env, ctx);
