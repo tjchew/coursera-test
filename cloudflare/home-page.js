@@ -257,7 +257,15 @@ export default {
       if (page) return new Response(request.method === "HEAD" ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" } });
     }
     const preview = /^\/(classic\/?|home-preview)$/.test(url.pathname);
-    if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
+    if (url.pathname !== "/" && !preview) {
+      // Everything else on the domain: try the huathappens Worker, then the Worker behind the domain itself
+      // (newlaunch-rsvp: the /solanogrand EC Fit Check and its /api). The catch-all route hid that one from 4 to 22 Dec 2026.
+      if (request.method === "GET" || request.method === "HEAD") {
+        const r = await env.SITE.fetch(request.clone());
+        if (r.status !== 404) return r;
+      }
+      return fetch(request);
+    }
     if (request.method === "POST") return lead(request, env, ctx); // no query string: Worker routes skip URLs that have one
     const up = new URL(request.url); up.pathname = "/";
     const res = await env.SITE.fetch(new Request(up.toString(), request));
