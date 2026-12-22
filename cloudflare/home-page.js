@@ -89,7 +89,6 @@ function section(posts) {
 const ROBOTS = `User-agent: *
 Allow: /
 Disallow: /home-preview
-Disallow: /building
 
 Sitemap: https://newlaunch.rsvp/sitemap.xml
 `;
@@ -231,21 +230,33 @@ async function lead(request, env, ctx) {
   } else console.log("LEAD (no LEAD_MAIL/LEAD_TO set)", JSON.stringify(row));
   return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
+async function tower() {
+  try {
+    const r = await fetch(BUILD_ORIGIN + "index.html", { cf: { cacheTtl: 120, cacheEverything: true } });
+    const html = r.ok ? await r.text() : "";
+    return html.includes('id="board"') ? html.replace(/(href|src)="(?=tower\.|img\/)/g, '$1="/building/') : "";
+  } catch { return ""; }
+}
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (url.pathname === "/sitemap.xml") return sitemap();
-    // /building = the tower ride homepage preview (noindex). Static files live on GitHub Pages (tower/); same lead form endpoint as the homepage.
-    if (url.pathname === "/building" || url.pathname.startsWith("/building/")) {
-      if (url.pathname === "/building") return Response.redirect(url.origin + "/building/" + url.search, 302);
+    // The homepage is the tower ride (tj approved, 22 Dec 2026). Its files live on GitHub Pages (tower/) and are served under /building/.
+    // The previous homepage stays at /classic (noindex) and is also what "/" falls back to if the tower page can't be fetched.
+    if (url.pathname.startsWith("/building")) {
       if (request.method === "POST") return lead(request, env, ctx);
-      const sub = url.pathname.slice("/building/".length) || "index.html";
+      const sub = url.pathname.slice("/building/".length);
+      if (!sub || sub === "index.html") return Response.redirect(url.origin + "/" + url.search, 302);
       const r = await fetch(BUILD_ORIGIN + sub, { cf: { cacheTtl: 120, cacheEverything: true } });
-      const h = new Headers(r.headers); h.set("x-robots-tag", "noindex"); h.set("cache-control", "public, max-age=120");
+      const h = new Headers(r.headers); h.set("cache-control", `public, max-age=${/^(frames|img)\//.test(sub) ? 3600 : 120}`);
       return new Response(r.body, { status: r.status, headers: h });
     }
-    const preview = url.pathname === "/home-preview";
+    if (url.pathname === "/" && request.method !== "POST") {
+      const page = await tower();
+      if (page) return new Response(request.method === "HEAD" ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" } });
+    }
+    const preview = /^\/(classic\/?|home-preview)$/.test(url.pathname);
     if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
     if (request.method === "POST") return lead(request, env, ctx); // no query string: Worker routes skip URLs that have one
     const up = new URL(request.url); up.pathname = "/";

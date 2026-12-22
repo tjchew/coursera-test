@@ -1,6 +1,7 @@
 // Tower ride. Scroll position picks a rendered frame; every section is ordinary HTML on top.
 // Frames: frames/d/001.webp (1600x900) for wide screens, frames/m/001.webp for phones. Made by make_frames.sh.
 {
+const BASE = new URL(".", document.currentScript.src).href; // the page itself may be served from another path (the homepage)
 const SETS = { d: 120, m: 60 };                 // frames per set, evenly spaced from rooftop (first) to lobby (last)
 const FOCUS = [.735, .56, .74, .68, .74, .7, .68, .66]; // which part of the picture a phone keeps, per floor (0 left, 1 right)
 // The render is lit like midday inside, so the time of day is graded on top: [multiply colour] per floor, sunrise to dusk.
@@ -15,9 +16,9 @@ root.classList.add("js");
 // ---------- content ----------
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const POSTS = [
-  { url: "/articles/upcoming-new-launches-2027/", cover: "img/new-launches-2027-cover.jpg", dateLabel: "21 December 2026", readMins: 14, title: "Seven new launches by March 2027, and the early birds see the fewest price lists" },
-  { url: "/articles/gls-1h2027-land-sales/", cover: "img/gls-1h2027-cover.jpg", dateLabel: "17 December 2026", readMins: 13, title: "4,760 more homes, and no discount in sight: what the 2027 land sales mean for 2028 condo prices" },
-  { url: "/articles/solano-grand/", cover: "img/solano-grand-cover.jpg", dateLabel: "14 December 2026", readMins: 21, title: "Solano Grand: Bukit Panjang waited 16 years for a new EC. Is it worth the wait?" }
+  { url: "/articles/upcoming-new-launches-2027/", cover: BASE + "img/new-launches-2027-cover.jpg", dateLabel: "21 December 2026", readMins: 14, title: "Seven new launches by March 2027, and the early birds see the fewest price lists" },
+  { url: "/articles/gls-1h2027-land-sales/", cover: BASE + "img/gls-1h2027-cover.jpg", dateLabel: "17 December 2026", readMins: 13, title: "4,760 more homes, and no discount in sight: what the 2027 land sales mean for 2028 condo prices" },
+  { url: "/articles/solano-grand/", cover: BASE + "img/solano-grand-cover.jpg", dateLabel: "14 December 2026", readMins: 21, title: "Solano Grand: Bukit Panjang waited 16 years for a new EC. Is it worth the wait?" }
 ];
 const STEPS = [ // [title, one line, icon drawn on a 24x24 grid]
   ["A coffee chat", "Your plans, your family, your timeline. I listen first. No showflat, no pitch.", "M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2.500M12 3v2.500"],
@@ -45,6 +46,8 @@ if (live) {
   fetch("https://tjchew.github.io/coursera-test/articles/index.json").then(r => r.json()).then(j => j.posts?.length && showPosts(j.posts)).catch(() => {});
   fetch("/tj/api/stats").then(r => r.json()).then(j => $$("[data-stat]").forEach(b => { if (j[b.dataset.stat]) b.textContent = j[b.dataset.stat]; })).catch(() => {});
 } else $$('a[href^="/"]').forEach(a => { a.href = site(a.getAttribute("href")); });
+
+if (location.hash === "#freebook") location.replace("#checklist"); // old homepage link
 
 // ---------- floors and lift panel ----------
 const floors = $$("main section"), lift = $("#lift"), dock = $("#dock-floor");
@@ -101,7 +104,7 @@ let intro = null;
 const skipIntro = () => { if (!intro) return; intro = null; document.body.classList.remove("intro"); drawn = ""; wake(); };
 async function playIntro() {
   if (calm || scrollY > 20 || location.hash) return;
-  const names = ["skyline", "floors", "roof", "roof-soft"], pics = names.map(n => { const im = new Image(); im.src = `img/${n}.webp`; return im; });
+  const names = ["skyline", "floors", "roof", "roof-soft"], pics = names.map(n => { const im = new Image(); im.src = `${BASE}img/${n}.webp`; return im; });
   intro = { pics, t: 0 }; document.body.classList.add("intro");
   const late = new Promise((_, no) => setTimeout(no, 5000));
   try { await Promise.race([Promise.all([...pics.map(p => p.decode()), load(0)]), late]); } catch { return skipIntro(); }
@@ -153,7 +156,7 @@ function drawRoad() {
 // ---------- film ----------
 const film = $("#film"), ctx = film.getContext("2d"), board = $("#board");
 let tall, W, H, dpr, marks = [], pos = 0, goal = 0, set, imgs = [], drawn = "", raf = 0;
-const file = i => `frames/${set}/${String(i + 1).padStart(3, "0")}.webp`;
+const file = i => `${BASE}frames/${set}/${String(i + 1).padStart(3, "0")}.webp`;
 function load(i) {
   if (imgs[i]) return imgs[i].ready;
   const im = new Image(); imgs[i] = im;
@@ -271,7 +274,7 @@ lead.onsubmit = e => {
 
 // ---------- TikTok slider: covers first, and TikTok's own player only after a tap ----------
 const tt = $("#tt"), profile = "https://www.tiktok.com/@asktjchew";
-tt.innerHTML = VIDEOS.map(([id, t]) => `<li><a href="${profile}/video/${id}" target="_blank" rel="noopener" data-id="${id}"><img src="img/tt/${id}.jpg" alt="" loading="lazy"><i aria-hidden="true"></i><b>${esc(t)}</b></a></li>`).join("");
+tt.innerHTML = VIDEOS.map(([id, t]) => `<li><a href="${profile}/video/${id}" target="_blank" rel="noopener" data-id="${id}"><img src="${BASE}img/tt/${id}.jpg" alt="" loading="lazy"><i aria-hidden="true"></i><b>${esc(t)}</b></a></li>`).join("");
 tt.onclick = e => {
   const a = e.target.closest("a[data-id]"); if (!a || !live) return; // the preview cannot load TikTok's player, so there it opens TikTok
   e.preventDefault(); $$("iframe", tt).forEach(f => f.remove());
