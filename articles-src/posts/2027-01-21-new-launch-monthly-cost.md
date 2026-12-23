@@ -10,7 +10,7 @@ keywords: progressive payment scheme, new launch condo payment schedule, BUC con
 cover: img/monthly-cost-cover.jpg
 cover_alt: Illustration of a staircase of payment steps rising towards a condominium tower, with the headline "Cash first. Instalments later."
 cover_credit: "Illustration: TJ Chew."
-status: draft
+status: published
 ---
 
 Book a S$2 million new launch and you may pay **no mortgage instalment for the first six months or so**. The bill that arrives instead is **S$569,600** in cash and CPF, before the bank has paid a cent.[^1][^2][^5]
