@@ -93,7 +93,7 @@ That is S$76,000 saved. Here is the other side of it.
 
 In our [new-launch premium article](/articles/new-launch-premium/), a new condo costs about **45% more** per square foot than an older one nearby.[^6] Put simply, a home that sells for about **S$1.38 million** as a resale would cost **S$2 million** as a new launch. The extra S$620,000 is what you pay to be the first owner.[^5][^6]
 
-Staging gives back S$76,000 of that. The illustration below shows the two side by side, and it follows the price on the slider.
+Staging gives back S$76,000 of that. The illustration below shows the two side by side.
 
 ::: calc premium
 :::

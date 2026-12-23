@@ -297,7 +297,7 @@ const rsl=el.querySelector("input[data-p=resale]");rsl.value=rs;el.querySelector
 const t=el.querySelector(".o-verdict");t.textContent=BV[b];t.style.color=BC[b];
 el.querySelector(".o-l1").innerHTML="The same home as a resale: <b>"+fk(rs)+"</b>. "+(price>=rs?"You pay <b>"+fk(price-rs)+"</b> extra to be the first owner.":"The new launch is <b>"+fk(rs-price)+"</b> cheaper than the resale.");
 el.querySelector(".o-l2").innerHTML="Past launches priced like this rose about <b>"+(g*100).toFixed(1)+"% a year</b>. After 10 years that is about <b>"+fk(v10)+"</b>"+(b>0?", which is <b>"+fk(best-v10)+"</b> less than a launch priced close to resale.":".")}
-if(mode==="premium"){const mx=price;const pct=v=>(v/mx*100).toFixed(1)+"%";
+if(mode==="premium"){const price=2000000,c=calc(price),mx=price;const pct=v=>(v/mx*100).toFixed(1)+"%";
 el.querySelector(".o-resale").textContent=fk(c.resale);el.querySelector(".o-new").textContent=fmt(price);el.querySelector(".o-prem").textContent=fk(c.prem);el.querySelector(".o-saved").textContent=fk(c.saved);el.querySelector(".o-left").textContent=fk(c.prem-c.saved);el.querySelector(".o-share").textContent=Math.round(c.saved/c.prem*100)+"%";
 el.querySelector(".k-res").style.height=pct(c.resale);el.querySelector(".k-sav").style.height=pct(c.saved);el.querySelector(".k-prem").style.height=pct(c.prem-c.saved);el.querySelector(".k-new").style.height="100%"}
 })}
@@ -313,11 +313,11 @@ function calcBlock(arg) {
 <div class="vd-track"><i class="z1"></i><i class="z2"></i><i class="z3"></i><b class="vd-m"></b></div><div class="vd-lbl"><span>New launch near or below resale</span><span>Far above resale</span></div>
 <div class="vd-card"><p class="vd-t o-verdict"></p><p class="o-l1"></p><p class="o-l2"></p></div>
 <figcaption>Yearly rise is the typical project in each group of 104 past private launches, from launch to today: under 24% over resale 2.7%, 24% to 39% 2.3%, 40% or more 1.7%. A pattern, not a rule, and not a forecast. Ten years is simple compounding, before costs.</figcaption></figure>`;
-  if (mode === "premium") return `<figure class="chart calc" data-mode="premium"><p class="eyebrow">Same home, two prices</p><p class="chart-c">What the new-launch premium looks like next to the interest staging saves</p>${slider}
+  if (mode === "premium") return `<figure class="chart calc" data-mode="premium"><p class="eyebrow">Same home, two prices</p><p class="chart-c">What the new-launch premium looks like next to the interest staging saves</p>
 <div class="pm"><div class="pm-col"><div class="pm-bar"><i class="k-res"></i></div><p><b class="o-resale"></b>A resale home of the same size, nearby</p></div>
 <div class="pm-col"><div class="pm-bar pm-new"><i class="k-res2"></i><i class="k-sav"></i><i class="k-prem"></i></div><p><b class="o-new"></b>The new launch</p></div></div>
 <div class="pm-leg"><p><span class="sw s-prem"></span>Extra you pay to be the first owner: <b class="o-prem"></b></p><p><span class="sw s-sav"></span>Interest staging saves you: <b class="o-saved"></b> (<span class="o-share"></span> of the extra)</p><p><span class="sw s-left"></span>Still extra after that: <b class="o-left"></b></p></div>
-<figcaption>If the 45% gap between new launch and nearby resale in our premium article holds for the project. ${note}</figcaption><span class="k-new" hidden></span></figure>`;
+<figcaption>S$2m new launch. If the 45% gap between new launch and nearby resale in our premium article holds for the project. ${note}</figcaption><span class="k-new" hidden></span></figure>`;
   return `<figure class="chart calc" data-mode="pay"><p class="eyebrow">Try your own price</p><p class="chart-c">Move the slider to see your ten payments</p>${slider}
 <div class="calc-st"><div><span>Cash and CPF before the first instalment</span><b class="o-cash"></b></div><div><span>Of which stamp duty</span><b class="o-bsd"></b></div><div><span>First monthly mortgage</span><b class="o-first"></b></div><div><span>Full monthly mortgage at legal completion</span><b class="o-full"></b></div></div>
 <div class="o-rows"></div><figcaption>${note}</figcaption></figure>
