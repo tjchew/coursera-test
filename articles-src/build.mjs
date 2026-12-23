@@ -272,7 +272,7 @@ const tdv = (txt, sortVal) => `<td data-v="${sortVal ?? ""}">${txt}</td>`;
 // Progressive payment calculator: `::: calc pay` (price slider, ten payments, monthly bill staircase)
 // and `::: calc premium` (live new-launch premium illustration). All calc blocks on a page share one price.
 const CALC_JS = String.raw`(()=>{if(window.__calcInit)return;window.__calcInit=1;
-const R=0.02/12,N=360,LTV=0.75,PREM=1.45;
+const R=0.02/12,N=360,LTV=0.75,PREM=1.45;let PR=45,CP=2000000;const BG=[0.027,0.023,0.017],BV=["Worth a closer look","Think harder","Hard to justify"],BC=["#2fd39a","#ff8a1f","#e0195f"];
 const ST=[["Booking fee",0,5],["Sign the agreement",2,15],["Foundation",6,10],["Concrete frame",13,10],["Walls",19,5],["Roof and ceiling",24,5],["Doors and windows",29,5],["Car park and roads",34,5],["Keys (TOP)",39,25],["Legal completion (CSC)",51,15]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const lbl=m=>{const t=2+m;return MON[t%12]+" "+(2027+Math.floor(t/12))};
@@ -288,20 +288,30 @@ const resale=price/PREM;
 return{rows:rows,loan:loan,bsd:bsd(price),cash:(1-LTV)*price+bsd(price),full:pm(loan,N),first:first,intNew:intNew,intRes:intRes,saved:intRes-intNew,resale:resale,prem:price-resale}}
 function render(price){document.querySelectorAll(".calc").forEach(el=>{const c=calc(price),mode=el.dataset.mode;
 el.querySelectorAll(".cv").forEach(x=>x.textContent=fmt(price));
-const sl=el.querySelector("input[type=range]");if(sl&&+sl.value!==price)sl.value=price;
+const sl=el.querySelector("input[data-p=price]");if(sl&&+sl.value!==price)sl.value=price;const ps=el.querySelector("input[data-p=prem]");if(ps&&+ps.value!==PR)ps.value=PR;
 if(mode==="pay"){
 el.querySelector(".o-cash").textContent=fmt(c.cash);el.querySelector(".o-first").textContent=fmt(c.first.inst)+" from about "+lbl(c.first.m);el.querySelector(".o-full").textContent=fmt(c.full);el.querySelector(".o-bsd").textContent=fmt(c.bsd);
 const mx=c.full;el.querySelector(".o-rows").innerHTML=c.rows.map(r=>{const w=Math.max(r.inst/mx*100,r.inst>0?1.5:0);return '<div class="bar-row"><div class="bar-l">'+lbl(r.m)+', '+r.n+'<b>'+(r.own>0?'You pay '+fmt(r.own)+(r.b>0?', bank '+fmt(r.b):''):'Bank pays '+fmt(r.b))+' &middot; mortgage: '+fmt(r.inst)+'</b></div><div class="bar-t"><i class="bar-f" style="width:'+w+'%;background:'+(r.m>=39?'linear-gradient(90deg,#ff3d7f,#ff8a1f)':'#e0195f')+'"></i></div></div>'}).join("")}
+if(mode==="verdict"){const b=PR<24?0:PR<40?1:2,rs=price/(1+PR/100),g=BG[b],v10=price*Math.pow(1+g,10),best=price*Math.pow(1+BG[0],10);
+el.querySelector(".pv").textContent=PR+"%";el.querySelector(".vd-m").style.left=(PR/80*100)+"%";el.querySelector(".vd-m").style.background=BC[b];
+const t=el.querySelector(".o-verdict");t.textContent=BV[b];t.style.color=BC[b];
+el.querySelector(".o-l1").innerHTML="The same home as a resale: <b>"+fk(rs)+"</b>. You pay <b>"+fk(price-rs)+"</b> extra to be the first owner.";
+el.querySelector(".o-l2").innerHTML="Past launches priced like this rose about <b>"+(g*100).toFixed(1)+"% a year</b>. After 10 years that is about <b>"+fk(v10)+"</b>"+(b>0?", which is <b>"+fk(best-v10)+"</b> less than a launch priced close to resale.":".")}
 if(mode==="premium"){const mx=price;const pct=v=>(v/mx*100).toFixed(1)+"%";
 el.querySelector(".o-resale").textContent=fk(c.resale);el.querySelector(".o-new").textContent=fmt(price);el.querySelector(".o-prem").textContent=fk(c.prem);el.querySelector(".o-saved").textContent=fk(c.saved);el.querySelector(".o-left").textContent=fk(c.prem-c.saved);el.querySelector(".o-share").textContent=Math.round(c.saved/c.prem*100)+"%";
 el.querySelector(".k-res").style.height=pct(c.resale);el.querySelector(".k-sav").style.height=pct(c.saved);el.querySelector(".k-prem").style.height=pct(c.prem-c.saved);el.querySelector(".k-new").style.height="100%"}
 })}
-document.addEventListener("input",e=>{if(e.target.matches(".calc input[type=range]"))render(+e.target.value)});
+document.addEventListener("input",e=>{const t=e.target;if(!t.matches(".calc input[type=range]"))return;if(t.dataset.p==="prem")PR=+t.value;else CP=+t.value;render(CP)});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>render(2000000));else render(2000000)})();`;
 function calcBlock(arg) {
   const mode = (arg.trim().split(/\s+/)[0] || "pay");
-  const slider = `<div class="calc-in"><label>Purchase price: <b class="cv">S$2,000,000</b></label><input type="range" min="1000000" max="5000000" step="50000" value="2000000" aria-label="Purchase price"><div class="calc-ticks"><span>S$1m</span><span>S$2m</span><span>S$3m</span><span>S$4m</span><span>S$5m</span></div></div>`;
+  const slider = `<div class="calc-in"><label>Purchase price: <b class="cv">S$2,000,000</b></label><input type="range" data-p="price" min="1000000" max="5000000" step="50000" value="2000000" aria-label="Purchase price"><div class="calc-ticks"><span>S$1m</span><span>S$2m</span><span>S$3m</span><span>S$4m</span><span>S$5m</span></div></div>`;
   const note = `Assumes a first private home bought by a Singapore citizen, a 75% loan over 30 years at 2.0% a year, and a March 2027 booking. Stage dates are estimates. Our calculation, not a bank quote.`;
+  if (mode === "verdict") return `<figure class="chart calc" data-mode="verdict"><p class="eyebrow">Is the premium worth it?</p><p class="chart-c">Slide the premium to see what past launches did at that level</p>${slider}
+<div class="calc-in"><label>The new launch costs <b class="pv">45%</b> more than the same home as a resale</label><input type="range" data-p="prem" min="0" max="80" step="1" value="45" aria-label="New launch premium over resale"><div class="calc-ticks"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span></div></div>
+<div class="vd-track"><i class="z1"></i><i class="z2"></i><i class="z3"></i><b class="vd-m"></b></div><div class="vd-lbl"><span>Close to resale</span><span>Far above resale</span></div>
+<div class="vd-card"><p class="vd-t o-verdict"></p><p class="o-l1"></p><p class="o-l2"></p></div>
+<figcaption>Yearly rise is the typical project in each group of 104 past private launches, from launch to today: under 24% over resale 2.7%, 24% to 39% 2.3%, 40% or more 1.7%. A pattern, not a rule, and not a forecast. Ten years is simple compounding, before costs.</figcaption></figure>`;
   if (mode === "premium") return `<figure class="chart calc" data-mode="premium"><p class="eyebrow">Same home, two prices</p><p class="chart-c">What the new-launch premium looks like next to the interest staging saves</p>${slider}
 <div class="pm"><div class="pm-col"><div class="pm-bar"><i class="k-res"></i></div><p><b class="o-resale"></b>A resale home of the same size, nearby</p></div>
 <div class="pm-col"><div class="pm-bar pm-new"><i class="k-res2"></i><i class="k-sav"></i><i class="k-prem"></i></div><p><b class="o-new"></b>The new launch</p></div></div>
@@ -520,6 +530,10 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .calc-in input[type=range]{width:100%;accent-color:var(--pink-d);height:28px}.calc-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .calc-st{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 16px}.calc-st div{background:#fff6ec;border-radius:14px;padding:10px 12px}.calc-st span{display:block;font-size:12px;color:var(--muted);line-height:1.3}.calc-st b{font-family:var(--head);font-size:19px}
 .calc .bar-f{display:block;height:14px;border-radius:7px}
+.vd-track{position:relative;display:flex;height:18px;border-radius:9px;overflow:visible;margin:8px 0 4px}.vd-track i{display:block;height:100%}.vd-track .z1{width:30%;background:#2fd39a;border-radius:9px 0 0 9px}.vd-track .z2{width:20%;background:#ff8a1f}.vd-track .z3{width:50%;background:#e0195f;border-radius:0 9px 9px 0}
+.vd-m{position:absolute;top:-6px;width:8px;height:30px;margin-left:-4px;border-radius:4px;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vd-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:12px}
+.vd-card{background:#fff6ec;border-radius:14px;padding:12px 14px}.vd-card p{margin:4px 0!important;font-size:15px}.vd-card .vd-t{font-family:var(--head);font-weight:800;font-size:22px}
 .pm{display:flex;gap:28px;align-items:flex-start;justify-content:center;margin:6px 0 12px}.pm-col{width:42%;max-width:170px;text-align:center}.pm-col p{font-size:13px;line-height:1.3;margin:8px 0 0!important}.pm-col b{display:block;font-family:var(--head);font-size:18px}
 .pm-bar{height:210px;border-radius:10px;background:rgba(27,20,51,.04);display:flex;flex-direction:column-reverse;overflow:hidden}.pm-bar>i{display:block;width:100%}
 .pm-bar .k-res{background:#3d8bff}.pm-new .k-res2{background:#3d8bff;flex:1}.pm-new .k-sav{background:#2fd39a}.pm-new .k-prem{background:#ff8a1f}
