@@ -10,7 +10,7 @@ keywords: sell or hold condo Singapore, SSD condo, seller's stamp duty 2025, MOP
 cover: img/sell-or-hold-cover.jpg
 cover_alt: Graphic with three figures for 2020 to 2022 launch owners - SSD 0%, MOP none, and about 6% to sell and buy again
 cover_credit: "Graphic: TJ Chew. Photo backdrop: Johan Jönsson, [Konstruktion, Singapore, augusti 2023](https://commons.wikimedia.org/wiki/File:Konstruktion,_Singapore,_augusti_2023.jpg), via Wikimedia Commons, CC BY-SA 4.0."
-status: draft
+status: published
 ---
 
 If you bought a new launch condo in 2020, 2021 or 2022, the two rules that make owners hesitate no longer apply to you. **Seller's Stamp Duty (SSD)** stopped at the three-year mark, and a **private condo has no minimum occupation period (MOP)**.[^3][^4] Nothing stops you from selling tomorrow.
