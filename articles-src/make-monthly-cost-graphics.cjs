@@ -26,7 +26,7 @@ const calendar = () => {
   <div class="t"><div class="top" style="background:${shades[i]}"><span>${m}</span><b>${y}</b><i>${i + 1}</i></div>
   <div class="bd"><p class="n">${name}</p><p class="p">${pct} <small>of the price</small></p>
   ${you ? `<p class="r"><u></u>You pay <b>S$${you}</b></p>` : ""}${bank ? `<p class="r"><u class="bk"></u>Bank pays <b>S$${bank}</b></p>` : ""}
-  <p class="m">Monthly bill after: <b>S$${inst}</b></p></div></div>`).join("");
+  <p class="m">Mortgage: <b>S$${inst}</b></p></div></div>`).join("");
   return { W, H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:#e6f0fb;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#10264a;position:relative}
 h1{position:absolute;left:56px;top:34px;margin:0;font-size:46px;font-weight:800;letter-spacing:-.02em}

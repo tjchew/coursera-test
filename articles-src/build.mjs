@@ -291,7 +291,7 @@ el.querySelectorAll(".cv").forEach(x=>x.textContent=fmt(price));
 const sl=el.querySelector("input[type=range]");if(sl&&+sl.value!==price)sl.value=price;
 if(mode==="pay"){
 el.querySelector(".o-cash").textContent=fmt(c.cash);el.querySelector(".o-first").textContent=fmt(c.first.inst)+" from about "+lbl(c.first.m);el.querySelector(".o-full").textContent=fmt(c.full);el.querySelector(".o-bsd").textContent=fmt(c.bsd);
-const mx=c.full;el.querySelector(".o-rows").innerHTML=c.rows.map(r=>{const w=Math.max(r.inst/mx*100,r.inst>0?1.5:0);return '<div class="bar-row"><div class="bar-l">'+lbl(r.m)+', '+r.n+'<b>'+(r.own>0?'You pay '+fmt(r.own)+(r.b>0?', bank '+fmt(r.b):''):'Bank pays '+fmt(r.b))+' &middot; bill after: '+fmt(r.inst)+'</b></div><div class="bar-t"><i class="bar-f" style="width:'+w+'%;background:'+(r.m>=39?'linear-gradient(90deg,#ff3d7f,#ff8a1f)':'#e0195f')+'"></i></div></div>'}).join("")}
+const mx=c.full;el.querySelector(".o-rows").innerHTML=c.rows.map(r=>{const w=Math.max(r.inst/mx*100,r.inst>0?1.5:0);return '<div class="bar-row"><div class="bar-l">'+lbl(r.m)+', '+r.n+'<b>'+(r.own>0?'You pay '+fmt(r.own)+(r.b>0?', bank '+fmt(r.b):''):'Bank pays '+fmt(r.b))+' &middot; mortgage: '+fmt(r.inst)+'</b></div><div class="bar-t"><i class="bar-f" style="width:'+w+'%;background:'+(r.m>=39?'linear-gradient(90deg,#ff3d7f,#ff8a1f)':'#e0195f')+'"></i></div></div>'}).join("")}
 if(mode==="premium"){const mx=price;const pct=v=>(v/mx*100).toFixed(1)+"%";
 el.querySelector(".o-resale").textContent=fk(c.resale);el.querySelector(".o-new").textContent=fmt(price);el.querySelector(".o-prem").textContent=fk(c.prem);el.querySelector(".o-saved").textContent=fk(c.saved);el.querySelector(".o-left").textContent=fk(c.prem-c.saved);el.querySelector(".o-share").textContent=Math.round(c.saved/c.prem*100)+"%";
 el.querySelector(".k-res").style.height=pct(c.resale);el.querySelector(".k-sav").style.height=pct(c.saved);el.querySelector(".k-prem").style.height=pct(c.prem-c.saved);el.querySelector(".k-new").style.height="100%"}
@@ -308,7 +308,7 @@ function calcBlock(arg) {
 <div class="pm-leg"><p><span class="sw s-prem"></span>Extra you pay to be the first owner: <b class="o-prem"></b></p><p><span class="sw s-sav"></span>Interest staging saves you: <b class="o-saved"></b> (<span class="o-share"></span> of the extra)</p><p><span class="sw s-left"></span>Still extra after that: <b class="o-left"></b></p></div>
 <figcaption>If the 45% gap between new launch and nearby resale in our premium article holds for the project. ${note}</figcaption><span class="k-new" hidden></span></figure>`;
   return `<figure class="chart calc" data-mode="pay"><p class="eyebrow">Try your own price</p><p class="chart-c">Move the slider to see your ten payments</p>${slider}
-<div class="calc-st"><div><span>Cash and CPF before the first instalment</span><b class="o-cash"></b></div><div><span>Of which stamp duty</span><b class="o-bsd"></b></div><div><span>First monthly bill</span><b class="o-first"></b></div><div><span>Full monthly bill at legal completion</span><b class="o-full"></b></div></div>
+<div class="calc-st"><div><span>Cash and CPF before the first instalment</span><b class="o-cash"></b></div><div><span>Of which stamp duty</span><b class="o-bsd"></b></div><div><span>First monthly mortgage</span><b class="o-first"></b></div><div><span>Full monthly mortgage at legal completion</span><b class="o-full"></b></div></div>
 <div class="o-rows"></div><figcaption>${note}</figcaption></figure>
 <script>${CALC_JS}</script>`;
 }
