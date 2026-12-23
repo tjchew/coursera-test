@@ -52,20 +52,34 @@ h1{position:absolute;left:56px;top:34px;margin:0;font-size:46px;font-weight:800;
 
 const cover = () => {
   const W = 1600, H = 900;
+  const bills = [0, 0, 370, 1109, 1478, 1848, 2218, 2587, 4435, 5544];
+  const stepW = 78, base = 770, left = 770, maxH = 540;
+  const steps = bills.map((v, i) => {
+    const h = 28 + v / 5544 * maxH;
+    const col = i >= 8 ? "#ffb23f" : `hsl(${212 - i * 2} 78% ${34 + i * 3}%)`;
+    return `<div class="s" style="left:${left + i * stepW}px;height:${h}px;background:${col}"><span>${v ? "S$" + v.toLocaleString("en-SG") : "S$0"}</span></div>`;
+  }).join("");
+  // simple tower on the last step
+  const tower = `<div class="tw" style="left:${left + 8.2 * stepW}px;bottom:${base - 28 - 560 - 6}px"></div>`;
   return { W, H, html: `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;position:relative;overflow:hidden;
-background:linear-gradient(90deg,rgba(8,30,66,.95) 0%,rgba(8,30,66,.8) 38%,rgba(8,30,66,.15) 64%,rgba(8,30,66,0) 100%),
-linear-gradient(0deg,rgba(8,30,66,.7) 0%,rgba(8,30,66,0) 30%),url(${bg}) left -300px center/1900px auto no-repeat,#081e42}
-.t{position:absolute;left:86px;top:120px;width:980px}
+*{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;position:relative;overflow:hidden;background:linear-gradient(160deg,#0a2a5c 0%,#0e4a94 55%,#2b78d6 100%)}
+.s{position:absolute;bottom:${H - base}px;width:${stepW - 6}px;border-radius:12px 12px 0 0;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.s span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:17px;font-weight:700;white-space:nowrap;color:#dbe9ff}
+.gl{position:absolute;left:750px;right:0;bottom:${H - base - 2}px;height:2px;background:rgba(255,255,255,.35)}
+.tw{position:absolute;width:104px;height:150px;background:linear-gradient(180deg,#e8f1ff,#9ec5f5);border-radius:6px 6px 0 0;box-shadow:0 8px 22px rgba(0,0,0,.3);background-image:repeating-linear-gradient(0deg,transparent 0 16px,rgba(14,74,148,.35) 16px 20px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(14,74,148,.3) 22px 26px)}
+.t{position:absolute;left:86px;top:120px;width:760px}
 .k{font-size:24px;letter-spacing:.2em;font-weight:800;color:#8cc3ff;margin:0 0 22px}
-h1{font-size:96px;line-height:1.0;margin:0 0 26px;font-weight:800;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-.s{font-size:30px;color:#dbe6f7;margin:0;line-height:1.35}
+h1{font-size:90px;line-height:1.0;margin:0 0 26px;font-weight:800;letter-spacing:-.03em}
+.s2{font-size:30px;color:#dbe6f7;margin:0;line-height:1.35}
 .f{position:absolute;left:86px;bottom:70px;display:flex;gap:16px}
 .f div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px 22px}
 .f b{display:block;font-size:34px}.f span{font-size:18px;color:#cfdcf2}
+.cap{position:absolute;right:60px;bottom:30px;font-size:17px;color:#9fc3f0}
 </style></head><body>
-<div class="t"><p class="k">NEW LAUNCH · WHAT YOU REALLY PAY</p><h1>S$0 a month.<br>S$569,600 first.</h1><p class="s">The bill for a S$2m new launch arrives in ten steps.</p></div>
-<div class="f"><div><b>10</b><span>payments</span></div><div><b>S$5,544</b><span>full monthly bill</span></div><div><b>Jun 2031</b><span>last payment (our estimate)</span></div></div>
+<div class="gl"></div>${steps}
+<div class="t"><p class="k">NEW LAUNCH · WHAT YOU REALLY PAY</p><h1>Cash first.<br>Instalments later.</h1><p class="s2">A S$2m new launch, one step at a time.</p></div>
+<div class="f"><div><b>S$569,600</b><span>cash before the first instalment</span></div><div><b>S$5,544</b><span>full monthly bill</span></div></div>
+<div class="cap">Monthly bill after each payment, S$2m home (our estimate)</div>
 </body></html>` };
 };
 

@@ -1,27 +1,27 @@
 ---
-title: "S$0 a month for six months, then the bank starts climbing the stairs"
+title: "S$0 a month at first, then the bank starts climbing the stairs"
 seo_title: "New Launch Condo Payment Schedule: What You Pay Each Month"
 slug: new-launch-monthly-cost
 date: 2027-01-21
 category: Guide
-description: "Buy a S$2 million new launch and your first six months cost S$0 a month. The cash bill is S$569,600. We lay out all ten payments, the monthly bill after each one, and what staging really saves you."
+description: "Buy a S$2 million new launch and you may pay no instalment for about the first six months. The cash bill up front is S$569,600. Try your own price, see all ten payments, and what staging really saves."
 seo_description: "New launch condo payment schedule in Singapore: all ten stage payments, the monthly loan instalment after each, the cash you need first, and how it compares with resale."
 keywords: progressive payment scheme, new launch condo payment schedule, BUC condo monthly payment, new launch cash needed, TDSR new launch, buying a condo under construction Singapore
 cover: img/monthly-cost-cover.jpg
-cover_alt: Two condominium towers under construction with tower cranes, behind the headline "S$0 a month. S$569,600 first."
-cover_credit: "Photo: Johan Jönsson, [Konstruktion, Singapore, augusti 2023](https://commons.wikimedia.org/wiki/File:Konstruktion,_Singapore,_augusti_2023.jpg), via Wikimedia Commons, CC BY-SA 4.0. Illustrative only, not a project in this article."
+cover_alt: Illustration of a staircase of payment steps rising towards a condominium tower, with the headline "Cash first. Instalments later."
+cover_credit: "Illustration: TJ Chew."
 status: draft
 ---
 
-Book a S$2 million new launch and your monthly mortgage bill for the first **six months is S$0**. The bill that arrives instead is **S$569,600** in cash and CPF, before the bank has paid a cent.[^1][^2][^5]
+Book a S$2 million new launch and you may pay **no mortgage instalment for the first six months or so**. The bill that arrives instead is **S$569,600** in cash and CPF, before the bank has paid a cent.[^1][^2][^5]
 
-Then the instalments start. They begin at about **S$370** a month, and keep stepping up for four years until they reach **S$5,544**. More than half of that full bill lands in the last two payments.[^5]
+Then the instalments start. In our example they begin at about **S$370** a month, and keep stepping up for four years until they reach **S$5,544**. More than half of that full bill lands in the last two payments.[^5]
 
 This article walks through all ten payments on a S$2 million home, what the bank asks of you on day one, and how much the staging really saves you compared with a resale. It is less than most people expect.
 
 ::: stats
 S$569,600 | Cash and CPF needed before the first instalment
-6 months | With no monthly instalment (our example)
+About 6 months | With no monthly instalment (our estimate)
 S$370 | First monthly bill, after the foundation stage
 S$5,544 | Full monthly bill at legal completion
 :::
@@ -30,7 +30,7 @@ S$5,544 | Full monthly bill at legal completion
 
 You do not pay for a new launch in one go. Under the progressive payment scheme, you pay in stages, and the developer asks for each stage as the building reaches a milestone.[^1] The first two are yours alone. After that, the bank pays for you, up to 75% of the price.[^1][^4]
 
-The calendar below uses a S$2 million home booked in **March 2027**. The dates are our estimates, since every project builds at its own pace.
+The calendar below uses a S$2 million home booked in **March 2027**. The dates are our estimates. The first instalment starts when the developer calls the foundation stage, so "about six months" could be shorter or longer.
 
 ![Payment calendar for a S$2 million new launch booked in March 2027: ten payments from the booking fee to legal completion, with the monthly bill after each. Dates are our estimates.[^1][^5]](img/monthly-cost-calendar.jpg)
 
@@ -49,12 +49,15 @@ On top of that, there is **buyer's stamp duty (BSD)**. On S$2 million it comes t
 
 The cash is the real entry ticket. The mortgage is the easy part, because it is nearly invisible at first.
 
+::: calc pay
+:::
+
 ## Your monthly bill is a staircase
 
 Once the bank starts paying, you pay interest and principal on the amount drawn so far. Each milestone adds to it. We assumed a **S$1.5 million loan** over 30 years at **2.0% a year**, a little above the floating packages for new launches that banks quote today, at about 1.6% to 1.9%.[^3][^5] Banks differ: some charge only interest while the building goes up, so ask yours.
 
 ::: bars Monthly loan bill after each stage | The first four years add only S$2,587. The last two payments add S$2,957 | S$2m home, S$1.5m loan, 30 years at an assumed 2.0% a year. Our calculation, not a bank quote.[^5]
-Mar to Aug 2027, before foundation | 0 | S$0 | muted
+Before foundation (about 6 months) | 0 | S$0 | muted
 Sep 2027, foundation | 370 | S$370 | c1
 Apr 2028, concrete frame | 1109 | S$1,109 | c1
 Oct 2028, walls | 1478 | S$1,478 | c1
@@ -71,20 +74,11 @@ The steps look gentle for most of the climb. The last two are not.
 
 If you are planning around "S$2,600 a month for the next four years", you are planning for the wrong month.
 
-## The bank checks the full loan on day one
+## The bank tests you at 4%
 
-You pay a fraction of the loan at first, but you must qualify for all of it up front. The bank tests your **total debt servicing ratio (TDSR)** against the full S$1.5 million, so that you can still afford it when the last payment arrives.[^1][^4]
+Banks run a stress test on the full loan at **4% a year**, even though you will likely pay much less.[^1][^4] It is there for the unfortunate case that interest rates one day climb to 4%. You should still be able to afford your home, so you are not overleveraged.
 
-The test uses a rate of **at least 4%**, not the 2.0% you will likely pay. At 4%, the S$1.5 million loan costs **S$7,161** a month. With the 55% cap on all your debt payments, that means a household income of about **S$13,000 a month**, with no other loans.[^4][^5]
-
-::: bars Full monthly bill on the S$1.5m loan | Each percentage point on the rate moves it by about S$780 to S$840 | S$1.5m over 30 years. Our calculation.[^5]
-At 1.7% (a floating package today) | 5322 | S$5,322 | c1
-At 2.0% (our example) | 5544 | S$5,544 | hl
-At 3.0% | 6324 | S$6,324 | c1
-At 4.0% (the bank's test rate) | 7161 | S$7,161 | muted
-:::
-
-Floating rates are the norm for these loans. The packages quoted for new launches today are all floating, with no fixed option.[^3] The 4% at the bottom of the chart is not a forecast. It is the rate the bank uses to decide whether you may buy.
+Today's floating packages for new launches are far below that, at about 1.6% to 1.9%, and none is fixed.[^3] If rates rise, the full monthly bill rises with them. On our S$1.5 million loan, each extra percentage point adds about **S$780 to S$840** a month.[^5]
 
 ## What the staging saves, and what it does not
 
@@ -95,31 +89,37 @@ Resale, same S$2m price | 121 | S$121,000 | muted
 New launch, progressive payments | 45 | S$45,000 | hl
 :::
 
-That is S$76,000 saved. Here is the other side of it. In our [new-launch premium article](/articles/new-launch-premium/), a new condo costs about **45% more** per square foot than an older one nearby.[^6] If the same gap holds for the home you are looking at, a S$2 million new launch is the price of a resale home of about **S$1.38 million**. The extra is about **S$620,000**.[^5][^6]
+That is S$76,000 saved. Here is the other side of it.
 
-So staging offsets about one-eighth of the new-launch premium. It helps your cash flow. It does not make the price cheap.
+In our [new-launch premium article](/articles/new-launch-premium/), a new condo costs about **45% more** per square foot than an older one nearby.[^6] Put simply, a home that sells for about **S$1.38 million** as a resale would cost **S$2 million** as a new launch. The extra S$620,000 is what you pay to be the first owner.[^5][^6]
+
+Staging gives back S$76,000 of that. The illustration below shows the two side by side, and it follows the price on the slider.
+
+::: calc premium
+:::
+
+So staging offsets about one-eighth of the premium. It helps your cash flow. It does not make the price cheap.
 
 ## What the staircase leaves out
 
 ::: warn The costs that are not on the payment calendar
-- **Where you live until keys.** The calendar shows six months at S$0 and S$370 to S$2,587 a month after that, but you also keep paying for your current home, whether that is rent or an existing loan
+- **Where you live until keys.** The calendar shows about six months at S$0 and S$370 to S$2,587 a month after that, but you also keep paying for your current home, whether that is rent or an existing loan
 - **The sale proceeds of your old home.** If you are upgrading, the money from selling your flat or condo may arrive after the S$400,000 that falls due eight weeks after booking
-- **Rate moves.** A 3% loan means S$780 a month more at the full bill than our 2.0% example
 :::
 
 Our [HDB upgrader article](/articles/hdb-upgrade-what-your-flat-buys/) covers the timing between selling a flat and paying for a new launch.
 
 ## Who this suits
 
-**It suits you if** you have the 25% plus stamp duty ready in cash and CPF, a household income that passes the test on the full loan, and a place to stay until about 2030. The long gap between booking and keys then works in your favour: the bank's share builds up slowly, and you keep saving in the meantime.
+**It suits you if** you have the 25% plus stamp duty ready in cash and CPF, a household income that passes the bank's stress test on the full loan, and a place to stay until about 2030. The long gap between booking and keys then works in your favour: the bank's share builds up slowly, and you keep saving in the meantime.
 
-**Think harder if** you need to move within three years, you are relying on sale proceeds that arrive after the first S$400,000 falls due, or the 55% test is only just met. A resale home gives you the keys now and a bill you can see.
+**Think harder if** you need to move within three years, you are relying on sale proceeds that arrive after the first S$400,000 falls due, or you only just pass the bank's stress test. A resale home gives you the keys now and a bill you can see.
 
 ## TJ's take
 
 **What I like**
 
-- The schedule rewards patience. Six months of no instalment and four years of a bill under S$2,600 gives most buyers time to save for the final step
+- The schedule rewards patience. Months of no instalment at first, then four years of a bill under S$2,600, give most buyers time to save for the final step
 - Each payment follows a construction milestone, so you are not paying for floors that have not been built
 
 **What I would watch**

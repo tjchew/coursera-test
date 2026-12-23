@@ -91,6 +91,7 @@ function markdown(md) {
       if (kind === "tiles") { out.push(tilesBlock(title, buf)); continue; }
       if (kind === "projects") { out.push(projectsBlock(title)); continue; }
       if (kind === "finder") { out.push(finderBlock(title)); continue; }
+      if (kind === "calc") { out.push(calcBlock(title)); continue; }
       out.push(`<aside class="box box-${kind}">${title ? `<p class="box-t">${inline(title)}</p>` : ""}${markdown(buf.join("\n")).html}</aside>`);
       continue;
     }
@@ -267,6 +268,50 @@ const loadData = f => dataCache[f] || (dataCache[f] = JSON.parse(readFileSync(jo
 const money = v => v == null ? "–" : v >= 1e7 ? `S$${(v / 1e6).toFixed(1)}m` : `S$${(v / 1e6).toFixed(2)}m`;
 const num = v => v == null ? "–" : v.toLocaleString("en-SG");
 const tdv = (txt, sortVal) => `<td data-v="${sortVal ?? ""}">${txt}</td>`;
+
+// Progressive payment calculator: `::: calc pay` (price slider, ten payments, monthly bill staircase)
+// and `::: calc premium` (live new-launch premium illustration). All calc blocks on a page share one price.
+const CALC_JS = String.raw`(()=>{if(window.__calcInit)return;window.__calcInit=1;
+const R=0.02/12,N=360,LTV=0.75,PREM=1.45;
+const ST=[["Booking fee",0,5],["Sign the agreement",2,15],["Foundation",6,10],["Concrete frame",13,10],["Walls",19,5],["Roof and ceiling",24,5],["Doors and windows",29,5],["Car park and roads",34,5],["Keys (TOP)",39,25],["Legal completion (CSC)",51,15]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const lbl=m=>{const t=2+m;return MON[t%12]+" "+(2027+Math.floor(t/12))};
+const fmt=v=>"S$"+Math.round(v).toLocaleString("en-SG");const fk=v=>fmt(Math.round(v/1000)*1000);
+const bsd=p=>{let t=0,lo=0;for(const[h,r]of[[180000,.01],[360000,.02],[1e6,.03],[1.5e6,.04],[3e6,.05],[1e12,.06]]){t+=Math.max(0,Math.min(p,h)-lo)*r;lo=h}return Math.floor(t)};
+const pm=(P,n)=>P*R/(1-Math.pow(1+R,-n));
+const sim=(sch,months)=>{let bal=0,ti=0;for(let m=0;m<months;m++){sch.forEach(([dm,a])=>{if(dm===m)bal+=a});if(bal>0){const i=bal*R,inst=pm(bal,N-m);ti+=i;bal-=inst-i}}return ti};
+function calc(price){let paid=0,bank=0;const rows=ST.map(([n,m,pc])=>{const amt=price*pc/100,own=Math.min(amt,Math.max(0,(1-LTV)*price-paid)),b=amt-own;paid+=own;bank+=b;return{n:n,m:m,pc:pc,own:own,b:b,drawn:bank,inst:bank>0?pm(bank,N):0}});
+const loan=price*LTV,draws=rows.filter(r=>r.b>0&&r.m>0).map(r=>[r.m,r.b]);
+const first=rows.find(r=>r.inst>0);
+const intNew=sim(draws,51),intRes=sim([[0,loan]],51);
+const resale=price/PREM;
+return{rows:rows,loan:loan,bsd:bsd(price),cash:(1-LTV)*price+bsd(price),full:pm(loan,N),first:first,intNew:intNew,intRes:intRes,saved:intRes-intNew,resale:resale,prem:price-resale}}
+function render(price){document.querySelectorAll(".calc").forEach(el=>{const c=calc(price),mode=el.dataset.mode;
+el.querySelectorAll(".cv").forEach(x=>x.textContent=fmt(price));
+const sl=el.querySelector("input[type=range]");if(sl&&+sl.value!==price)sl.value=price;
+if(mode==="pay"){
+el.querySelector(".o-cash").textContent=fmt(c.cash);el.querySelector(".o-first").textContent=fmt(c.first.inst)+" from about "+lbl(c.first.m);el.querySelector(".o-full").textContent=fmt(c.full);el.querySelector(".o-bsd").textContent=fmt(c.bsd);
+const mx=c.full;el.querySelector(".o-rows").innerHTML=c.rows.map(r=>{const w=Math.max(r.inst/mx*100,r.inst>0?1.5:0);return '<div class="bar-row"><div class="bar-l">'+lbl(r.m)+', '+r.n+'<b>'+(r.own>0?'You pay '+fmt(r.own)+(r.b>0?', bank '+fmt(r.b):''):'Bank pays '+fmt(r.b))+' &middot; bill after: '+fmt(r.inst)+'</b></div><div class="bar-t"><i class="bar-f" style="width:'+w+'%;background:'+(r.m>=39?'linear-gradient(90deg,#ff3d7f,#ff8a1f)':'#e0195f')+'"></i></div></div>'}).join("")}
+if(mode==="premium"){const mx=price;const pct=v=>(v/mx*100).toFixed(1)+"%";
+el.querySelector(".o-resale").textContent=fk(c.resale);el.querySelector(".o-new").textContent=fmt(price);el.querySelector(".o-prem").textContent=fk(c.prem);el.querySelector(".o-saved").textContent=fk(c.saved);el.querySelector(".o-left").textContent=fk(c.prem-c.saved);el.querySelector(".o-share").textContent=Math.round(c.saved/c.prem*100)+"%";
+el.querySelector(".k-res").style.height=pct(c.resale);el.querySelector(".k-sav").style.height=pct(c.saved);el.querySelector(".k-prem").style.height=pct(c.prem-c.saved);el.querySelector(".k-new").style.height="100%"}
+})}
+document.addEventListener("input",e=>{if(e.target.matches(".calc input[type=range]"))render(+e.target.value)});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>render(2000000));else render(2000000)})();`;
+function calcBlock(arg) {
+  const mode = (arg.trim().split(/\s+/)[0] || "pay");
+  const slider = `<div class="calc-in"><label>Purchase price: <b class="cv">S$2,000,000</b></label><input type="range" min="1000000" max="5000000" step="50000" value="2000000" aria-label="Purchase price"><div class="calc-ticks"><span>S$1m</span><span>S$2m</span><span>S$3m</span><span>S$4m</span><span>S$5m</span></div></div>`;
+  const note = `Assumes a first private home bought by a Singapore citizen, a 75% loan over 30 years at 2.0% a year, and a March 2027 booking. Stage dates are estimates. Our calculation, not a bank quote.`;
+  if (mode === "premium") return `<figure class="chart calc" data-mode="premium"><p class="eyebrow">Same home, two prices</p><p class="chart-c">What the new-launch premium looks like next to the interest staging saves</p>${slider}
+<div class="pm"><div class="pm-col"><div class="pm-bar"><i class="k-res"></i></div><p><b class="o-resale"></b>A resale home of the same size, nearby</p></div>
+<div class="pm-col"><div class="pm-bar pm-new"><i class="k-res2"></i><i class="k-sav"></i><i class="k-prem"></i></div><p><b class="o-new"></b>The new launch</p></div></div>
+<div class="pm-leg"><p><span class="sw s-prem"></span>Extra you pay to be the first owner: <b class="o-prem"></b></p><p><span class="sw s-sav"></span>Interest staging saves you: <b class="o-saved"></b> (<span class="o-share"></span> of the extra)</p><p><span class="sw s-left"></span>Still extra after that: <b class="o-left"></b></p></div>
+<figcaption>If the 45% gap between new launch and nearby resale in our premium article holds for the project. ${note}</figcaption><span class="k-new" hidden></span></figure>`;
+  return `<figure class="chart calc" data-mode="pay"><p class="eyebrow">Try your own price</p><p class="chart-c">Move the slider to see your ten payments</p>${slider}
+<div class="calc-st"><div><span>Cash and CPF before the first instalment</span><b class="o-cash"></b></div><div><span>Of which stamp duty</span><b class="o-bsd"></b></div><div><span>First monthly bill</span><b class="o-first"></b></div><div><span>Full monthly bill at legal completion</span><b class="o-full"></b></div></div>
+<div class="o-rows"></div><figcaption>${note}</figcaption></figure>
+<script>${CALC_JS}</script>`;
+}
 function projectsBlock(arg) {
   const [file, region] = arg.trim().split(/\s+/);
   const ps = loadData(file).projects.filter(p => p.region === region).sort((a, b) => a.fromPsf - b.fromPsf);
@@ -471,6 +516,14 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .tile-i{flex:none;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--tc) 14%,#fff);display:grid;place-items:center}
 .tile-i svg{width:26px;height:26px;fill:none;stroke:var(--tc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tile p{margin:0!important}.tile-s{font-size:12px;color:var(--muted);font-weight:600}.tile-b{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:2px 0 4px!important}.tile-t{font-size:14.5px;line-height:1.5}
+.calc-in{margin:0 0 14px}.calc-in label{display:block;font-size:15px;margin-bottom:6px}.calc-in .cv{font-family:var(--head);font-size:22px;color:var(--pink-d)}
+.calc-in input[type=range]{width:100%;accent-color:var(--pink-d);height:28px}.calc-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.calc-st{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 16px}.calc-st div{background:#fff6ec;border-radius:14px;padding:10px 12px}.calc-st span{display:block;font-size:12px;color:var(--muted);line-height:1.3}.calc-st b{font-family:var(--head);font-size:19px}
+.calc .bar-f{display:block;height:14px;border-radius:7px}
+.pm{display:flex;gap:28px;align-items:flex-start;justify-content:center;margin:6px 0 12px}.pm-col{width:42%;max-width:170px;text-align:center}.pm-col p{font-size:13px;line-height:1.3;margin:8px 0 0!important}.pm-col b{display:block;font-family:var(--head);font-size:18px}
+.pm-bar{height:210px;border-radius:10px;background:rgba(27,20,51,.04);display:flex;flex-direction:column-reverse;overflow:hidden}.pm-bar>i{display:block;width:100%}
+.pm-bar .k-res{background:#3d8bff}.pm-new .k-res2{background:#3d8bff;flex:1}.pm-new .k-sav{background:#2fd39a}.pm-new .k-prem{background:#ff8a1f}
+.pm-leg p{margin:4px 0!important;font-size:14px}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}.s-prem{background:linear-gradient(90deg,#ff8a1f 50%,#2fd39a 50%)}.s-sav{background:#2fd39a}.s-left{background:#ff8a1f}
 .chart{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;margin:26px 0}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-d);margin:0 0 4px!important}
 .chart-c{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:0 0 14px!important}
