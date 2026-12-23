@@ -104,7 +104,7 @@ So staging offsets about one-eighth of the premium. It helps your cash flow. It 
 
 It depends on how big the gap is. When the resale home next door is far cheaper, the new launch is hard to justify. When the gap is small, the new launch makes more sense.
 
-Our [premium article](/articles/new-launch-premium/) followed 104 past launches. The ones priced under about 24% over nearby resale rose about 2.7% a year. Those at 40% or more rose about 1.7% a year.[^6] Move the premium slider to see what that does to a home at your price.
+Our [premium article](/articles/new-launch-premium/) followed 104 past launches. The ones priced under about 24% over nearby resale rose about 2.7% a year. Those at 40% or more rose about 1.7% a year.[^6] Set the new launch and resale prices below to see where your home falls.
 
 ::: calc verdict
 :::
