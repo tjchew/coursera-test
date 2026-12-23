@@ -161,6 +161,26 @@ Parcel A's land costs S$157 psf more. Add that to Springleaf Residence's 2026 me
 ~ If the price list comes in near S$2,390, the two projects would be priced alike once land is allowed for. Above S$2,650, our walk-away price, Parcel A would be dearer than its neighbour by more than the extra land explains.
 :::
 
+## Why would anyone pay S$300 psf more than next door?
+
+Our estimate of S$2,475 psf is about S$300 above Springleaf Residence's launch average of S$2,175. On a 950 sq ft home, that is about S$285,000. So does it make sense to enter at the higher price? Start with where the S$300 comes from.
+
+::: key Where the S$300 gap comes from
+- **Dearer land, about S$157 psf (52%):** Parcel A's land costs S$1,062 against S$905.[^1][^2]
+- **The market moving since, about S$54 psf (18%):** Springleaf Residence's 2026 median of S$2,229 is already above its S$2,175 launch average.[^6][^7]
+- **A higher premium above land, about S$89 psf (30%):** buyers paid more above land in 2026 than in 2025.[^8]
+- **Total: about S$300 psf (100%).**
+~ Our estimate, not developer pricing. About 70% of the gap is land cost and the market, which a developer cannot waive.
+:::
+
+Seven of every ten dollars in the gap would be there whoever built it. A developer who paid S$1,062 for land is unlikely to price at Springleaf Residence's 2025 level.
+
+**What the remaining S$89 psf buys.** About S$85,000 on a 950 sq ft home. For that you get a building that completes about a year later, a smaller estate of 596 homes against 941, and shops and a childcare centre on the ground floor.[^4][^6] You do not get a different location: both sit beside Springleaf MRT, with the same nature on the doorstep and the same lack of a primary school.
+
+**Why it can still make sense.** Springleaf Residence sold 92% of its homes on launch weekend, so the choice of stacks and sizes there is limited.[^6] For someone who wants this stretch of Upper Thomson Road in a new building, Parcel A is the only new launch beside Springleaf MRT.
+
+**Where the logic stops.** The S$89 is a modest step. At our S$2,650 walk-away price, the gap to Springleaf Residence adjusted for land would be about S$264 psf, or about S$250,000 on a 950 sq ft home, and a year of newness does not explain that. When you sell in about 2031, your buyers will compare your home with Springleaf Residence resale next door, which entered at a lower price.
+
 ## The Essence comparison: what if it were rebuilt today?
 
 A nearby older condo is **The Essence**, an 84-unit condo in two 5-storey blocks, completed in 2023 about 630m from Springleaf MRT.[^10] Its recent resales averaged about **S$1,497 psf** over six months.[^10] With only 84 units, a handful of sales moves that figure, so we read it as a ballpark.
