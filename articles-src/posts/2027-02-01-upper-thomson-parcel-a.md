@@ -11,7 +11,7 @@ keywords: Upper Thomson Parcel A, Upper Thomson Road GLS, Springleaf MRT condo, 
 cover: img/upper-thomson-parcel-a-cover.jpg
 cover_alt: Map of the Springleaf area showing Upper Thomson Road and Springleaf MRT
 cover_credit: "Map data © OpenStreetMap contributors (ODbL). Cover photo to be supplied."
-status: draft
+status: published
 ---
 
 In June 2024, URA put a site next to Springleaf MRT up for tender and received **no bids at all**.[^3] Sixteen months later, the same site drew five.[^1][^2]
