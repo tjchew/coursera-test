@@ -34,7 +34,7 @@ MRT and transport | 5 | Springleaf MRT (Thomson-East Coast Line) is next to the 
 Schools | 1 | No primary school within 1km. The nearest in our data are about 2.5km away or more.
 Daily living | 3 | About 2,000 sqm of shops and a childcare centre on site. Lentor Modern mall, at Lentor MRT, is about 2.5km away.
 Holding and exit | 3 | 1,537 new homes side by side: Springleaf Residence (941, completing 2029) and Parcel A (596, completing 2030).
-+ Suits | Buyers who work along the Thomson-East Coast Line or in Woodlands, want a home next to the station, and do not need a primary school nearby.
++ Suits | Buyers who work along the Thomson-East Coast Line or in Woodlands, want a home next to the station and next to nature (Springleaf Nature Park and the Central Catchment Nature Reserve), and do not need a primary school nearby.
 - Think harder if | You have a child about to enter Primary 1, or you want a mall and a hospital within walking distance.
 :::
 
@@ -112,7 +112,7 @@ Pinery Residences, Mar 2026 | 2546 | S$2,546 | c5
 Upper Thomson Parcel A | 2450-2500 | S$2,450 to S$2,500 | hl
 :::
 
-A second check uses the neighbour. Springleaf Residence has sold at a median of **S$2,229 psf** in 2026 on land that cost S$905.[^7] Add the extra S$157 that Parcel A's land costs and you get about **S$2,390**. Our estimate is S$60 to S$110 above that, because buyers in 2026 paid more above land than buyers in 2025 did.
+The neighbour gives a second check, set out in the Springleaf Residence comparison below. Allowing for land, it points to about S$2,390 psf, a little under our estimate.
 
 ::: range Upper Thomson Parcel A launch price, psf | The average we expect sits inside what similar launches give. Our walk-away price sits above it | Our estimates, not developer pricing. Prices are not out yet.
 scale | 2100 | 2900
@@ -139,6 +139,27 @@ Springleaf MRT, on the Thomson-East Coast Line, is next to the site.[^1] The nex
 The surroundings are green. Springleaf Nature Park and the Central Catchment Nature Reserve are close by, and Springleaf Residence is the immediate neighbour.[^2]
 
 What the area lacks is a primary school. By our measurement, the nearest ones are Peiying Primary, Anderson Primary and Naval Base Primary, all 2.5km or more away in a straight line.[^13] If your child is about to start Primary 1, you will get to know the school bus well. The nearest large mall we can name, Lentor Modern, is about 2.5km away at Lentor MRT.
+
+## The Springleaf Residence comparison: the neighbour that launched first
+
+The comparison buyers will make first is **Springleaf Residence**, next door. GuocoLand launched it in August 2025: 941 homes in five 25-storey towers, completing in 2029.[^6][^7] It is new, so it has no resale history to rebuild. The fair test is how much each project charges above its own land cost.
+
+| | Springleaf Residence | Upper Thomson Parcel A |
+|---|---|---|
+| Land, S$ psf ppr | S$905[^2] | S$1,062[^1] |
+| Price, S$ psf | S$2,229 (2026 median, 32 sales); S$2,175 at launch[^6][^7] | **S$2,475** (our estimate, not developer pricing) |
+| Price above land, S$ psf | S$1,324 | about S$1,413 |
+| Homes | 941[^6] | 596[^4] |
+| Completion | 2029[^7] | 4Q 2030[^4] |
+
+Parcel A's land costs S$157 psf more. Add that to Springleaf Residence's 2026 median and you get about **S$2,390**. Our estimate is about **S$90 above** that.
+
+::: key Where the S$90 comes from
+- **Buyers now pay more above land.** Lentor Gardens Residences launched at S$1,430 above its land cost in 2026, against S$1,218 for Lentor Central Residences in 2025.[^8] Parcel A would launch in 2027.
+- **Prices have moved since.** Springleaf Residence's 2026 median is already 2.5% above its launch average.[^6][^7]
+- **A longer wait.** Parcel A completes about a year after Springleaf Residence.
+~ If the price list comes in near S$2,390, the two projects would be priced alike once land is allowed for. Above S$2,650, our walk-away price, Parcel A would be dearer than its neighbour by more than the extra land explains.
+:::
 
 ## The Essence comparison: what if it were rebuilt today?
 
