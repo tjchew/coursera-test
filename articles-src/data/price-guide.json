@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-02",
+ "asOf": "2026-12-03",
  "projects": [
   {
    "name": "W Residences Marina View",
@@ -90,8 +90,8 @@
    "tenure": "Freehold",
    "top": "Q1 2029",
    "homes": 246,
-   "sold": 83.3,
-   "left": 41,
+   "sold": 83.7,
+   "left": 40,
    "from": 1447000,
    "fromPsf": 3053,
    "units": [
@@ -104,7 +104,7 @@
      "priceMax": 1830000,
      "psfMin": 3053,
      "psfMax": 3422,
-     "left": 18
+     "left": 17
     },
     {
      "type": "3-bedroom",
@@ -131,12 +131,12 @@
     {
      "type": "Penthouse",
      "k": "PH",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
+     "sqftMin": 12960,
+     "sqftMax": 12960,
+     "priceMin": 103680000,
+     "priceMax": 103680000,
+     "psfMin": 8000,
+     "psfMax": 8000,
      "left": 1
     }
    ]
@@ -150,7 +150,7 @@
    "top": "Completed",
    "homes": 228,
    "sold": 70.2,
-   "left": 62,
+   "left": 60,
    "from": 2907200,
    "fromPsf": 1620,
    "units": [
@@ -163,7 +163,7 @@
      "priceMax": 4452800,
      "psfMin": 1620,
      "psfMax": 1881,
-     "left": 20
+     "left": 18
     },
     {
      "type": "4-bedroom",
@@ -245,8 +245,8 @@
    "tenure": "99 yrs",
    "top": "Q2 2029",
    "homes": 188,
-   "sold": 39.4,
-   "left": 112,
+   "sold": 39.9,
+   "left": 110,
    "from": 1787900,
    "fromPsf": 2664,
    "units": [
@@ -259,7 +259,7 @@
      "priceMax": 2166700,
      "psfMin": 2757,
      "psfMax": 3267,
-     "left": 36
+     "left": 35
     },
     {
      "type": "3-bedroom",
@@ -270,7 +270,7 @@
      "priceMax": 3225200,
      "psfMin": 2664,
      "psfMax": 3222,
-     "left": 13
+     "left": 12
     },
     {
      "type": "4-bedroom",
@@ -304,22 +304,11 @@
    "tenure": "Freehold",
    "top": "Dec 2028",
    "homes": 20,
-   "sold": 20.0,
+   "sold": 25.0,
    "left": 6,
-   "from": 1040000,
+   "from": 1691000,
    "fromPsf": 2494,
    "units": [
-    {
-     "type": "1-bedroom",
-     "k": "1",
-     "sqftMin": 506,
-     "sqftMax": 678,
-     "priceMin": 1040000,
-     "priceMax": 1281000,
-     "psfMin": 2532,
-     "psfMax": 2851,
-     "left": null
-    },
     {
      "type": "2-bedroom",
      "k": "2",
@@ -341,8 +330,8 @@
    "tenure": "99 yrs",
    "top": "Q1 2029",
    "homes": 524,
-   "sold": 95.0,
-   "left": 26,
+   "sold": 95.2,
+   "left": 25,
    "from": 1433000,
    "fromPsf": 3412,
    "units": [
@@ -373,11 +362,11 @@
      "k": "3",
      "sqftMin": 872,
      "sqftMax": 872,
-     "priceMin": 3186000,
+     "priceMin": 3223000,
      "priceMax": 3223000,
-     "psfMin": 3654,
+     "psfMin": 3696,
      "psfMax": 3696,
-     "left": 2
+     "left": 1
     }
    ]
   },
@@ -437,31 +426,31 @@
    "tenure": "99 yrs",
    "top": "Dec 2029",
    "homes": 367,
-   "sold": 27.0,
-   "left": 268,
-   "from": 1175000,
-   "fromPsf": 2600,
+   "sold": 27.3,
+   "left": 267,
+   "from": 1275000,
+   "fromPsf": 2766,
    "units": [
     {
      "type": "Studio",
      "k": "STUDIO",
      "sqftMin": 452,
      "sqftMax": 452,
-     "priceMin": 1175000,
-     "priceMax": 1212000,
-     "psfMin": 2600,
-     "psfMax": 2681,
-     "left": 10
+     "priceMin": 1275000,
+     "priceMax": 1315000,
+     "psfMin": 2821,
+     "psfMax": 2909,
+     "left": 9
     },
     {
      "type": "1-bedroom",
      "k": "1",
      "sqftMin": 484,
      "sqftMax": 549,
-     "priceMin": 1307000,
-     "priceMax": 1551000,
-     "psfMin": 2700,
-     "psfMax": 2957,
+     "priceMin": 1418000,
+     "priceMax": 1644000,
+     "psfMin": 2854,
+     "psfMax": 3143,
      "left": 94
     },
     {
@@ -469,22 +458,22 @@
      "k": "2",
      "sqftMin": 646,
      "sqftMax": 764,
-     "priceMin": 1736000,
-     "priceMax": 2198000,
-     "psfMin": 2614,
-     "psfMax": 2877,
-     "left": 132
+     "priceMin": 1845000,
+     "priceMax": 2385000,
+     "psfMin": 2766,
+     "psfMax": 3122,
+     "left": 133
     },
     {
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 1023,
      "sqftMax": 1249,
-     "priceMin": 2757000,
-     "priceMax": 3539000,
-     "psfMin": 2695,
-     "psfMax": 2884,
-     "left": 32
+     "priceMin": 2991000,
+     "priceMax": 3840000,
+     "psfMin": 2924,
+     "psfMax": 3130,
+     "left": 31
     }
    ]
   },
@@ -496,8 +485,8 @@
    "tenure": "999 yrs",
    "top": "Q2 2030",
    "homes": 348,
-   "sold": 61.8,
-   "left": 135,
+   "sold": 62.9,
+   "left": 129,
    "from": 1288000,
    "fromPsf": 2988,
    "units": [
@@ -510,7 +499,7 @@
      "priceMax": 1442000,
      "psfMin": 2988,
      "psfMax": 3346,
-     "left": 32
+     "left": 31
     },
     {
      "type": "1-bedroom",
@@ -521,18 +510,18 @@
      "priceMax": 1709000,
      "psfMin": 3046,
      "psfMax": 3453,
-     "left": 25
+     "left": 24
     },
     {
      "type": "2-bedroom",
      "k": "2",
      "sqftMin": 689,
      "sqftMax": 721,
-     "priceMin": 2190000,
+     "priceMin": 2206000,
      "priceMax": 2647000,
-     "psfMin": 3037,
+     "psfMin": 3060,
      "psfMax": 3671,
-     "left": 52
+     "left": 49
     },
     {
      "type": "3-bedroom",
@@ -543,7 +532,7 @@
      "priceMax": 3474000,
      "psfMin": 3199,
      "psfMax": 3509,
-     "left": 26
+     "left": 25
     }
    ]
   },
@@ -581,10 +570,10 @@
    "tenure": "99 yrs",
    "top": "Q2 2030",
    "homes": 212,
-   "sold": 14.6,
-   "left": 159,
+   "sold": 17.0,
+   "left": 133,
    "from": 2542000,
-   "fromPsf": 2881,
+   "fromPsf": 2891,
    "units": [
     {
      "type": "3-bedroom",
@@ -592,10 +581,10 @@
      "sqftMin": 872,
      "sqftMax": 958,
      "priceMin": 2542000,
-     "priceMax": 2948000,
-     "psfMin": 2881,
+     "priceMax": 2933000,
+     "psfMin": 2910,
      "psfMax": 3150,
-     "left": 47
+     "left": 44
     },
     {
      "type": "4-bedroom",
@@ -603,21 +592,21 @@
      "sqftMin": 1076,
      "sqftMax": 1259,
      "priceMin": 3143000,
-     "priceMax": 4065000,
+     "priceMax": 3903000,
      "psfMin": 2891,
      "psfMax": 3146,
-     "left": 54
+     "left": 47
     },
     {
      "type": "5-bedroom",
      "k": "5",
      "sqftMin": 1324,
      "sqftMax": 1572,
-     "priceMin": 3952000,
-     "priceMax": 4868000,
-     "psfMin": 2960,
-     "psfMax": 3140,
-     "left": 58
+     "priceMin": 3992000,
+     "priceMax": 4918000,
+     "psfMin": 2980,
+     "psfMax": 3154,
+     "left": 42
     }
    ]
   },
@@ -699,9 +688,9 @@
      "sqftMin": 2056,
      "sqftMax": 2056,
      "priceMin": 7131000,
-     "priceMax": 7853000,
+     "priceMax": 7738000,
      "psfMin": 3468,
-     "psfMax": 3820,
+     "psfMax": 3764,
      "left": 8
     }
    ]
@@ -714,8 +703,8 @@
    "tenure": "Freehold",
    "top": "Jun 2027",
    "homes": 380,
-   "sold": 71.1,
-   "left": 175,
+   "sold": 72.1,
+   "left": 106,
    "from": 1538000,
    "fromPsf": 2918,
    "units": [
@@ -728,29 +717,18 @@
      "priceMax": 2025000,
      "psfMin": 2918,
      "psfMax": 3230,
-     "left": 53
-    },
-    {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
-     "left": 57
+     "left": 51
     },
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1184,
+     "sqftMin": 1302,
      "sqftMax": 1378,
      "priceMin": 4037000,
      "priceMax": 4653000,
      "psfMin": 3091,
      "psfMax": 3382,
-     "left": 65
+     "left": 55
     }
    ]
   },
@@ -759,11 +737,11 @@
    "region": "CCR",
    "d": 11,
    "launched": "Oct 2026",
-   "tenure": "\u2014",
-   "top": "\u2014",
+   "tenure": "—",
+   "top": "—",
    "homes": 133,
-   "sold": 18.8,
-   "left": 92,
+   "sold": 22.6,
+   "left": 87,
    "from": 2266264,
    "fromPsf": 3191,
    "units": [
@@ -776,7 +754,7 @@
      "priceMax": null,
      "psfMin": null,
      "psfMax": null,
-     "left": 30
+     "left": 29
     },
     {
      "type": "3-bedroom",
@@ -787,7 +765,7 @@
      "priceMax": null,
      "psfMin": null,
      "psfMax": null,
-     "left": 37
+     "left": 35
     },
     {
      "type": "4-bedroom",
@@ -798,7 +776,7 @@
      "priceMax": null,
      "psfMin": null,
      "psfMax": null,
-     "left": 24
+     "left": 22
     },
     {
      "type": "Penthouse",
@@ -821,8 +799,8 @@
    "tenure": "99 yrs",
    "top": "Apr 2029",
    "homes": 937,
-   "sold": 71.9,
-   "left": 256,
+   "sold": 74.3,
+   "left": 241,
    "from": 1879900,
    "fromPsf": 2781,
    "units": [
@@ -835,7 +813,7 @@
      "priceMax": 2251200,
      "psfMin": 2828,
      "psfMax": 3120,
-     "left": 137
+     "left": 132
     },
     {
      "type": "3-bedroom",
@@ -846,7 +824,7 @@
      "priceMax": 3727100,
      "psfMin": 2781,
      "psfMax": 3124,
-     "left": 110
+     "left": 101
     },
     {
      "type": "4-bedroom",
@@ -857,7 +835,7 @@
      "priceMax": 5161600,
      "psfMin": 2898,
      "psfMax": 3134,
-     "left": 9
+     "left": 8
     }
    ]
   },
@@ -869,8 +847,8 @@
    "tenure": "99 yrs",
    "top": "Mar 2031",
    "homes": 366,
-   "sold": 68.9,
-   "left": 114,
+   "sold": 80.9,
+   "left": 70,
    "from": 1307000,
    "fromPsf": 2739,
    "units": [
@@ -883,18 +861,18 @@
      "priceMax": 1673000,
      "psfMin": 2800,
      "psfMax": 3306,
-     "left": 47
+     "left": 42
     },
     {
      "type": "2-bedroom",
      "k": "2",
      "sqftMin": 700,
-     "sqftMax": 743,
-     "priceMin": 2000000,
+     "sqftMax": 710,
+     "priceMin": 2099000,
      "priceMax": 2164000,
-     "psfMin": 2817,
+     "psfMin": 2956,
      "psfMax": 3091,
-     "left": 40
+     "left": 10
     },
     {
      "type": "4-bedroom",
@@ -902,10 +880,10 @@
      "sqftMin": 1518,
      "sqftMax": 1518,
      "priceMin": 4158000,
-     "priceMax": 4765000,
+     "priceMax": 4590000,
      "psfMin": 2739,
-     "psfMax": 3139,
-     "left": 26
+     "psfMax": 3024,
+     "left": 17
     },
     {
      "type": "Sky Suite",
@@ -976,21 +954,21 @@
    "tenure": "99 yrs",
    "top": "Apr 2031",
    "homes": 462,
-   "sold": 99.1,
-   "left": 3,
-   "from": 1798000,
-   "fromPsf": 2928,
+   "sold": 99.8,
+   "left": 1,
+   "from": 1792000,
+   "fromPsf": 2919,
    "units": [
     {
      "type": "2-bedroom",
      "k": "2",
      "sqftMin": 614,
      "sqftMax": 614,
-     "priceMin": 1798000,
-     "priceMax": 1902000,
-     "psfMin": 2928,
-     "psfMax": 3098,
-     "left": 3
+     "priceMin": 1792000,
+     "priceMax": 1792000,
+     "psfMin": 2919,
+     "psfMax": 2919,
+     "left": 1
     }
    ]
   },
@@ -1002,8 +980,8 @@
    "tenure": "99 yrs",
    "top": "Feb 2031",
    "homes": 596,
-   "sold": 73.7,
-   "left": 146,
+   "sold": 75.7,
+   "left": 144,
    "from": 1462300,
    "fromPsf": 2775,
    "units": [
@@ -1024,15 +1002,15 @@
      "sqftMin": 678,
      "sqftMax": 797,
      "priceMin": 2058100,
-     "priceMax": 2545600,
+     "priceMax": 2543800,
      "psfMin": 2847,
      "psfMax": 3236,
-     "left": 74
+     "left": 72
     },
     {
      "type": "3-bedroom",
      "k": "3",
-     "sqftMin": 1033,
+     "sqftMin": 1163,
      "sqftMax": 1195,
      "priceMin": 4059000,
      "priceMax": 4232500,
@@ -1072,8 +1050,8 @@
    "tenure": "99 yrs",
    "top": "Sep 2032",
    "homes": 706,
-   "sold": 90.2,
-   "left": 68,
+   "sold": 90.9,
+   "left": 64,
    "from": 1453000,
    "fromPsf": 3065,
    "units": [
@@ -1097,7 +1075,7 @@
      "priceMax": 2419000,
      "psfMin": 3305,
      "psfMax": 3355,
-     "left": 9
+     "left": 7
     },
     {
      "type": "3-bedroom",
@@ -1108,7 +1086,7 @@
      "priceMax": 2811000,
      "psfMin": 3413,
      "psfMax": 3436,
-     "left": 3
+     "left": 2
     },
     {
      "type": "4-bedroom",
@@ -1127,10 +1105,10 @@
      "sqftMin": 1819,
      "sqftMax": 1819,
      "priceMin": 6018000,
-     "priceMax": 6369000,
+     "priceMax": 6351000,
      "psfMin": 3308,
-     "psfMax": 3501,
-     "left": 18
+     "psfMax": 3491,
+     "left": 17
     },
     {
      "type": "Penthouse",
@@ -1153,9 +1131,9 @@
    "tenure": "99 yrs",
    "top": "Sep 2029",
    "homes": 327,
-   "sold": 76.2,
-   "left": 66,
-   "from": 1723000,
+   "sold": 80.7,
+   "left": 60,
+   "from": 1732000,
    "fromPsf": 2468,
    "units": [
     {
@@ -1163,22 +1141,22 @@
      "k": "2",
      "sqftMin": 646,
      "sqftMax": 689,
-     "priceMin": 1723000,
-     "priceMax": 1882000,
-     "psfMin": 2667,
-     "psfMax": 2745,
-     "left": 23
+     "priceMin": 1732000,
+     "priceMax": 1891000,
+     "psfMin": 2681,
+     "psfMax": 2759,
+     "left": 20
     },
     {
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 1023,
-     "sqftMax": 1055,
-     "priceMin": 2627000,
-     "priceMax": 2791000,
-     "psfMin": 2528,
-     "psfMax": 2645,
-     "left": 6
+     "sqftMax": 1023,
+     "priceMin": 2653000,
+     "priceMax": 2724000,
+     "psfMin": 2593,
+     "psfMax": 2663,
+     "left": 3
     },
     {
      "type": "4-bedroom",
@@ -1201,32 +1179,32 @@
    "tenure": "Freehold",
    "top": "Q1 2028",
    "homes": 270,
-   "sold": 91.9,
-   "left": 16,
-   "from": 4003000,
-   "fromPsf": 2151,
+   "sold": 97.4,
+   "left": 6,
+   "from": 4500000,
+   "fromPsf": 2026,
    "units": [
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1830,
+     "sqftMin": 1894,
      "sqftMax": 1894,
-     "priceMin": 4003000,
-     "priceMax": 4736000,
-     "psfMin": 2151,
-     "psfMax": 2501,
-     "left": 10
+     "priceMin": 4630000,
+     "priceMax": 4708000,
+     "psfMin": 2445,
+     "psfMax": 2486,
+     "left": 2
     },
     {
      "type": "5-bedroom",
      "k": "5",
      "sqftMin": 2120,
      "sqftMax": 3035,
-     "priceMin": 4738000,
-     "priceMax": 7280000,
-     "psfMin": 2189,
-     "psfMax": 2399,
-     "left": 6
+     "priceMin": 4500000,
+     "priceMax": 6300000,
+     "psfMin": 2026,
+     "psfMax": 2123,
+     "left": 4
     }
    ]
   },
@@ -1238,30 +1216,30 @@
    "tenure": "Freehold",
    "top": "Q2 2027",
    "homes": 59,
-   "sold": 23.7,
-   "left": 43,
-   "from": 1788000,
-   "fromPsf": 2266,
+   "sold": 30.5,
+   "left": 40,
+   "from": 1888000,
+   "fromPsf": 2300,
    "units": [
     {
      "type": "2-bedroom",
      "k": "2",
      "sqftMin": 743,
      "sqftMax": 850,
-     "priceMin": 1788000,
-     "priceMax": 2388000,
-     "psfMin": 2277,
+     "priceMin": 1888000,
+     "priceMax": 2188000,
+     "psfMin": 2456,
      "psfMax": 2676,
-     "left": 9
+     "left": 8
     },
     {
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 1055,
      "sqftMax": 1109,
-     "priceMin": 2488000,
-     "priceMax": 3402000,
-     "psfMin": 2266,
+     "priceMin": 2588000,
+     "priceMax": 3101000,
+     "psfMin": 2381,
      "psfMax": 2825,
      "left": 21
     },
@@ -1270,10 +1248,10 @@
      "k": "4",
      "sqftMin": 1475,
      "sqftMax": 1475,
-     "priceMin": 3919000,
-     "priceMax": 4230000,
-     "psfMin": 2348,
-     "psfMax": 2774,
+     "priceMin": 3688000,
+     "priceMax": 3988000,
+     "psfMin": 2500,
+     "psfMax": 2704,
      "left": 3
     },
     {
@@ -1281,11 +1259,11 @@
      "k": "PH",
      "sqftMin": 904,
      "sqftMax": 1776,
-     "priceMin": 2187000,
+     "priceMin": 2088000,
      "priceMax": 4230000,
-     "psfMin": 2348,
-     "psfMax": 2568,
-     "left": 10
+     "psfMin": 2300,
+     "psfMax": 2472,
+     "left": 8
     }
    ]
   },
@@ -1297,21 +1275,21 @@
    "tenure": "99 yrs",
    "top": "Jun 2027",
    "homes": 696,
-   "sold": 99.4,
-   "left": 3,
+   "sold": 99.7,
+   "left": 2,
    "from": 1317000,
-   "fromPsf": 3214,
+   "fromPsf": 3215,
    "units": [
     {
      "type": "1-bedroom",
      "k": "1",
      "sqftMin": 409,
-     "sqftMax": 538,
+     "sqftMax": 409,
      "priceMin": 1317000,
-     "priceMax": 1729000,
-     "psfMin": 3214,
+     "priceMax": 1317000,
+     "psfMin": 3220,
      "psfMax": 3220,
-     "left": 2
+     "left": 1
     },
     {
      "type": "5-bedroom",
@@ -1331,20 +1309,20 @@
    "region": "RCR",
    "d": 8,
    "launched": "Jul 2025",
-   "tenure": "\u2014",
+   "tenure": "—",
    "top": "Dec 2026",
    "homes": 17,
    "sold": 76.5,
    "left": 3,
-   "from": 1565000,
+   "from": 1630000,
    "fromPsf": 2227,
    "units": [
     {
      "type": "2-bedroom + study",
      "k": "2",
-     "sqftMin": 689,
+     "sqftMin": 732,
      "sqftMax": 732,
-     "priceMin": 1565000,
+     "priceMin": 1630000,
      "priceMax": 1696000,
      "psfMin": 2227,
      "psfMax": 2317,
@@ -1360,32 +1338,32 @@
    "tenure": "Freehold",
    "top": "Dec 2028",
    "homes": 172,
-   "sold": 65.7,
-   "left": 52,
-   "from": 1952000,
+   "sold": 70.9,
+   "left": 47,
+   "from": 1986000,
    "fromPsf": 2540,
    "units": [
     {
      "type": "2-bedroom",
      "k": "2",
-     "sqftMin": 678,
+     "sqftMin": 764,
      "sqftMax": 764,
-     "priceMin": 1952000,
+     "priceMin": 1986000,
      "priceMax": 2197000,
      "psfMin": 2599,
-     "psfMax": 2879,
-     "left": 23
+     "psfMax": 2876,
+     "left": 20
     },
     {
      "type": "3-bedroom",
      "k": "3",
-     "sqftMin": 1087,
+     "sqftMin": 1195,
      "sqftMax": 1281,
-     "priceMin": 2778000,
+     "priceMin": 3042000,
      "priceMax": 3521000,
      "psfMin": 2540,
      "psfMax": 2749,
-     "left": 27
+     "left": 25
     },
     {
      "type": "Penthouse",
@@ -1408,10 +1386,10 @@
    "tenure": "99 yrs",
    "top": "Q2 2028",
    "homes": 777,
-   "sold": 95.8,
-   "left": 33,
+   "sold": 96.3,
+   "left": 29,
    "from": 1467000,
-   "fromPsf": 2838,
+   "fromPsf": 2676,
    "units": [
     {
      "type": "1-bedroom",
@@ -1425,15 +1403,15 @@
      "left": 28
     },
     {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
-     "left": 5
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 592,
+     "sqftMax": 592,
+     "priceMin": 1770000,
+     "priceMax": 1770000,
+     "psfMin": 2990,
+     "psfMax": 2990,
+     "left": 1
     }
    ]
   },
@@ -1482,8 +1460,8 @@
    "tenure": "Freehold",
    "top": "Q1 2028",
    "homes": 20,
-   "sold": 10.0,
-   "left": 18,
+   "sold": 15.0,
+   "left": 17,
    "from": 1483762,
    "fromPsf": 1813,
    "units": [
@@ -1518,7 +1496,7 @@
      "priceMax": 2245299,
      "psfMin": 1863,
      "psfMax": 1863,
-     "left": 2
+     "left": 1
     }
    ]
   },
@@ -1578,9 +1556,9 @@
      "sqftMin": 1313,
      "sqftMax": 1313,
      "priceMin": 3413800,
-     "priceMax": 3982500,
+     "priceMax": 3413800,
      "psfMin": 2600,
-     "psfMax": 2700,
+     "psfMax": 2600,
      "left": 1
     },
     {
@@ -1604,8 +1582,8 @@
    "tenure": "99 yrs",
    "top": "Completed",
    "homes": 1008,
-   "sold": 93.0,
-   "left": 68,
+   "sold": 93.7,
+   "left": 64,
    "from": 1352000,
    "fromPsf": 2197,
    "units": [
@@ -1618,12 +1596,12 @@
      "priceMax": 1599000,
      "psfMin": 2197,
      "psfMax": 2805,
-     "left": 50
+     "left": 47
     },
     {
      "type": "5-bedroom",
      "k": "5",
-     "sqftMin": 2131,
+     "sqftMin": 2217,
      "sqftMax": 2217,
      "priceMin": 5607000,
      "priceMax": 6096000,
@@ -1634,13 +1612,13 @@
     {
      "type": "Penthouse",
      "k": "PH",
-     "sqftMin": 2433,
+     "sqftMin": 2659,
      "sqftMax": 2756,
-     "priceMin": 6248000,
+     "priceMin": 6452000,
      "priceMax": 7497000,
      "psfMin": 2426,
      "psfMax": 2720,
-     "left": 4
+     "left": 3
     }
    ]
   },
@@ -1652,8 +1630,8 @@
    "tenure": "Freehold",
    "top": "Dec 2028",
    "homes": 226,
-   "sold": 78.8,
-   "left": 44,
+   "sold": 81.9,
+   "left": 41,
    "from": 3551000,
    "fromPsf": 2983,
    "units": [
@@ -1674,10 +1652,10 @@
      "sqftMin": 1518,
      "sqftMax": 1733,
      "priceMin": 4528000,
-     "priceMax": 5838000,
+     "priceMax": 5747000,
      "psfMin": 2983,
      "psfMax": 3443,
-     "left": 33
+     "left": 30
     },
     {
      "type": "5-bedroom",
@@ -1700,8 +1678,8 @@
    "tenure": "Freehold",
    "top": "Jun 2027",
    "homes": 42,
-   "sold": 61.9,
-   "left": 13,
+   "sold": 64.3,
+   "left": 12,
    "from": 1275000,
    "fromPsf": 2249,
    "units": [
@@ -1726,17 +1704,6 @@
      "psfMin": 2401,
      "psfMax": 2541,
      "left": 2
-    },
-    {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": 1023,
-     "sqftMax": 1023,
-     "priceMin": 2490000,
-     "priceMax": 2490000,
-     "psfMin": 2434,
-     "psfMax": 2434,
-     "left": 1
     },
     {
      "type": "4-bedroom",
@@ -1770,21 +1737,21 @@
    "tenure": "99 yrs",
    "top": "Q4 2027",
    "homes": 158,
-   "sold": 77.9,
-   "left": 34,
-   "from": 1473000,
-   "fromPsf": 2508,
+   "sold": 80.4,
+   "left": 31,
+   "from": 1497000,
+   "fromPsf": 2384,
    "units": [
     {
      "type": "1-bedroom",
      "k": "1",
      "sqftMin": 517,
      "sqftMax": 517,
-     "priceMin": 1473000,
-     "priceMax": 1527000,
-     "psfMin": 2849,
-     "psfMax": 2954,
-     "left": 2
+     "priceMin": 1497000,
+     "priceMax": 1497000,
+     "psfMin": 2896,
+     "psfMax": 2896,
+     "left": 1
     },
     {
      "type": "2-bedroom",
@@ -1793,7 +1760,7 @@
      "sqftMax": 829,
      "priceMin": 1904000,
      "priceMax": 2206000,
-     "psfMin": 2574,
+     "psfMin": 2524,
      "psfMax": 3117,
      "left": 10
     },
@@ -1804,19 +1771,19 @@
      "sqftMax": 1593,
      "priceMin": 3732000,
      "priceMax": 4459000,
-     "psfMin": 2508,
+     "psfMin": 2384,
      "psfMax": 2847,
-     "left": 20
+     "left": 18
     },
     {
      "type": "Penthouse",
      "k": "PH",
      "sqftMin": 1356,
      "sqftMax": 1593,
-     "priceMin": 4443000,
-     "priceMax": 5308000,
-     "psfMin": 3277,
-     "psfMax": 3332,
+     "priceMin": 4177000,
+     "priceMax": 4990000,
+     "psfMin": 3080,
+     "psfMax": 3132,
      "left": 2
     }
    ]
@@ -1855,10 +1822,10 @@
    "tenure": "99 yrs",
    "top": "Aug 2030",
    "homes": 347,
-   "sold": 52.5,
-   "left": 155,
+   "sold": 57.9,
+   "left": 146,
    "from": 1546000,
-   "fromPsf": 2258,
+   "fromPsf": 2234,
    "units": [
     {
      "type": "2-bedroom",
@@ -1867,20 +1834,20 @@
      "sqftMax": 775,
      "priceMin": 1546000,
      "priceMax": 1983000,
-     "psfMin": 2258,
+     "psfMin": 2234,
      "psfMax": 2755,
-     "left": 78
+     "left": 74
     },
     {
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 872,
      "sqftMax": 1259,
-     "priceMin": 2261000,
+     "priceMin": 2364000,
      "priceMax": 3250000,
      "psfMin": 2363,
      "psfMax": 2726,
-     "left": 43
+     "left": 38
     },
     {
      "type": "4-bedroom + study",
@@ -1903,8 +1870,8 @@
    "tenure": "99 yrs",
    "top": "Q1 2028",
    "homes": 501,
-   "sold": 86.4,
-   "left": 65,
+   "sold": 88.6,
+   "left": 57,
    "from": 1404000,
    "fromPsf": 2318,
    "units": [
@@ -1936,10 +1903,10 @@
      "sqftMin": 1184,
      "sqftMax": 1507,
      "priceMin": 3330000,
-     "priceMax": 4082000,
-     "psfMin": 2457,
+     "priceMax": 4055000,
+     "psfMin": 2467,
      "psfMax": 2883,
-     "left": 42
+     "left": 39
     },
     {
      "type": "5-bedroom",
@@ -1950,7 +1917,7 @@
      "priceMax": 4609000,
      "psfMin": 2318,
      "psfMax": 2595,
-     "left": 18
+     "left": 13
     }
    ]
   },
@@ -1963,7 +1930,7 @@
    "top": "Q1 2029",
    "homes": 399,
    "sold": 96.7,
-   "left": 18,
+   "left": 13,
    "from": 2799000,
    "fromPsf": 2249,
    "units": [
@@ -1987,17 +1954,6 @@
      "priceMax": 3476000,
      "psfMin": 2249,
      "psfMax": 2341,
-     "left": 5
-    },
-    {
-     "type": "Penthouse",
-     "k": "PH",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
      "left": 5
     }
    ]
@@ -2047,8 +2003,8 @@
    "tenure": "99 yrs",
    "top": "Q4 2029",
    "homes": 588,
-   "sold": 94.1,
-   "left": 35,
+   "sold": 94.7,
+   "left": 31,
    "from": 2972000,
    "fromPsf": 2426,
    "units": [
@@ -2061,7 +2017,7 @@
      "priceMax": 3629000,
      "psfMin": 2487,
      "psfMax": 2784,
-     "left": 31
+     "left": 28
     },
     {
      "type": "5-bedroom",
@@ -2072,7 +2028,7 @@
      "priceMax": 3904000,
      "psfMin": 2426,
      "psfMax": 2647,
-     "left": 4
+     "left": 3
     }
    ]
   },
@@ -2084,8 +2040,8 @@
    "tenure": "99 yrs",
    "top": "Q4 2029",
    "homes": 515,
-   "sold": 76.1,
-   "left": 89,
+   "sold": 77.3,
+   "left": 105,
    "from": 1466000,
    "fromPsf": 2721,
    "units": [
@@ -2098,7 +2054,7 @@
      "priceMax": 1553000,
      "psfMin": 3209,
      "psfMax": 3209,
-     "left": 6
+     "left": 8
     },
     {
      "type": "2-bedroom",
@@ -2120,7 +2076,7 @@
      "priceMax": 3093000,
      "psfMin": 2742,
      "psfMax": 3031,
-     "left": 39
+     "left": 37
     },
     {
      "type": "4-bedroom",
@@ -2131,7 +2087,7 @@
      "priceMax": 4362000,
      "psfMin": 2721,
      "psfMax": 3165,
-     "left": 32
+     "left": 29
     },
     {
      "type": "Penthouse",
@@ -2154,8 +2110,8 @@
    "tenure": "Freehold",
    "top": "Nov 2027",
    "homes": 276,
-   "sold": 85.5,
-   "left": 40,
+   "sold": 85.9,
+   "left": 39,
    "from": 1584000,
    "fromPsf": 1989,
    "units": [
@@ -2190,7 +2146,7 @@
      "priceMax": 2765000,
      "psfMin": 1989,
      "psfMax": 2056,
-     "left": 21
+     "left": 20
     }
    ]
   },
@@ -2203,44 +2159,10 @@
    "top": "Dec 2026",
    "homes": 23,
    "sold": 73.9,
-   "left": 6,
+   "left": 0,
    "from": 1555000,
    "fromPsf": 1869,
-   "units": [
-    {
-     "type": "2-bedroom",
-     "k": "2",
-     "sqftMin": 775,
-     "sqftMax": 818,
-     "priceMin": 1555000,
-     "priceMax": 1622000,
-     "psfMin": 1983,
-     "psfMax": 2006,
-     "left": 2
-    },
-    {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": 926,
-     "sqftMax": 980,
-     "priceMin": 1800000,
-     "priceMax": 1943000,
-     "psfMin": 1944,
-     "psfMax": 1983,
-     "left": 3
-    },
-    {
-     "type": "4-bedroom",
-     "k": "4",
-     "sqftMin": 1572,
-     "sqftMax": 1572,
-     "priceMin": 2938000,
-     "priceMax": 2938000,
-     "psfMin": 1869,
-     "psfMax": 1869,
-     "left": 1
-    }
-   ]
+   "units": []
   },
   {
    "name": "Parktown Residences",
@@ -2250,8 +2172,8 @@
    "tenure": "99 yrs",
    "top": "Jun 2030",
    "homes": 1193,
-   "sold": 98.3,
-   "left": 19,
+   "sold": 98.8,
+   "left": 13,
    "from": 3322000,
    "fromPsf": 2221,
    "units": [
@@ -2264,7 +2186,7 @@
      "priceMax": 3677000,
      "psfMin": 2221,
      "psfMax": 2458,
-     "left": 13
+     "left": 8
     },
     {
      "type": "5-bedroom",
@@ -2275,7 +2197,7 @@
      "priceMax": 4073000,
      "psfMin": 2298,
      "psfMax": 2426,
-     "left": 6
+     "left": 5
     }
    ]
   },
@@ -2287,7 +2209,7 @@
    "tenure": "99 yrs",
    "top": "Nov 2028",
    "homes": 368,
-   "sold": 98.9,
+   "sold": 99.2,
    "left": 3,
    "from": 3847000,
    "fromPsf": 2591,
@@ -2313,43 +2235,43 @@
    "tenure": "99 yrs",
    "top": "Dec 2031",
    "homes": 570,
-   "sold": 70.5,
-   "left": 133,
-   "from": 1503000,
-   "fromPsf": 2270,
+   "sold": 75.4,
+   "left": 115,
+   "from": 1519000,
+   "fromPsf": 2293,
    "units": [
     {
      "type": "2-bedroom",
      "k": "2",
      "sqftMin": 624,
      "sqftMax": 710,
-     "priceMin": 1503000,
-     "priceMax": 1853000,
-     "psfMin": 2403,
-     "psfMax": 2610,
-     "left": 64
+     "priceMin": 1519000,
+     "priceMax": 1872000,
+     "psfMin": 2429,
+     "psfMax": 2637,
+     "left": 59
     },
     {
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 872,
      "sqftMax": 1001,
-     "priceMin": 2004000,
-     "priceMax": 2510000,
-     "psfMin": 2270,
-     "psfMax": 2650,
-     "left": 58
+     "priceMin": 2025000,
+     "priceMax": 2536000,
+     "psfMin": 2293,
+     "psfMax": 2678,
+     "left": 47
     },
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1163,
+     "sqftMin": 1345,
      "sqftMax": 1345,
-     "priceMin": 2826000,
-     "priceMax": 3601000,
-     "psfMin": 2378,
-     "psfMax": 2538,
-     "left": 11
+     "priceMin": 3246000,
+     "priceMax": 3423000,
+     "psfMin": 2413,
+     "psfMax": 2545,
+     "left": 9
     }
    ]
   },
@@ -2361,8 +2283,8 @@
    "tenure": "99 yrs",
    "top": "Oct 2028",
    "homes": 440,
-   "sold": 55.0,
-   "left": 198,
+   "sold": 55.5,
+   "left": 196,
    "from": 1685000,
    "fromPsf": 2033,
    "units": [
@@ -2386,7 +2308,7 @@
      "priceMax": 3135000,
      "psfMin": 2085,
      "psfMax": 2550,
-     "left": 135
+     "left": 133
     },
     {
      "type": "4-bedroom",
@@ -2420,10 +2342,10 @@
    "tenure": "99 yrs",
    "top": "Q1 2029",
    "homes": 544,
-   "sold": 43.9,
-   "left": 140,
+   "sold": 44.9,
+   "left": 138,
    "from": 1339000,
-   "fromPsf": 2040,
+   "fromPsf": 2102,
    "units": [
     {
      "type": "2-bedroom",
@@ -2431,9 +2353,9 @@
      "sqftMin": 560,
      "sqftMax": 646,
      "priceMin": 1339000,
-     "priceMax": 1816000,
-     "psfMin": 2096,
-     "psfMax": 2519,
+     "priceMax": 1539000,
+     "psfMin": 2221,
+     "psfMax": 2429,
      "left": 23
     },
     {
@@ -2442,10 +2364,10 @@
      "sqftMin": 872,
      "sqftMax": 1023,
      "priceMin": 2059000,
-     "priceMax": 2695000,
-     "psfMin": 2040,
+     "priceMax": 2470000,
+     "psfMin": 2102,
      "psfMax": 2459,
-     "left": 70
+     "left": 67
     },
     {
      "type": "4-bedroom",
@@ -2456,7 +2378,7 @@
      "priceMax": 3363000,
      "psfMin": 2125,
      "psfMax": 2440,
-     "left": 47
+     "left": 48
     }
    ]
   },
@@ -2468,15 +2390,15 @@
    "tenure": "99 yrs",
    "top": "Q2 2027",
    "homes": 408,
-   "sold": 99.0,
-   "left": 3,
-   "from": 3660000,
+   "sold": 99.5,
+   "left": 2,
+   "from": 3716000,
    "fromPsf": 2008,
    "units": [
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1518,
+     "sqftMin": 1851,
      "sqftMax": 1851,
      "priceMin": 3716000,
      "priceMax": 3716000,
@@ -2487,13 +2409,13 @@
     {
      "type": "5-bedroom",
      "k": "5",
-     "sqftMin": 1690,
+     "sqftMin": 2034,
      "sqftMax": 2034,
-     "priceMin": 3660000,
+     "priceMin": 4084000,
      "priceMax": 4084000,
      "psfMin": 2008,
-     "psfMax": 2166,
-     "left": 2
+     "psfMax": 2008,
+     "left": 1
     }
    ]
   },
@@ -2505,21 +2427,21 @@
    "tenure": "99 yrs",
    "top": "Mar 2030",
    "homes": 348,
-   "sold": 95.4,
-   "left": 16,
-   "from": 2643000,
-   "fromPsf": 2003,
+   "sold": 96.0,
+   "left": 14,
+   "from": 2670000,
+   "fromPsf": 2033,
    "units": [
     {
      "type": "4-bedroom",
      "k": "4",
      "sqftMin": 1313,
      "sqftMax": 1335,
-     "priceMin": 2643000,
-     "priceMax": 2877000,
-     "psfMin": 2003,
-     "psfMax": 2163,
-     "left": 16
+     "priceMin": 2670000,
+     "priceMax": 2906000,
+     "psfMin": 2033,
+     "psfMax": 2185,
+     "left": 14
     }
    ]
   },
@@ -2531,8 +2453,8 @@
    "tenure": "99 yrs",
    "top": "Q3 2029",
    "homes": 499,
-   "sold": 65.9,
-   "left": 164,
+   "sold": 69.1,
+   "left": 152,
    "from": 1594900,
    "fromPsf": 2326,
    "units": [
@@ -2545,7 +2467,7 @@
      "priceMax": 1887000,
      "psfMin": 2372,
      "psfMax": 2583,
-     "left": 130
+     "left": 129
     },
     {
      "type": "3-bedroom",
@@ -2556,7 +2478,7 @@
      "priceMax": 2353900,
      "psfMin": 2326,
      "psfMax": 2348,
-     "left": 9
+     "left": 8
     },
     {
      "type": "4-bedroom",
@@ -2567,7 +2489,7 @@
      "priceMax": 3426200,
      "psfMin": 2347,
      "psfMax": 2527,
-     "left": 25
+     "left": 15
     }
    ]
   },
@@ -2579,8 +2501,8 @@
    "tenure": "99 yrs",
    "top": "Q2 2027",
    "homes": 267,
-   "sold": 95.1,
-   "left": 13,
+   "sold": 96.3,
+   "left": 10,
    "from": 1288000,
    "fromPsf": 2394,
    "units": [
@@ -2593,7 +2515,7 @@
      "priceMax": 1288000,
      "psfMin": 2394,
      "psfMax": 2394,
-     "left": 5
+     "left": 4
     },
     {
      "type": "2-bedroom",
@@ -2610,12 +2532,12 @@
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 936,
-     "sqftMax": 1119,
-     "priceMin": 2279000,
-     "priceMax": 2355000,
-     "psfMin": 2435,
-     "psfMax": 2516,
-     "left": 3
+     "sqftMax": 936,
+     "priceMin": 2354000,
+     "priceMax": 2354000,
+     "psfMin": 2515,
+     "psfMax": 2515,
+     "left": 1
     }
    ]
   },
@@ -2627,34 +2549,11 @@
    "tenure": "99 yrs",
    "top": "Q2 2029",
    "homes": 941,
-   "sold": 98.8,
-   "left": 4,
+   "sold": 99.5,
+   "left": 0,
    "from": 2732000,
    "fromPsf": 2170,
-   "units": [
-    {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": 1259,
-     "sqftMax": 1259,
-     "priceMin": 2732000,
-     "priceMax": 2806000,
-     "psfMin": 2170,
-     "psfMax": 2229,
-     "left": null
-    },
-    {
-     "type": "5-bedroom",
-     "k": "5",
-     "sqftMin": 1453,
-     "sqftMax": 1475,
-     "priceMin": 3224000,
-     "priceMax": 3506000,
-     "psfMin": 2219,
-     "psfMax": 2413,
-     "left": 4
-    }
-   ]
+   "units": []
   },
   {
    "name": "Canberra Crescent Residences",
@@ -2664,8 +2563,8 @@
    "tenure": "99 yrs",
    "top": "Completed",
    "homes": 376,
-   "sold": 93.9,
-   "left": 20,
+   "sold": 95.2,
+   "left": 18,
    "from": 2025700,
    "fromPsf": 2045,
    "units": [
@@ -2678,12 +2577,12 @@
      "priceMax": 2156500,
      "psfMin": 2046,
      "psfMax": 2178,
-     "left": 13
+     "left": 11
     },
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1163,
+     "sqftMin": 1216,
      "sqftMax": 1324,
      "priceMin": 2499200,
      "priceMax": 2740900,
@@ -2701,8 +2600,8 @@
    "tenure": "99 yrs",
    "top": "Mar 2029",
    "homes": 748,
-   "sold": 85.0,
-   "left": 111,
+   "sold": 86.0,
+   "left": 105,
    "from": 1542000,
    "fromPsf": 1717,
    "units": [
@@ -2715,7 +2614,7 @@
      "priceMax": 1679000,
      "psfMin": 1717,
      "psfMax": 1843,
-     "left": 110
+     "left": 104
     },
     {
      "type": "5-bedroom",
