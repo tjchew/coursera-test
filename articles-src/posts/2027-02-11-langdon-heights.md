@@ -170,7 +170,7 @@ At our S$2,975 psf estimate, a 950 sq ft home at Langdon Heights costs about **S
 | Hudson Place Residences (launch average) | S$2,458[^5] | about 1,150 sq ft |
 | LyndenWoods (launch average) | S$2,450[^12] | about 1,155 sq ft |
 | [Dorset Gardens](/articles/dorset-gardens/) (our estimate) | S$2,925 | about 965 sq ft |
-| Dunearn House (freehold, launch average) | S$3,140[^11] | about 900 sq ft |
+| Dunearn House (99 years, launch average) | S$3,140[^11] | about 900 sq ft |
 
 Launch averages are what the projects reached in their launch weekends. Prices have moved since, and the two estimates are ours, not developer pricing.
 
@@ -181,11 +181,11 @@ The other way to look at it is to fix the psf and compare the address. These are
 | One Marina Gardens | D1 | 99 years | S$2,781 | 71.9% of 937 | Apr 2029 |
 | Amberwood at Holland | D10 | 99 years | S$2,891 | 14.6% of 212 | Q2 2030 |
 | Penrith | D3 | 99 years | S$2,912 | 99.1% of 462 | Apr 2031 |
-| Dunearn House | D11 | Freehold | S$2,918 | 71.1% of 380 | Jun 2027 |
+| Dunearn House | D11 | 99 years | S$2,918 | 71.1% of 380 | Dec 2030 |
 | Meyer Blue | D15 | Freehold | S$2,983 | 78.8% of 226 | Dec 2028 |
 | Zyon Grand | D3 | 99 years | S$3,065 | 90.2% of 706 | Sep 2032 |
 
-For the same psf you can get a freehold home in D11 or D15 that completes sooner, or a city fringe address in D1 or D3. What Langdon Heights offers instead is the Circle Line within walking distance and the one-north jobs cluster. We estimate it would complete around 2031.
+For the same psf you can get a freehold home in D15 that completes sooner, or a city fringe address in D1 or D3. What Langdon Heights offers instead is the Circle Line within walking distance and the one-north jobs cluster. We estimate it would complete around 2031.
 
 Hudson Place Residences is the closest comparison and shows how prices have moved: its lowest listed price is now **S$2,468 psf**, just above its S$2,458 launch average, with 76.2% sold.[^21]
 
