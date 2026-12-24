@@ -11,7 +11,7 @@ keywords: The Arcady at Boon Keng, Arcady Boon Keng, Boon Keng condo, St Barnaba
 cover: img/the-arcady-cover.jpg
 cover_alt: Artist's impression of The Arcady's tower rising above a landscaped garden at sunset, with the project signage in the foreground
 cover_credit: "Artist's impression from the developer's marketing material (KSH Ultra Unity). For illustration only; the completed project may differ."
-status: draft
+status: published
 ---
 
 Every 1-bedroom and every plain 2-bedroom at The Arcady has sold. What is left is 46 homes starting at S$1.986 million, and 16 of them are the same 3-bedroom plan, C4, of which only 4 of 20 have found a buyer.[^3]
