@@ -46,7 +46,7 @@ Pick a region, a bedroom type or a budget, then tap any column heading to sort. 
 ::: finder data/price-guide.json
 :::
 
-~ Developers' price lists and sales status as at 3 December 2026.[^1] "Not listed" means units are left but no price was published for them. Prices change often; check the latest price list before you decide.
+~ Developers' price lists and sales status as at 3 December 2026.[^1] "Not listed" means units are left but no price was published for them. The Serra Residences' sizes and price ranges are as at 2 November 2026, as its December price page was not available. Prices change often; check the latest price list before you decide.
 
 ## OCR: the suburbs
 
@@ -120,7 +120,7 @@ Canninghill Piers | 3215 | S$3,215 | c5
 ::: projects data/price-guide.json CCR
 :::
 
-~ Developers' price lists and sales status as at 3 December 2026.[^1]
+~ Developers' price lists and sales status as at 3 December 2026.[^1] The Serra Residences' sizes and price ranges are as at 2 November 2026.
 
 **Sentosa is the outlier, not the bargain bin.** The two Sentosa Cove projects start at S$1,620 and S$1,930 psf, but their entry prices are S$2.9m and S$3.5m, because the units are large.[^1] Island living also comes with fewer MRT options and fewer buyers when you sell.
 
@@ -147,16 +147,14 @@ tag | c2 | RCR condo | From S$1.86m | OCHO (20 homes); The Sen from S$2.36m
 
 ## Coming next: our estimates
 
-None of these has a price list yet. These are our estimates from land cost and the launch prices of projects that paid similar land prices.
+These are the launches with a full article on this site. Apart from Wynwood Grand's starting price, none has a price list yet. These are our estimates from land cost and the launch prices of projects that paid similar land prices. Lentor Signature, The River Opus and Fablewoode Residences follow once we publish their estimates; see the [calendar of the seven launches by March](/articles/upcoming-new-launches-2027/).
 
 | Project | Region | Booking | Land cost (psf ppr) | Our estimate (psf) |
 |---|---|---|---|---|
-| [Wynwood Grand](/articles/wynwood-grand/) (EC) | OCR | Sat 16 Jan | S$782 | S$1,860 to S$1,910 |
+| [Wynwood Grand](/articles/wynwood-grand/) (EC) | OCR | Sat 16 Jan | S$782 | S$1,860 to S$1,910 average; CDL's starting price is S$1,783 |
 | [Chencharu Central Residences](/articles/chencharu-central-residences/) | OCR | Sat 30 Jan | S$980 | About S$2,380 |
 | [Solano Grand](/articles/solano-grand/) (EC) | OCR | Sat 13 Feb | S$771 | S$1,830 to S$1,880 |
-| [One Chuan Grove](/articles/one-chuan-grove/) | OCR | Sat 27 Feb | S$1,355 | S$2,600 to S$2,800 |
-| Lentor Signature | OCR | Feb (TBC) | S$1,278 | S$2,600 to S$2,750 |
-| Fablewoode Residences (EC) | OCR | Mar (TBC) | S$692 | S$1,630 to S$1,700 |
+| [One Chuan Grove](/articles/one-chuan-grove/) | OCR | Sat 27 Feb | S$1,355 | About S$2,755 |
 
 ~ Our estimates, not developer pricing.[^2]
 

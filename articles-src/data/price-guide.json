@@ -131,12 +131,12 @@
     {
      "type": "Penthouse",
      "k": "PH",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
+     "sqftMin": 12960,
+     "sqftMax": 12960,
+     "priceMin": 103680000,
+     "priceMax": 103680000,
+     "psfMin": 8000,
+     "psfMax": 8000,
      "left": 1
     }
    ]
@@ -306,20 +306,9 @@
    "homes": 20,
    "sold": 25.0,
    "left": 6,
-   "from": 1040000,
+   "from": 1691000,
    "fromPsf": 2494,
    "units": [
-    {
-     "type": "1-bedroom",
-     "k": "1",
-     "sqftMin": 506,
-     "sqftMax": 678,
-     "priceMin": 1040000,
-     "priceMax": 1281000,
-     "psfMin": 2532,
-     "psfMax": 2851,
-     "left": 0
-    },
     {
      "type": "2-bedroom",
      "k": "2",
@@ -373,9 +362,9 @@
      "k": "3",
      "sqftMin": 872,
      "sqftMax": 872,
-     "priceMin": 3186000,
+     "priceMin": 3223000,
      "priceMax": 3223000,
-     "psfMin": 3654,
+     "psfMin": 3696,
      "psfMax": 3696,
      "left": 1
     }
@@ -447,10 +436,10 @@
      "k": "STUDIO",
      "sqftMin": 452,
      "sqftMax": 452,
-     "priceMin": 1175000,
-     "priceMax": 1212000,
-     "psfMin": 2600,
-     "psfMax": 2681,
+     "priceMin": 1275000,
+     "priceMax": 1315000,
+     "psfMin": 2821,
+     "psfMax": 2909,
      "left": 9
     },
     {
@@ -458,10 +447,10 @@
      "k": "1",
      "sqftMin": 484,
      "sqftMax": 549,
-     "priceMin": 1307000,
-     "priceMax": 1551000,
-     "psfMin": 2700,
-     "psfMax": 2957,
+     "priceMin": 1418000,
+     "priceMax": 1644000,
+     "psfMin": 2854,
+     "psfMax": 3143,
      "left": 94
     },
     {
@@ -469,10 +458,10 @@
      "k": "2",
      "sqftMin": 646,
      "sqftMax": 764,
-     "priceMin": 1736000,
-     "priceMax": 2198000,
-     "psfMin": 2614,
-     "psfMax": 2877,
+     "priceMin": 1845000,
+     "priceMax": 2385000,
+     "psfMin": 2766,
+     "psfMax": 3122,
      "left": 133
     },
     {
@@ -480,10 +469,10 @@
      "k": "3",
      "sqftMin": 1023,
      "sqftMax": 1249,
-     "priceMin": 2757000,
-     "priceMax": 3539000,
-     "psfMin": 2695,
-     "psfMax": 2884,
+     "priceMin": 2991000,
+     "priceMax": 3840000,
+     "psfMin": 2924,
+     "psfMax": 3130,
      "left": 31
     }
    ]
@@ -510,7 +499,7 @@
      "priceMax": 1442000,
      "psfMin": 2988,
      "psfMax": 3346,
-     "left": 0
+     "left": 31
     },
     {
      "type": "1-bedroom",
@@ -528,9 +517,9 @@
      "k": "2",
      "sqftMin": 689,
      "sqftMax": 721,
-     "priceMin": 2190000,
+     "priceMin": 2206000,
      "priceMax": 2647000,
-     "psfMin": 3037,
+     "psfMin": 3060,
      "psfMax": 3671,
      "left": 49
     },
@@ -592,8 +581,8 @@
      "sqftMin": 872,
      "sqftMax": 958,
      "priceMin": 2542000,
-     "priceMax": 2948000,
-     "psfMin": 2881,
+     "priceMax": 2933000,
+     "psfMin": 2910,
      "psfMax": 3150,
      "left": 44
     },
@@ -603,7 +592,7 @@
      "sqftMin": 1076,
      "sqftMax": 1259,
      "priceMin": 3143000,
-     "priceMax": 4065000,
+     "priceMax": 3903000,
      "psfMin": 2891,
      "psfMax": 3146,
      "left": 47
@@ -613,10 +602,10 @@
      "k": "5",
      "sqftMin": 1324,
      "sqftMax": 1572,
-     "priceMin": 3952000,
-     "priceMax": 4868000,
-     "psfMin": 2960,
-     "psfMax": 3140,
+     "priceMin": 3992000,
+     "priceMax": 4918000,
+     "psfMin": 2980,
+     "psfMax": 3154,
      "left": 42
     }
    ]
@@ -699,9 +688,9 @@
      "sqftMin": 2056,
      "sqftMax": 2056,
      "priceMin": 7131000,
-     "priceMax": 7853000,
+     "priceMax": 7738000,
      "psfMin": 3468,
-     "psfMax": 3820,
+     "psfMax": 3764,
      "left": 8
     }
    ]
@@ -731,20 +720,9 @@
      "left": 51
     },
     {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
-     "left": 0
-    },
-    {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1184,
+     "sqftMin": 1302,
      "sqftMax": 1378,
      "priceMin": 4037000,
      "priceMax": 4653000,
@@ -889,10 +867,10 @@
      "type": "2-bedroom",
      "k": "2",
      "sqftMin": 700,
-     "sqftMax": 743,
-     "priceMin": 2000000,
+     "sqftMax": 710,
+     "priceMin": 2099000,
      "priceMax": 2164000,
-     "psfMin": 2817,
+     "psfMin": 2956,
      "psfMax": 3091,
      "left": 10
     },
@@ -902,9 +880,9 @@
      "sqftMin": 1518,
      "sqftMax": 1518,
      "priceMin": 4158000,
-     "priceMax": 4765000,
+     "priceMax": 4590000,
      "psfMin": 2739,
-     "psfMax": 3139,
+     "psfMax": 3024,
      "left": 17
     },
     {
@@ -916,7 +894,7 @@
      "priceMax": 8500000,
      "psfMin": 3433,
      "psfMax": 3433,
-     "left": 0
+     "left": 1
     }
    ]
   },
@@ -986,10 +964,10 @@
      "k": "2",
      "sqftMin": 614,
      "sqftMax": 614,
-     "priceMin": 1798000,
-     "priceMax": 1902000,
-     "psfMin": 2928,
-     "psfMax": 3098,
+     "priceMin": 1792000,
+     "priceMax": 1792000,
+     "psfMin": 2919,
+     "psfMax": 2919,
      "left": 1
     }
    ]
@@ -1127,9 +1105,9 @@
      "sqftMin": 1819,
      "sqftMax": 1819,
      "priceMin": 6018000,
-     "priceMax": 6369000,
+     "priceMax": 6351000,
      "psfMin": 3308,
-     "psfMax": 3501,
+     "psfMax": 3491,
      "left": 17
     },
     {
@@ -1209,12 +1187,12 @@
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1830,
+     "sqftMin": 1894,
      "sqftMax": 1894,
-     "priceMin": 4003000,
-     "priceMax": 4736000,
-     "psfMin": 2151,
-     "psfMax": 2501,
+     "priceMin": 4630000,
+     "priceMax": 4708000,
+     "psfMin": 2445,
+     "psfMax": 2486,
      "left": 2
     },
     {
@@ -1222,10 +1200,10 @@
      "k": "5",
      "sqftMin": 2120,
      "sqftMax": 3035,
-     "priceMin": 4738000,
-     "priceMax": 7280000,
-     "psfMin": 2189,
-     "psfMax": 2399,
+     "priceMin": 4500000,
+     "priceMax": 6300000,
+     "psfMin": 2026,
+     "psfMax": 2123,
      "left": 4
     }
    ]
@@ -1248,9 +1226,9 @@
      "k": "2",
      "sqftMin": 743,
      "sqftMax": 850,
-     "priceMin": 1788000,
-     "priceMax": 2388000,
-     "psfMin": 2277,
+     "priceMin": 1888000,
+     "priceMax": 2188000,
+     "psfMin": 2456,
      "psfMax": 2676,
      "left": 8
     },
@@ -1259,9 +1237,9 @@
      "k": "3",
      "sqftMin": 1055,
      "sqftMax": 1109,
-     "priceMin": 2488000,
-     "priceMax": 3402000,
-     "psfMin": 2266,
+     "priceMin": 2588000,
+     "priceMax": 3101000,
+     "psfMin": 2381,
      "psfMax": 2825,
      "left": 21
     },
@@ -1270,10 +1248,10 @@
      "k": "4",
      "sqftMin": 1475,
      "sqftMax": 1475,
-     "priceMin": 3919000,
-     "priceMax": 4230000,
-     "psfMin": 2348,
-     "psfMax": 2774,
+     "priceMin": 3688000,
+     "priceMax": 3988000,
+     "psfMin": 2500,
+     "psfMax": 2704,
      "left": 3
     },
     {
@@ -1281,10 +1259,10 @@
      "k": "PH",
      "sqftMin": 904,
      "sqftMax": 1776,
-     "priceMin": 2187000,
+     "priceMin": 2088000,
      "priceMax": 4230000,
-     "psfMin": 2348,
-     "psfMax": 2568,
+     "psfMin": 2300,
+     "psfMax": 2472,
      "left": 8
     }
    ]
@@ -1306,10 +1284,10 @@
      "type": "1-bedroom",
      "k": "1",
      "sqftMin": 409,
-     "sqftMax": 538,
+     "sqftMax": 409,
      "priceMin": 1317000,
-     "priceMax": 1729000,
-     "psfMin": 3214,
+     "priceMax": 1317000,
+     "psfMin": 3220,
      "psfMax": 3220,
      "left": 1
     },
@@ -1342,9 +1320,9 @@
     {
      "type": "2-bedroom + study",
      "k": "2",
-     "sqftMin": 689,
+     "sqftMin": 732,
      "sqftMax": 732,
-     "priceMin": 1565000,
+     "priceMin": 1630000,
      "priceMax": 1696000,
      "psfMin": 2227,
      "psfMax": 2317,
@@ -1368,20 +1346,20 @@
     {
      "type": "2-bedroom",
      "k": "2",
-     "sqftMin": 678,
+     "sqftMin": 764,
      "sqftMax": 764,
-     "priceMin": 1952000,
+     "priceMin": 1986000,
      "priceMax": 2197000,
      "psfMin": 2599,
-     "psfMax": 2879,
+     "psfMax": 2876,
      "left": 20
     },
     {
      "type": "3-bedroom",
      "k": "3",
-     "sqftMin": 1087,
+     "sqftMin": 1195,
      "sqftMax": 1281,
-     "priceMin": 2778000,
+     "priceMin": 3042000,
      "priceMax": 3521000,
      "psfMin": 2540,
      "psfMax": 2749,
@@ -1425,15 +1403,15 @@
      "left": 28
     },
     {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
-     "left": 0
+     "type": "2-bedroom",
+     "k": "2",
+     "sqftMin": 592,
+     "sqftMax": 592,
+     "priceMin": 1770000,
+     "priceMax": 1770000,
+     "psfMin": 2990,
+     "psfMax": 2990,
+     "left": 1
     }
    ]
   },
@@ -1578,9 +1556,9 @@
      "sqftMin": 1313,
      "sqftMax": 1313,
      "priceMin": 3413800,
-     "priceMax": 3982500,
+     "priceMax": 3413800,
      "psfMin": 2600,
-     "psfMax": 2700,
+     "psfMax": 2600,
      "left": 1
     },
     {
@@ -1623,7 +1601,7 @@
     {
      "type": "5-bedroom",
      "k": "5",
-     "sqftMin": 2131,
+     "sqftMin": 2217,
      "sqftMax": 2217,
      "priceMin": 5607000,
      "priceMax": 6096000,
@@ -1634,9 +1612,9 @@
     {
      "type": "Penthouse",
      "k": "PH",
-     "sqftMin": 2433,
+     "sqftMin": 2659,
      "sqftMax": 2756,
-     "priceMin": 6248000,
+     "priceMin": 6452000,
      "priceMax": 7497000,
      "psfMin": 2426,
      "psfMax": 2720,
@@ -1674,7 +1652,7 @@
      "sqftMin": 1518,
      "sqftMax": 1733,
      "priceMin": 4528000,
-     "priceMax": 5838000,
+     "priceMax": 5747000,
      "psfMin": 2983,
      "psfMax": 3443,
      "left": 30
@@ -1728,17 +1706,6 @@
      "left": 2
     },
     {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": 1023,
-     "sqftMax": 1023,
-     "priceMin": 2490000,
-     "priceMax": 2490000,
-     "psfMin": 2434,
-     "psfMax": 2434,
-     "left": 0
-    },
-    {
      "type": "4-bedroom",
      "k": "4",
      "sqftMin": 1313,
@@ -1780,10 +1747,10 @@
      "k": "1",
      "sqftMin": 517,
      "sqftMax": 517,
-     "priceMin": 1473000,
-     "priceMax": 1527000,
-     "psfMin": 2849,
-     "psfMax": 2954,
+     "priceMin": 1497000,
+     "priceMax": 1497000,
+     "psfMin": 2896,
+     "psfMax": 2896,
      "left": 1
     },
     {
@@ -1793,7 +1760,7 @@
      "sqftMax": 829,
      "priceMin": 1904000,
      "priceMax": 2206000,
-     "psfMin": 2574,
+     "psfMin": 2524,
      "psfMax": 3117,
      "left": 10
     },
@@ -1804,7 +1771,7 @@
      "sqftMax": 1593,
      "priceMin": 3732000,
      "priceMax": 4459000,
-     "psfMin": 2508,
+     "psfMin": 2384,
      "psfMax": 2847,
      "left": 18
     },
@@ -1813,10 +1780,10 @@
      "k": "PH",
      "sqftMin": 1356,
      "sqftMax": 1593,
-     "priceMin": 4443000,
-     "priceMax": 5308000,
-     "psfMin": 3277,
-     "psfMax": 3332,
+     "priceMin": 4177000,
+     "priceMax": 4990000,
+     "psfMin": 3080,
+     "psfMax": 3132,
      "left": 2
     }
    ]
@@ -1867,7 +1834,7 @@
      "sqftMax": 775,
      "priceMin": 1546000,
      "priceMax": 1983000,
-     "psfMin": 2258,
+     "psfMin": 2234,
      "psfMax": 2755,
      "left": 74
     },
@@ -1876,7 +1843,7 @@
      "k": "3",
      "sqftMin": 872,
      "sqftMax": 1259,
-     "priceMin": 2261000,
+     "priceMin": 2364000,
      "priceMax": 3250000,
      "psfMin": 2363,
      "psfMax": 2726,
@@ -1936,8 +1903,8 @@
      "sqftMin": 1184,
      "sqftMax": 1507,
      "priceMin": 3330000,
-     "priceMax": 4082000,
-     "psfMin": 2457,
+     "priceMax": 4055000,
+     "psfMin": 2467,
      "psfMax": 2883,
      "left": 39
     },
@@ -1988,17 +1955,6 @@
      "psfMin": 2249,
      "psfMax": 2341,
      "left": 5
-    },
-    {
-     "type": "Penthouse",
-     "k": "PH",
-     "sqftMin": null,
-     "sqftMax": null,
-     "priceMin": null,
-     "priceMax": null,
-     "psfMin": null,
-     "psfMax": null,
-     "left": 0
     }
    ]
   },
@@ -2206,41 +2162,7 @@
    "left": 0,
    "from": 1555000,
    "fromPsf": 1869,
-   "units": [
-    {
-     "type": "2-bedroom",
-     "k": "2",
-     "sqftMin": 775,
-     "sqftMax": 818,
-     "priceMin": 1555000,
-     "priceMax": 1622000,
-     "psfMin": 1983,
-     "psfMax": 2006,
-     "left": 0
-    },
-    {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": 926,
-     "sqftMax": 980,
-     "priceMin": 1800000,
-     "priceMax": 1943000,
-     "psfMin": 1944,
-     "psfMax": 1983,
-     "left": 0
-    },
-    {
-     "type": "4-bedroom",
-     "k": "4",
-     "sqftMin": 1572,
-     "sqftMax": 1572,
-     "priceMin": 2938000,
-     "priceMax": 2938000,
-     "psfMin": 1869,
-     "psfMax": 1869,
-     "left": 0
-    }
-   ]
+   "units": []
   },
   {
    "name": "Parktown Residences",
@@ -2431,9 +2353,9 @@
      "sqftMin": 560,
      "sqftMax": 646,
      "priceMin": 1339000,
-     "priceMax": 1816000,
-     "psfMin": 2096,
-     "psfMax": 2519,
+     "priceMax": 1539000,
+     "psfMin": 2221,
+     "psfMax": 2429,
      "left": 23
     },
     {
@@ -2442,8 +2364,8 @@
      "sqftMin": 872,
      "sqftMax": 1023,
      "priceMin": 2059000,
-     "priceMax": 2695000,
-     "psfMin": 2040,
+     "priceMax": 2470000,
+     "psfMin": 2102,
      "psfMax": 2459,
      "left": 67
     },
@@ -2476,7 +2398,7 @@
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1518,
+     "sqftMin": 1851,
      "sqftMax": 1851,
      "priceMin": 3716000,
      "priceMax": 3716000,
@@ -2487,12 +2409,12 @@
     {
      "type": "5-bedroom",
      "k": "5",
-     "sqftMin": 1690,
+     "sqftMin": 2034,
      "sqftMax": 2034,
-     "priceMin": 3660000,
+     "priceMin": 4084000,
      "priceMax": 4084000,
      "psfMin": 2008,
-     "psfMax": 2166,
+     "psfMax": 2008,
      "left": 1
     }
    ]
@@ -2515,10 +2437,10 @@
      "k": "4",
      "sqftMin": 1313,
      "sqftMax": 1335,
-     "priceMin": 2643000,
-     "priceMax": 2877000,
-     "psfMin": 2003,
-     "psfMax": 2163,
+     "priceMin": 2670000,
+     "priceMax": 2906000,
+     "psfMin": 2033,
+     "psfMax": 2185,
      "left": 14
     }
    ]
@@ -2610,11 +2532,11 @@
      "type": "3-bedroom",
      "k": "3",
      "sqftMin": 936,
-     "sqftMax": 1119,
-     "priceMin": 2279000,
-     "priceMax": 2355000,
-     "psfMin": 2435,
-     "psfMax": 2516,
+     "sqftMax": 936,
+     "priceMin": 2354000,
+     "priceMax": 2354000,
+     "psfMin": 2515,
+     "psfMax": 2515,
      "left": 1
     }
    ]
@@ -2631,30 +2553,7 @@
    "left": 0,
    "from": 2732000,
    "fromPsf": 2170,
-   "units": [
-    {
-     "type": "3-bedroom",
-     "k": "3",
-     "sqftMin": 1259,
-     "sqftMax": 1259,
-     "priceMin": 2732000,
-     "priceMax": 2806000,
-     "psfMin": 2170,
-     "psfMax": 2229,
-     "left": 0
-    },
-    {
-     "type": "5-bedroom",
-     "k": "5",
-     "sqftMin": 1453,
-     "sqftMax": 1475,
-     "priceMin": 3224000,
-     "priceMax": 3506000,
-     "psfMin": 2219,
-     "psfMax": 2413,
-     "left": 0
-    }
-   ]
+   "units": []
   },
   {
    "name": "Canberra Crescent Residences",
@@ -2683,7 +2582,7 @@
     {
      "type": "4-bedroom",
      "k": "4",
-     "sqftMin": 1163,
+     "sqftMin": 1216,
      "sqftMax": 1324,
      "priceMin": 2499200,
      "priceMax": 2740900,
