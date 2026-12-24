@@ -117,6 +117,25 @@ Canninghill Piers | 3215 | S$3,215 | c5
 
 ## CCR: prime districts
 
+::: bars Entry psf, CCR condos still selling | Prime districts start anywhere from S$1,600 to S$3,400 psf | Lowest psf of any unit type still available, as at 3 December 2026.[^1]
+The Residences at W Singapore Sentosa Cove | 1620 | S$1,620 | c1
+Cape Royale | 1930 | S$1,930 | c2
+Duet @ Emily | 2494 | S$2,494 | c3
+Aurea | 2664 | S$2,664 | c4
+The Collective at One Sophia | 2766 | S$2,766 | c5
+Amberwood at Holland | 2891 | S$2,891 | c6
+W Residences Marina View | 2900 | S$2,900 | c1
+Dunearn House | 2918 | S$2,918 | c2
+The Robertson Opus | 2988 | S$2,988 | c3
+Newport Residences | 3053 | S$3,053 | c4
+21 Anderson | 3128 | S$3,128 | c5
+The Giverny Residences | 3190 | S$3,190 | c6
+The Serra Residences | 3191 | S$3,191 | c1
+UPPERHOUSE at Orchard Boulevard | 3314 | S$3,314 | c2
+River Modern | 3374 | S$3,374 | c3
+River Green | 3412 | S$3,412 | c4
+:::
+
 ::: projects data/price-guide.json CCR
 :::
 
