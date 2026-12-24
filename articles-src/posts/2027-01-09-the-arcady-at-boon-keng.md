@@ -2,7 +2,7 @@
 title: "The Arcady at Boon Keng: 16 of the last 46 homes are the same 3-bedroom"
 seo_title: "The Arcady at Boon Keng Review: Units Left, Price, Schools"
 slug: the-arcady-at-boon-keng
-date: 2027-01-23
+date: 2027-01-09
 category: New launch
 project: The Arcady at Boon Keng
 description: "The Arcady at Boon Keng has 46 of its 172 freehold homes left, from S$1.986 million. Which plans are still here, what a rebuilt freehold condo nearby would cost, the schools within 1km, and the price where we would stop."
