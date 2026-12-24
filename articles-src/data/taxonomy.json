@@ -6,5 +6,6 @@
   "wynwood-grand": { "topic": "ec", "region": "OCR" },
   "wynwood-grand-launch-prices": { "topic": "ec", "region": "OCR" },
   "chencharu-central-residences": { "topic": "new-launch", "region": "OCR" },
-  "new-launch-premium": { "topic": "market" }
+  "new-launch-premium": { "topic": "market" },
+  "dunearn-house": { "topic": "new-launch", "region": "CCR" }
 }
