@@ -218,6 +218,34 @@ Our estimate, average | 2450-2500 | about S$2,450 to S$2,500 | hl
 
 The rebuilt price is a ceiling, not a valuation. No one tears down a 2023 building, so The Essence will not trade up to S$2,462. The comparison shows how much of the gap is the price of new: S$877 to S$952 psf, depending on the basis.
 
+## What else does the same money buy?
+
+At our S$2,475 psf estimate, a 950 sq ft 3-bedroom at Upper Thomson Parcel A costs about **S$2.35 million**. The same S$2.35 million buys this much elsewhere:
+
+| Project | Price, psf | What S$2.35 million buys |
+|---|---|---|
+| Springleaf Residence (launch average) | S$2,175[^6] | about 1,080 sq ft |
+| Lentor Gardens Residences (launch average) | S$2,350[^8] | about 1,000 sq ft |
+| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 990 sq ft |
+| Pinery Residences (launch average) | S$2,546[^9] | about 925 sq ft |
+| [Lentor Signature](/articles/lentor-signature/) (our estimate) | S$2,675 | about 880 sq ft |
+| [Dorset Gardens](/articles/dorset-gardens/) (our estimate) | S$2,925 | about 805 sq ft |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,350 to S$2,600 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^15]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Lentoria | D26 | 99 years | S$2,394 | 95.1% of 267 | Q2 2027 |
+| Pinery Residences | D16 | 99 years | S$2,426 | 94.1% of 588 | Q4 2029 |
+| Hudson Place Residences | D5 | 99 years | S$2,468 | 76.2% of 327 | Sep 2029 |
+| 8@BT | D21 | 99 years | S$2,508 | 77.9% of 158 | Q4 2027 |
+| The Arcady at Boon Keng | D12 | Freehold | S$2,540 | 65.7% of 172 | Dec 2028 |
+| J'den | D22 | 99 years | S$2,591 | 98.9% of 368 | Nov 2028 |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. Lentoria, in the same D26, now lists from S$2,394 psf and is 95.1% sold.
+
 ## What you are actually paying for
 
 **A site next to the MRT.** Springleaf MRT is under 150m from the site by our estimate, which puts it on the same footing as Lentor Modern's MRT link.[^1]
@@ -275,3 +303,4 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 12. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
 13. OpenStreetMap (© OpenStreetMap contributors, ODbL): station and site position. Distances measured by TJ Chew in Dec 2026, straight line from Springleaf MRT, using public school and station coordinates: Peiying Primary about 2.5km, Anderson Primary about 3.0km, Naval Base Primary about 3.1km; Lentor MRT about 2.5km.
 14. Wikipedia, Springleaf MRT station: [en.wikipedia.org](https://en.wikipedia.org/wiki/Springleaf_MRT_station). Thomson-East Coast Line station order (Woodlands North TE1 to Springleaf TE4, Lentor TE5).
+15. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
