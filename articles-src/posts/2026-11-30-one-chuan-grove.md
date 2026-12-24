@@ -2,7 +2,7 @@
 title: "One Chuan Grove: the developers came back for seconds. Should you?"
 slug: one-chuan-grove
 date: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-24
 category: New launch
 project: One Chuan Grove
 seo_title: "One Chuan Grove Review: Land Price, Likely PSF, Lorong Chuan MRT"
@@ -168,6 +168,33 @@ Analyst estimates, 2025 | 2600-2800 | S$2,600 to S$2,800 | c2
 
 The rebuilt price is a ceiling, not a valuation. No one tears down a sound 2013 building, so The Scala will not trade up to S$2,755. What it shows is that most of what you pay over The Scala is the price of new.
 
+## What else does the same money buy?
+
+At our S$2,700 psf estimate, a 1,001 sq ft home at One Chuan Grove costs about **S$2.70 million**. The same S$2.70 million buys this much elsewhere:
+
+| Project | Price, psf | What S$2.70 million buys |
+|---|---|---|
+| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 1,135 sq ft |
+| Hudson Place Residences (launch average) | S$2,458[^15] | about 1,100 sq ft |
+| Pinery Residences (launch average) | S$2,546[^16] | about 1,060 sq ft |
+| Chuan Park (launch average, pre-harmonised) | S$2,579[^1] | about 1,050 sq ft, or about 1,000 sq ft on a harmonised basis[^7] |
+| Dunearn House (freehold, launch average) | S$3,140[^17] | about 860 sq ft |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,600 to S$2,900 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^14]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Bagnall Haus | D16 | Freehold | S$2,707 | 97.4% of 115 | Dec 2028 |
+| Vela Bay | D16 | 99 years | S$2,721 | 76.1% of 515 | Q4 2029 |
+| Union Square Residences | D1 | 99 years | S$2,739 | 68.9% of 366 | Mar 2031 |
+| One Marina Gardens | D1 | 99 years | S$2,781 | 71.9% of 937 | Apr 2029 |
+| Nava Grove | D21 | 99 years | S$2,792 | 99.8% of 552 | Nov 2028 |
+| The Orie | D12 | 99 years | S$2,838 | 95.8% of 777 | Q2 2028 |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D16, though Bagnall Haus has only 115 homes, or a city fringe address in D1, D3 or D12. What One Chuan Grove offers instead is a short walk to Lorong Chuan MRT.[^3][^4]
+
 ## Who this may suit
 
 **It may suit you if** you want to live near a Circle Line station with one-stop access to Bishan and Serangoon, your children will be entering primary school, or you prefer a large development with a full range of facilities.[^3]
@@ -214,3 +241,7 @@ If it helps, I can prepare a Chuan Park comparison for the unit type you are con
 11. Cashew, The Scala (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/the-scala). Median S$1,991 psf from 13 non-bulk caveats in the 12 months to Nov 2026; 468 units.
 12. RealSmart, The Scala: [realsmart.sg](https://realsmart.sg/p/the-scala). 99-year lease from 6 Jan 2010, completed 2013.
 13. Singapore Land Authority's leasehold table, based on Bala's table. 96.0% of freehold value at 99 years, 91.8% at 82 years.
+14. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
+15. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
+16. EdgeProp, "Pinery Residences 92.5% sold at $2,546 psf on launch weekend" (29 Mar 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/pinery-residences-925-sold-2546-psf-launch-weekend-continuing-tampines-sales-momentum). Units sold, average psf.
+17. EdgeProp, "Dunearn House sells 56% of units on launch weekend at average of $3,140 psf" (26 Jul 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/dunearn-house-sells-56-units-launch-weekend-average-3140-psf).
