@@ -204,6 +204,33 @@ Extra years of lease | 10 | about S$10 psf | c1
 
 The rebuilt price is a ceiling, not a valuation, and Lentor Modern is not going anywhere. What the comparison shows is that the gap between the two is small. A buyer at Lentor Signature pays about S$160 to S$280 psf more than at Lentor Modern, mainly for being new and for paying in stages. If you were weighing up how much more new costs in general, our [new-launch premium article](/articles/new-launch-premium/) has the island-wide figures.
 
+## What else does the same money buy?
+
+At our S$2,675 psf estimate, a 950 sq ft 3-bedroom at Lentor Signature costs about **S$2.54 million**. The same S$2.54 million buys this much elsewhere:
+
+| Project | Price, psf | What S$2.54 million buys |
+|---|---|---|
+| Lentor Central Residences (launch average) | S$2,200[^13] | about 1,155 sq ft |
+| Lentor Gardens Residences (launch average) | S$2,350[^14] | about 1,080 sq ft |
+| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 1,070 sq ft |
+| Hudson Place Residences (launch average) | S$2,458[^24] | about 1,035 sq ft |
+| [One Chuan Grove](/articles/one-chuan-grove/) (our estimate) | S$2,700 | about 940 sq ft |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,550 to S$2,800 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^23]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| J'den | D22 | 99 years | S$2,591 | 98.9% of 368 | Nov 2028 |
+| Bagnall Haus | D16 | Freehold | S$2,707 | 97.4% of 115 | Dec 2028 |
+| Vela Bay | D16 | 99 years | S$2,721 | 76.1% of 515 | Q4 2029 |
+| Union Square Residences | D1 | 99 years | S$2,739 | 68.9% of 366 | Mar 2031 |
+| One Marina Gardens | D1 | 99 years | S$2,781 | 71.9% of 937 | Apr 2029 |
+| Nava Grove | D21 | 99 years | S$2,792 | 99.8% of 552 | Nov 2028 |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D16, though Bagnall Haus has only 115 homes, or a city fringe address in D1 or D21. What Lentor Signature offers instead is Lentor MRT about 250m away, through Lentor Modern mall next door.
+
 ## When it launches
 
 The developer has not confirmed dates. One mortgage portal lists booking on **Saturday 27 February 2027**, while an earlier report said the developer's sales platform showed March.[^3][^4] If February holds, a preview from mid-February is likely.
@@ -286,3 +313,5 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 20. newlaunch.rsvp, [new launch price guide, November 2026](/articles/new-launch-prices/). Lentor Gardens Residences' remaining 3-bedroom sizes and prices as at 2 Nov 2026.
 21. EdgeProp, "From greenfield to growth story: Lentor Hills' transformation" (Jul 2025): [edgeprop.sg](https://www.edgeprop.sg/property-news/greenfield-growth-story-lentor-hills-transformation-burgeoning-private-residential-estate). Lentor Modern launch average of S$2,106 psf; estate sales.
 22. newlaunch.rsvp, [One Chuan Grove](/articles/one-chuan-grove/). Land cost and target booking date.
+23. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
+24. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
