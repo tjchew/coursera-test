@@ -170,15 +170,15 @@ The rebuilt price is a ceiling, not a valuation. No one tears down a sound 2013 
 
 ## What else does the same money buy?
 
-At our S$2,755 psf estimate, a 1,001 sq ft home at One Chuan Grove costs about **S$2.76 million**. The same S$2.76 million buys this much elsewhere:
+At our S$2,700 psf estimate, a 1,001 sq ft home at One Chuan Grove costs about **S$2.70 million**. The same S$2.70 million buys this much elsewhere:
 
-| Project | Price, psf | What S$2.76 million buys |
+| Project | Price, psf | What S$2.70 million buys |
 |---|---|---|
-| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 1,160 sq ft |
-| Hudson Place Residences (launch average) | S$2,458[^15] | about 1,120 sq ft |
-| Pinery Residences (launch average) | S$2,546[^16] | about 1,085 sq ft |
-| Chuan Park (launch average, pre-harmonised) | S$2,579[^1] | about 1,070 sq ft, or about 1,020 sq ft on a harmonised basis[^7] |
-| Dunearn House (freehold, launch average) | S$3,140[^17] | about 880 sq ft |
+| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 1,135 sq ft |
+| Hudson Place Residences (launch average) | S$2,458[^15] | about 1,100 sq ft |
+| Pinery Residences (launch average) | S$2,546[^16] | about 1,060 sq ft |
+| Chuan Park (launch average, pre-harmonised) | S$2,579[^1] | about 1,050 sq ft, or about 1,000 sq ft on a harmonised basis[^7] |
+| Dunearn House (freehold, launch average) | S$3,140[^17] | about 860 sq ft |
 
 Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
 
