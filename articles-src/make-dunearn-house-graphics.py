@@ -1,10 +1,10 @@
 # Graphics for the Dunearn House article: cover and pool (developer renders), Turf City plan and site plan (cropped from the developer's e-brochure),
 # stock dot grid (24 Dec 2026), timeline. Inputs are tj's uploads and two brochure pages rendered to PNG.
-# Usage: python3 -I make-dunearn-house-graphics.py <dusk.jpg> <pool.jpg> <turf-plan.png> <site-plan.png>
+# Usage: python3 -I make-dunearn-house-graphics.py <dusk.jpg> <lap-pool.jpg> <turf-plan.png> <site-plan.png> <pool-deck.jpg>
 import sys
 from PIL import Image, ImageDraw, ImageFont
 Image.MAX_IMAGE_PIXELS = None
-dusk, pool, turf, site = sys.argv[1:5]
+dusk, pool, turf, site, pool2 = sys.argv[1:6]
 F = lambda n, w="Bold": ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf", n)
 GREEN, OLIVE, SAND, PAPER = "#2F4838", "#837538", "#CFC59A", "#F6F4F0"
 
@@ -16,6 +16,8 @@ im.crop((0, top, w, top + ch)).resize((1440, 675), Image.LANCZOS).save("img/dune
 # 2. pool render, 1200 wide
 p = Image.open(pool).convert("RGB"); p = p.resize((1200, int(p.height * 1200 / p.width)), Image.LANCZOS)
 p.save("img/dunearn-house-pool.jpg", quality=84)
+p2 = Image.open(pool2).convert("RGB"); p2 = p2.resize((1200, int(p2.height * 1200 / p2.width)), Image.LANCZOS)
+p2.save("img/dunearn-house-pool-deck.jpg", quality=84)
 
 # 3. Turf City plan from the brochure: plan only (legend and body text cropped or masked)
 t = Image.open(turf).convert("RGB")
@@ -25,9 +27,12 @@ d.rectangle([0, 836, 318, 955], fill=paper)
 t = t.crop((0, 80, 735, 955)); t = t.resize((1470, 1750), Image.LANCZOS)
 t.save("img/dunearn-house-turf-city.jpg", quality=86)
 
-# 4. site plan from the brochure (the real plot outline), north up, text at top left removed
-s = Image.open(site).convert("RGB"); s = s.crop((330, 0, 1035, 920))  # drops the brochure text at top left
-s = s.resize((1058, 1380), Image.LANCZOS)
+# 4. site plan from the brochure (the real plot outline, whole plot incl. tennis court and the left road), north up.
+# The brochure's text at top left is painted over with a copy of the empty grass just below it.
+s = Image.open(site).convert("RGB")
+patch = s.crop((0, 132, 340, 262)); s.paste(patch, (0, 0))
+s = s.crop((0, 0, 1035, 920))
+s = s.resize((1553, 1380), Image.LANCZOS)
 s.save("img/dunearn-house-site-plan.jpg", quality=86)
 
 # 5. stock dot grid, 24 Dec 2026 (one dot per home)

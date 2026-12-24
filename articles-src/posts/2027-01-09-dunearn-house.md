@@ -16,7 +16,7 @@ status: draft
 
 Dunearn House has sold all 96 of its 3-bedders. What is left is 50 two-bedders and 55 four-bedders, and nothing in between.[^4]
 
-The dearest 2-bedder left costs S$2.03 million. The cheapest 4-bedder left costs S$4.04 million.[^4] A family that came to Bukit Timah for the schools now chooses between a 614 sq ft two-bedder and a 1,300 sq ft home at twice the price. And no primary school is within 1km of either.[^5][^7]
+The dearest 2-bedder left costs S$2.03 million. The cheapest 4-bedder left costs S$4.04 million.[^4] A family that came to Bukit Timah for the schools now chooses between a 614 sq ft two-bedder and a 1,300 sq ft home at twice the price. And the two nearest primary schools, about 1.1km and 1.4km away, are both girls' schools.[^6][^7]
 
 Dunearn House is also the first condo in Turf City, the former racecourse that URA plans to turn into up to 20,000 homes.[^9] So the decision comes with a Downtown Line station at the door, and a township being built next door for a long time.
 
@@ -33,15 +33,14 @@ S$1,410 | Land cost psf ppr, set in June 2025
 S$3,140 | Launch average psf, 25 to 26 Jul 2026
 :::
 
-::: score Stock and prices as at 24 December 2026. Scored on the S$3,140 psf launch average.
-Price vs similar land | 1 | Fourth Avenue Residences paid S$1,540 psf ppr for land in 2017 and launched at S$2,375 in 2019, about S$2,494 on today's floor area rules. Dunearn House paid S$1,410 and launched at S$3,140, about 26% higher, seven years later.
+::: score Stock and prices as at 24 December 2026. Scored on the S$3,140 psf launch average, out of 25. We left out "Price vs similar land": the last comparable site sold too long ago for a fair comparison.
 Price vs older homes nearby | 5 | A rebuilt Fourth Avenue Residences would launch at about S$3,355 psf. S$3,140 is about 6% below that, and all of the gap is land: the next plot cost S$215 psf more.
 MRT and transport | 4 | Sixth Avenue MRT (Downtown Line) about 460m in a straight line, about 500m on foot.
-Schools | 1 | No primary school within 1km. Methodist Girls' (Primary) is about 1.1km away and Raffles Girls' Primary about 1.4 to 1.5km.
+Schools | 4 | Two schools in MOE's new two-track list are within 2km: Methodist Girls' (Primary) at about 1.1km, which balloted in 2025, and Raffles Girls' Primary at about 1.4 to 1.5km, which did not in 2026. Both are girls' schools. Pei Hwa Presbyterian and Nanyang Primary are at about 1.9 to 2.1km, borderline.
 Daily living | 3 | Sixth Avenue Centre and Guthrie House are about a 5-minute walk, within 1km. The plot faces Dunearn Road, and Turf City will be under construction around it.
 Holding and exit | 3 | About 330 homes on the next plot, and up to 20,000 homes at Turf City over 20 to 30 years.
 + Suits | Buyers who want a new 2-bedroom near Sixth Avenue MRT, or a 4-bedroom with a budget above S$4 million, and can wait until 2030.
-- Think harder if | You want a 3-bedroom (none left), a primary school within 1km, or a quiet neighbourhood for the next ten years.
+- Think harder if | You want a 3-bedroom (none left), a co-ed primary school close by for a son, or a quiet neighbourhood for the next ten years.
 :::
 
 ## The project at a glance
@@ -182,31 +181,31 @@ Read the minus sign with care. We used Dunearn House's own S$1,730 as the buildi
 
 ## Where we would stop
 
-::: range Dunearn House price, psf | The launch average sits inside today's price range. Our walk-away price sits just above it | Lowest and highest are the cheapest and dearest units on the stock list as at 24 Dec 2026. The average is the July 2026 launch average.
+::: range Dunearn House price, psf | The launch average sits inside today's price range. Our walk-away price sits above it, near the top of the list | Lowest and highest are the cheapest and dearest units on the stock list as at 24 Dec 2026. The average is the July 2026 launch average.
 scale | 2800 | 3500
 low | 2918 | Lowest listed now
 avg | 3140 | Launch average, Jul 2026
 high | 3382 | Highest listed now
-walk | 3180 | Walk-away price
+walk | 3350 | Walk-away price
 :::
 
-There are two ways to set a walk-away price here, and they give very different answers.
+We set the walk-away price against new homes, not resale. A finished condo like Fourth Avenue Residences stands on land bought in 2017, so it is cheaper for reasons no new home at Dunearn House can match. The fairer yardstick is the nearest new supply: the plot next door, about 330 homes, which cost S$1,625 psf ppr.[^8]
 
-**The strict test is S$2,780.** That is the adjusted price of a finished Fourth Avenue Residences home above. Every home left at Dunearn House costs more than that, so nothing here would pass. We think that is too harsh. A home that completes in 2030 has a lease about nine years younger and a newer layout than one completed in 2022, and buyers do pay for that.
+If the developer next door adds what Dunearn House added above its land, S$1,730, those homes would launch at about **S$3,355 psf**. That is the rebuilt price above. Above it, a buyer at Dunearn House would pay more than we expect the new homes next door to cost, for a home that is a little older and, at the dearer end, no better placed. We round it to S$50 and call it **S$3,350**.
 
-**So we allow for the lease.** The most we have allowed in these comparisons is S$50 psf for each extra year of lease. Dunearn House has about nine more years than Fourth Avenue Residences, so that is about S$440 on top of the harmonised S$2,741, which gives S$3,180.
-
-::: key Our walk-away price: S$3,180 psf
-Above S$3,180 psf, a home that is not built yet costs more than a finished Fourth Avenue Residences home after harmonisation and a full allowance for its older lease. That is where we would walk away. It also sits below the S$3,355 rebuilt price.
-- **Below S$3,180:** the 2-bedrooms and 2-bedroom + study homes (S$2,918 to S$3,123), and the cheaper 2-bedroom premium homes.
-- **Above S$3,180:** the dearest 2-bedroom premium homes (up to S$3,230) and the dearer 4-bedders (up to S$3,382).
-~ Our estimate, from the Fourth Avenue Residences comparison above. Floor and stack will move the psf unit by unit.
+::: key Our walk-away price: S$3,350 psf
+Above S$3,350 psf, we would wait for the plot next door instead. It is our estimate, and the plot next door has not launched, so its price and date are not confirmed.
+- **Below S$3,350:** every 2-bedroom left (S$2,918 to S$3,230), and most of the 4-bedders.
+- **Above S$3,350:** only the dearest few 4-bedders, up to S$3,382.
+~ Land S$1,625 plus S$1,730 of development cost, rounded. Floor and stack will move the psf unit by unit.
 :::
 
-::: key What S$3,180 psf means for a 614 sq ft 2-bedroom premium
-At S$3,180 psf, a 614 sq ft home costs about **S$1.95 million**.
-- **Down payment, 25%:** about S$488,000, of which at least 5%, about S$98,000, must be cash. Stamp duty and legal fees come on top.
-- **Loan, 75%:** about S$1.47 million. At the 4% interest rate the banks test against, over 30 years, that needs household income of about S$12,700 a month under the 55% total debt servicing limit, with no other loans.
+Read that with care too. S$3,350 is about 7% above the S$3,140 launch average, so a price under it is not automatically good value. It is where we stop, not where we would like to buy. The stack, the floor and the 17 unsold homes in Block 766 matter more than the last S$50.
+
+::: key What the dearest 614 sq ft 2-bedroom premium costs
+The dearest one left is S$3,230 psf, about **S$1.98 million**.
+- **Down payment, 25%:** about S$496,000, of which at least 5%, about S$99,000, must be cash. Stamp duty and legal fees come on top.
+- **Loan, 75%:** about S$1.49 million. At the 4% interest rate the banks test against, over 30 years, that needs household income of about S$12,900 a month under the 55% total debt servicing limit, with no other loans.
 ~ Our arithmetic on the standard 75% loan-to-value limit for a first housing loan. Your own loan, CPF and stamp duty depend on your situation.
 :::
 
@@ -237,23 +236,26 @@ The other way is to fix the psf and compare the address. These are the lowest li
 
 A lowest listed price is the cheapest unit, so a project's average sits above it. Dunearn House's lowest listed price of S$2,918 is on a 527 sq ft 2-bedroom. At the same psf, Meyer Blue and Newport Residences are freehold and complete sooner, and Amberwood at Holland is in D10 with a 2030 completion.
 
-## Location: MRT about 460m, no primary school within 1km
+## Location: MRT about 460m, two girls' schools within 2km
 
 Sixth Avenue MRT, on the Downtown Line, is about 460m away in a straight line, or about 500m on foot.[^6] The developer lists a 4-minute walk.[^5] It also lists a 5-minute walk to Sixth Avenue Centre and Guthrie House, 15 minutes to King Albert Park MRT and Dunearn Village, and 3 minutes by car to the Pan Island Expressway via Eng Neo Avenue. Its times are approximate.[^5]
 
 The site has Dunearn Road along its south edge, and a future road along its west edge.[^5] Blocks 766, 768 and 770 are the closest to Dunearn Road, and the 19-storey blocks 760 and 762 are the furthest.[^5]
 
-**Schools.** None of the primary schools the developer lists is within 1km. The distances, straight-line from the middle of the site:[^6][^7]
+**Schools.** The rules changed this year. From the 2027 registration exercise, for children starting Primary 1 in 2028, MOE splits the Phase 2C places at 12 schools into two tracks: half for children living within 2km, half for those beyond. There is no distance priority inside each track, and it is a ballot if a track has more Singapore citizen applicants than places. Phase 2C reserved places also go up from 40 to 60 at most schools.[^21][^22] At all other schools, the 1km rule stays.
+
+Four of the 12 schools are near the site. The distances are straight-line from the middle of the site:[^6][^7][^22]
 
 - **Methodist Girls' School (Primary):** about 1.1km
 - **Raffles Girls' Primary School:** about 1.4 to 1.5km
-- **Nanyang Primary School:** about 1.9 to 2.1km
 - **Pei Hwa Presbyterian Primary School:** about 1.9km
-- **Henry Park Primary School:** about 2km
+- **Nanyang Primary School:** about 1.9 to 2.1km
 
-The two nearest are girls' schools. For a boy, the nearest co-ed choices are about 2km away.
+Henry Park Primary School, at about 2km, is not one of the 12, so it keeps the 1km rule and Dunearn House is outside it.[^6][^22]
 
-MOE measures from the unit's official address, and the figures differ by block, so ask for the distance of the exact unit. In Phase 2C, children living within 1km of a school are ahead of those living 1 to 2km away. In 2025, Methodist Girls' (Primary) had 78 applicants for 45 places in Phase 2C and balloted. In 2026, Raffles Girls' Primary had 128 applicants for 137 places and did not need to ballot, the first time since at least 2009.[^17] Priority admission does not come with the address. A good school list around a project is not the same as a place in one.
+The two nearest are girls' schools. For a boy, the co-ed choices are Pei Hwa and Nanyang, right at the 2km line, so whether a given unit is inside it depends on the unit's official address. MOE measures from that address, and the figures differ by block, so ask for the distance of the exact unit.[^21]
+
+Being within 2km puts your child in the nearer track. It does not put your child in the school. Under the old rules, Methodist Girls' (Primary) had 78 applicants for 45 places in Phase 2C in 2025 and balloted. Raffles Girls' Primary had 128 applicants for 137 places in 2026 and did not need to ballot, the first time since at least 2009.[^17] The new split and the extra reserved places will change those numbers, and we do not yet have a year of results under them.
 
 ## Turf City: the township, and what it asks of its first neighbours
 
@@ -281,7 +283,9 @@ Traffic and density are facts to weigh, not a verdict. Dunearn House has a plot 
 
 **Facilities.** A 50m lap pool, a wellness pool, a kids pool, a tennis court, a gym and a residents' clubhouse.[^5][^7]
 
-![The developer's artist's impression of the 50m lap pool and the tower behind it.[^5]](img/dunearn-house-pool.jpg)
+![The developer's artist's impression of the 50m lap pool and a residential block.[^5]](img/dunearn-house-pool.jpg)
+
+![The developer's artist's impression of a pool deck. Artist's impression.[^5]](img/dunearn-house-pool-deck.jpg)
 
 **A long wait.** Vacant possession is due by 31 December 2030 at the latest.[^5] You cannot rent it out or move in until then.
 
@@ -291,13 +295,13 @@ Traffic and density are facts to weigh, not a verdict. Dunearn House has a plot 
 
 **It may suit you if** you want a new Bukit Timah home with a Downtown Line station about 500m away, a 2-bedroom that costs under S$2.1 million, and you can wait until 2030. Or if you have a budget above S$4 million for a 4-bedder in Block 762. And you are comfortable with Turf City being built around you for years.
 
-**Consider carefully if** you want a 3-bedroom (none are left), you need a primary school within 1km, or you are sensitive to traffic and construction. A finished 2-bedroom at Fourth Avenue Residences is ready now and costs less. And if you may sell within five years, you will be selling next to new supply.
+**Consider carefully if** you want a 3-bedroom (none are left), you need a co-ed primary school close by for a son, or you are sensitive to traffic and construction. A finished 2-bedroom at Fourth Avenue Residences is ready now and costs less. And if you may sell within five years, you will be selling next to new supply.
 
 ::: warn Check these before you commit
-- The current price list and stock, against the S$3,180 psf walk-away price above
+- The current price list and stock, against the S$3,350 psf walk-away price above
 - The floor and stack of the unit, especially stacks #09 and #16 in Block 766, and which way the unit faces
 - Which blocks stand closest to Dunearn Road: 766, 768 and 770
-- The distance from the unit's official address to each primary school, with MOE
+- The distance from the unit's official address to each primary school, and whether it falls inside 2km
 - When the plot next door is expected to launch, and where its blocks will stand
 - The vacant possession date, and how it fits the sale of your current home
 :::
@@ -314,10 +318,10 @@ Traffic and density are facts to weigh, not a verdict. Dunearn House has a plot 
 
 - **The 614 sq ft 2-bedroom premium.** 38 are unsold, and 17 sit in two stacks of Block 766. When stock sits in particular stacks, ask why.[^4]
 - **The premium over land.** S$1,730 psf was 2.2 times the land cost, and about twice what Fourth Avenue Residences added in 2019.[^1][^3][^14]
-- **No primary school within 1km.** Methodist Girls' is about 1.1km away, and the two nearest schools are girls' schools.[^6][^7]
+- **The schools are girls' schools.** Methodist Girls' and Raffles Girls' are within 2km under the new two-track rule, but they are not open to a son. The co-ed ones are at the 2km line.[^6][^7][^22]
 - **Years of building.** Turf City is planned over 20 to 30 years, and the plot next door comes first.[^8][^9]
 
-My view: a new 2-bedder at Dunearn House costs about S$170,000 to S$520,000 more than a finished one at the same MRT station, and you wait until 2030. For that, you get a fresh lease, a newer layout, and a first-row seat in Turf City, which is a long show. Whether that is worth it depends on the unit, the stack and the price list on the day. Up to S$3,180 psf, we think the price holds up. Above it, a finished home at the same station is the better comparison.
+My view: a new 2-bedder at Dunearn House costs about S$170,000 to S$520,000 more than a finished one at the same MRT station, and you wait until 2030. For that, you get a fresh lease, a newer layout, and a first-row seat in Turf City, which is a long show. Whether that is worth it depends on the unit, the stack and the price list on the day. Up to S$3,350 psf, we think the price holds up against what will be built next door. Above it, wait for that plot.
 
 If it helps, I can prepare a side-by-side of a specific unit against Fourth Avenue Residences' recent sales, using the current price list.
 
@@ -343,3 +347,5 @@ If it helps, I can prepare a side-by-side of a specific unit against Fourth Aven
 18. newlaunch.rsvp, [new launch price guide](/articles/new-launch-prices/), December 2026 edition. Lowest listed psf, units sold and completion as at 3 December 2026.
 19. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). Average S$2,458 psf.
 20. EdgeProp, "Lentor Gardens Residences sells 54% of its units on launch day at average of $2,350 psf" (Jul 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/lentor-gardens-residences-sells-54-units-launch-day-average-2350-psf). Average S$2,350 psf.
+21. Ministry of Education, "Enhancing the Primary One registration framework for greater access and inclusivity" (10 Sep 2026): [moe.gov.sg](https://www.moe.gov.sg/news/press-releases/20260910-enhancing-the-primary-one-registration-framework-for-greater-access-and-inclusivity). Two-track Phase 2C from the 2027 registration exercise, reserved places from 40 to 60.
+22. Ministry of Education, Primary One registration framework changes: [moe.gov.sg](https://www.moe.gov.sg/primary/p1-registration/changes-to-p1-registration-framework), and MOE's list of the 12 two-track schools (2026): [moe.gov.sg](https://www.moe.gov.sg/media/newsroom/news/press/2026/b0d58e7a-5220-49b9-bc9c-a7f783a4f510.pdf).

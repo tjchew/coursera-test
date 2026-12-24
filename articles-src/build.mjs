@@ -368,7 +368,7 @@ function scoreBlock(note, rows) {
   const row = c => `<li class="sc-row"><div class="sc-h"><span class="sc-l">${inline(c.label)}</span><span class="sc-pips" role="img" aria-label="${c.n} out of 5">${[1, 2, 3, 4, 5].map(k => `<i${k <= c.n ? ' class="on"' : ""}></i>`).join("")}</span><b class="sc-n">${c.n}</b></div><p class="sc-why">${inline(c.why)}</p>${c.change ? `<p class="sc-if">${inline(c.change)}</p>` : ""}</li>`;
   return `<section class="score" aria-label="TJ's scorecard"><div class="sc-top"><div><p class="eyebrow">TJ's scorecard</p>${note ? `<p class="sc-note">${inline(note)}</p>` : ""}</div><p class="sc-total"><b>${total}</b><span>/${max}</span></p></div>
 <ul class="sc-list">${crit.map(row).join("")}</ul>${verdict.length ? `<div class="sc-verdict">${verdict.map(v => `<p class="${v.good ? "sc-good" : "sc-pause"}"><b>${inline(v.label)}</b>${inline(v.text || "")}</p>`).join("")}</div>` : ""}
-<details class="sc-how"><summary>How the scores work</summary><ul>${SCORE_RUBRIC.map(([k, d]) => `<li><b>${esc(k)}.</b> ${esc(d)}</li>`).join("")}</ul><p>Every article uses the same thresholds. Scores before the price list are provisional and use my estimate; I re-score when prices are out.</p></details></section>`;
+<details class="sc-how"><summary>How the scores work</summary><ul>${SCORE_RUBRIC.filter(([k]) => crit.some(c => c.label === k)).map(([k, d]) => `<li><b>${esc(k)}.</b> ${esc(d)}</li>`).join("")}</ul><p>Every article uses the same thresholds. Scores before the price list are provisional and use my estimate; I re-score when prices are out.</p></details></section>`;
 }
 // Sources: a final "## Sources" section whose list items become numbered, anchorable references.
 function sourcesIds(html) {
