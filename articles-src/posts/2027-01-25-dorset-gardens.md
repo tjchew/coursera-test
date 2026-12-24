@@ -183,7 +183,7 @@ At our S$2,925 psf estimate, a 950 sq ft 3-bedroom at Dorset Gardens costs about
 | Hudson Place Residences (launch average) | S$2,458[^14] | about 1,130 sq ft |
 | [Lentor Signature](/articles/lentor-signature/) (our estimate) | S$2,675 | about 1,040 sq ft |
 | [One Chuan Grove](/articles/one-chuan-grove/) (our estimate) | S$2,700 | about 1,030 sq ft |
-| Dunearn House (freehold, launch average) | S$3,140[^6] | about 885 sq ft |
+| Dunearn House (99 years, launch average) | S$3,140[^6] | about 885 sq ft |
 | [The River Opus](/articles/the-river-opus/) (999 years, our estimate) | S$3,250 | about 855 sq ft |
 
 Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
@@ -195,11 +195,11 @@ The other way to look at it is to fix the psf and compare the address. These are
 | Nava Grove | D21 | 99 years | S$2,792 | 99.8% of 552 | Nov 2028 |
 | The Orie | D12 | 99 years | S$2,838 | 95.8% of 777 | Q2 2028 |
 | Amberwood at Holland | D10 | 99 years | S$2,881 | 14.6% of 212 | Q2 2030 |
-| Dunearn House | D11 | Freehold | S$2,918 | 71.1% of 380 | Jun 2027 |
+| Dunearn House | D11 | 99 years | S$2,918 | 71.1% of 380 | Dec 2030 (expected vacant possession)[^15] |
 | Penrith | D3 | 99 years | S$2,928 | 99.1% of 462 | Apr 2031 |
 | Meyer Blue | D15 | Freehold | S$2,983 | 78.8% of 226 | Dec 2028 |
 
-A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D11 or D15, or a newer address in D12 or D21. What Dorset Gardens offers instead is Farrer Park MRT about 250m from the centre of the site.
+A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D15, a Bukit Timah address in D11, or a newer address in D12 or D21. What Dorset Gardens offers instead is Farrer Park MRT about 250m from the centre of the site.
 
 ## What you are actually paying for
 
@@ -261,3 +261,4 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 12. Developer's preliminary project information (27 Nov 2026; subject to change). Units, blocks, TOP, architect and builder, target preview, 2026 Central Region land prices and Thomson Reserve sales.
 13. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
 14. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
+15. Dunearn House e-brochure, legal notes: 99-year leasehold from 30 September 2025; expected date of vacant possession 31 December 2030. Developer's brochure; subject to change.
