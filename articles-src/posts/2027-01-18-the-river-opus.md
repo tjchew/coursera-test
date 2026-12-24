@@ -195,7 +195,7 @@ At our S$3,250 psf estimate, a 925 sq ft 3-bedroom at The River Opus costs about
 | Project | Price, psf | What S$3.01 million buys |
 |---|---|---|
 | River Green (99 years, launch average) | S$3,130[^5] | about 960 sq ft |
-| Dunearn House (freehold, launch average) | S$3,140[^22] | about 955 sq ft |
+| Dunearn House (99 years, launch average) | S$3,140[^22] | about 955 sq ft |
 | River Modern (99 years, launch average) | S$3,266[^7] | about 920 sq ft |
 | The Robertson Opus (999 years, launch average) | S$3,360[^9] | about 895 sq ft |
 
