@@ -226,10 +226,12 @@ function rangeBlock(head, rows) {
   rows.filter(r => r.trim()).forEach(r => { const [k, v, l] = r.split("|").map(c => c.trim()); d[k] = { v, l }; });
   const [min, max] = [Number(d.scale.v), Number(d.scale.l)];
   const pos = v => ((Number(v) - min) / (max - min) * 100).toFixed(2);
-  const [alo, ahi] = d.avg.v.split("-").map(Number);
+  // `avg | 3140` (one number, e.g. a real launch average) draws a thin marker instead of a band
+  const [alo0, ahi0] = d.avg.v.split("-").map(Number); const single = !Number.isFinite(ahi0);
+  const [alo, ahi] = single ? [alo0 - (max - min) * 0.004, alo0 + (max - min) * 0.004] : [alo0, ahi0];
   const fmt = v => "S$" + Number(v).toLocaleString("en-SG");
   const core = d.core ? d.core.v.split("-").map(Number) : null;
-  const legend = [["lo", "low", fmt(d.low.v)], ["av", "avg", `${fmt(alo)} to ${fmt(ahi)}`], ...(core ? [["co", "core", `${fmt(core[0])} to ${fmt(core[1])}`]] : []), ["hi", "high", fmt(d.high.v)], ["wk", "walk", fmt(d.walk.v)]]
+  const legend = [["lo", "low", fmt(d.low.v)], ["av", "avg", single ? fmt(alo0) : `${fmt(alo)} to ${fmt(ahi)}`], ...(core ? [["co", "core", `${fmt(core[0])} to ${fmt(core[1])}`]] : []), ["hi", "high", fmt(d.high.v)], ["wk", "walk", fmt(d.walk.v)]]
     .map(([c, k, val]) => `<div class="rg-i ${c}"><i></i><span>${inline(d[k].l)}</span><b>${val}</b></div>`).join("");
   return `<figure class="chart rg"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="rg-t"><span class="rg-span" style="left:${pos(d.low.v)}%;width:${(pos(d.high.v) - pos(d.low.v)).toFixed(2)}%"></span><span class="rg-avg" style="left:${pos(alo)}%;width:${(pos(ahi) - pos(alo)).toFixed(2)}%"></span>${core ? `<span class="rg-core" style="left:${pos(core[0])}%;width:${(pos(core[1]) - pos(core[0])).toFixed(2)}%"></span>` : ""}<span class="rg-dot lo" style="left:${pos(d.low.v)}%"></span><span class="rg-dot hi" style="left:${pos(d.high.v)}%"></span><span class="rg-walk" style="left:${pos(d.walk.v)}%"><em>${fmt(d.walk.v)}</em></span></div><div class="rg-ax"><span>${fmt(min)}</span><span>psf</span><span>${fmt(max)}</span></div><div class="rg-l">${legend}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
