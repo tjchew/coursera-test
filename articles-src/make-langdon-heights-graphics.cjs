@@ -8,9 +8,9 @@ const b64 = f => "data:image/jpeg;base64," + fs.readFileSync(f).toString("base64
 const map17 = b64(process.argv[2]), map16 = b64(process.argv[3]);
 
 const map = () => {
-  const crop = [300, 250, 724, 520], site = [640, 500], half = 48.5,  mrt = [996, 440], fms = [824, 346];
+  const crop = [300, 250, 724, 520], poly = [[704, 388], [766, 445.5], [699, 532], [633, 486]],  mrt = [996, 440], fms = [824, 346];
   const [cx, cy, W, H] = crop, rel = p => [p[0] - cx, p[1] - cy];
-  const s = rel(site), t = rel(mrt), f = rel(fms);
+  const P = poly.map(rel), t = rel(mrt), f = rel(fms), cxp = P.reduce((a, q) => a + q[0], 0) / 4, cyp = P.reduce((a, q) => a + q[1], 0) / 4;
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 body{margin:0;width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Inter,Arial,sans-serif}
 .bg{position:absolute;left:${-cx}px;top:${-cy}px;filter:saturate(.5) brightness(1.04)}
@@ -22,15 +22,14 @@ svg{position:absolute;inset:0}
 .n{position:absolute;right:18px;top:14px;font-weight:800;font-size:15px;text-align:center;color:#0f2d5c}
 </style></head><body><img class="bg" src="${map17}">
 <svg width="${W}" height="${H}">
-<line x1="${s[0]}" y1="${s[1]}" x2="${t[0]}" y2="${t[1]}" stroke="#0f2d5c" stroke-width="3" stroke-dasharray="8 6"/>
-<rect x="${s[0] - half}" y="${s[1] - half}" width="${2 * half}" height="${2 * half}" fill="#ff8a1f" fill-opacity=".45" stroke="#e23c78" stroke-width="3" stroke-dasharray="7 4"/>
+<polygon points="${P.map(q => q.join(",")).join(" ")}" fill="#ff8a1f" fill-opacity=".5" stroke="#e23c78" stroke-width="3"/>
 <circle cx="${t[0]}" cy="${t[1]}" r="11" fill="#d42e12" stroke="#fff" stroke-width="3"/>
 <circle cx="${f[0]}" cy="${f[1]}" r="9" fill="#3db8ff" stroke="#fff" stroke-width="3"/></svg>
 <div class="lab" style="left:${t[0] - 190}px;top:${t[1] + 16}px">one-north MRT (CC23)</div>
-<div class="lab" style="left:${s[0] + 70}px;top:${s[1] + 26}px;background:#0f2d5c;color:#fff">about 423m</div>
+<div class="lab" style="left:${cxp - 78}px;top:${cyp + 66}px;background:#0f2d5c;color:#fff">Langdon Heights site</div>
 <div class="lab" style="left:${f[0] - 70}px;top:${f[1] + 14}px">Fairfield Methodist schools</div>
-<div class="card"><b>Langdon Heights site</b><span>13,517 sqm, drawn to scale · 626 homes · S$1,556 psf ppr</span></div>
-<div class="n">▲<br>N</div><div class="att">Map data © OpenStreetMap contributors (ODbL). Site drawn to scale (13,517 sqm); exact boundary and position not published, so indicative only.</div></body></html>`;
+<div class="card"><b>Langdon Heights site</b><span>13,517 sqm · 626 homes · S$1,556 psf ppr</span></div>
+<div class="n">▲<br>N</div><div class="att">Map data © OpenStreetMap contributors (ODbL). Site outline traced from OneMap (SLA); map for illustration.</div></body></html>`;
   return { W, H, html };
 };
 

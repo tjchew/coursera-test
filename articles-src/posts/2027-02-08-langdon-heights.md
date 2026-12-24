@@ -29,7 +29,7 @@ S$1,556 | Land cost, psf ppr
 
 ::: score Provisional: price list not out yet. Scored on our S$2,975 psf estimate.
 Price vs similar land | 3 | Nearby launches added S$1,283 to S$1,730 psf above their land cost, which gives S$2,839 to S$3,286 on this land. Our S$2,975 is within it.
-Price vs older homes nearby | 4 | A rebuilt One-North Residences would launch at about S$2,956 psf. Our S$2,975 is about 1% above it.
+Price vs older homes nearby | 4 | The nearest new project, Hudson Place Residences by the same developers, adjusted for Langdon Heights' land, comes to about S$2,977 psf. Our S$2,975 is within 1% of it.
 MRT and transport | 4 | one-north MRT (Circle Line) is about 423m away, per 99.co.
 Schools | 2 | One primary school within 1km, Fairfield Methodist (Primary) at about 578m. Its 2026 Phase 2C had 80 applicants for 48 places.
 Daily living | 4 | A supermarket and a childcare centre on the first storey, per the developer.[^20] The AYE runs along one side of the open land, so stack noise needs checking.
@@ -56,7 +56,7 @@ Holding and exit | 3 | About 2,077 new homes in the one-north area: 1,451 launch
 
 ![Key dates for Langdon Heights. Exact dates are our estimate; the developer's target is a preview in April or May 2027.](img/langdon-heights-timeline.jpg)
 
-![The Langdon Heights site is part of the open land between Dover Drive, Dover Road and the AYE, about 400m from one-north MRT. Site position approximate. Map for illustration.[^7]](img/langdon-heights-map.jpg)
+![The Langdon Heights site (orange) is the north-east corner of the open land between Dover Drive, Dover Road and the AYE, next to one-north MRT. Site outline traced from OneMap. Map for illustration.[^7]](img/langdon-heights-map.jpg)
 
 ## Six bids, and the top two within 4.4%
 
@@ -135,44 +135,29 @@ Primary schools are thin. Fairfield Methodist (Primary), at about 578m, is the o
 
 The bigger story is more homes. URA's Draft Master Plan 2025 plans a mix of public and private homes along Dover Road, so the area will keep adding supply.[^15] The launches so far: Bloomsbury Residences (358 homes), Hudson Place Residences (327), LyndenWoods (343), Blossoms by the Park (275) and The Hill @ One-North (148), which makes **1,451**.[^5][^10][^12][^16][^17] Langdon Heights adds 626 to that. You can see how this fits with the other launches on [our 2027 launch calendar](/articles/upcoming-new-launches-2027/).
 
-## The One-North Residences comparison: what if it were rebuilt today?
+## The older-condo check: how much does new add in one-north?
 
-A nearby older condo is **One-North Residences**, 405 units in two 15-storey blocks, completed in 2009, about 356m from one-north MRT.[^18] It has about 78 years of lease left, and its recent resales averaged about **S$1,601 psf** over six months.[^18]
+The nearest older condo is **One-North Residences**, 405 units in two 15-storey blocks, completed in 2009, about 356m from one-north MRT.[^18] It has about 78 years of lease left, and its recent resales averaged about **S$1,601 psf** over six months.[^18]
 
-One-North Residences was bought on older land and sold on the older floor area rules. The fair question is what it would launch at if it were rebuilt today.
+We do not use it to judge Langdon Heights' price. A 2009 condo of 405 homes is a different product from a 626-home launch finishing around 2031, and the Hudson Place comparison above is the fairer yardstick. What One-North Residences does show is how much "new" adds once the older condo is put on the same basis.
 
-**Its land, at today's value.** The most recent land sale in the same area is the Langdon Heights site itself, at S$1,556 psf ppr in March 2026.[^1]
-
-**Add the cost of building.** We use S$1,400 psf above land, close to the S$1,421 that Hudson Place added in 2026.[^5] A rebuilt One-North Residences would launch at about **S$2,956 psf**.
-
-| | One-North Residences, rebuilt today | Langdon Heights |
-|---|---|---|
-| Land, S$ psf ppr (99-year, today) | S$1,556 | S$1,556 |
-| + Development cost | S$1,400 | about S$1,419 (our estimate) |
-| = Price, S$ psf | **S$2,956** | **S$2,975** (our estimate, not developer pricing) |
-| Location premium | | **about 1% above** |
-
-**Is Langdon Heights fairly priced for one-north?** At about S$2,975 psf, our estimate is within 1% of the rebuilt price. That is fair by this method. Anything much above S$2,956 would put Langdon Heights above what a new One-North Residences would cost, and you would need a specific reason to pay it.
-
-::: bars One-North Residences resale, adjusted step by step, psf | Put on the same basis as a new launch, it is still about S$1,160 psf below | Harmonised floor area (about +5%), then the lease top-up from 78 to 99 years (96.0 ÷ 90.0, about +6.7%).[^9][^19]
+::: bars One-North Residences resale, put on a new launch's basis, psf | After harmonisation and a full lease, an older one-north condo is still about S$1,180 psf below Langdon Heights | Harmonised floor area (about +5%), then the lease top-up from 78 to 99 years (96.0 ÷ 90.0, about +6.7%).[^9][^19]
 --- One-North Residences, resale today
 Pre-harmonised, as sold | 1601 | S$1,601 | muted
 + Harmonised (about +5%) | 1681 | about S$1,680 | muted
 + Lease top-up to a 99-year lease | 1793 | about S$1,790 | muted
---- New
-Rebuilt today (est.) | 2956 | about S$2,960 | c2
+--- New launches
+Hudson Place Residences, launch average | 2458 | S$2,458 | c1
 Langdon Heights, our estimate | 2950-3000 | about S$2,950 to S$3,000 | hl
 :::
 
-::: key What the gap between resale and rebuilt is made of
+::: key What the gap between resale and Langdon Heights is made of
 - **Resale as sold:** S$1,601 psf, on the older floor area basis.
 - **Harmonised, about +S$80:** about S$1,681 psf.
 - **Lease top-up, about +S$112:** about S$1,793 psf. This is the price of the 21 years of lease One-North Residences no longer has.[^19]
-- **New-building premium, about S$1,163 psf (S$2,956 less S$1,793):** a newer, taller building with more facilities, and staged payments during construction.
-~ On land alone, the lease top-up is about S$97 psf (S$1,556 × (1 − 90.0 ÷ 96.0)), which is our standard rebuilt-today method. Both routes land within S$15 of each other.
+- **New and land, about S$1,180 psf:** S$2,975 less S$1,793. Land alone is S$1,556 today, S$519 more than Hudson Place's, so a good part of the gap is the site and not the building.
+~ Our estimate, not developer pricing. The old and new condos are 22 years apart in age, so read the gap as a direction, not a valuation.
 :::
-
-The rebuilt price is a ceiling, not a valuation. No one tears down a 2009 building, so One-North Residences will not trade up to S$2,956. The comparison shows how much of the gap is the price of new: about S$1,160 psf once harmonisation and lease are allowed for.
 
 ## What else does the same money buy?
 
@@ -231,7 +216,7 @@ Hudson Place Residences is the closest comparison and shows how prices have move
 
 - **The MRT is a short walk.** one-north MRT is about 423m away.[^6]
 - **The developers know this price point.** They priced and sold Hudson Place a year earlier.[^5]
-- **The comparison is clean.** A rebuilt One-North Residences comes out within 1% of our estimate.
+- **The comparison is clean.** Hudson Place's launch price plus the extra land comes to S$2,977, within 1% of our estimate.
 - **The land was competitive.** The top two bids were within 4.4%.[^3]
 
 **What I would watch**
@@ -242,7 +227,7 @@ Hudson Place Residences is the closest comparison and shows how prices have move
 
 My view: Langdon Heights is a Circle Line site where land cost jumped half again in a year. If the price list lands near S$2,975, it is priced like Hudson Place with the extra land added, which is fair. If it opens at Dunearn House levels, the developers are asking one-north to behave like Bukit Timah.
 
-If it helps, I can prepare a side-by-side of the unit type you are considering, against Hudson Place and One-North Residences, on a rebuilt-today basis, before the preview.
+If it helps, I can prepare a side-by-side of the unit type you are considering, against Hudson Place and the older condos nearby, before the preview.
 
 ## Sources
 
@@ -252,7 +237,7 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 4. EdgeProp, "Qingjian-Forsea doubles down on one-north with Hudson Place Residences; prices above $2,200 psf": [edgeprop.sg](https://www.edgeprop.sg/property-news/qingjian-forsea-doubles-down-one-north-hudson-place-residences-prices-above-2200-psf). Hudson Place land (S$1,037 psf ppr, Mar 2025), developers, 327 homes.
 5. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
 6. 99.co, Dover Drive GLS project page: [99.co](https://www.99.co/singapore/condos-apartments/dover-drive-gls). 625 homes, about 423m (6-minute walk) to one-north MRT, Fairfield Methodist at about 578m. Marketing page; figures are tentative.
-7. OpenStreetMap (© OpenStreetMap contributors, ODbL): road layout, station and site area. Site position approximate, placed from 99.co's distance to one-north MRT.
+7. OpenStreetMap (© OpenStreetMap contributors, ODbL): road layout and station. Site outline traced from OneMap, Singapore Land Authority (onemap.gov.sg), in its GLS layer, as provided by TJ Chew (24 Dec 2026).
 8. 99.co, "Dover Drive mixed-use GLS site at S$1,556 psf ppr": [99.co](https://www.99.co/singapore/insider/dover-drive-mixed-use-gls-s1556-psf-ppr/). Highest land price for a one-north residential site, six bids, about 625 homes.
 9. Urban Redevelopment Authority, Circular URA/PB/2022/09, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
 10. 99.co, "Bloomsbury Residences launch sales": [99.co](https://www.99.co/singapore/insider/bloomsbury-residences-launch-sales/). 358 homes, 25.1% sold on launch weekend, average S$2,474 psf.
