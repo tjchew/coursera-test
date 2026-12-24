@@ -2,11 +2,14 @@
 """Recolour a flat infographic (cover, timeline, calendar, schematic) from the old pink/violet/orange palette to the site's
 olive, slate and deep green. Colour only: every pixel keeps its position, so figures and labels are untouched.
 Greys, whites and photos' neutral areas are left alone. Do NOT run it on photos, maps or developer renders.
-Usage: python3 articles-src/recolour-image.py in.jpg out.jpg [--keep-cream]"""
+Usage: python3 articles-src/recolour-image.py in.jpg out.jpg [--keep-cream] [--graphics-only] [--red-warning]
+--graphics-only: for text and charts laid over a PHOTO; only the bright pink, orange and violet graphic pixels change and the photo keeps its colours."""
 import sys, numpy as np
 from PIL import Image
 src, dst = sys.argv[1], sys.argv[2]
 keep_cream = "--keep-cream" in sys.argv
+graphics_only = "--graphics-only" in sys.argv
+red_warning = "--red-warning" in sys.argv
 im = Image.open(src).convert("RGB")
 rgb = np.asarray(im, dtype=np.float32) / 255
 mx, mn = rgb.max(2), rgb.min(2); d = mx - mn
@@ -34,9 +37,17 @@ if not keep_cream:
     ns = np.where(cream, np.minimum(s, 0.06), ns); nh = np.where(cream, 48, nh)
 strong = np.clip((s - 0.18) / 0.25, 0, 1)   # only clearly coloured pixels get darker; tints and greys keep their lightness
 nv = np.where(s < 0.10, v, v * (1 - strong * (1 - vs) * (1 - dark)))
+if red_warning:   # red that means "warning" (a must-not box, a not-allowed line) stays red, in a muted brick red
+    red = ((h >= 335) | (h <= 15)) & (s > 0.08)
+    nh = np.where(red, 8, nh); ns = np.where(red, np.where(s > 0.3, np.minimum(1, s * 0.8), s), ns)
+    nv = np.where(red & (s > 0.3), v * 0.72, nv)
 # back to RGB
 hh = nh / 60; c = nv * ns; x = c * (1 - np.abs(hh % 2 - 1)); m0 = nv - c
 z = np.zeros_like(c); i = hh.astype(int) % 6
 R = np.choose(i, [c, x, z, z, x, c]); G = np.choose(i, [x, c, c, x, z, z]); B = np.choose(i, [z, z, x, c, c, x])
 out = np.stack([R + m0, G + m0, B + m0], 2)
+if graphics_only:
+    warm = ((h >= 250) | (h <= 35)) & (s > 0.2) & (v > 0.6)
+    w = np.clip((s - 0.2) / 0.1, 0, 1) * np.clip((v - 0.6) / 0.12, 0, 1) * warm
+    out = out * w[..., None] + rgb * (1 - w[..., None])
 Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(dst, quality=92, subsampling=0)
