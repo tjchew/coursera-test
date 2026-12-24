@@ -2,7 +2,7 @@
 title: "Langdon Heights: the Hudson Place developers came back and paid 50% more for the land"
 seo_title: "Langdon Heights Review: Price, Land Cost, one-north MRT"
 slug: langdon-heights
-date: 2027-02-08
+date: 2027-02-11
 category: New launch
 project: Langdon Heights
 description: "The developers behind Hudson Place and Bloomsbury Residences paid S$1,556 psf ppr for the Langdon Heights site, 50% more than Hudson Place's land. We estimate the launch price and the point at which we would walk away."
@@ -11,7 +11,7 @@ keywords: Langdon Heights, Dover Drive GLS, Langdon Heights condo, one-north new
 cover: img/langdon-heights-cover.jpg
 cover_alt: Map of the one-north area showing the Langdon Heights site, one-north MRT and Hudson Place Residences
 cover_credit: "Map data © OpenStreetMap contributors (ODbL). Cover photo to be supplied."
-status: draft
+status: published
 ---
 
 In March 2025, Qingjian Realty and Forsea Holdings bought the Media Circle site for **S$1,037 psf ppr**. In May 2026 they launched Hudson Place Residences on it and sold 61% of the homes in one weekend at an average of **S$2,458 psf**.[^4][^5]
