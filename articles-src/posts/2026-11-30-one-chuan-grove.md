@@ -178,7 +178,7 @@ At our S$2,700 psf estimate, a 1,001 sq ft home at One Chuan Grove costs about *
 | Hudson Place Residences (launch average) | S$2,458[^15] | about 1,100 sq ft |
 | Pinery Residences (launch average) | S$2,546[^16] | about 1,060 sq ft |
 | Chuan Park (launch average, pre-harmonised) | S$2,579[^1] | about 1,050 sq ft, or about 1,000 sq ft on a harmonised basis[^7] |
-| Dunearn House (freehold, launch average) | S$3,140[^17] | about 860 sq ft |
+| Dunearn House (99 years, launch average) | S$3,140[^17] | about 860 sq ft |
 
 Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
 
