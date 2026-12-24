@@ -5,6 +5,7 @@ const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const [label = "November 2026", out = "img/new-launch-prices-cover.jpg", bg = "img/cover-bg-construction.jpg"] = process.argv.slice(2);
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "data/price-guide.json"), "utf8"));
+data.projects = data.projects.filter(p => p.left == null || p.left > 0); // only projects with units left
 const bgUrl = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, bg)).toString("base64");
 const num = n => n.toLocaleString("en-SG");
 const regions = [["OCR", "Outside Central"], ["RCR", "City Fringe"], ["CCR", "Core Central"], ["EC", "Executive Condo"]];
