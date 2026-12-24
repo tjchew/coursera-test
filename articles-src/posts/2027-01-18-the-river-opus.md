@@ -188,6 +188,32 @@ Our estimate, middle | 3250 | about S$3,250 | hl
 
 This is what makes a 999-year comparison unusual. With a 99-year condo, part of the gap is lease that the older home has used up. Here, the land is the same in both, so the whole gap is the price of new. The rebuilt price is a ceiling, not a valuation, and Valley Park is not being rebuilt. If you want to see how much "new" costs across the island, our [new-launch premium article](/articles/new-launch-premium/) has the figures.
 
+## What else does the same money buy?
+
+At our S$3,250 psf estimate, a 925 sq ft 3-bedroom at The River Opus costs about **S$3.01 million**. The same S$3.01 million buys this much elsewhere:
+
+| Project | Price, psf | What S$3.01 million buys |
+|---|---|---|
+| River Green (99 years, launch average) | S$3,130[^5] | about 960 sq ft |
+| Dunearn House (freehold, launch average) | S$3,140[^22] | about 955 sq ft |
+| River Modern (99 years, launch average) | S$3,266[^7] | about 920 sq ft |
+| The Robertson Opus (999 years, launch average) | S$3,360[^9] | about 895 sq ft |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$3,000 to S$3,450 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^21]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| The Robertson Opus | D9 | 999 years | S$2,988 | 61.8% of 348 | Q2 2030 |
+| The Serra Residences | D11 | — | S$3,191 | 18.8% of 133 | — |
+| Canninghill Piers | D6 | 99 years | S$3,214 | 99.4% of 696 | Jun 2027 |
+| UPPERHOUSE at Orchard Boulevard | D10 | 99 years | S$3,314 | 83.1% of 301 | Q2 2028 |
+| River Modern | D9 | 99 years | S$3,374 | 95.4% of 455 | Q2 2030 |
+| River Green | D9 | 99 years | S$3,412 | 95.0% of 524 | Q1 2029 |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. The Robertson Opus is the only other 999-year project here, and it lists below the others. The River Opus is also 999 years, so it needs no lease top-up against an older 999-year condo.
+
 ## When it launches
 
 The developer's target preview date is **Friday 19 February 2027**.[^18] Launch listings show booking on **Saturday 6 March**.[^4] Valley Point and Fraser Suites close at the end of March, after the launch.[^1]
@@ -289,3 +315,5 @@ If it helps, I can prepare a side-by-side of the unit you are considering agains
 18. Developer's preliminary information (Dec 2026). Target preview date of 19 Feb 2027. Subject to change.
 19. CPF Board, "How much CPF savings can I use to buy a property if its lease does not cover the youngest buyer to age 95?": [cpf.gov.sg](https://www.cpf.gov.sg/service/article/how-much-cpf-savings-can-i-use-to-buy-a-property-if-its-lease-does-not-cover-the-youngest-buyer-to-age-95). CPF use is pro-rated if the remaining lease does not cover the youngest buyer to age 95.
 20. Inland Revenue Authority of Singapore, Buyer's Stamp Duty rates for residential property from 15 Feb 2023: [iras.gov.sg](https://www.iras.gov.sg/quick-links/tax-rates/stamp-duty). 1%, 2%, 3%, 4%, 5% and 6% bands; 5% cash and 20% cash or CPF for a 75% loan. Cash figures are our arithmetic on the midpoint price and exclude legal fees.
+21. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
+22. EdgeProp, "Dunearn House sells 56% of units on launch weekend at average of $3,140 psf" (26 Jul 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/dunearn-house-sells-56-units-launch-weekend-average-3140-psf).
