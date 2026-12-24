@@ -2,7 +2,7 @@
 title: "Dunearn House: no 3-bedders left, so the choice is S$1.5 million or S$4 million"
 seo_title: "Dunearn House Review: Price, Units Left, Turf City, Schools"
 slug: dunearn-house
-date: 2027-01-09
+date: 2026-12-31
 category: New launch
 project: Dunearn House
 description: "Dunearn House has 105 of its 380 homes left: 50 two-bedders and 55 four-bedders, with nothing in between. What they cost against a finished condo at Sixth Avenue MRT, what Turf City means, and the price where we would stop."
