@@ -71,7 +71,7 @@ sup.cite a{text-decoration:none;font-size:11px;font-weight:700;color:var(--viole
 blockquote{margin:22px 0;padding:4px 0 4px 18px;border-left:4px solid var(--orange);color:var(--ink-2);font-size:18px}
 .box{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 4px;margin:24px 0}
 .box-t{font-family:var(--head);font-weight:800;font-size:17px;margin:0 0 8px}
-.box-warn{border-left:5px solid var(--orange)}.box-note{border-left:5px solid var(--sky)}.box-key{border-left:5px solid var(--mint)}
+.box-warn{border-left:5px solid #b5603a}.box-note{border-left:5px solid var(--sky)}.box-key{border-left:5px solid var(--mint)}
 .tbl{overflow-x:auto;margin:0 0 22px;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 table.sortable th{cursor:pointer;user-select:none;white-space:nowrap}table.sortable th::after{content:" ↕";opacity:.35;font-size:.85em}table.sortable th[data-dir=asc]::after{content:" ↑";opacity:1}table.sortable th[data-dir=desc]::after{content:" ↓";opacity:1}
@@ -138,12 +138,12 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .rg-core{position:absolute;top:4px;height:22px;border-radius:6px;background:#2f4838}
 .rg-dot{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#3d5a4e;border:3px solid #fff;box-shadow:0 0 0 1px rgba(31,44,37,.25)}
 .rg-dot.hi{background:#4a615b}
-.rg-walk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:#6b5f2a;border-radius:2px}
-.rg-walk em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;font-style:normal;font-size:12px;font-weight:700;color:#6b5f2a}
+.rg-walk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:#a8402f;border-radius:2px}
+.rg-walk em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;font-style:normal;font-size:12px;font-weight:700;color:#a8402f}
 .rg-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:0 0 14px}
 .rg-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .rg-i{display:grid;grid-template-columns:14px 1fr;column-gap:8px;align-items:center;font-size:13px;color:var(--ink-2);line-height:1.3}
-.rg-i i{width:12px;height:12px;border-radius:50%;background:#3d5a4e;grid-row:span 2}.rg-i.av i{background:#a9bdb7;border-radius:3px}.rg-i.co i{background:#2f4838;border-radius:3px}.rg-i.hi i{background:#4a615b}.rg-i.wk i{background:#6b5f2a;border-radius:2px;width:4px;height:14px;justify-self:center}
+.rg-i i{width:12px;height:12px;border-radius:50%;background:#3d5a4e;grid-row:span 2}.rg-i.av i{background:#a9bdb7;border-radius:3px}.rg-i.co i{background:#2f4838;border-radius:3px}.rg-i.hi i{background:#4a615b}.rg-i.wk i{background:#a8402f;border-radius:2px;width:4px;height:14px;justify-self:center}
 .rg-i b{color:var(--ink);font-size:14px}
 .bar-div{border-top:1px dashed rgba(31,44,37,.22);margin:14px 0 10px;padding-top:8px}.bar-div span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .bars>.bar-div:first-child{border-top:0;margin-top:0;padding-top:0}
@@ -250,41 +250,41 @@ footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-s
 <ul><li><strong>Chuan Park is a pre-harmonised project.</strong> Its unit sizes can include air-con ledges and other non-living space, which lowers its psf.</li><li><strong>One Chuan Grove is a harmonised project.</strong> Both Chuan Grove plots were launched for sale after September 2022, so the new rules apply.<sup class="cite"><a href="#src-6">[6]</a></sup></li></ul>
 <p>So for the same home and the same total price, a harmonised unit shows a smaller area and therefore a higher psf. One illustration puts the difference at about 5% when non-living space is about 5% of a pre-harmonised unit's area.<sup class="cite"><a href="#src-7">[7]</a></sup> The exact gap differs from layout to layout.</p>
 <figure class="svgfig" role="img" aria-label="Illustrative layouts, not actual floor plans. Assumes 950 sq ft of living space and 50 sq ft of AC ledge and void in the pre-harmonised unit. S$2,579 psf is Chuan Park's launch average.[^1][^7]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="Plus Jakarta Sans, -apple-system, Segoe UI, sans-serif">
-<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffe1c4"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ff8a1f" stroke-width="3"/></pattern>
-<linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#e0195f"/><stop offset="1" stop-color="#f2631c"/></linearGradient></defs>
-<text x="20" y="34" font-size="12" font-weight="700" letter-spacing="1" fill="#e0195f">PRE-HARMONISED</text>
-<text x="20" y="60" font-size="20" font-weight="800" fill="#1b1433">Chuan Park</text>
-<text x="20" y="84" font-size="13" fill="#4a4366">Listed size includes non-living space</text>
-<text x="340" y="34" font-size="12" font-weight="700" letter-spacing="1" fill="#e0195f">HARMONISED</text>
-<text x="340" y="60" font-size="20" font-weight="800" fill="#1b1433">One Chuan Grove</text>
-<text x="340" y="84" font-size="13" fill="#4a4366">Listed size is the living space</text>
-<line x1="320" y1="20" x2="320" y2="450" stroke="rgba(27,20,51,.12)" stroke-width="1.5"/>
-<rect x="20" y="118" width="230" height="170" rx="4" fill="#fff6ec" stroke="#1b1433" stroke-width="3"/>
-<path d="M150 118 V213 M20 213 H90 M115 213 H250 M200 118 V213 M90 213 V288" stroke="#1b1433" stroke-width="2" fill="none"/>
-<text x="85" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Living / Dining</text>
-<text x="175" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 2</text>
-<text x="225" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 3</text>
-<text x="55" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Kitchen</text>
-<text x="170" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Master bed</text>
-<rect x="250" y="138" width="26" height="120" fill="url(#hatch)" stroke="#ff8a1f" stroke-width="2"/>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e6dfc0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9b8e5c" stroke-width="3"/></pattern>
+<linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#6b5f2a"/><stop offset="1" stop-color="#837538"/></linearGradient></defs>
+<text x="20" y="34" font-size="12" font-weight="700" letter-spacing="1" fill="#6b5f2a">PRE-HARMONISED</text>
+<text x="20" y="60" font-size="20" font-weight="800" fill="#1f2c25">Chuan Park</text>
+<text x="20" y="84" font-size="13" fill="#3a4540">Listed size includes non-living space</text>
+<text x="340" y="34" font-size="12" font-weight="700" letter-spacing="1" fill="#6b5f2a">HARMONISED</text>
+<text x="340" y="60" font-size="20" font-weight="800" fill="#1f2c25">One Chuan Grove</text>
+<text x="340" y="84" font-size="13" fill="#3a4540">Listed size is the living space</text>
+<line x1="320" y1="20" x2="320" y2="450" stroke="rgba(31,44,37,.12)" stroke-width="1.5"/>
+<rect x="20" y="118" width="230" height="170" rx="4" fill="#e9e6e0" stroke="#1f2c25" stroke-width="3"/>
+<path d="M150 118 V213 M20 213 H90 M115 213 H250 M200 118 V213 M90 213 V288" stroke="#1f2c25" stroke-width="2" fill="none"/>
+<text x="85" y="168" font-size="11" fill="#3a4540" text-anchor="middle">Living / Dining</text>
+<text x="175" y="168" font-size="11" fill="#3a4540" text-anchor="middle">Bed 2</text>
+<text x="225" y="168" font-size="11" fill="#3a4540" text-anchor="middle">Bed 3</text>
+<text x="55" y="253" font-size="11" fill="#3a4540" text-anchor="middle">Kitchen</text>
+<text x="170" y="253" font-size="11" fill="#3a4540" text-anchor="middle">Master bed</text>
+<rect x="250" y="138" width="26" height="120" fill="url(#hatch)" stroke="#9b8e5c" stroke-width="2"/>
 <text x="263" y="198" font-size="10" font-weight="700" fill="#b2470a" text-anchor="middle" transform="rotate(90 263 198)">AC ledge (counted)</text>
-<rect x="340" y="118" width="230" height="170" rx="4" fill="#fff6ec" stroke="#1b1433" stroke-width="3"/>
-<path d="M470 118 V213 M340 213 H410 M435 213 H570 M520 118 V213 M410 213 V288" stroke="#1b1433" stroke-width="2" fill="none"/>
-<text x="405" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Living / Dining</text>
-<text x="495" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 2</text>
-<text x="545" y="168" font-size="11" fill="#4a4366" text-anchor="middle">Bed 3</text>
-<text x="375" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Kitchen</text>
-<text x="490" y="253" font-size="11" fill="#4a4366" text-anchor="middle">Master bed</text>
-<rect x="570" y="138" width="26" height="120" fill="none" stroke="#6f6888" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="583" y="198" font-size="10" fill="#6f6888" text-anchor="middle" transform="rotate(90 583 198)">AC ledge (not sold)</text>
-<text x="20" y="318" font-size="13" fill="#4a4366">Living space <tspan font-weight="700" fill="#1b1433">950 sq ft</tspan> + ledge/void <tspan font-weight="700" fill="#b2470a">50 sq ft</tspan></text>
-<text x="20" y="346" font-size="18" font-weight="800" fill="#1b1433">Listed: 1,000 sq ft</text>
+<rect x="340" y="118" width="230" height="170" rx="4" fill="#e9e6e0" stroke="#1f2c25" stroke-width="3"/>
+<path d="M470 118 V213 M340 213 H410 M435 213 H570 M520 118 V213 M410 213 V288" stroke="#1f2c25" stroke-width="2" fill="none"/>
+<text x="405" y="168" font-size="11" fill="#3a4540" text-anchor="middle">Living / Dining</text>
+<text x="495" y="168" font-size="11" fill="#3a4540" text-anchor="middle">Bed 2</text>
+<text x="545" y="168" font-size="11" fill="#3a4540" text-anchor="middle">Bed 3</text>
+<text x="375" y="253" font-size="11" fill="#3a4540" text-anchor="middle">Kitchen</text>
+<text x="490" y="253" font-size="11" fill="#3a4540" text-anchor="middle">Master bed</text>
+<rect x="570" y="138" width="26" height="120" fill="none" stroke="#5b6560" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="583" y="198" font-size="10" fill="#5b6560" text-anchor="middle" transform="rotate(90 583 198)">AC ledge (not sold)</text>
+<text x="20" y="318" font-size="13" fill="#3a4540">Living space <tspan font-weight="700" fill="#1f2c25">950 sq ft</tspan> + ledge/void <tspan font-weight="700" fill="#b2470a">50 sq ft</tspan></text>
+<text x="20" y="346" font-size="18" font-weight="800" fill="#1f2c25">Listed: 1,000 sq ft</text>
 <rect x="20" y="362" width="280" height="84" rx="14" fill="#f4f1fa"/>
-<text x="34" y="388" font-size="13" fill="#4a4366">S$2,579 psf × 1,000 sq ft</text>
-<text x="34" y="412" font-size="20" font-weight="800" fill="#1b1433">= S$2.58 million</text>
-<text x="34" y="434" font-size="12" fill="#4a4366">≈ S$2,715 per sq ft of living space</text>
-<text x="340" y="318" font-size="13" fill="#4a4366">Living space <tspan font-weight="700" fill="#1b1433">950 sq ft</tspan>, same layout</text>
-<text x="340" y="346" font-size="18" font-weight="800" fill="#1b1433">Listed: 950 sq ft</text>
+<text x="34" y="388" font-size="13" fill="#3a4540">S$2,579 psf × 1,000 sq ft</text>
+<text x="34" y="412" font-size="20" font-weight="800" fill="#1f2c25">= S$2.58 million</text>
+<text x="34" y="434" font-size="12" fill="#3a4540">≈ S$2,715 per sq ft of living space</text>
+<text x="340" y="318" font-size="13" fill="#3a4540">Living space <tspan font-weight="700" fill="#1f2c25">950 sq ft</tspan>, same layout</text>
+<text x="340" y="346" font-size="18" font-weight="800" fill="#1f2c25">Listed: 950 sq ft</text>
 <rect x="340" y="362" width="280" height="84" rx="14" fill="url(#sun)"/>
 <text x="354" y="388" font-size="13" fill="#fff">S$2,715 psf × 950 sq ft</text>
 <text x="354" y="412" font-size="20" font-weight="800" fill="#fff">= S$2.58 million</text>
@@ -306,7 +306,7 @@ footer{position:relative;z-index:1;padding:26px 0 36px;color:var(--muted);font-s
 <p>The rebuilt price is a ceiling, not a valuation. No one tears down a sound 2013 building, so The Scala will not trade up to S$2,755. What it shows is that most of what you pay over The Scala is the price of new.</p>
 <h2 id="what-else-does-the-same-money-buy">What else does the same money buy?</h2>
 <p>At our S$2,700 psf estimate, a 1,001 sq ft home at One Chuan Grove costs about <strong>S$2.70 million</strong>. The same S$2.70 million buys this much elsewhere:</p>
-<div class="tbl"><table><thead><tr><th>Project</th><th>Price, psf</th><th>What S$2.70 million buys</th></tr></thead><tbody><tr><td><a href="/articles/chencharu-central-residences/">Chencharu Central Residences</a> (our estimate)</td><td>S$2,380</td><td>about 1,135 sq ft</td></tr><tr><td>Hudson Place Residences (launch average)</td><td>S$2,458<sup class="cite"><a href="#src-15">[15]</a></sup></td><td>about 1,100 sq ft</td></tr><tr><td>Pinery Residences (launch average)</td><td>S$2,546<sup class="cite"><a href="#src-16">[16]</a></sup></td><td>about 1,060 sq ft</td></tr><tr><td>Chuan Park (launch average, pre-harmonised)</td><td>S$2,579<sup class="cite"><a href="#src-1">[1]</a></sup></td><td>about 1,050 sq ft, or about 1,000 sq ft on a harmonised basis<sup class="cite"><a href="#src-7">[7]</a></sup></td></tr><tr><td>Dunearn House (freehold, launch average)</td><td>S$3,140<sup class="cite"><a href="#src-17">[17]</a></sup></td><td>about 860 sq ft</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Project</th><th>Price, psf</th><th>What S$2.70 million buys</th></tr></thead><tbody><tr><td><a href="/articles/chencharu-central-residences/">Chencharu Central Residences</a> (our estimate)</td><td>S$2,380</td><td>about 1,135 sq ft</td></tr><tr><td>Hudson Place Residences (launch average)</td><td>S$2,458<sup class="cite"><a href="#src-15">[15]</a></sup></td><td>about 1,100 sq ft</td></tr><tr><td>Pinery Residences (launch average)</td><td>S$2,546<sup class="cite"><a href="#src-16">[16]</a></sup></td><td>about 1,060 sq ft</td></tr><tr><td>Chuan Park (launch average, pre-harmonised)</td><td>S$2,579<sup class="cite"><a href="#src-1">[1]</a></sup></td><td>about 1,050 sq ft, or about 1,000 sq ft on a harmonised basis<sup class="cite"><a href="#src-7">[7]</a></sup></td></tr><tr><td>Dunearn House (99 years, launch average)</td><td>S$3,140<sup class="cite"><a href="#src-17">[17]</a></sup></td><td>about 860 sq ft</td></tr></tbody></table></div>
 <p>Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.</p>
 <p>The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,600 to S$2,900 psf, as at 2 November 2026, from our <a href="/articles/new-launch-prices/">new launch price guide</a>:<sup class="cite"><a href="#src-14">[14]</a></sup></p>
 <div class="tbl"><table><thead><tr><th>Project</th><th>District</th><th>Tenure</th><th>Lowest listed psf</th><th>Sold</th><th>Completion</th></tr></thead><tbody><tr><td>Bagnall Haus</td><td>D16</td><td>Freehold</td><td>S$2,707</td><td>97.4% of 115</td><td>Dec 2028</td></tr><tr><td>Vela Bay</td><td>D16</td><td>99 years</td><td>S$2,721</td><td>76.1% of 515</td><td>Q4 2029</td></tr><tr><td>Union Square Residences</td><td>D1</td><td>99 years</td><td>S$2,739</td><td>68.9% of 366</td><td>Mar 2031</td></tr><tr><td>One Marina Gardens</td><td>D1</td><td>99 years</td><td>S$2,781</td><td>71.9% of 937</td><td>Apr 2029</td></tr><tr><td>Nava Grove</td><td>D21</td><td>99 years</td><td>S$2,792</td><td>99.8% of 552</td><td>Nov 2028</td></tr><tr><td>The Orie</td><td>D12</td><td>99 years</td><td>S$2,838</td><td>95.8% of 777</td><td>Q2 2028</td></tr></tbody></table></div>
