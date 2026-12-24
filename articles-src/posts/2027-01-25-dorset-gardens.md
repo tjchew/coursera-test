@@ -174,6 +174,33 @@ Our estimate, average | 2900-2950 | about S$2,900 to S$2,950 | c1
 
 The rebuilt price is a ceiling, not a valuation. No one tears down a 2026 building, so Piccadilly Grand will not trade up to S$3,070. What the comparison shows is how much of the gap is the price of new: S$335 to S$457 psf, depending on whether you compare on the older or the harmonised basis.
 
+## What else does the same money buy?
+
+At our S$2,925 psf estimate, a 950 sq ft 3-bedroom at Dorset Gardens costs about **S$2.78 million**. The same S$2.78 million buys this much elsewhere:
+
+| Project | Price, psf | What S$2.78 million buys |
+|---|---|---|
+| Hudson Place Residences (launch average) | S$2,458[^14] | about 1,130 sq ft |
+| [Lentor Signature](/articles/lentor-signature/) (our estimate) | S$2,675 | about 1,040 sq ft |
+| [One Chuan Grove](/articles/one-chuan-grove/) (our estimate) | S$2,700 | about 1,030 sq ft |
+| Dunearn House (freehold, launch average) | S$3,140[^6] | about 885 sq ft |
+| [The River Opus](/articles/the-river-opus/) (999 years, our estimate) | S$3,250 | about 855 sq ft |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,775 to S$3,075 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^13]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Nava Grove | D21 | 99 years | S$2,792 | 99.8% of 552 | Nov 2028 |
+| The Orie | D12 | 99 years | S$2,838 | 95.8% of 777 | Q2 2028 |
+| Amberwood at Holland | D10 | 99 years | S$2,881 | 14.6% of 212 | Q2 2030 |
+| Dunearn House | D11 | Freehold | S$2,918 | 71.1% of 380 | Jun 2027 |
+| Penrith | D3 | 99 years | S$2,928 | 99.1% of 462 | Apr 2031 |
+| Meyer Blue | D15 | Freehold | S$2,983 | 78.8% of 226 | Dec 2028 |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D11 or D15, or a newer address in D12 or D21. What Dorset Gardens offers instead is Farrer Park MRT about 250m from the centre of the site.
+
 ## What you are actually paying for
 
 **A site next to the MRT.** Farrer Park MRT is about 250m from the centre of the site, with Little India, Boon Keng and Jalan Besar stations also within about 1.1km.[^3] Mount Pleasant station, on the Thomson-East Coast Line, is committed but has no opening date.[^3]
@@ -232,3 +259,5 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 10. 99.co, Dorset Gardens project page: [99.co](https://www.99.co/singapore/condos-apartments/dorset-gardens). Listing details.
 11. OpenStreetMap (© OpenStreetMap contributors, ODbL): site and station locations.
 12. Developer's preliminary project information (27 Nov 2026; subject to change). Units, blocks, TOP, architect and builder, target preview, 2026 Central Region land prices and Thomson Reserve sales.
+13. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
+14. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
