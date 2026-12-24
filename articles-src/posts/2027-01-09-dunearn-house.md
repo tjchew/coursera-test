@@ -29,12 +29,12 @@ Stock and prices in this article are as at 24 December 2026. Units sell and pric
 ::: stats
 S$1,410 | Land cost psf ppr, set in June 2025
 105 | Homes available, as at 24 Dec 2026
-0 | 3-bedders left, of 96
+55 | 4-bedders left, of 108, all in Block 762
 S$3,140 | Launch average psf, 25 to 26 Jul 2026
 :::
 
 ::: score Stock and prices as at 24 December 2026. Scored on the S$3,140 psf launch average, out of 25. We left out "Price vs similar land": the last comparable site sold too long ago for a fair comparison.
-Price vs older homes nearby | 5 | A rebuilt Fourth Avenue Residences would launch at about S$3,355 psf. S$3,140 is about 6% below that, and all of the gap is land: the next plot cost S$215 psf more.
+Price vs older homes nearby | 2 | Fourth Avenue Residences, finished 160m from the same MRT station, is about S$2,780 psf after harmonised floor areas and a lease top-up. The S$3,140 launch average is about 13% above that.
 MRT and transport | 4 | Sixth Avenue MRT (Downtown Line) about 460m in a straight line, about 500m on foot.
 Schools | 4 | Two schools in MOE's new two-track list are within 2km: Methodist Girls' (Primary) at about 1.1km, which balloted in 2025, and Raffles Girls' Primary at about 1.4 to 1.5km, which did not in 2026. Both are girls' schools. Pei Hwa Presbyterian and Nanyang Primary are at about 1.9 to 2.1km, borderline.
 Daily living | 3 | Sixth Avenue Centre and Guthrie House are about a 5-minute walk, within 1km. The plot faces Dunearn Road, and Turf City will be under construction around it.
@@ -156,28 +156,7 @@ Across all unit types, Fourth Avenue Residences' typical resale price over the p
 ~ Our standard adjustment for comparing a new launch with a resale condo nearby. Lease values from the SLA table: 94.6% of freehold at 90 years, 96.0% at 99.
 :::
 
-At S$3,140, the launch average sat about **13% above** that. The homes still available run from S$2,918, about 5% above, to S$3,382, about 22% above.[^4]
-
-## What if Fourth Avenue Residences were rebuilt today?
-
-Our standard test for a new launch is to ask what a nearby older condo would cost if it were rebuilt on today's land. The newest land price in the area is the plot next door, at S$1,625 psf ppr.[^8] For the cost of building and the developer's margin, we use what Dunearn House added above its own land, S$1,730, as the nearest recent example in this area.
-
-::: bars Rebuilt today, psf | Dunearn House launched about 6% below a rebuilt Fourth Avenue Residences | Land plus S$1,730 psf of development cost.[^8][^13]
---- Fourth Avenue Residences (2022)
-Resale today, typical (pre-harmonised) | 2610 | S$2,610 | muted
-Rebuilt today (est.) | 3355 | about S$3,355 | c2
---- Dunearn House
-Launch average, Jul 2026 | 3140 | S$3,140 | hl
-:::
-
-| | Fourth Avenue Residences, rebuilt today | Dunearn House |
-|---|---|---|
-| Land, S$ psf ppr (99-year) | S$1,625 (the plot next door, 2026) | S$1,410 (June 2025) |
-| + Development cost | S$1,730 | S$1,730 (launch average minus land) |
-| = Price, S$ psf | **S$3,355** (our estimate) | **S$3,140** (launch average) |
-| Location premium | | **about −6%** |
-
-Read the minus sign with care. We used Dunearn House's own S$1,730 as the building cost, so the whole 6% is the difference in land: Frasers, CSC Land and Sekisui House bought their plot S$215 psf below the next one. A rebuilt price is a ceiling, not a valuation.
+We compare on floor area and lease only, not on what it would cost to rebuild. At S$3,140, the launch average sat about **13% above** that. The homes still available run from S$2,918, about 5% above, to S$3,382, about 22% above.[^4]
 
 ## Where we would stop
 
@@ -191,7 +170,7 @@ walk | 3350 | Walk-away price
 
 We set the walk-away price against new homes, not resale. A finished condo like Fourth Avenue Residences stands on land bought in 2017, so it is cheaper for reasons no new home at Dunearn House can match. The fairer yardstick is the nearest new supply: the plot next door, about 330 homes, which cost S$1,625 psf ppr.[^8]
 
-If the developer next door adds what Dunearn House added above its land, S$1,730, those homes would launch at about **S$3,355 psf**. That is the rebuilt price above. Above it, a buyer at Dunearn House would pay more than we expect the new homes next door to cost, for a home that is a little older and, at the dearer end, no better placed. We round it to S$50 and call it **S$3,350**.
+If the developer next door adds what Dunearn House added above its land, S$1,730, those homes would launch at about **S$3,355 psf**. That is the figure worked out earlier from the next plot's land. Above it, a buyer at Dunearn House would pay more than we expect the new homes next door to cost, for a home that is a little older and, at the dearer end, no better placed. We round it to S$50 and call it **S$3,350**.
 
 ::: key Our walk-away price: S$3,350 psf
 Above S$3,350 psf, we would wait for the plot next door instead. It is our estimate, and the plot next door has not launched, so its price and date are not confirmed.
@@ -310,7 +289,7 @@ Traffic and density are facts to weigh, not a verdict. Dunearn House has a plot 
 
 **What I like**
 
-- **The land was priced modestly.** S$1,410 psf ppr, 15% below the plot next door. At S$3,140 the launch average sat about 6% below the rebuilt Fourth Avenue Residences price, though most of that is land.[^1][^8]
+- **The land was priced modestly.** S$1,410 psf ppr, 15% below the plot next door. The next plot cost S$215 psf more, so if it prices the same way, it launches at about S$3,355.[^1][^8]
 - **The MRT is close.** Sixth Avenue is about 460m away on the Downtown Line, a walk of about 4 minutes by the developer's count.[^5][^6]
 - **A way in under S$2 million.** The cheapest home left is a 527 sq ft 2-bedroom at S$1.54 million, though only 8 of them remain.[^4]
 
