@@ -4,10 +4,17 @@
 // Output: articles/index.html and articles/<slug>/index.html (committed; served by GitHub Pages)
 // Only posts with `status: published` appear on the index and get a page.
 // `node articles-src/build.mjs --preview <slug>` writes articles-src/preview/<slug>.html for any status.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync as rawWrite, mkdirSync, readdirSync, rmSync, existsSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+
+// Site colours: olive, slate and deep green, matching the homepage (24 Dec 2026).
+// Safety net: any old-palette colour (pink, violet, orange, cream) that sneaks in from a branch written before the recolour is converted on every build.
+const LEGACY_COLOURS = {"#fff6ec": "#e9e6e0", "#1b1433": "#1f2c25", "#4a4366": "#3a4540", "#6f6888": "#5b6560", "#6b6680": "#5b6560", "#ff3d7f": "#837538", "#e0195f": "#6b5f2a", "#ff8a1f": "#9b8e5c", "#ffd23f": "#cfc59a", "#7b5cff": "#4a615b", "#3db8ff": "#6f8a82", "#2fd39a": "#2f4838", "#18a878": "#3d5a4e", "#1f9de0": "#4a615b", "#1566a8": "#2f4838", "#8fcdf0": "#a9bdb7", "#f2a20c": "#9b8e5c", "#fa7e1e": "#837538", "#f2631c": "#837538", "#b4560a": "#5a4d17", "#fff1f5": "#f1eedf", "#fff3ea": "#f1eedf", "#fff1e3": "#efeadb", "#ffe9d2": "#ece6cf", "#ffe7a3": "#e6dfc0", "#ffe1e6": "#ebe6d3", "#ffe1c4": "#e6dfc0", "#ffd9b0": "#dcd3a8", "#ffc2d6": "#dcd3a8", "#fde5b5": "#e6dfc0", "#f9c4d6": "#dcd3a8", "#cfe9ff": "#d5ddd9", "#c6e7f8": "#cfdad6", "#e6f9f1": "#e1e8e3", "#d6f5e7": "#dfe6e1", "#c3eedc": "#cfdad6", "#ddd4ff": "#dcd8cf", "#d9d3e6": "#d0ccc3", "#e9e3f2": "#e1ddd4", "#c9c3dc": "#c9c5ba", "#d9d4ea": "#d0ccc3", "#d9d1e6": "#d0ccc3", "#cfc9e6": "#d0ccc3", "#b9b2c9": "#c9c5ba", "#1d1530": "#17231c", "#12875f": "#2f4838", "#0f7a54": "#2f4838", "#0d6e4c": "#2f4838", "#08331b": "#14221a"};
+const theme = html => html.replace(/#[0-9a-fA-F]{6}\b/g, m => LEGACY_COLOURS[m.toLowerCase()] || m).replace(/rgba\(27,20,51/g, "rgba(31,44,37").replace(/rgba\(47,211,154/g, "rgba(47,72,56").replace(/rgba\(255,138,31/g, "rgba(155,142,92");
+const writeFileSync = (file, data) => rawWrite(file, /\.html$/.test(String(file)) ? theme(data) : data);
+
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "articles-src", "posts");
