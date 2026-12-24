@@ -272,7 +272,7 @@ const tdv = (txt, sortVal) => `<td data-v="${sortVal ?? ""}">${txt}</td>`;
 // Progressive payment calculator: `::: calc pay` (price slider, ten payments, monthly bill staircase)
 // and `::: calc premium` (live new-launch premium illustration). All calc blocks on a page share one price.
 const CALC_JS = String.raw`(()=>{if(window.__calcInit)return;window.__calcInit=1;
-const R=0.02/12,N=360,LTV=0.75,PREM=1.45;let PR=45,CP=2000000;const BG=[0.027,0.023,0.017],BV=["Worth a closer look","Think harder","Hard to justify"],BC=["#2fd39a","#ff8a1f","#e0195f"];
+const R=0.02/12,N=360,LTV=0.75,PREM=1.45;let PR=45,CP=2000000;const BG=[0.027,0.023,0.017],BV=["Worth a closer look","Think harder","Hard to justify"],BC=["#3d7a52","#c28a2e","#a8402f"];
 const ST=[["Booking fee",0,5],["Sign the agreement",2,15],["Foundation",6,10],["Concrete frame",13,10],["Walls",19,5],["Roof and ceiling",24,5],["Doors and windows",29,5],["Car park and roads",34,5],["Keys (TOP)",39,25],["Legal completion (CSC)",51,15]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const lbl=m=>{const t=2+m;return MON[t%12]+" "+(2027+Math.floor(t/12))};
@@ -531,7 +531,7 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .calc-in input[type=range]{width:100%;accent-color:var(--pink-d);height:28px}.calc-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .calc-st{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 16px}.calc-st div{background:#fff6ec;border-radius:14px;padding:10px 12px}.calc-st span{display:block;font-size:12px;color:var(--muted);line-height:1.3}.calc-st b{font-family:var(--head);font-size:19px}
 .calc .bar-f{display:block;height:14px;border-radius:7px}
-.vd-track{position:relative;display:flex;height:18px;border-radius:9px;overflow:visible;margin:8px 0 4px}.vd-track i{display:block;height:100%}.vd-track .z1{width:30%;background:#2fd39a;border-radius:9px 0 0 9px}.vd-track .z2{width:20%;background:#ff8a1f}.vd-track .z3{width:50%;background:#e0195f;border-radius:0 9px 9px 0}
+.vd-track{position:relative;display:flex;height:18px;border-radius:9px;overflow:visible;margin:8px 0 4px}.vd-track i{display:block;height:100%}.vd-track .z1{width:30%;background:#3d7a52;border-radius:9px 0 0 9px}.vd-track .z2{width:20%;background:#c28a2e}.vd-track .z3{width:50%;background:#a8402f;border-radius:0 9px 9px 0}
 .vd-m{position:absolute;top:-6px;width:8px;height:30px;margin-left:-4px;border-radius:4px;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 .vd-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:12px}
 .vd-card{background:#fff6ec;border-radius:14px;padding:12px 14px}.vd-card p{margin:4px 0!important;font-size:15px}.vd-card .vd-t{font-family:var(--head);font-weight:800;font-size:22px}
