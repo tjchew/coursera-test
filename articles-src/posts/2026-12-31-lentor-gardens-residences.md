@@ -11,7 +11,7 @@ keywords: Lentor Gardens Residences, Lentor Gardens, Lentor condo, Kingsford Gro
 cover: img/lentor-gardens-residences-cover.jpg
 cover_alt: Artist's impression of the four blocks of Lentor Gardens Residences above its long swimming pool, with the Lentor Hillock Park behind
 cover_credit: "Artist's impression from the developer, Kingsford Group. For illustration only; the completed project may differ."
-status: draft
+status: published
 ---
 
 Lentor Gardens Residences launched on 18 July 2026, and 340 of its 499 homes have sold since. That leaves **158**, about 32%.[^2][^4]
