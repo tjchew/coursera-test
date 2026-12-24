@@ -203,6 +203,31 @@ Still, the numbers point one way: if the price list lands near S$1,750 psf, buye
 
 Put another way: a 958 sq ft 3-bedroom at The Brownstone sold for S$1.495 million in November 2026.[^31] A brand-new 950 sq ft 3-bedroom at Fablewoode would likely cost about S$1.64 million to S$1.69 million, about S$145,000 to S$190,000 more.
 
+## What else does the same money buy?
+
+At our S$1,750 psf estimate, a 950 sq ft 3-bedroom at Fablewoode Residences costs about **S$1.66 million**. ECs are for a different buyer from private condos, so we compare them with other ECs. The same S$1.66 million buys this much elsewhere:
+
+| Project | Price, psf | What S$1.66 million buys |
+|---|---|---|
+| Otto Place (launch average) | S$1,700[^24] | about 980 sq ft |
+| Coastal Cabana (launch average) | S$1,734[^26] | about 960 sq ft |
+| Aurelle of Tampines (launch average) | S$1,766[^23] | about 940 sq ft |
+| [Solano Grand](/articles/solano-grand/) (our estimate) | S$1,855 | about 895 sq ft |
+| [Wynwood Grand](/articles/wynwood-grand/) (our estimate) | S$1,885 | about 880 sq ft |
+| Rivelle Tampines (launch average) | S$1,893[^28] | about 880 sq ft |
+| The Brownstone (resale, 2017) | S$1,529 as transacted, S$1,645 after harmonisation and lease top-up[^18][^31][^32] | about 1,085 sq ft as transacted, about 1,010 sq ft like for like |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+Fixing the psf instead, these are the ECs the price guide shows with units left, with their lowest listed price per sq ft as at 2 November 2026:[^38]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Coastal Cabana | D17 | 99 years | S$1,717 | 85.0% of 748 | Mar 2029 |
+| North Gaia | D27 | 99 years | S$1,579 | last few units | Completed |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. CDL's starting price for [Wynwood Grand](/articles/wynwood-grand-launch-prices/) is S$1,783 psf, for the cheapest 3-bedroom. The guide shows only two ECs with units left, so the next rung up is private. Its cheapest launches list from about S$2,000 psf, but a private home has no income ceiling and no MOP, so we do not treat it as a like-for-like swap.
+
 ## Deferred payment: one of the last chances
 
 Under the deferred payment scheme, you pay 20% upfront and the 80% balance only at TOP, usually for a 2% to 3% premium.[^12]
@@ -350,3 +375,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 35. Dollars and Sense, "EC income ceiling rises to $18,000: what is the maximum EC price a household can afford now?": [dollarsandsense.sg](https://dollarsandsense.sg/ec-income-ceiling-rises-to-18000-what-is-the-maximum-ec-price-a-household-can-afford-now/). Maximum loan of S$1,005,414 at S$16,000.
 36. HDB, "Executive Condominium: eligibility": [hdb.gov.sg](https://www.hdb.gov.sg/cs/infoweb/residential/buying-a-flat/executive-condominium/eligibility). Six months to dispose of an HDB flat.
 37. Dollar Bureau, "CPF Housing Grant for executive condos" (Jan 2026): [dollarbureau.com](https://dollarbureau.com/blog/cpf-housing-grant-ec/).
+38. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
