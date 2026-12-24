@@ -16,7 +16,7 @@ status: draft
 
 Lentor Gardens Residences launched on 18 July 2026, and 340 of its 499 homes have sold since. That leaves **158**, about 32%.[^2][^4]
 
-The 3-bedders are nearly gone: **8 left**. The 4-bedders are thinning, with 17. And **100** of the 158 are one type: the 732 sq ft 2-bedroom with a study.[^4] One of its floor plans has sold 4 out of 44.
+The 3-bedders are nearly gone: **8 left**. The 4-bedders are thinning, with 17. And **100** of the 158 are one type: the 732 sq ft 2-bedroom with a study.[^4]
 
 A 732 sq ft 2-bedder, completed and next door at Lentor Modern, resold for S$1.72 million to S$1.81 million this autumn. The new one starts at S$1.74 million.[^4][^5] So what does a new 2-bedder have to offer to be worth waiting for until 2029?
 
@@ -121,25 +121,25 @@ Of the 158 homes available, 130 are 2-bedders, 8 are 3-bedders, 17 are 4-bedders
 
 Sizes are from the developer's floor plans, and prices and stock from its sales stock list, as at 24 December 2026.[^4][^22] The lowest price is the cheapest unit of each type, so the average sits above it.
 
-The 2-bedroom + study is where most of the stock sits. Its 6 floor plans run from 14 to 44 homes each, and they are not selling evenly.
+The 2-bedroom + study is where most of the stock sits. Two out of three of them are still available, while most other types are almost gone.
 
-::: cols Share still unsold, by 2-bedroom plan | One 44-home plan has sold 4. Another has one home left | Homes still available as a share of each floor plan, as at 24 Dec 2026. Total homes per plan in brackets.[^4]
---- 2-bedroom + study, 732 sq ft
-Plan S1 (44) | 91 | 40 left, 91% | c1
-Plan S6 (14) | 71 | 10 left, 71% | c1
-Plan S2 (29) | 66 | 19 left, 66% | c1
-Plan S5 (30) | 53 | 16 left, 53% | c1
-Plan S3 (15) | 53 | 8 left, 53% | c1
-Plan S4 (15) | 47 | 7 left, 47% | c1
---- 2-bedroom premium, 646 to 689 sq ft
-Plan P3 (30) | 47 | 14 left, 47% | c2
-Plan P4 (15) | 47 | 7 left, 47% | c2
-Plan P1 (15) | 33 | 5 left, 33% | c2
-Plan P2 (15) | 20 | 3 left, 20% | c2
-Plan P(HS) (30) | 3 | 1 left, 3% | c2
+::: cols Share still unsold, by type | Two types hold most of the stock | Homes still available as a share of each type, as at 24 Dec 2026. Total homes per type in brackets.[^4]
+--- 2-bedroom
+2-bedroom + study, 732 sq ft (147) | 68 | 100 left, 68% | c1
+2-bedroom premium, 646 to 678 sq ft (75) | 39 | 29 left, 39% | c1
+2-bedroom premium (HS), 689 sq ft (30) | 3 | 1 left, 3% | c1
+--- 3-bedroom
+3-bedroom, 872 to 1,012 sq ft (139) | 6 | 8 left, 6% | c2
+--- 4-bedroom
+4-bedroom compact, 1,184 sq ft (60) | 2 | 1 left, 2% | c3
+4-bedroom premium, 1,346 to 1,356 sq ft (45) | 36 | 16 left, 36% | c3
+--- Terrace
+Strata terrace house, 1,496 sq ft (3) | 100 | 3 left, 100% | hl
 :::
 
-On launch day, about 270 homes sold, split roughly 42% 3-bedroom, 40% 2-bedroom and 18% 4-bedroom.[^2] That is about 108 2-bedders. Today, 122 have sold, which means the 2-bedders added only about **14** in the 23 weeks since. The 4-bedders added about 38.[^2][^4] These are our reading of two sources, so treat the counts as approximate.
+To see the layout of any type, or which stacks are still available, please contact me.
+
+On launch day, about 270 homes sold, split roughly 42% 3-bedroom, 40% 2-bedroom and 18% 4-bedroom.[^2] That is about 108 2-bedders. Today, 122 have sold, which means the 2-bedders added only about **14** in the 23 weeks since. The 4-bedders added about 38.[^2][^4]
 
 At about 13 homes a month, the pace since launch day, the remaining 158 would take until about December 2027. That is our arithmetic, not a forecast.
 
@@ -201,15 +201,15 @@ At S$2,540 psf, a 732 sq ft home costs about **S$1.86 million**.
 
 The cheapest 732 sq ft 2-bedroom + study listed here is S$1.74 million, or S$2,378 psf, as at 24 December.[^4] The same S$1.74 million buys this much elsewhere:
 
-| Project | Price, psf | What S$1.74 million buys |
-|---|---|---|
-| Lentor Central Residences (launch average) | S$2,200[^13] | about 790 sq ft |
-| Lentor Modern (resale, typical) | S$2,399[^5] | about 725 sq ft |
-| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 730 sq ft |
-| Hudson Place Residences (launch average) | S$2,458[^19] | about 710 sq ft |
-| [One Chuan Grove](/articles/one-chuan-grove/) (our estimate) | S$2,700 | about 645 sq ft |
+| Project | Price, psf | What S$1.74 million buys | Roughly what that gets you (est.) |
+|---|---|---|---|
+| Lentor Central Residences (launch average) | S$2,200[^13] | about 790 sq ft | 2-bedroom + study with 2 baths, and a roomier living area than the 732 sq ft here |
+| Lentor Modern (resale, typical) | S$2,399[^5] | about 725 sq ft | 2-bedroom + study with 2 baths, about the size of the 732 sq ft here |
+| [Chencharu Central Residences](/articles/chencharu-central-residences/) (our estimate) | S$2,380 | about 730 sq ft | 2-bedroom + study with 2 baths |
+| Hudson Place Residences (launch average) | S$2,458[^19] | about 710 sq ft | 2-bedroom with 2 baths, or a 2-bedroom with a small study |
+| [One Chuan Grove](/articles/one-chuan-grove/) (our estimate) | S$2,700 | about 645 sq ft | 2-bedroom with 2 baths at the compact end, the size of the 646 sq ft 2-bedroom here |
 
-Launch averages are what the projects reached in their launch weekends, and prices have moved since. Our estimates are not developer pricing.
+Launch averages are what the projects reached in their launch weekends, and prices have moved since. Our estimates are not developer pricing. The layouts are our estimates from the unit sizes at this project: 646 sq ft is a 2-bedroom with 2 baths, and 732 sq ft is a 2-bedroom with a study and 2 baths.[^22]
 
 The other way is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,400 to S$2,600 psf, as at 2 November 2026, from our [price guide](/articles/new-launch-prices/):[^21]
 
@@ -259,7 +259,7 @@ In the 2026 Primary One registration, Anderson balloted children living 1 to 2km
 ::: warn Check these before you commit
 - The current price list and stock, against the S$2,540 psf walk-away price above
 - The floor and stack of the unit, against the Lentor Modern 2-bedders that sold on the 6th to 10th floors
-- Which stacks of the 2-bedroom + study have sold, and why the rest have not
+- Which stacks of the 2-bedroom + study are still available, and their layouts (contact me for the floor plans)
 - Whether the unit's official address falls within 1km of any primary school
 - The expected completion date, and how it fits the sale of your current home
 :::
@@ -274,7 +274,7 @@ In the 2026 Primary One registration, Anderson balloted children living 1 to 2km
 
 **What I would watch**
 
-- **One floor plan, 40 of 44 unsold.** When stock sits, the price list tells you more than the brochure.[^4]
+- **Two in three of the 2-bedroom + study unsold.** When stock sits, the price list tells you more than the brochure.[^4]
 - **The premium over land.** S$1,430 psf was the highest of any Lentor launch.[^1][^2] On land that cost S$920, it is a lot of margin.
 - **No primary school within 1km.** For a family, that matters more than S$80 psf.
 

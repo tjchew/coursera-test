@@ -43,23 +43,25 @@ tag(((site[0] + mrt[0]) / 2 - 150, site[1] - 120), ["about 530m in a straight li
 d.text((14, m.height - 32), "Map: OneMap, Singapore Land Authority. Distance and walking time from published information.", font=F(16, "Medium"), fill="#333")
 m.convert("RGB").save("img/lentor-gardens-residences-map.jpg", quality=86)
 
-# 4. stock dot grid, 24 Dec 2026 (one dot per home; the 1 reserved 4-bedder counts as sold)
-W, H, K = 1440, 640, 2
+# 4. stock dot grid, 24 Dec 2026 (one dot per home; the 1 reserved 4-bedder counts as sold). Dots fill the whole image.
+W, H, K = 1440, 800, 2
 g = Image.new("RGB", (W * K, H * K), "#13294b"); dd = ImageDraw.Draw(g)
 FK = lambda n, w="Bold": ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf", n * K)
-dd.text((60 * K, 50 * K), "HOMES STILL AVAILABLE AT LENTOR GARDENS RESIDENCES", font=FK(22), fill="#8fb4ea")
-dd.text((60 * K, 95 * K), "158 of 499", font=FK(96, "ExtraBold"), fill="white")
-dd.text((60 * K, 215 * K), "as at 24 December 2026,", font=FK(34, "SemiBold"), fill="white")
-dd.text((60 * K, 262 * K), "130 of them 2-bedders", font=FK(34, "SemiBold"), fill="#ffb347")
-dd.text((60 * K, 560 * K), "One dot is one home. Bright = available, dim = sold or reserved.", font=FK(20, "Medium"), fill="#8fb4ea")
+dd.text((60 * K, 40 * K), "HOMES STILL AVAILABLE AT LENTOR GARDENS RESIDENCES", font=FK(22), fill="#8fb4ea")
+dd.text((60 * K, 80 * K), "158 of 499", font=FK(92, "ExtraBold"), fill="white")
+dd.text((560 * K, 100 * K), "as at 24 December 2026,", font=FK(34, "SemiBold"), fill="white")
+dd.text((560 * K, 148 * K), "130 of them 2-bedders", font=FK(34, "SemiBold"), fill="#ffb347")
 groups = [("2-BEDROOM", 252, 130, 18, "#ffb347"), ("3-BEDROOM", 139, 8, 10, "#4fd1c5"), ("4-BEDROOM", 105, 17, 8, "#ff7ab6"), ("TERRACE", 3, 3, 3, "#c4a8ff")]
-x0, y0, step, r = 600, 150, 18, 6
-x = x0
+step, r, gap = 30, 11, 30
+total_w = sum(c * step for _, _, _, c, _ in groups) + gap * (len(groups) - 1)
+x = (W - total_w) // 2 + 4
+y0 = 300
 for name, total, left, cols, col in groups:
-    dd.text((x * K, (y0 - 62) * K), name, font=FK(17), fill="#d6e4f7")
-    dd.text((x * K, (y0 - 38) * K), f"{left} left of {total}", font=FK(15, "Medium"), fill=col)
+    dd.text((x * K, (y0 - 62) * K), name, font=FK(20), fill="#d6e4f7")
+    dd.text((x * K, (y0 - 36) * K), f"{left} left of {total}", font=FK(17, "Medium"), fill=col)
     for i in range(total):
-        cx, cy = x + (i % cols) * step + r, y0 + (i // cols) * step + r + 6
+        cx, cy = x + (i % cols) * step + step // 2, y0 + (i // cols) * step + step // 2
         dd.ellipse([(cx - r) * K, (cy - r) * K, (cx + r) * K, (cy + r) * K], fill=col if i >= total - left else "#2c4a7c")
-    x += cols * step + 22
+    x += cols * step + gap
+dd.text((60 * K, 755 * K), "One dot is one home. Bright = available, dim = sold or reserved.", font=FK(20, "Medium"), fill="#8fb4ea")
 g.resize((W, H), Image.LANCZOS).save("img/lentor-gardens-residences-stock.jpg", quality=86)
