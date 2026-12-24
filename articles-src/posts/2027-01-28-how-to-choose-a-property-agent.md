@@ -10,7 +10,7 @@ keywords: how to choose a property agent Singapore, best property agent Singapor
 cover: img/choose-agent-cover.jpg
 cover_alt: Illustration of a search results page where every property agent is labelled number one, next to a card showing what the CEA public register can verify
 cover_credit: "Illustration: TJ Chew."
-status: draft
+status: published
 ---
 
 Search for a property agent in Singapore and you will meet a lot of people who are number one. They cannot all be right, and you cannot check any of them.
