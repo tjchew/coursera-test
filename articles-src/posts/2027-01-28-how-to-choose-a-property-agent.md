@@ -1,11 +1,11 @@
 ---
-title: "Every agent is number one. Here are seven things you can actually check."
+title: "Every agent is number one. Here are six things you can actually check."
 seo_title: "How to Choose a Property Agent in Singapore: 7 Checks"
 slug: how-to-choose-a-property-agent-singapore
 date: 2027-01-28
 category: Guide
-description: "Search for a property agent in Singapore and everyone is number one. Seven free checks on the CEA public register and in the agreement tell you far more, in about five minutes."
-seo_description: "How to choose a property agent in Singapore: check the CEA public register, read the estate agency agreement, know what commission covers and who may hold your money."
+description: "Search for a property agent in Singapore and everyone is number one. Six free checks on the CEA public register and in the agreement tell you far more, in about five minutes."
+seo_description: "How to choose a property agent in Singapore: check the CEA public register, read the estate agency agreement, and know who may hold your money."
 keywords: how to choose a property agent Singapore, best property agent Singapore, property agent Singapore, CEA public register, check property agent CEA, estate agency agreement exclusive, property agent commission Singapore
 cover: img/choose-agent-cover.jpg
 cover_alt: Illustration of a search results page where every property agent is labelled number one, next to a card showing what the CEA public register can verify
@@ -17,7 +17,7 @@ Search for a property agent in Singapore and you will meet a lot of people who a
 
 You can check other things, for free, in about five minutes. The Council for Estate Agencies (CEA) keeps a public register that shows whether an agent is registered, what they have transacted recently and whether they have been disciplined.[^1][^2]
 
-Below are seven checks, from the register to the agreement to who may hold your money. Most of them take less time than choosing a restaurant.
+Below are six checks, from the register to the agreement to who may hold your money. Most of them take less time than choosing a restaurant.
 
 ::: stats
 36 months | Of residential deals shown on an agent's register profile[^2]
@@ -54,7 +54,7 @@ An empty enforcement section is the normal result. It is still worth the thirty 
 
 ## Check 4: Read the agreement before you like the agent
 
-Before an agent acts for you, the agreement should be CEA's prescribed estate agency agreement. It is a binding contract. Ask the agent to go through every clause, especially commission, and note that any extra terms cannot conflict with the prescribed ones.[^3]
+Before an agent acts for you, the agreement should be CEA's prescribed estate agency agreement. It is a binding contract. Ask the agent to go through every clause, and note that any extra terms cannot conflict with the prescribed ones.[^3]
 
 The main choice inside it is exclusive or non-exclusive.
 
@@ -65,35 +65,31 @@ The main choice inside it is exclusive or non-exclusive.
 | If you sell through someone else, or on your own | Commission is still owed[^3] | You pay only the agency that completes the deal[^3] |
 | After it ends | 3 more months of commission on parties the agency introduced[^3] | Nothing further |
 
+![How long each agreement binds you: an exclusive agreement runs up to 3 months, with 3 more months of commission on parties the agency introduced; a non-exclusive agreement has no set period](img/choose-agent-agreement.jpg)
+
 Neither is wrong. An exclusive agent has more reason to spend on marketing your home because the commission is theirs alone. A non-exclusive agreement lets you test the market. The point is to pick one knowingly, not because it was the form placed in front of you.
 
-## Check 5: Commission is negotiable
-
-CEA does not set commission rates; it says plainly that the rate is negotiable.[^5] Three things to settle in writing:
-
-- **The rate**, and whether GST is included. Only GST-registered agencies can charge GST.[^3]
-- **Who you pay.** Commission goes to the estate agency, not to the individual salesperson.[^3][^5]
-- **When.** The agent earns it only on a successful transaction, and it is paid after the deal completes.[^5]
-
-Ask what the commission includes, such as advertising and photography, so you are comparing the same thing.
-
-## Check 6: Who the agent works for
+## Check 5: Who the agent works for
 
 One agent cannot act for both buyer and seller in the same transaction. CEA banned dual representation from 15 November 2010, and the ban covers all property types.[^4]
 
 An agent may help the other side with paperwork only with your consent, and must say that they are not acting for that party or collecting fees from them. They must also declare any conflict of interest and any referral fee.[^3]
 
+![One agent acts for one side: your agent acts for you and cannot act for the other side](img/choose-agent-one-side.jpg)
+
 When two agents split a commission on a deal, that is strictly between them and does not change what you pay.[^3]
 
-## Check 7: Who touches your money
+## Check 6: Who touches your money
 
 Agents must not handle transaction money: the option fee, down payment, stamp duties, deposits, sale proceeds or legal fees. You pay each recipient directly, by bank transfer, PayNow or crossed cheque.[^3]
+
+![Your money goes straight to the payee, not through the agent](img/choose-agent-money.jpg)
 
 If an agent offers to "just hold" any of these for convenience, the answer is no.
 
 ::: warn Walk away if
 - A search by phone number returns no profile on the register[^1]
-- The agent will not use the prescribed estate agency agreement, or says commission is fixed[^3][^5]
+- The agent will not use the prescribed estate agency agreement[^3]
 - You are asked to pay an option fee, deposit or stamp duty to the agent personally[^3]
 - You are pushed to sign an exclusive agreement before anyone has explained it
 :::
@@ -102,7 +98,7 @@ If an agent offers to "just hold" any of these for convenience, the answer is no
 
 A record shows activity. It does not show how the agent prices, how they answer a hard question, or whether they will tell you that your home is worth less than you hoped.
 
-Ask for evidence instead of confidence: the recent sales a price is based on, and what happens to the plan if the first month brings no offers. We use the same evidence on this site. In [New launch, 45% more](/articles/new-launch-premium/) we show what a launch costs against the resale next door, and the [HDB upgrader guide](/articles/hdb-upgrade-what-your-flat-buys/) and [sell or hold guide](/articles/sell-or-hold-2020-2022-launch-condo/) show the numbers behind a move before anyone talks commission.
+Ask for evidence instead of confidence: the recent sales a price is based on, and what happens to the plan if the first month brings no offers. We use the same evidence on this site. In [New launch, 45% more](/articles/new-launch-premium/) we show what a launch costs against the resale next door, and the [HDB upgrader guide](/articles/hdb-upgrade-what-your-flat-buys/) and [sell or hold guide](/articles/sell-or-hold-2020-2022-launch-condo/) show the numbers behind a move before anyone signs anything.
 
 An agent who shows you the working is easier to judge than one who shows you a trophy.
 
@@ -128,6 +124,5 @@ Search my name on the register, read the record, then decide. If you would like 
 
 1. CEA, "Check if your property agent is registered": [cea.gov.sg](https://www.cea.gov.sg/consumers/engaging-a-property-agent/check-if-your-property-agent-is-registered/). Search by phone number; what the register shows, including parties represented.
 2. CEA, "Enhanced CEA website and public register enable consumers to make better informed decisions when engaging property agents", 10 June 2026: [cea.gov.sg](https://www.cea.gov.sg/about-cea/newsroom-publications/ceanergy-blog/enhanced-cea-website-and-public-register-enable-consumers-to-make-better-informed-decisions-when-engaging-property-agents/). 36 months of residential transactions, enforcement actions and awards.
-3. CEA, "What to take note of when engaging a property agent": [cea.gov.sg](https://cea.gov.sg/consumers/engaging-a-property-agent/what-to-take-note-of-when-engaging-a-property-agent). Prescribed agreement, exclusive and non-exclusive terms, commission, GST, duties, money handling.
+3. CEA, "What to take note of when engaging a property agent": [cea.gov.sg](https://cea.gov.sg/consumers/engaging-a-property-agent/what-to-take-note-of-when-engaging-a-property-agent). Prescribed agreement, exclusive and non-exclusive terms, duties, money handling.
 4. CEA, "No dual representation": [cea.gov.sg](https://www.cea.gov.sg/docs/default-source/consumers/no-dual-representation.pdf). Ban from 15 November 2010 on one salesperson being appointed by both buyer and seller.
-5. CEA, "Commissions": [cea.gov.sg](https://www.cea.gov.sg/docs/default-source/consumers/commissions.pdf). Commission is negotiable, is paid to the agency and only on a successful transaction.

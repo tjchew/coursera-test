@@ -22,14 +22,14 @@ h1{font-size:84px;line-height:1.02;margin:0 0 26px;font-weight:800;letter-spacin
 .c small{display:block;font-weight:500;font-size:14px;color:#5b7094;margin-top:2px}
 .cap{position:absolute;top:130px;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bcd6f6}
 </style></head><body>
-<div class="t"><p class="k">CHOOSING A PROPERTY AGENT</p><h1>Everyone is<br>number one.</h1><p class="s2">Seven things you can check instead.</p></div>
+<div class="t"><p class="k">CHOOSING A PROPERTY AGENT</p><h1>Everyone is<br>number one.</h1><p class="s2">Six things you can check instead.</p></div>
 <div class="list">${rows}</div>
 <div class="card"><h3>CEA PUBLIC REGISTER</h3><p class="s">Free. Public. Same for every agent.</p>
 <div class="c"><b>✓</b><span>Registered?<small>Search by phone number</small></span></div>
 <div class="c"><b>✓</b><span>Deals in 36 months<small>Who they represented</small></span></div>
 <div class="c"><b>✓</b><span>Enforcement actions<small>Past 3 years</small></span></div>
 <div class="c"><b>✓</b><span>Awards<small>On the profile page</small></span></div>
-<div class="c"><b>✓</b><span>Agreement and commission<small>Negotiable, in writing</small></span></div>
+<div class="c"><b>✓</b><span>The agreement<small>Exclusive or not, in writing</small></span></div>
 <div class="c"><b>✓</b><span>One side only<small>No dual representation</small></span></div>
 <div class="c"><b>✓</b><span>Your money<small>Never through the agent</small></span></div></div>
 <div class="cap" style="left:860px">What they say</div><div class="cap" style="left:1190px">What you can check</div>
