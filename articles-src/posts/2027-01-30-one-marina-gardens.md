@@ -167,18 +167,16 @@ Two things stand out.
 
 ### Marina was priced ahead of the rest, and the rest caught up
 
-In 2013, a typical Marina Bay Suites resale went for S$2,971 psf. The median new-sale price that quarter was S$1,510 in the Core Central Region as a whole, and S$1,629 in the Rest of Central Region.[^8][^27] Marina Bay was priced at nearly double the regional median, and 82% above the second ring.
+In 2013, a typical Marina Bay Suites resale went for S$2,971 psf. Today, the median new-sale price is S$2,554 in the Core Central Region, S$2,716 in the Rest of Central Region and S$2,386 in the Outside Central Region (first quarter of 2025).[^8][^27] Thirteen years on, every region is still below what Marina Bay Suites sold for in 2013, and Marina Bay Suites itself now sells for a third less.
 
-::: bars Marina Bay against the regions | Marina Bay Suites fell 34% while the regions it was priced above rose by about two thirds | The condo figure is the yearly typical resale price from URA caveats. The regional figures are median new-sale prices (PropNex, via EdgeProp), so the two are indicative and not a like-for-like measure.[^8][^27]
+::: bars Marina Bay against the regions | Today's regional medians are still below what Marina Bay Suites sold for in 2013 | The condo figures are yearly typical resale prices from URA caveats. The regional figures are median new-sale prices for 1Q 2025 (PropNex, via EdgeProp), so the two are indicative and not a like-for-like measure.[^8][^27]
 --- Marina Bay Suites, typical price
 2013 | 2971 | S$2,971 | hl
 2026 | 1964 | S$1,964 | hl
---- Core Central Region, median new sale
-1Q 2013 | 1510 | S$1,510 | c2
-1Q 2025 | 2554 | S$2,554 | c2
---- Rest of Central Region, median new sale
-1Q 2013 | 1629 | S$1,629 | c3
-1Q 2025 | 2716 | S$2,716 | c3
+--- Median new-sale price, 1Q 2025
+Rest of Central Region | 2716 | S$2,716 | c3
+Core Central Region | 2554 | S$2,554 | c2
+Outside Central Region | 2386 | S$2,386 | c4
 :::
 
 URA's price index for non-landed homes tells the same story. Taking the first quarter of 2009 as 100, the Core Central Region, where Marina Bay sits, stood at 162.0 in the third quarter of 2026. The Rest of Central Region stood at 226.2 and the Outside Central Region at 277.3.[^28] Early 2009 was a low point after the financial crisis, so the gaps look wider than they would from a later start. The direction is the same from any start: Marina Bay went flat while the rest of Singapore went up.
@@ -424,5 +422,5 @@ If it helps, I can prepare a side-by-side of a specific unit against Marina Bay 
 24. ReviewHomes, ["Tanjong Rhu Road GLS review"](https://reviewhomes.sg/reviews/tanjong-rhu-road-gls-review): 99-year site, CDL and Woh Hup, S$1,455 psf ppr, five bids, tender closed 5 February 2026. We use the land price only.
 25. EdgeProp, ["SingHaiyi sells 550 units at Grand Dunman on launch weekend"](https://www.edgeprop.sg/property-news/singhaiyi-sells-550-units-grand-dunman-best-selling-project-25-years) (16 July 2023): 550 of 1,008 homes sold at about S$2,500 psf, 99-year leasehold.
 26. UOL Group, ["Successful private launch of MEYER BLUE on 5 October 2024"](https://www.uol.com.sg/news/successful-private-launch-of-meyer-blue-on-5-october-2024/): 114 of 226 homes sold on day one at S$3,260 psf, a freehold waterfront development. The 99-year equivalent applies the 96% leasehold factor from the SLA table in source 13.
-27. EdgeProp, ["With prices converging, is it time to buy into the Core Central Region?"](https://www.edgeprop.sg/property-news/prices-converging-it-time-buy-core-central-region) (7 March 2025), with PropNex Research figures. Median new-sale prices: 1Q2013 Core Central Region S$1,510 psf and Rest of Central Region S$1,629 psf; 1Q2025 (to 23 February) Core Central Region S$2,554, Rest of Central Region S$2,716 and Outside Central Region S$2,386. The Core Central Region figure for 1Q2025 is pulled down by discounted sales at one project.
+27. EdgeProp, ["With prices converging, is it time to buy into the Core Central Region?"](https://www.edgeprop.sg/property-news/prices-converging-it-time-buy-core-central-region) (7 March 2025), with PropNex Research and URA Realis figures. Median new-sale prices, 1Q2025 (to 23 February): Core Central Region S$2,554 psf, Rest of Central Region S$2,716 psf, Outside Central Region S$2,386 psf. The Core Central Region figure is pulled down by discounted sales at one project.
 28. PropKaki, ["Singapore CCR vs RCR vs OCR tracker"](https://propkaki.sg/market/segments), URA non-landed price indices for Q3 2026, base 100 = Q1 2009: Core Central Region 162.0, Rest of Central Region 226.2, Outside Central Region 277.3.
