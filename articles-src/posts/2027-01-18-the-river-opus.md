@@ -4,6 +4,7 @@ seo_title: "The River Opus Review: Price, 999-Year Lease, MRT, Schools"
 slug: the-river-opus
 date: 2027-01-18
 category: New launch
+region: RCR
 project: The River Opus
 description: "Frasers and Mitsubishi Estate did not bid for this site, so there is no land price to work from. Here is where The River Opus is likely to price, what 999 years is worth next to River Modern and River Green, and how it compares with Valley Park next door."
 seo_description: "The River Opus (former Valley Point, River Valley Road, D10): 407 homes, 999-year lease from 1877. Likely launch psf, River Valley comparisons, Valley Park, MRT, schools."
