@@ -4,6 +4,8 @@ seo_title: "Langdon Heights Review: Price, Land Cost, one-north MRT"
 slug: langdon-heights
 date: 2027-02-11
 category: New launch
+topic: new-launch
+region: RCR
 project: Langdon Heights
 description: "The developers behind Hudson Place and Bloomsbury Residences paid S$1,556 psf ppr for the Langdon Heights site, 50% more than Hudson Place's land. We estimate the launch price and the point at which we would walk away."
 seo_description: "Langdon Heights (Dover Drive GLS, one-north, D5, RCR): 626 homes beside one-north MRT. Land at S$1,556 psf ppr, estimated launch prices, comparison with Hudson Place Residences and One-North Residences."
