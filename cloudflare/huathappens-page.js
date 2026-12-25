@@ -1,8 +1,8 @@
 // Serves the Huat Happens game page at newlaunch.rsvp/huathappens, always the latest version from GitHub Pages.
 // The leaderboard API (/huathappens/api/*) and the rest of the site stay on the "huathappens" Worker.
-// Cloudflare Web Analytics, added by us so tj's own visits can be left out (25 Dec 2026). The zone's automatic injection is OFF.
-// Skipped for automated browsers, and for any browser that opened a page once with ?notrack=1 (undo with ?notrack=0).
-const ANALYTICS = `<script>(function(){try{if(navigator.webdriver)return;var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(localStorage.getItem("nl_notrack"))return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "63c74e55ab7e44b38b3764dfec3eb5de"}');document.head.appendChild(s)})()</script>`;
+// Cloudflare's own Web Analytics counter stays on (zone automatic setup). This small script only BLOCKS its report in browsers that opened a page once with ?notrack=1
+// (undo with ?notrack=0) and in automated browsers, so tj's own visits are not counted (25 Dec 2026).
+const ANALYTICS = `<script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(!(navigator.webdriver||localStorage.getItem("nl_notrack")))return;var rx=/cdn-cgi\\/rum/,sb=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator),of=window.fetch,xo=XMLHttpRequest.prototype.open;navigator.sendBeacon=function(u,d){return rx.test(String(u))||(sb?sb(u,d):false)};window.fetch=function(u){return rx.test(String(u&&u.url||u))?Promise.resolve(new Response("",{status:204})):of.apply(this,arguments)};XMLHttpRequest.prototype.open=function(m,u){if(rx.test(String(u)))this.send=function(){};return xo.apply(this,arguments)}}catch(e){}})()</script>`;
 const GAME_SRC = "https://tjchew.github.io/coursera-test/huathappens/";
 export default {
   async fetch(request) {
