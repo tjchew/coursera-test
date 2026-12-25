@@ -822,7 +822,13 @@ function feed(posts) {
   }) }, null, 1);
 }
 // ---------- run ----------
-const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => ({ file: f, ...parseFile(readFileSync(join(SRC, f), "utf8"), f) }));
+const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => {
+  const raw = readFileSync(join(SRC, f), "utf8");
+  // Fail the build if a merge left conflict markers in a source file, so they can never go live.
+  const bad = raw.split("\n").findIndex(l => /^(<{7}( |$)|={7}$|>{7}( |$))/.test(l));
+  if (bad >= 0) { console.error(`Merge conflict marker in articles-src/posts/${f} line ${bad + 1}. Resolve it before building.`); process.exit(1); }
+  return { file: f, ...parseFile(raw, f) };
+});
 const pv = process.argv.indexOf("--preview");
 if (pv > -1) {
   const slug = process.argv[pv + 1]; const p = posts.find(p => p.meta.slug === slug);
