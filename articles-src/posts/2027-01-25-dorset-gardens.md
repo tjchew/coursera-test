@@ -33,7 +33,7 @@ Mar 2027 | Target preview, dates to be confirmed
 Price vs similar land | 3 | Launches that paid similar for land sold at 2.0 to 2.2 times land cost, about S$2,680 to S$2,990 psf. Our S$2,925 sits inside that range.
 Price vs older homes nearby | 4 | A rebuilt Piccadilly Grand would launch at about S$3,070 psf, so our S$2,925 is about 5% below it.
 MRT and transport | 5 | Farrer Park MRT about 250m from the centre of the site, measured on OpenStreetMap.
-Schools | 5 | Three primary schools within 1km: Farrer Park Primary (about 0.3km), SJI Junior and Hong Wen School (both about 0.9km). Only Hong Wen balloted for residents within 1km in 2026.
+Schools | 5 | Three primary schools within 1km: Farrer Park Primary (about 0.3km), SJI Junior and Hong Wen School (both about 0.9km). Only Hong Wen balloted for residents within 1km in 2026. St Margaret's (Primary) at about 1.3km and ACS (Junior) at about 1.5km are also within 2km and are on MOE's two-track list.
 Daily living | 4 | Farrer Park Hospital about 280m, Pek Kio Market and Food Centre about 340m, City Square Mall about 560m.
 Holding and exit | 4 | No restriction on resale. Resale supply nearby from Piccadilly Grand (407 units) and Uptown @ Farrer, and several RCR launches due in 2027.
 + Suits | Buyers who want a walk to Farrer Park MRT and primary schools within 1km, and who plan to hold for the long term.
@@ -52,6 +52,7 @@ Holding and exit | 4 | No restriction on resale. Resale supply nearby from Picca
 | Unit types | To be confirmed. Unit mix and sizes are not out yet |
 | Nearest MRT | Farrer Park (NE8, North East Line)[^2][^3] |
 | Schools within 1km | Farrer Park Primary, St. Joseph's Institution Junior, Hong Wen School[^3] |
+| Two-track schools within 2km | St. Margaret's School (Primary), Anglo-Chinese School (Junior)[^16] |
 | Launch | Target preview March 2027. Dates to be confirmed[^12] |
 | Estimated completion | 2Q 2030 (preliminary estimate)[^12] |
 | Architect and builder | P&T Consultants and United Tec Construction[^12] |
@@ -219,6 +220,8 @@ A lowest listed price is the cheapest unit, so a project's average sits above it
 
 By our measurement, three primary schools fall within 1km: Farrer Park Primary at about 0.3km, and St. Joseph's Institution Junior and Hong Wen School at about 0.9km each.[^3] In the 2026 registration, Farrer Park Primary had 27 applicants for 135 places in Phase 2C, so there was no ballot. Hong Wen School had 121 applicants for 60 places, and balloted even for citizens living within 1km. SJI Junior balloted among citizens living 1 to 2km away.[^7] SJI Junior is a boys' school and Hong Wen School is a Special Assistance Plan school, so they do not suit every family.
 
+Two more schools are within reach under MOE's new rule. From the 2027 registration exercise, 12 schools split their Phase 2C places between children living within 2km and children beyond it, and only those 12 get the 2km line. St. Margaret's School (Primary), a girls' school, is about 1.3km from the site, and Anglo-Chinese School (Junior), a boys' school, is about 1.5km.[^16] In the 2026 registration, St. Margaret's had 122 applicants for 117 places in Phase 2C, and ACS (Junior) had 68 for 54 places and balloted among citizens living within 1km.[^7] Anglo-Chinese School (Primary) is about 2.1km away, close to the line, so its distance depends on the unit's official address. Every other school keeps the 1km rule.
+
 **Consider carefully if** you are buying mainly to sell in a few years. Your buyers will compare your unit with Piccadilly Grand resale at about S$2,468 psf, and with other RCR launches coming up in 2027. You can see them on [our 2027 launch calendar](/articles/upcoming-new-launches-2027/). Also consider carefully if your budget stops around S$2.5 million: the 3-bedroom units we expect start above that.
 
 ::: warn Check these before you commit
@@ -264,3 +267,4 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 13. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 3 December 2026.
 14. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
 15. Dunearn House e-brochure, legal notes: 99-year leasehold from 30 September 2025; expected date of vacant possession 31 December 2030. Developer's brochure; subject to change.
+16. Ministry of Education, list of the 12 primary schools in the two-track scheme for Phase 2C (Annex A, 2026): [moe.gov.sg](https://www.moe.gov.sg/media/newsroom/news/press/2026/b0d58e7a-5220-49b9-bc9c-a7f783a4f510.pdf), and the revised P1 registration framework (Annex B): [moe.gov.sg](https://www.moe.gov.sg/media/newsroom/news/press/2026/b1583b80-bad7-4cbe-8818-f096554fa661.pdf). Effective from the 2027 exercise. School addresses from MOE SchoolFinder; distances are straight-line from our own map of the site and approximate.
