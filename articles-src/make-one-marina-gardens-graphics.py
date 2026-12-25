@@ -11,10 +11,65 @@ F = lambda n, w="Bold": ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Int
 RED, RASP, PINK, GOLD, CREAM, INK, WINE = "#E43D12", "#D6536D", "#FFA2B6", "#EFB11D", "#EBE9E1", "#2a1a1d", "#7a4a52"
 SLUG = "one-marina-gardens"
 
-# 1. cover 1440x810 (16:9, as the page shows it), bottom-aligned so the "Artist's Impression" label stays in
-im = Image.open(f"{src}/towers.jpg").convert("RGB"); w, h = im.size
-ch = int(w * 810 / 1440)
-im.crop((0, h - ch, w, h)).resize((1440, 810), Image.LANCZOS).save(f"{out}/{SLUG}-cover.jpg", quality=84)
+# 1. cover 1440x810: the render as a postcard with a stamp and postmark (tj, 25 Dec 2026). The render is kept whole, label included.
+import math
+from PIL import ImageFilter
+CARD = "#FBF8F2"
+tw = Image.open(f"{src}/towers.jpg").convert("RGB")
+cw, ch = 1320, 700
+card = Image.new("RGBA", (cw, ch), CARD); cd = ImageDraw.Draw(card)
+ph_w = 800; ph_h = int(ph_w * tw.height / tw.width)            # whole render, 5:3
+card.paste(tw.resize((ph_w, ph_h), Image.LANCZOS), (40, (ch - ph_h) // 2 - 6))
+cd.rectangle([40, (ch - ph_h) // 2 - 6, 40 + ph_w, (ch - ph_h) // 2 - 6 + ph_h], outline="#e2dccd", width=2)
+cd.text((40, (ch - ph_h) // 2 - 6 + ph_h + 14), "Artist's impression from the developer. The completed project may differ.", font=F(15, "Regular"), fill=WINE)
+# divider
+cd.line([(890, 50), (890, ch - 50)], fill="#d9d2c0", width=3)
+# stamp 190x240 with perforated edge, holding a crop of the towers
+sx, sy, sw, sh = 1075, 52, 190, 236
+cd.rectangle([sx, sy, sx + sw, sy + sh], fill="#fff")
+cd.rectangle([sx, sy, sx + sw, sy + sh], outline="#e6dfcf", width=1)
+sc = tw.crop((int(tw.width * 0.46), int(tw.height * 0.10), int(tw.width * 0.70), int(tw.height * 0.72))).resize((sw - 32, sh - 78), Image.LANCZOS)
+card.paste(sc, (sx + 16, sy + 16))
+cd.rectangle([sx + 16, sy + 16, sx + sw - 16, sy + sh - 62], outline=RED, width=3)
+cd.text((sx + 16, sy + sh - 52), "SINGAPORE", font=F(20, "ExtraBold"), fill=RED)
+cd.text((sx + 16, sy + sh - 28), "ARTIST'S IMPRESSION", font=F(10, "Bold"), fill=WINE)
+cd.text((sx + sw - 16, sy + sh - 52), "99", font=F(20, "ExtraBold"), fill=INK, anchor="ra")
+for t in range(sx, sx + sw + 1, 20):                              # perforations
+    for yy in (sy, sy + sh): cd.ellipse([t - 7, yy - 7, t + 7, yy + 7], fill=CARD)
+for t in range(sy, sy + sh + 1, 20):
+    for xx in (sx, sx + sw): cd.ellipse([xx - 7, t - 7, xx + 7, t + 7], fill=CARD)
+# heading and address lines
+cd.text((930, 330), "GREETINGS FROM", font=F(24, "Bold"), fill=WINE)
+cd.text((930, 362), "Marina", font=F(78, "Black"), fill=RED)
+cd.text((930, 440), "South", font=F(78, "Black"), fill=RED)
+for i, t in enumerate(("Gardens by the Bay is next door.", "99-year lease. 937 homes.")):
+    cd.text((930, 548 + i * 34), t, font=F(16, "Regular"), fill=INK)
+cd.line([(930, 616), (1265, 616)], fill="#cfc7b3", width=2)
+cd.line([(930, 650), (1265, 650)], fill="#cfc7b3", width=2)
+# postmark over the stamp's left edge: ring, wavy lines
+pm = Image.new("RGBA", (cw, ch), (0, 0, 0, 0)); pd = ImageDraw.Draw(pm)
+cx, cy, r = 1040, 190, 74
+pd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(42, 26, 29, 190), width=4)
+pd.ellipse([cx - r + 9, cy - r + 9, cx + r - 9, cy + r - 9], outline=(42, 26, 29, 150), width=2)
+pd.text((cx, cy - 26), "SINGAPORE", font=F(17, "Bold"), fill=(42, 26, 29, 200), anchor="mm")
+pd.text((cx, cy + 2), "30 JAN", font=F(26, "ExtraBold"), fill=(42, 26, 29, 210), anchor="mm")
+pd.text((cx, cy + 30), "2027", font=F(18, "Bold"), fill=(42, 26, 29, 200), anchor="mm")
+for k in range(5):
+    pts = [(cx + r + 2 + x, cy - 34 + k * 17 + 5 * math.sin(x / 11 + k)) for x in range(0, 150, 4)]
+    pd.line(pts, fill=(42, 26, 29, 150), width=3)
+card = Image.alpha_composite(card, pm)
+# mask to rounded corners, rotate slightly, place on a cream and pink background with a shadow
+m = Image.new("L", card.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, ch - 1], 18, fill=255); card.putalpha(m)
+card = card.rotate(-2.2, resample=Image.BICUBIC, expand=True)
+bg = Image.new("RGB", (1440, 810), CREAM); bd = ImageDraw.Draw(bg)
+bd.ellipse([1020, -260, 1700, 420], fill=PINK)
+bd.ellipse([-260, 560, 300, 1120], fill="#f6cfc1")
+sh = Image.new("RGBA", bg.size, (0, 0, 0, 0)); shm = Image.new("L", card.size, 0)
+shm.paste(card.getchannel("A").point(lambda v: 90 if v else 0))
+sh.paste((42, 26, 29, 255), ((1440 - card.width) // 2 + 6, (810 - card.height) // 2 + 16), shm)
+bg = Image.alpha_composite(bg.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14)))
+bg.alpha_composite(card, ((1440 - card.width) // 2, (810 - card.height) // 2))
+bg.convert("RGB").save(f"{out}/{SLUG}-cover.jpg", quality=86)
 
 # 2. developer renders, label kept
 for name, width in (("aerial", 1800), ("pool", 1200), ("mrt", 1500)):

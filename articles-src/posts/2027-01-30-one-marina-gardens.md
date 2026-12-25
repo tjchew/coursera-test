@@ -33,7 +33,7 @@ S$2,953 | Launch average psf, 12 to 13 Apr 2025
 
 ::: score Stock and prices as at 25 December 2026. Scored on the S$2,953 psf launch average. Price vs similar land is left out: One Marina Gardens is the only launch so far on Marina South land, and the site next door has not launched.
 Price vs older homes nearby | 3 | The S$2,953 launch average is 5.7% above what the same building would launch at on next door's land today (S$2,794). Against a typical Marina Bay Residences resale, adjusted for floor area and lease (S$2,714), it is 8.8% higher.
-MRT and transport | 3 | Gardens by the Bay MRT (Thomson-East Coast Line) about 670m in a straight line. Marina South MRT, about 210m away, is built but has no opening date.
+MRT and transport | 5 | Marina South MRT (Thomson-East Coast Line) is about 210m away and linked to the development. It is built but has no opening date, and we score it as open before completion in 2029 to 2032. Gardens by the Bay MRT, open, is about 670m away.
 Schools | 1 | No primary school within 1km. The nearest, Cantonment Primary, is about 2.6km away.
 Daily living | 3 | Shops, a restaurant and a childcare centre are planned on the first storey. Gardens by the Bay is next door, and the plots around the site are vacant. Marina South is planned for more than 10,000 homes.
 Holding and exit | 3 | No resale restriction. 390 homes next door were awarded in October 2026, a 775-home site is on the Reserve List, and foreign buyers pay 60% ABSD.
@@ -58,21 +58,39 @@ Holding and exit | 3 | No resale restriction. 390 homes next door were awarded i
 
 ![The site plan from the developer's brochure, in full. Marina Gardens Lane runs along the top and Marina Boulevard along the bottom. Block 3, the 30-storey tower, is at the bottom right and Block 5, the 44-storey tower, at the top left. Artist's impression.[^1]](img/one-marina-gardens-site-plan.jpg)
 
+## The 10-minute town, on paper
+
+This is the part that made us look twice. URA's Master Plan 2025 describes Marina South as a 45-hectare neighbourhood with more than 10,000 new homes, where residents have "excellent connectivity to two MRT stations and amenities for daily needs all within a 10-minute walk".[^21] One Marina Gardens is the first development in it, so the buyers here would be the ones who start it.[^21][^22]
+
+::: key What the plan promises around the site
+- **Two stations.** Marina South and Gardens by the Bay, both on the Thomson-East Coast Line, with an underground pedestrian link between the developments and the Marina South stations.[^21]
+- **Daily needs.** One Marina Gardens is to provide shops and a childcare centre, with direct access to Marina South station.[^21]
+- **The Gardens next door.** Gardens by the Bay and Marina Coastal Park are a short walk across an elevated landscaped bridge.[^21]
+- **Public housing too.** Berlayar Residences, the first HDB project in the precinct, was offered in the October 2025 BTO exercise.[^22]
+~ From URA's Master Plan 2025 and EdgeProp, 29 October 2025. This is a plan and not a delivery date.
+:::
+
+Very few places in Singapore are planned from an empty plot, with parkland on one side and the Marina Bay skyline on the other. Marina Gardens Lane is that kind of place, and a postcard address with a 10-minute walk to the train, shops and park is a better pitch than a postcard address alone.
+
+The catch is the order of arrival. A town of 10,000 homes arrives one site at a time. The first residents live beside vacant plots and construction for some years, and the plan does not mention a school.[^21] That is why we score the station at 5 on the assumption that Marina South opens before completion, and why we still score schools at 1.
+
 ## Four bids in 2023, one bid in 2026
 
 The land was sold by government tender in June 2023. Four consortiums bid, and the Kingsford-led one won with **S$1.034 billion**, or **S$1,402 psf ppr**. The second bid, from a GuocoLand and Hong Leong Group joint venture, was S$985 psf ppr.[^3]
 
 The launch average of **S$2,953 psf** was 2.1 times that land cost, S$1,551 above it.[^3][^4]
 
-Then the bidding thinned out. Marina Gardens Crescent, a 775-home site in the same precinct, drew a single bid of S$984 psf ppr in January 2024, and URA turned it down. The site is now on the Reserve List.[^6] In October 2026 the 390-home site next door drew one bid again, from EL Development, at **S$1,243 psf ppr**, and URA awarded it on 26 October.[^5][^6] That is 11.3% below what Kingsford paid.[^5]
-
-::: bars Land bids in Marina South, S$ psf ppr | The last winning bid is 11% below the first | Bids on government land sales in the Marina South precinct. The 2024 bid was rejected by URA.[^3][^5][^6]
---- Marina Gardens Lane, 2023 (this project)
+::: bars This project's land tender, S$ psf ppr | The winning bid was 42% above the second | Marina Gardens Lane, tender closed 27 June 2023.[^3]
 Kingsford-led consortium, won | 1402 | S$1,402 | hl
 GuocoLand and Hong Leong, second | 985 | S$985 | muted
---- Marina Gardens Crescent, Jan 2024
+:::
+
+Then the bidding thinned out. Marina Gardens Crescent, a 775-home site in the same precinct, drew a single bid of S$984 psf ppr in January 2024, and URA turned it down. The site is now on the Reserve List.[^6] In October 2026 the 390-home site next door drew one bid again, from EL Development, at **S$1,243 psf ppr**, and URA awarded it on 26 October.[^5][^6] That is 11.3% below what Kingsford paid.[^5]
+
+::: bars Later land bids in Marina South, S$ psf ppr | Next door sold at S$1,243, S$159 below what this project paid | Marina Gardens Crescent, a different site, was rejected by URA. The next-door site was awarded. The scale differs from the chart above.[^5][^6]
+--- Marina Gardens Crescent, 775 homes, Jan 2024
 Sole bid, rejected | 984 | S$984 | muted
---- Marina Gardens Lane, Oct 2026 (next door)
+--- Marina Gardens Lane next door, 390 homes, Oct 2026
 EL Development, sole bid, awarded | 1243 | S$1,243 | c2
 :::
 
@@ -147,9 +165,15 @@ Two things stand out.
 
 ### What about M+S?
 
-Marina One Residences was built by M+S Pte Ltd, a 60:40 joint venture of Khazanah Nasional and Temasek Holdings, with 1,042 homes in two towers.[^11] Recorded sales in 2014 had a typical price of S$2,235 psf, across 283 sales. The yearly typical price peaked at S$2,518 in 2018, a year after completion, and the last 12 months are S$1,887.[^8]
+M+S Pte Ltd is a 60:40 joint venture of Khazanah Nasional of Malaysia and Temasek Holdings of Singapore. It built Marina One Residences, with 1,042 homes in two towers, and Duo.[^11] Recorded sales in 2014 had a typical price of S$2,235 psf, across 283 sales. The yearly typical price peaked at S$2,518 in 2018, a year after completion, and the last 12 months are S$1,887.[^8]
 
-We found no source that ties the fall to anything the developer did. What the dates show is a project that sold at the top of a price cycle, and then lost its foreign buyers in steps:
+**The link that holds up: a railway land swap.** In 2010 the two prime ministers settled a two-decade dispute over the Malayan Railway land in Singapore, including the Tanjong Pagar, Kranji and Woodlands parcels. In exchange, Singapore vested six parcels in Marina South and Ophir-Rochor in M+S, which developed Marina One and Duo.[^23][^24] So the partnership was a settlement between two governments, and it carried a combined gross development value of about S$11 billion.[^23]
+
+**What we could not verify: that the land was cheap, or that cheap land pulled prices down.** The parcels came through the swap and not a tender, so there is no tender price to compare. We found no source that values them, or that says they went in below market.[^23][^24] The nearest evidence is where Marina One Residences launched. Its 2014 typical price of S$2,235 psf sits inside the S$2,000 to S$3,000 psf range quoted in 2012 for recent developments around Marina South, which is mid-range and not a discount.[^8][^25] A partnership with every reason to succeed may well have wanted a steady sell-down, but that is our reading and not something a source says.
+
+The swap explains why M+S existed. On the sources we found, it does not explain why prices fell.
+
+What the dates show is a project that sold at the top of a price cycle, and then lost its foreign buyers in steps:
 
 | From | ABSD for foreign buyers |
 |---|---|
@@ -224,6 +248,27 @@ Above S$2,800 psf, a home here costs more than building it today on next door's 
 :::
 
 In plain terms: at today's prices, only the cheapest units in two of the 3-bedroom types sit under our line. A home that does not pass it can still be right for you, for the view or the address. It would be a price you pay for those, and not a bargain.
+
+### Why S$2,800 and not higher?
+
+A fair challenge is that S$2,800 psf looks low for a postcard address in the centre. We set it three ways, and they land within about S$90 of each other:
+
+| Test | Result, psf |
+|---|---|
+| This project's own land, S$1,402, plus a standard S$1,400 build and margin | about S$2,802 |
+| The same building on next door's land (above) | about S$2,794 |
+| A typical Marina Bay Residences resale, adjusted for floor area and lease | about S$2,714 |
+
+Then we checked it against the closest new launch at a similar land cost, W Residences Marina View in District 1. Its land cost S$1,379 psf ppr in 2021, a little below this project's. Its cheapest listed home is S$2,900 psf, its first phase started from S$3,230 psf, and only about 18 of 683 homes had sold as at 24 December 2026.[^26] One Marina Gardens' cheapest, at S$2,781, is 4% lower.
+
+So tj's point is partly right: this is cheaper than the other new address in the area. It is also not a discount to the market, and the evidence does not push us higher:
+
+- **It is priced at the District 1 average, not below it.** The launch average of S$2,953 compares with S$2,982 for District 1 launches.[^22]
+- **A higher price is not being paid.** The higher-priced neighbour has sold about 3%, and this project sold 75% at its lower price.[^2][^26]
+- **Next door will be cheaper to build.** The land is 11% lower, and those homes are in the same market as yours.[^5]
+- **The buyers who can pay up are locals.** Foreigners pay 60% ABSD, so a future owner here sells to Singaporeans and permanent residents.
+
+What would move the line: a confirmed opening date for Marina South MRT or a school in the precinct would make us revisit it upwards, and a launch next door below S$2,794 would pull it down. Until then we keep S$2,800.
 
 ::: key What S$2,800 psf means for a 721 sq ft 2-bedroom
 At S$2,800 psf, a 721 sq ft home costs about **S$2.02 million**.
@@ -305,13 +350,14 @@ A lowest listed price is the cheapest unit, so a project's average sits above it
 **What I like**
 
 - **The setting.** Gardens by the Bay is next door, and the sea and Marina Bay Sands are in view. It is the postcard Singaporeans know.[^1]
+- **The 10-minute town.** The plan is a new neighbourhood of 10,000 homes with two stations, shops and parks within a 10-minute walk, and this is its first building.[^21]
 - **The entry price for the centre.** A 2-bedroom from S$1.88 million is the lowest among the three D1 launches in our price guide.[^20]
 - **The completion date.** Vacant possession by April 2029, two years before Union Square Residences and Promenade Peak at the same psf.[^20]
 
 **What I would watch**
 
 - **The older neighbours.** 65 of the last 67 sellers at Marina One Residences lost money, and the project is 1.1km away.[^8]
-- **No school and no running station.** The nearest primary school is 2.6km away and Marina South MRT has no opening date.[^14][^16]
+- **No school, and a station with no date.** The nearest primary school is 2.6km away. Marina South MRT is built, and we expect it to open before you complete, but nobody has said when.[^14][^16]
 - **Land next door was 11% cheaper.** The next developer can price lower, and the site next door will be in the same market as you.[^5]
 - **The price.** Almost every home available is above our walk-away price of S$2,800 psf.[^2]
 
@@ -341,3 +387,9 @@ If it helps, I can prepare a side-by-side of a specific unit against Marina Bay 
 18. EdgeProp, "Lentor Gardens Residences sells 54% of its units on launch day at average of $2,350 psf" (Jul 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/lentor-gardens-residences-sells-54-units-launch-day-average-2350-psf).
 19. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend).
 20. newlaunch.rsvp, [new launch price guide](/articles/new-launch-prices/), December 2026 edition. Lowest listed psf, units sold and completion as at 3 December 2026; lowest 2-bedroom prices of the D1 launches.
+21. URA, [Master Plan 2025, Central Area: Enhancing City Neighbourhoods](https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/regional-plans/central-area/enhancing-city-neighbourhoods/), as viewed on 25 December 2026. Marina South: 45 hectares, more than 10,000 new homes, MRT and daily needs within a 10-minute walk; One Marina Gardens is the first development; underground link and elevated bridge to Gardens by the Bay.
+22. EdgeProp, ["The transformation of Marina South begins with One Marina Gardens"](https://www.edgeprop.sg/property-news/transformation-marina-south-begins-one-marina-gardens) (29 October 2025). Marina South as a 10-minute neighbourhood; Berlayar Residences in the October 2025 BTO exercise; District 1 average new sale price S$2,982 psf against S$2,953 psf at One Marina Gardens.
+23. The Edge Malaysia, ["Tribunal's decision saves Malaysia S$1.4 bil"](https://theedgemalaysia.com/article/tribunal%E2%80%99s-decision-saves-malaysia-s14-bil) (Edge Malaysia Weekly, 3 to 9 November 2014). The 2010 agreement; six parcels in Ophir-Rochor and Marina South vested in M+S; Marina One launched October 2014 and Duo December 2014; combined gross development value S$11 billion. The article gives no land valuation.
+24. Malay Mail, ["The story behind the Marina One and Duo joint venture"](https://www.malaymail.com/news/malaysia/2018/01/15/the-story-behind-the-marina-one-and-duo-joint-venture/1554545) (15 January 2018). The 2010 land swap; Khazanah 60% and Temasek 40%. It gives no land price.
+25. Malaysia Property News, ["All systems go for Marina One"](https://www.malaysiapropertynews.com/2012/07/all-systems-go-for-marina-one.html) (July 2012): recent developments around Marina South at S$2,000 to S$3,000 psf.
+26. PropertyNet, ["W Residences Marina View"](https://propertynet.sg/new-launch-condos/w-residences-marina-view/), as at 24 December 2026: land S$1,379 psf ppr (sole bid, September 2021), 99 years from 27 December 2021, 683 homes, public launch 25 October 2025, first phase from S$3,230 psf, current lowest S$2,900 psf, about 18 sold.
