@@ -4,6 +4,8 @@ seo_title: "Lentor Gardens Residences Review: Price, Units Left, MRT"
 slug: lentor-gardens-residences
 date: 2026-12-25
 category: New launch
+launch_avg: 2350
+walk_away: 2540
 project: Lentor Gardens Residences
 description: "Lentor Gardens Residences has 158 of its 499 homes left, and 100 of them are one type: the 732 sq ft 2-bedroom with a study. Here is what it costs against a completed Lentor Modern, and the price where we would stop."
 seo_description: "Lentor Gardens Residences (Lentor, D26): 158 homes left, from S$2,326 psf. Which types remain, land at S$920 psf ppr, comparison with Lentor Modern, MRT, schools, walk-away price."
