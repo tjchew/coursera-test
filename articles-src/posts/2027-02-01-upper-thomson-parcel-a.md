@@ -4,6 +4,8 @@ seo_title: "Upper Thomson Parcel A Review: Price, Land Cost, MRT"
 slug: upper-thomson-parcel-a
 date: 2027-02-01
 category: New launch
+topic: new-launch
+region: OCR
 project: Upper Thomson Parcel A
 description: "Nobody bid for this Springleaf site in June 2024. Sixteen months later five developers did, and the winner paid S$1,062 psf ppr, 17% more than the plot next door. We estimate the launch price and the point at which we would walk away."
 seo_description: "Upper Thomson Road Parcel A (Springleaf, D26): about 596 homes by Wee Hur and GSC next to Springleaf MRT. Land at S$1,062 psf ppr, estimated launch prices, Springleaf Residence comparison."

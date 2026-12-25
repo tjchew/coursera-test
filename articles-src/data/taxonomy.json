@@ -1,37 +1,11 @@
 {
   "_readme": "Browse labels for /articles. topic = new-launch | ec | resale | market | guides. region = OCR | RCR | CCR (leave out for market pieces). Frontmatter topic:/region:/project: in a post overrides this file; a post with neither falls back to its category.",
-  "one-chuan-grove": {
-    "topic": "new-launch",
-    "region": "OCR"
-  },
-  "new-launch-prices": {
-    "topic": "guides"
-  },
-  "solano-grand": {
-    "topic": "ec",
-    "region": "OCR"
-  },
-  "wynwood-grand": {
-    "topic": "ec",
-    "region": "OCR"
-  },
-  "wynwood-grand-launch-prices": {
-    "topic": "ec",
-    "region": "OCR"
-  },
-  "chencharu-central-residences": {
-    "topic": "new-launch",
-    "region": "OCR"
-  },
-  "new-launch-premium": {
-    "topic": "market"
-  },
-  "lentor-gardens-residences": {
-    "topic": "new-launch",
-    "region": "OCR"
-  },
-  "upper-thomson-parcel-a": {
-    "topic": "new-launch",
-    "region": "OCR"
-  }
+  "one-chuan-grove": { "topic": "new-launch", "region": "OCR" },
+  "new-launch-prices": { "topic": "guides" },
+  "solano-grand": { "topic": "ec", "region": "OCR" },
+  "wynwood-grand": { "topic": "ec", "region": "OCR" },
+  "wynwood-grand-launch-prices": { "topic": "ec", "region": "OCR" },
+  "chencharu-central-residences": { "topic": "new-launch", "region": "OCR" },
+  "new-launch-premium": { "topic": "market" },
+  "lentor-gardens-residences": { "topic": "new-launch", "region": "OCR" }
 }
