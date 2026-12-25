@@ -1,6 +1,25 @@
 {
- "updated": "2026-12-25T06:36:30.183Z",
+ "updated": "2026-12-25T06:38:27.787Z",
  "posts": [
+  {
+   "title": "One Marina Gardens: a postcard address, 235 homes left, and no primary school within 2.5km",
+   "description": "One Marina Gardens has 235 of its 937 homes left, from S$2,781 psf. What is still available, why the older Marina Bay condos lost money for some owners and not others, whether this time is different, and the price where we would stop.",
+   "category": "New launch",
+   "date": "2027-01-30",
+   "dateLabel": "30 January 2027",
+   "url": "/articles/one-marina-gardens/",
+   "cover": "/articles/img/one-marina-gardens-cover.jpg",
+   "readMins": 32,
+   "slug": "one-marina-gardens",
+   "project": "One Marina Gardens",
+   "kind": "RCR",
+   "estimate": {
+    "avgLow": 2953,
+    "avgHigh": 2953,
+    "walkAway": 3100,
+    "launched": true
+   }
+  },
   {
    "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
    "description": "Lentor Gardens Residences has 158 of its 499 homes left, and 100 of them are one type: the 732 sq ft 2-bedroom with a study. Here is what it costs against a completed Lentor Modern, and the price where we would stop.",
