@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:18:04.478Z",
+ "updated": "2026-12-25T06:20:53.310Z",
  "posts": [
   {
    "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
@@ -12,7 +12,13 @@
    "readMins": 19,
    "slug": "lentor-gardens-residences",
    "project": "Lentor Gardens Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2350,
+    "walkAway": 2540,
+    "launched": true
+   }
   },
   {
    "title": "Seven new launches by March 2027, and the early birds see the fewest price lists",
