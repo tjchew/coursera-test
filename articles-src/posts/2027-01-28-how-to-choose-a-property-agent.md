@@ -1,10 +1,9 @@
 ---
 title: "Every agent is number one. Here are six things you can actually check."
-seo_title: "How to Choose a Property Agent in Singapore: 7 Checks"
+seo_title: "How to Choose a Property Agent in Singapore: 6 Checks"
 slug: how-to-choose-a-property-agent-singapore
 date: 2027-01-28
 category: Guide
-topic: guides
 topic: guides
 description: "Search for a property agent in Singapore and everyone is number one. Six free checks on the CEA public register and in the agreement tell you far more, in about five minutes."
 seo_description: "How to choose a property agent in Singapore: check the CEA public register, read the estate agency agreement, and know who may hold your money."
