@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:51:59.399Z",
+ "updated": "2026-12-25T06:18:05.183Z",
  "posts": [
   {
    "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
@@ -12,7 +12,13 @@
    "readMins": 19,
    "slug": "lentor-gardens-residences",
    "project": "Lentor Gardens Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2350,
+    "walkAway": 2540,
+    "launched": true
+   }
   },
   {
    "title": "Seven new launches by March 2027, and the early birds see the fewest price lists",
@@ -22,7 +28,7 @@
    "dateLabel": "21 December 2026",
    "url": "/articles/upcoming-new-launches-2027/",
    "cover": "/articles/img/new-launches-2027-cover.jpg",
-   "readMins": 14,
+   "readMins": 12,
    "slug": "upcoming-new-launches-2027",
    "project": "",
    "kind": ""
@@ -97,10 +103,15 @@
    "dateLabel": "7 December 2026",
    "url": "/articles/chencharu-central-residences/",
    "cover": "/articles/img/chencharu-cover.jpg",
-   "readMins": 18,
+   "readMins": 19,
    "slug": "chencharu-central-residences",
    "project": "Chencharu Central Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2400,
+    "walkAway": 2500
+   }
   },
   {
    "title": "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it",
@@ -141,10 +152,15 @@
    "dateLabel": "30 November 2026",
    "url": "/articles/one-chuan-grove/",
    "cover": "/articles/img/one-chuan-grove-cover.jpg",
-   "readMins": 15,
+   "readMins": 16,
    "slug": "one-chuan-grove",
    "project": "One Chuan Grove",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2675,
+    "avgHigh": 2725,
+    "walkAway": 2800
+   }
   }
  ]
 }
