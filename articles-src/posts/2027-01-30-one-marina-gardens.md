@@ -165,7 +165,7 @@ Two things stand out.
 
 **The losses are getting more common.** At Marina Bay Residences, 13 of the last 22 sellers lost money. At Marina One Residences, 65 of the last 67 did.[^8]
 
-### Marina was priced ahead of the rest, and the rest caught up
+### Marina was priced ahead of the rest, and the rest closed much of the gap
 
 In 2013, a typical Marina Bay Suites resale went for S$2,971 psf. Today, the median new-sale price is S$2,554 in the Core Central Region, S$2,716 in the Rest of Central Region and S$2,386 in the Outside Central Region (first quarter of 2025).[^8][^27] Thirteen years on, every region is still below what Marina Bay Suites sold for in 2013, and Marina Bay Suites itself now sells for a third less.
 
@@ -196,7 +196,7 @@ format | S${v}
 Marina One Residences | hl | 2235 | 2319 | 2307 | 2339 | 2518 | 2381 | 2330 | 2393 | 2433 | 2244 | 2104 | 2027 | 1858
 :::
 
-That leaves One Marina Gardens in an awkward spot. The catch-up has already happened in the price. District 1 launches average S$2,982 psf and this project's launch average was S$2,953,[^22] about where Marina Bay Suites stood at its 2013 peak (S$2,971). The regions have caught up with the old Marina prices, and the new building is priced at them.
+That leaves One Marina Gardens in an awkward spot. The catch-up for new launches has already happened in the price. District 1 launches average S$2,982 psf and this project's launch average was S$2,953,[^22] about where Marina Bay Suites stood at its 2013 peak (S$2,971). The other regions have closed much of the gap but not all of it. New launches in District 1 have caught up with the old Marina prices, and this building is priced at them.
 
 Another part of the story is who could buy. The older projects sold when foreign buyers faced little or no extra stamp duty, and then lost them in steps:
 
