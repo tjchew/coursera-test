@@ -5,6 +5,8 @@ slug: one-marina-gardens
 date: 2027-01-30
 category: New launch
 project: One Marina Gardens
+topic: new-launch
+region: RCR
 description: "One Marina Gardens has 235 of its 937 homes left, from S$2,781 psf. What is still available, why the older Marina Bay condos lost money for some owners and not others, whether this time is different, and the price where we would stop."
 seo_description: "One Marina Gardens (Marina South, D1, RCR): 235 homes left, from S$1.88 million. Units by type, Marina South MRT status, schools, next-door land price, comparison with Marina Bay Residences and Marina One, walk-away price."
 keywords: One Marina Gardens, One Marina Gardens review, Marina South condo, Marina Gardens Lane, Kingsford Group, D1 new launch, Marina South MRT, Marina One Residences, Marina Bay Residences, Gardens by the Bay condo
