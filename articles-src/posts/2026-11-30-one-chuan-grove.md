@@ -108,6 +108,18 @@ At S$2,600 to S$2,800 psf, a 1,001 sq ft 3-bedroom works out to about **S$2.60 m
 ~ This is simple arithmetic on the analyst estimates, not a quoted price. Actual prices will differ by stack, floor and facing.
 :::
 
+My own estimate sits inside that range, and it is the number I use for the rest of this article.
+
+::: range One Chuan Grove launch price, psf | My walk-away price sits just above the average I expect | My estimates, not developer pricing. The price list is not out yet.
+scale | 2400 | 3100
+low | 2550 | Lowest, my estimate
+avg | 2675-2725 | Average I expect
+high | 2950 | Highest, best floors and stacks (my estimate)
+walk | 2800 | Walk-away price
+:::
+
+**Why S$2,800?** Above it, One Chuan Grove would cost about 2% more than a rebuilt Scala would launch at today (about S$2,755 psf, worked out below) and about 3% more than Chuan Park on the same ruler (about S$2,715 psf, harmonised). I would not pay that much more for a newer building next door. At S$2,800 a 1,001 sq ft 3-bedroom is about S$2.80 million. Past that, I would wait for resale or look at another project.
+
 ## Comparing with Chuan Park: mind the harmonisation gap
 
 The obvious comparison is **Chuan Park**, the neighbour everyone will bring up at dinner. It is the 916-unit condo by Kingsford about 200m away.[^5] It launched in November 2024 at an average of about **S$2,579 psf** and sold about 76% of its units at launch.[^1] Over the past year, its median transacted price has been about **S$2,679 psf**, based on URA caveat data.[^3]
@@ -157,7 +169,7 @@ Analyst estimates, 2025 | 2600-2800 | S$2,600 to S$2,800 | c2
 | = Price, S$ psf | **S$2,755** | **S$2,755** (my estimate, not developer pricing) |
 | Location premium | | **about 0%** |
 
-**Is One Chuan Grove fairly priced for Lorong Chuan?** At about S$2,755 psf, it would launch at what a rebuilt Scala would, which is fair for the location. The analysts' 2025 range of S$2,600 to S$2,800 psf works out to between 6% below and 2% above a rebuilt Scala. Below 5% under would be good value; more than 5% over would need a reason you can name.
+**Is One Chuan Grove fairly priced for Lorong Chuan?** S$2,755 psf is what a rebuilt Scala would launch at. It is a ceiling for comparison, not my launch estimate, which is S$2,675 to S$2,725 psf. At S$2,755 psf, One Chuan Grove would launch at what a rebuilt Scala would, which is fair for the location. The analysts' 2025 range of S$2,600 to S$2,800 psf works out to between 6% below and 2% above a rebuilt Scala. Below 5% under would be good value; more than 5% over would need a reason you can name.
 
 ::: key What the S$764 psf gap is made of
 - **Lease top-up, about S$59 psf (8%):** The Scala has about 82 years left. Under SLA's leasehold table, 82 years is worth 91.8% of freehold and 99 years 96.0%.[^13] On S$1,355 of land, the missing years are worth about S$59 psf.
