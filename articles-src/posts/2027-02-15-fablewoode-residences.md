@@ -4,6 +4,8 @@ seo_title: "Fablewoode Residences EC Review: Price, Land Cost, DPS, Schools"
 slug: fablewoode-residences
 date: 2027-02-15
 category: New launch
+topic: ec
+region: OCR
 project: Fablewoode Residences
 description: "Fablewoode Residences on Sembawang Road paid S$692 psf ppr for its land, the lowest of the five ECs still on the old rules. Here is the likely launch price, how it stacks up against The Brownstone down the road, and what an upgrader needs in cash."
 seo_description: "Fablewoode Residences EC (Sembawang Road, D27): about 265 low-rise homes, land at S$692 psf ppr, likely launch psf, Brownstone comparison, old EC rules, schools within 1km."
