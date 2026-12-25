@@ -3,6 +3,7 @@ title: "Solano Grand: Bukit Panjang waited 16 years for a new EC. Is it worth th
 seo_title: "Solano Grand EC Review: Price, Land Cost, DPS, Schools"
 slug: solano-grand
 date: 2026-12-14
+updated: 2026-12-24
 category: New launch
 project: Solano Grand
 description: "Bukit Panjang has not had a new EC since Blossom Residences in 2011. Solano Grand keeps the old EC rules, including the 5-year MOP and deferred payment. Here is what that land price means for the launch price, and for your HDB upgrade."
@@ -189,6 +190,31 @@ Put another way: a 1,055 sq ft 3-bedroom at Blossom changed hands for S$1.35 mil
 
 Blossom is also already fully privatised, and resale buyers face no income ceiling.
 
+## What else does the same money buy?
+
+At our S$1,855 psf estimate, a 950 sq ft 3-bedroom at Solano Grand costs about **S$1.76 million**. ECs are for a different buyer from private condos, so we compare them with other ECs. The same S$1.76 million buys this much elsewhere:
+
+| Project | Price, psf | What S$1.76 million buys |
+|---|---|---|
+| Novo Place (launch average) | S$1,654[^25] | about 1,065 sq ft |
+| Otto Place (launch average) | S$1,700[^24] | about 1,035 sq ft |
+| Coastal Cabana (launch average) | S$1,734[^27] | about 1,015 sq ft |
+| Aurelle of Tampines (launch average) | S$1,766[^26] | about 1,000 sq ft |
+| [Wynwood Grand](/articles/wynwood-grand/) (our estimate) | S$1,885 | about 935 sq ft |
+| Rivelle Tampines (launch average) | S$1,893[^23] | about 930 sq ft |
+| Blossom Residences (resale, 2014) | S$1,289 as transacted, S$1,409 after harmonisation and lease top-up[^11][^13][^14] | about 1,365 sq ft as transacted, about 1,250 sq ft like for like |
+
+Launch averages are what the ECs reached in their launch weekends. Our estimates are not developer pricing.
+
+Fixing the psf instead, these are the ECs the price guide shows with units left, with their lowest listed price per sq ft as at 2 November 2026:[^32]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Coastal Cabana | D17 | 99 years | S$1,717 | 85.0% of 748 | Mar 2029 |
+| North Gaia | D27 | 99 years | S$1,579 | last few units | Completed |
+
+CDL's starting price for [Wynwood Grand](/articles/wynwood-grand-launch-prices/) is S$1,783 psf, for the cheapest 3-bedroom. A lowest listed price is the cheapest unit, so a project's average sits above it. The guide shows only two ECs with units left, so the next rung up is private. Its cheapest launches list from about S$2,000 psf, but a private home has no income ceiling and no MOP, so we do not treat it as a like-for-like swap. See the [price guide](/articles/new-launch-prices/) for the full list.
+
 ## Deferred payment: a window for upgraders that is closing
 
 This is the part I would highlight to any HDB upgrader. Under the deferred payment scheme, you pay 20% upfront and the 80% balance only at TOP, usually for a 2% to 3% premium.[^9]
@@ -333,3 +359,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 29. Dollar Bureau, "CPF Housing Grant for executive condos" (Jan 2026): [dollarbureau.com](https://dollarbureau.com/blog/cpf-housing-grant-ec/).
 30. Land Transport Guru, "Jelapang LRT station": [landtransportguru.net](https://landtransportguru.net/jelapang-station/). Station code BP12, Bukit Panjang LRT.
 31. Base map © OpenStreetMap contributors ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)). School coordinates from the OneMap-geocoded primary school list in the open dataset at [github.com/teyang-lau/HDB_Resale_Prices](https://github.com/teyang-lau/HDB_Resale_Prices); LRT station coordinates from [github.com/jumbomochi/hdb-analysis](https://github.com/jumbomochi/hdb-analysis). Distances are my straight-line estimates.
+32. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
