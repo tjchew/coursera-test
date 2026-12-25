@@ -2,7 +2,7 @@
 title: "Buy the condo first, sell the HDB later? The 20% you hand to IRAS and may get back"
 seo_title: "Buy Condo Before Selling HDB: ABSD Refund Rules (2026)"
 slug: buy-condo-before-selling-hdb
-date: 2027-02-06
+date: 2027-01-23
 category: Guide
 topic: guides
 description: "A married couple can buy a condo, new or resale, while still owning an HDB flat. The ABSD is 20% up front, refunded if the flat is sold in time. The deadline differs by condo type."
@@ -72,6 +72,8 @@ calendar | c3 | December 2030 | Last day to sell the HDB flat | Based on the ass
 calendar | c4 | About 6 weeks after the sale | Refund | Automatic, if you declared your intention to sell when stamping.[^3]
 :::
 
+What the flat sale leaves you to spend is in our [HDB upgrader guide](/articles/hdb-upgrade-what-your-flat-buys/), and the monthly cost of a new launch during construction is in our [progressive payment guide](/articles/new-launch-monthly-cost/).
+
 You can stay in the HDB flat through construction. A Singapore Citizen household may buy private property after the flat's minimum occupation period, which is 5 years (10 for Plus and Prime flats). You must keep living in the flat until you dispose of it, unless HDB approves you to rent it out.[^6]
 
 ## What lending S$400,000 costs
@@ -132,6 +134,8 @@ lock | c3 | Think harder | A resale condo, where six months is short, or a coupl
 - The refund depends on a sale you do not control. A slow HDB market in 2030 is a problem you will own, and IRAS has said it will not extend.[^3]
 - On a resale condo the 6 months start on the day you accept the option, so the flat must already be on the market.
 - If an HDB loan is still running when the condo loan is granted, the minimum cash is S$500,000 on S$2m instead of S$100,000.[^8]
+
+If you already own a launch from 2020 to 2022 and are deciding whether to move, see our [sell or hold guide](/articles/sell-or-hold-2020-2022-launch-condo/).
 
 If you are weighing a specific condo against your flat, send me your flat's likely sale price, your cash and the condo's TOP date, and I will lay out both routes with your numbers.
 
