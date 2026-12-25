@@ -7,6 +7,7 @@ import { EmailMessage } from "cloudflare:email";
 //         newlaunch.rsvp/robots.txt and newlaunch.rsvp/sitemap.xml (SEO, see below).
 // Rollback: point the newlaunch.rsvp/ route back to the "huathappens" Worker.
 const FEED = "https://tjchew.github.io/coursera-test/articles/index.json";
+const HOME_ORIGIN = "https://tjchew.github.io/coursera-test/homepage/";
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #articles .art-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
@@ -45,6 +46,26 @@ const CSS = `.top-links a.art-nav{font-weight:700;color:var(--ink,#1b1433)}
 #approach .ap-note strong{display:block;font-family:var(--head);font-size:21px;font-weight:800;margin-bottom:4px}
 #approach .ap-note p{margin:0;font-size:15px;line-height:1.5}
 #approach .ap-note a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink,#1b1433);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow)}`;
+
+// Layout (13 Dec 2026 redesign, tj): sections are re-ordered with flex "order" so the native sections (start, reviews, tiktok, band)
+// can move without buffering the page. Order: hero, articles, approach, reviews, start, free book, tiktok, final CTA band, footer.
+const LAYOUT_CSS = `html{scroll-behavior:smooth;overflow-x:clip}
+.wrap{display:flex;flex-direction:column}
+.wrap>header.top{order:0}.wrap>section.hero{order:1}.wrap>#articles{order:2}.wrap>#approach{order:3}.wrap>#reviews{order:4}.wrap>#start{order:5}.wrap>#freebook{order:6}.wrap>#tiktok{order:7}.wrap>section.band{order:8}.wrap>footer{order:9}
+.wrap>header.top{position:sticky;top:0;z-index:60;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);background:rgba(255,249,242,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .2s}
+.wrap>header.top.scrolled{box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(27,20,51,.25)}
+.wrap section.block{scroll-margin-top:76px}
+.wrap>#articles{padding-top:56px}
+.wrap>#approach .ap-card,.wrap>#articles a.art-card{border:1px solid var(--line)}
+.wrap>section.band{margin-top:72px}
+.wa-fab{display:none}
+@media(max-width:720px){
+.wa-fab{display:flex;align-items:center;justify-content:center;gap:8px;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:70;min-height:52px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 10px 28px -8px rgba(27,20,51,.45);transform:translateY(140%);transition:transform .25s}
+.wa-fab.on{transform:none}
+.wrap>footer{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}`;
+const FAB = `<a class="wa-fab" href="https://wa.me/6591805759" aria-label="WhatsApp TJ">WhatsApp TJ</a>
+<script>(function(){var h=document.querySelector("header.top"),f=document.querySelector(".wa-fab"),hero=document.querySelector("section.hero");function u(){var y=window.scrollY;if(h)h.classList.toggle("scrolled",y>8);if(f&&hero)f.classList.toggle("on",y>hero.offsetTop+hero.offsetHeight-80)}addEventListener("scroll",u,{passive:true});u()})();</script>`;
 // "My approach" section (structure inspired by a section tj liked; copy is tj's own). Live since 1 Dec 2026 (tj approved).
 const STEPS = [
   ["Week 1", "A coffee chat", "You tell me your plans, your family and your timeline. I listen first. No showflat, no pitch."],
@@ -209,13 +230,36 @@ async function lead(request, env, ctx) {
   } else console.log("LEAD (no LEAD_MAIL/LEAD_TO set)", JSON.stringify(row));
   return new Response(JSON.stringify({ ok: true, url: BOOK_PDF }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
+async function home() {
+  try {
+    const r = await fetch(HOME_ORIGIN + "index.html", { cf: { cacheTtl: 120, cacheEverything: true } });
+    if (!r.ok) return "";
+    const html = await r.text();
+    return html.includes('id="freebook"') ? html : "";
+  } catch { return ""; }
+}
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (url.pathname === "/sitemap.xml") return sitemap();
-    const preview = url.pathname === "/home-preview";
-    if (url.pathname !== "/" && !preview) return env.SITE.fetch(request);
+    // The homepage is the articles-first design (tj approved, 24 Dec 2026). Its page lives on GitHub Pages (homepage/).
+    // The previous homepage stays at /classic (noindex) and is also what "/" falls back to if the new page can't be fetched.
+    if (url.pathname.startsWith("/building")) return Response.redirect(url.origin + "/", 301); // the tower was retired
+    if (url.pathname === "/" && request.method !== "POST") {
+      const page = await home();
+      if (page) return new Response(request.method === "HEAD" ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" } });
+    }
+    const preview = /^\/(classic\/?|home-preview)$/.test(url.pathname);
+    if (url.pathname !== "/" && !preview) {
+      // Everything else on the domain: try the huathappens Worker, then the Worker behind the domain itself
+      // (newlaunch-rsvp: the /solanogrand EC Fit Check and its /api). The catch-all route hid that one from 4 to 22 Dec 2026.
+      if (request.method === "GET" || request.method === "HEAD") {
+        const r = await env.SITE.fetch(request.clone());
+        if (r.status !== 404) return r;
+      }
+      return fetch(request);
+    }
     if (request.method === "POST") return lead(request, env, ctx); // no query string: Worker routes skip URLs that have one
     const up = new URL(request.url); up.pathname = "/";
     const res = await env.SITE.fetch(new Request(up.toString(), request));
@@ -227,8 +271,8 @@ export default {
     } catch {}
     let bio = "", pill = "", src = "";
     const out = new HTMLRewriter()
-      .on("head", { element(e) { e.append(`<style>${CSS}</style>`, { html: true }); e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
-      .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a>`, { html: true }); } })
+      .on("head", { element(e) { e.append(`<style>${CSS}${LAYOUT_CSS}</style>`, { html: true }); e.append(`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"><style>${BOOK_CSS}</style>`, { html: true }); } })
+      .on("nav.top-links", { element(e) { e.prepend(`<a class="art-nav" href="/articles/">Articles</a><a href="#approach">My approach</a>`, { html: true }); } })
       .on("section.hero p.role", { element(e) { e.remove(); } })
       // No agency name in the hero (tj, 2 Dec 2026). CEA/agency details stay in the footer.
       .on("section.hero span.pill", { text(t) { pill += t.text; if (t.lastInTextNode) { t.replace(pill.replace(/\s*·\s*ERA\b/, "")); pill = ""; } else t.remove(); } })
@@ -238,6 +282,7 @@ export default {
       .on("section.hero", { element(e) { e.after(BOOK, { html: true }); } })
       .on("section#reviews", { element(e) { e.before(APPROACH, { html: true }); } })
       .on("section#tiktok", { element(e) { if (posts.length) e.before(section(posts), { html: true }); } })
+      .on("body", { element(e) { e.append(FAB, { html: true }); } })
       .transform(res);
     const headers = new Headers(out.headers);
     if (preview) { headers.set("x-robots-tag", "noindex"); headers.set("cache-control", "no-store"); }
