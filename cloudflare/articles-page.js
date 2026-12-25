@@ -1,5 +1,8 @@
 // Serves newlaunch.rsvp/articles and /articles/* from GitHub Pages (this repo, branch claude/interactive-game-link-m6mbl5, folder articles/).
 // Route: newlaunch.rsvp/articles*  (the homepage and /huathappens stay on their own Workers).
+// Cloudflare Web Analytics, added by us so tj's own visits can be left out (25 Dec 2026). The zone's automatic injection is OFF.
+// Skipped for automated browsers, and for any browser that opened a page once with ?notrack=1 (undo with ?notrack=0).
+const ANALYTICS = `<script>(function(){try{if(navigator.webdriver)return;var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(localStorage.getItem("nl_notrack"))return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "63c74e55ab7e44b38b3764dfec3eb5de"}');document.head.appendChild(s)})()</script>`;
 const ORIGIN = "https://tjchew.github.io/coursera-test";
 export default {
   async fetch(request) {
@@ -18,7 +21,7 @@ export default {
     // The github.io copy may carry <meta name="robots" content="noindex" data-origin-only> (ORIGIN_NOINDEX in build.mjs)
     // so Google does not index it as a duplicate. Strip it here so newlaunch.rsvp stays indexable.
     if (request.method === "GET" && headers.get("content-type").includes("text/html"))
-      return new HTMLRewriter().on("meta[data-origin-only]", { element(el) { el.remove(); } }).transform(res);
+      return new HTMLRewriter().on("meta[data-origin-only]", { element(el) { el.remove(); } }).on("head", { element(e) { e.append(ANALYTICS, { html: true }); } }).transform(res);
     return res;
   }
 };

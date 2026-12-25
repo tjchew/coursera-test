@@ -238,7 +238,10 @@ async function home() {
     return html.includes('id="freebook"') ? html : "";
   } catch { return ""; }
 }
-export default {
+// Cloudflare Web Analytics, added by us so tj's own visits can be left out (25 Dec 2026). The zone's automatic injection is OFF.
+// Skipped for automated browsers, and for any browser that opened a page once with ?notrack=1 (undo with ?notrack=0).
+const ANALYTICS = `<script>(function(){try{if(navigator.webdriver)return;var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(localStorage.getItem("nl_notrack"))return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "63c74e55ab7e44b38b3764dfec3eb5de"}');document.head.appendChild(s)})()</script>`;
+const handler = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
@@ -287,5 +290,14 @@ export default {
     const headers = new Headers(out.headers);
     if (preview) { headers.set("x-robots-tag", "noindex"); headers.set("cache-control", "no-store"); }
     return new Response(out.body, { status: out.status, headers });
+  }
+};
+export default {
+  async fetch(request, env, ctx) {
+    const res = await handler.fetch(request, env, ctx);
+    const path = new URL(request.url).pathname;
+    if (request.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+    if (/^\/(classic\/?|home-preview)$/.test(path)) return res; // tj's preview copies are not counted
+    return new HTMLRewriter().on("head", { element(e) { e.append(ANALYTICS, { html: true }); } }).transform(res);
   }
 };
