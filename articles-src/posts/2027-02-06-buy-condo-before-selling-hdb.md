@@ -2,7 +2,7 @@
 title: "Buy the condo first, sell the HDB later? The 20% you hand to IRAS and may get back"
 seo_title: "Buy Condo Before Selling HDB: ABSD Refund Rules (2026)"
 slug: buy-condo-before-selling-hdb
-date: 2027-01-23
+date: 2027-02-06
 category: Guide
 topic: guides
 description: "A married couple can buy a condo, new or resale, while still owning an HDB flat. The ABSD is 20% up front, refunded if the flat is sold in time. The deadline differs by condo type."
@@ -11,7 +11,7 @@ keywords: buy condo before selling HDB, ABSD refund, ABSD second property, sell 
 cover: img/buy-condo-before-selling-hdb-cover.jpg
 cover_alt: Night view of HDB blocks and condos in Toa Payoh, with a graphic showing S$400,000 ABSD on a S$2m condo and a timeline from booking to TOP and the six-month HDB sale deadline
 cover_credit: "Photo: Orderinchaos, [Toa Payoh view over residential 1](https://commons.wikimedia.org/wiki/File:Toa_Payoh_view_over_residential_1.jpg), via Wikimedia Commons, CC BY-SA 4.0. Graphic overlay: TJ Chew. TOP date assumed."
-status: draft
+status: published
 ---
 
 You can buy a condo while you still own your HDB flat, whether the condo is a new launch or a resale. The price of that choice is **20% of the condo's price** in ABSD, payable within 14 days. On a S$2m home, that is **S$400,000**.[^1][^2]
