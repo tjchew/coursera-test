@@ -801,11 +801,25 @@ function searchText(meta, body) {
   return [meta.title, meta.description, meta.category, meta.project, plain].join(" ").toLowerCase().replace(/\s+/g, " ").slice(0, 20000);
 }
 // Feed for the homepage's "latest articles" row (read by the home-page Worker).
+// Price estimate for the homepage slider: read from the post's own `::: range` block (avg and walk lines). Posts without both get none.
+function estimateOf(body) {
+  const m = body.match(/^::: range[^\n]*\n([\s\S]*?)^:::\s*$/m);
+  if (!m) return null;
+  const d = {};
+  m[1].split("\n").filter(r => r.trim()).forEach(r => { const [k, v] = r.split("|").map(c => c.trim()); d[k] = v; });
+  const avg = (d.avg || "").split("-").map(Number), walk = Number(d.walk);
+  if (avg.length !== 2 || avg.some(n => !n) || !walk) return null;
+  return { avgLow: avg[0], avgHigh: avg[1], walkAway: walk };
+}
 function feed(posts) {
-  return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => ({
-    title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
-    url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
-  })) }, null, 1);
+  return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => {
+    const f = facets(meta), est = estimateOf(body);
+    return {
+      title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
+      url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
+      slug: meta.slug, project: f.project || meta.project || "", kind: f.topic === "ec" ? "EC" : f.region, ...(est ? { estimate: est } : {}),
+    };
+  }) }, null, 1);
 }
 // ---------- run ----------
 const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => ({ file: f, ...parseFile(readFileSync(join(SRC, f), "utf8"), f) }));
