@@ -125,6 +125,16 @@ Using the tentative unit sizes in the marketing materials:[^7]
 
 The developer's indicative starting prices, from S$1.8x million for a 3-bedroom and S$2.3x million for a 4-bedroom, fall inside this range.[^21] Starting prices are usually for the smallest units on the lowest floors, so expect the average to sit higher. I will check the psf properly once the price list is out.
 
+::: range Chencharu Central Residences launch price, psf | My walk-away price sits above the average I expect | My estimates, not developer pricing. The price list is not out yet.
+scale | 2000 | 2800
+low | 2200 | Lowest, my estimate
+avg | 2350-2400 | Average I expect
+high | 2600 | Highest, best floors and stacks (my estimate)
+walk | 2500 | Walk-away price
+:::
+
+**Why S$2,500?** At S$2,500, Chencharu would sell at about 2.55 times its land cost, level with Pinery Residences (2.54 times), the lowest multiple among the integrated launches in this article. It is also about 5% above what a rebuilt Wisteria would launch at, the most I would pay for the bus interchange, the hawker centre and the shorter walk to the MRT. At S$2,500 a 807 sq ft 3-bedroom is about S$2.02 million.
+
 ## The Wisteria comparison: what if it were rebuilt today?
 
 The comparison buyers will raise first is **The Wisteria**, a 216-unit condo above Wisteria Mall, completed in 2019.[^12] It is about 1.3km on foot from Khatib MRT, roughly 15 to 20 minutes.[^15] In 2026, three 3- and 4-bedroom units of about 969 sq ft resold for **S$1,333 to S$1,429 psf**, a median of **S$1,370 psf**.[^12]

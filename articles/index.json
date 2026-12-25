@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:49:33.174Z",
+ "updated": "2026-12-25T06:18:05.183Z",
  "posts": [
   {
    "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
@@ -9,7 +9,16 @@
    "dateLabel": "25 December 2026",
    "url": "/articles/lentor-gardens-residences/",
    "cover": "/articles/img/lentor-gardens-residences-cover.jpg",
-   "readMins": 19
+   "readMins": 19,
+   "slug": "lentor-gardens-residences",
+   "project": "Lentor Gardens Residences",
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2350,
+    "walkAway": 2540,
+    "launched": true
+   }
   },
   {
    "title": "Seven new launches by March 2027, and the early birds see the fewest price lists",
@@ -19,7 +28,10 @@
    "dateLabel": "21 December 2026",
    "url": "/articles/upcoming-new-launches-2027/",
    "cover": "/articles/img/new-launches-2027-cover.jpg",
-   "readMins": 14
+   "readMins": 12,
+   "slug": "upcoming-new-launches-2027",
+   "project": "",
+   "kind": ""
   },
   {
    "title": "4,760 more homes, and no discount in sight: what the 2027 land sales mean for 2028 condo prices",
@@ -29,7 +41,10 @@
    "dateLabel": "17 December 2026",
    "url": "/articles/gls-1h2027-land-sales/",
    "cover": "/articles/img/gls-1h2027-cover.jpg",
-   "readMins": 13
+   "readMins": 13,
+   "slug": "gls-1h2027-land-sales",
+   "project": "",
+   "kind": ""
   },
   {
    "title": "Solano Grand: Bukit Panjang waited 16 years for a new EC. Is it worth the wait?",
@@ -39,7 +54,15 @@
    "dateLabel": "14 December 2026",
    "url": "/articles/solano-grand/",
    "cover": "/articles/img/solano-grand-cover.jpg",
-   "readMins": 23
+   "readMins": 23,
+   "slug": "solano-grand",
+   "project": "Solano Grand",
+   "kind": "EC",
+   "estimate": {
+    "avgLow": 1830,
+    "avgHigh": 1880,
+    "walkAway": 1930
+   }
   },
   {
    "title": "Wynwood Grand starts at S$1,783 psf. Here is what 'starts at' leaves out",
@@ -49,7 +72,15 @@
    "dateLabel": "13 December 2026",
    "url": "/articles/wynwood-grand-launch-prices/",
    "cover": "/articles/img/wynwood-grand-launch-cover.jpg",
-   "readMins": 8
+   "readMins": 8,
+   "slug": "wynwood-grand-launch-prices",
+   "project": "Wynwood Grand",
+   "kind": "EC",
+   "estimate": {
+    "avgLow": 1860,
+    "avgHigh": 1910,
+    "walkAway": 1950
+   }
   },
   {
    "title": "New launch, 45% more: are you paying for a new home or prepaying your profit?",
@@ -59,7 +90,10 @@
    "dateLabel": "10 December 2026",
    "url": "/articles/new-launch-premium/",
    "cover": "/articles/img/new-launch-premium-cover.jpg",
-   "readMins": 10
+   "readMins": 10,
+   "slug": "new-launch-premium",
+   "project": "",
+   "kind": ""
   },
   {
    "title": "Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upstairs?",
@@ -69,7 +103,15 @@
    "dateLabel": "7 December 2026",
    "url": "/articles/chencharu-central-residences/",
    "cover": "/articles/img/chencharu-cover.jpg",
-   "readMins": 18
+   "readMins": 19,
+   "slug": "chencharu-central-residences",
+   "project": "Chencharu Central Residences",
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2400,
+    "walkAway": 2500
+   }
   },
   {
    "title": "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it",
@@ -79,7 +121,15 @@
    "dateLabel": "3 December 2026",
    "url": "/articles/wynwood-grand/",
    "cover": "/articles/img/wynwood-grand-cover.jpg",
-   "readMins": 25
+   "readMins": 25,
+   "slug": "wynwood-grand",
+   "project": "Wynwood Grand",
+   "kind": "EC",
+   "estimate": {
+    "avgLow": 1860,
+    "avgHigh": 1910,
+    "walkAway": 1950
+   }
   },
   {
    "title": "What a new condo costs right now: the new launch price guide, December 2026",
@@ -89,7 +139,10 @@
    "dateLabel": "2 December 2026",
    "url": "/articles/new-launch-prices/",
    "cover": "/articles/img/new-launch-prices-2026-12.jpg",
-   "readMins": 9
+   "readMins": 9,
+   "slug": "new-launch-prices",
+   "project": "",
+   "kind": ""
   },
   {
    "title": "One Chuan Grove: the developers came back for seconds. Should you?",
@@ -99,7 +152,15 @@
    "dateLabel": "30 November 2026",
    "url": "/articles/one-chuan-grove/",
    "cover": "/articles/img/one-chuan-grove-cover.jpg",
-   "readMins": 15
+   "readMins": 16,
+   "slug": "one-chuan-grove",
+   "project": "One Chuan Grove",
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2675,
+    "avgHigh": 2725,
+    "walkAway": 2800
+   }
   }
  ]
 }
