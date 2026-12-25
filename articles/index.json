@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-25T05:58:31.058Z",
+ "updated": "2026-12-25T06:18:05.183Z",
  "posts": [
-  {
-   "title": "The Arcady at Boon Keng: 16 of the last 46 homes are the same 3-bedroom",
-   "description": "The Arcady at Boon Keng has 46 of its 172 freehold homes left, from S$1.986 million. Which plans are still here, what a rebuilt freehold condo nearby would cost, the schools within 1km, and the price where we would stop.",
-   "category": "New launch",
-   "date": "2027-01-09",
-   "dateLabel": "9 January 2027",
-   "url": "/articles/the-arcady-at-boon-keng/",
-   "cover": "/articles/img/the-arcady-cover.jpg",
-   "readMins": 19,
-   "slug": "the-arcady-at-boon-keng",
-   "project": "The Arcady at Boon Keng",
-   "kind": "RCR"
-  },
   {
    "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
    "description": "Lentor Gardens Residences has 158 of its 499 homes left, and 100 of them are one type: the 732 sq ft 2-bedroom with a study. Here is what it costs against a completed Lentor Modern, and the price where we would stop.",
@@ -25,7 +12,13 @@
    "readMins": 19,
    "slug": "lentor-gardens-residences",
    "project": "Lentor Gardens Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2350,
+    "walkAway": 2540,
+    "launched": true
+   }
   },
   {
    "title": "Seven new launches by March 2027, and the early birds see the fewest price lists",
@@ -35,7 +28,7 @@
    "dateLabel": "21 December 2026",
    "url": "/articles/upcoming-new-launches-2027/",
    "cover": "/articles/img/new-launches-2027-cover.jpg",
-   "readMins": 14,
+   "readMins": 12,
    "slug": "upcoming-new-launches-2027",
    "project": "",
    "kind": ""
@@ -110,10 +103,15 @@
    "dateLabel": "7 December 2026",
    "url": "/articles/chencharu-central-residences/",
    "cover": "/articles/img/chencharu-cover.jpg",
-   "readMins": 18,
+   "readMins": 19,
    "slug": "chencharu-central-residences",
    "project": "Chencharu Central Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2400,
+    "walkAway": 2500
+   }
   },
   {
    "title": "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it",
@@ -154,10 +152,15 @@
    "dateLabel": "30 November 2026",
    "url": "/articles/one-chuan-grove/",
    "cover": "/articles/img/one-chuan-grove-cover.jpg",
-   "readMins": 15,
+   "readMins": 16,
    "slug": "one-chuan-grove",
    "project": "One Chuan Grove",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2675,
+    "avgHigh": 2725,
+    "walkAway": 2800
+   }
   }
  ]
 }
