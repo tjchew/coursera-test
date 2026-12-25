@@ -4,6 +4,8 @@ seo_title: "Dorset Gardens Review: Price, Land Cost, Schools, Farrer Park"
 slug: dorset-gardens
 date: 2027-01-25
 category: New launch
+topic: new-launch
+region: RCR
 project: Dorset Gardens
 description: "Nine developers bid for the Dorset Road site and the top three landed within 1.8% of each other. We estimate the average launch price at S$2,900 to S$2,950 psf, about S$450 above what Piccadilly Grand resells for today."
 seo_description: "Dorset Gardens (Farrer Park, D8): 425 homes by UOL, Singapore Land Group and Kheng Leong. Land at S$1,338 psf ppr, estimated launch prices, comparison with Piccadilly Grand, schools within 1km."
