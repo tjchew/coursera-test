@@ -119,6 +119,18 @@ a.card .more{margin-top:auto;font-weight:700;font-size:14px}
 .tile-i{flex:none;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--tc) 14%,#fff);display:grid;place-items:center}
 .tile-i svg{width:26px;height:26px;fill:none;stroke:var(--tc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tile p{margin:0!important}.tile-s{font-size:12px;color:var(--muted);font-weight:600}.tile-b{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:2px 0 4px!important}.tile-t{font-size:14.5px;line-height:1.5}
+.calc-in{margin:0 0 14px}.calc-in label{display:block;font-size:15px;margin-bottom:6px}.calc-in .cv{font-family:var(--head);font-size:22px;color:var(--pink-d)}
+.calc-in input[type=range]{width:100%;accent-color:var(--pink-d);height:28px}.calc-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.calc-st{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 16px}.calc-st div{background:#EBE9E1;border-radius:14px;padding:10px 12px}.calc-st span{display:block;font-size:12px;color:var(--muted);line-height:1.3}.calc-st b{font-family:var(--head);font-size:19px}
+.calc .bar-f{display:block;height:14px;border-radius:7px}
+.vd-track{position:relative;display:flex;height:18px;border-radius:9px;overflow:visible;margin:8px 0 4px}.vd-track i{display:block;height:100%}.vd-track .z1{width:30%;background:#3d7a52;border-radius:9px 0 0 9px}.vd-track .z2{width:20%;background:#c28a2e}.vd-track .z3{width:50%;background:#E43D12;border-radius:0 9px 9px 0}
+.vd-m{position:absolute;top:-6px;width:8px;height:30px;margin-left:-4px;border-radius:4px;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vd-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:12px}
+.vd-card{background:#EBE9E1;border-radius:14px;padding:12px 14px}.vd-card p{margin:4px 0!important;font-size:15px}.vd-card .vd-t{font-family:var(--head);font-weight:800;font-size:22px}
+.pm{display:flex;gap:28px;align-items:flex-start;justify-content:center;margin:6px 0 12px}.pm-col{width:42%;max-width:170px;text-align:center}.pm-col p{font-size:13px;line-height:1.3;margin:8px 0 0!important}.pm-col b{display:block;font-family:var(--head);font-size:18px}
+.pm-bar{height:210px;border-radius:10px;background:rgba(42,26,29,.04);display:flex;flex-direction:column-reverse;overflow:hidden}.pm-bar>i{display:block;width:100%}
+.pm-bar .k-res{background:#3d8bff}.pm-new .k-res2{background:#3d8bff;flex:1}.pm-new .k-sav{background:#2a1a1d}.pm-new .k-prem{background:#FFA2B6}
+.pm-leg p{margin:4px 0!important;font-size:14px}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}.s-prem{background:linear-gradient(90deg,#FFA2B6 50%,#2a1a1d 50%)}.s-sav{background:#2a1a1d}.s-left{background:#FFA2B6}
 .chart{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;margin:26px 0}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-d);margin:0 0 4px!important}
 .chart-c{font-family:var(--head);font-weight:800;font-size:18px;line-height:1.25;margin:0 0 14px!important}
@@ -216,7 +228,7 @@ body{background:#EBE9E1!important}
 <h1>Wynwood Grand: <span class="grad">everything we have written</span></h1>
 <p class="lede" style="max-width:640px">All our articles on this project, newest first.</p>
 <form class="search big" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search articles, e.g. Lorong Chuan, harmonisation, schools" aria-label="Search articles" autocomplete="off"></form>
-<nav class="tabs" aria-label="Topics"><a href="/articles/">All<small>10</small></a><a href="/articles/topic/new-launch/">New launch<small>4</small></a><a href="/articles/topic/ec/">EC<small>3</small></a><a href="/articles/topic/market/">Market<small>2</small></a><a href="/articles/topic/guides/">Guides<small>1</small></a></nav>
+<nav class="tabs" aria-label="Topics"><a href="/articles/">All<small>11</small></a><a href="/articles/topic/new-launch/">New launch<small>4</small></a><a href="/articles/topic/ec/">EC<small>3</small></a><a href="/articles/topic/market/">Market<small>2</small></a><a href="/articles/topic/guides/">Guides<small>2</small></a></nav>
 
 
 <p id="q-count" class="count" aria-live="polite"></p>
