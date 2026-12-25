@@ -167,13 +167,29 @@ Two things stand out.
 
 ### What about M+S?
 
-M+S Pte Ltd is a 60:40 joint venture of Khazanah Nasional of Malaysia and Temasek Holdings of Singapore. It built Marina One Residences, with 1,042 homes in two towers, and Duo.[^11] Recorded sales in 2014 had a typical price of S$2,235 psf, across 283 sales. The yearly typical price peaked at S$2,518 in 2018, a year after completion, and the last 12 months are S$1,887.[^8]
+M+S Pte Ltd is a 60:40 joint venture between Khazanah Nasional of Malaysia and Temasek Holdings of Singapore. It built Marina One Residences, with 1,042 homes in two towers, and Duo.[^11]
 
-**The link that holds up: a railway land swap.** In 2010 the two prime ministers settled a two-decade dispute over the Malayan Railway land in Singapore, including the Tanjong Pagar, Kranji and Woodlands parcels. In exchange, Singapore vested six parcels in Marina South and Ophir-Rochor in M+S, which developed Marina One and Duo.[^23][^24] So the partnership was a settlement between two governments, and it carried a combined gross development value of about S$11 billion.[^23]
+**Why the partnership exists.** In 2010 the two governments ended a two-decade dispute over the Malayan Railway land in Singapore. In return, Singapore vested six parcels in Marina South and Ophir-Rochor in M+S.[^23][^24] That part is confirmed.
 
-**What we could not verify: that the land was cheap, or that cheap land pulled prices down.** The parcels came through the swap and not a tender, so there is no tender price to compare. We found no source that values them, or that says they went in below market.[^23][^24] The nearest evidence is where Marina One Residences launched. Its 2014 typical price of S$2,235 psf sits inside the S$2,000 to S$3,000 psf range quoted in 2012 for recent developments around Marina South, which is mid-range and not a discount.[^8][^25] A partnership with every reason to succeed may well have wanted a steady sell-down, but that is our reading and not something a source says.
+**Whether the land was cheap, we cannot say.** The parcels came through the swap and not a tender, so there is no tender price to compare. We found no source that values them.[^23][^24]
 
-The swap explains why M+S existed. On the sources we found, it does not explain why prices fell.
+**Marina One did not launch cheap.** At its first release in October 2014, prices ran from S$1,960 to S$3,100 psf, and the developer said they were on par with recent Marina Bay sales.[^27] The yearly typical prices bear that out:
+
+::: bars Typical price psf, 2014 | Marina One launched between its two older neighbours | Yearly typical price from URA caveats. Marina One's 283 sales were mostly its own launch. Marina Bay Residences had only 11 sales that year.[^8]
+The Sail @ Marina Bay | 2027 | S$2,027 | c2
+Marina One Residences | 2235 | S$2,235 | hl
+Marina Bay Residences | 2319 | S$2,319 | c3
+:::
+
+The gap opened later. By 2018 the typical price at Marina One was S$2,518, against about S$2,182 at Marina Bay Residences and S$2,059 at Marina Bay Suites in the first half of that year.[^8][^28] Today Marina One is the cheapest of them:
+
+::: bars Typical resale price psf, last 12 months | Marina One went from the middle to the bottom | The same yearly typical prices, now.[^8]
+The Sail @ Marina Bay | 2100 | S$2,100 | c2
+Marina One Residences | 1887 | S$1,887 | hl
+Marina Bay Residences | 2410 | S$2,410 | c3
+:::
+
+So the swap explains why M+S existed, but on the sources we found it does not explain a low launch price, and the launch was not low. What changed was what happened to the price afterwards.
 
 What the dates show is a project that sold at the top of a price cycle, and then lost its foreign buyers in steps:
 
@@ -269,6 +285,10 @@ So tj's point is partly right: this is cheaper than the other new address in the
 - **A higher price is not being paid.** The higher-priced neighbour has sold about 3%, and this project sold 75% at its lower price.[^2][^26]
 - **Next door will be cheaper to build.** The land is 11% lower, and those homes are in the same market as yours.[^5]
 - **The buyers who can pay up are locals.** Foreigners pay 60% ABSD, so a future owner here sells to Singaporeans and permanent residents.
+
+**Against District 15.** District 15 is the other RCR address with the sea nearby, and it has more waterfront launches than the CBD. The closest like-for-like is the 99-year Tanjong Rhu Road site, bought by CDL and Woh Hup in February 2026 at S$1,455 psf ppr after five bids, 4% above this project's land.[^29] On our method that is S$1,455 plus S$1,400, or **S$2,855 psf**, within 2% of our line. Grand Dunman, also 99 years, launched in July 2023 at about S$2,500 psf.[^30] Meyer Blue, a freehold waterfront project, launched in October 2024 at S$3,260 psf, which is about S$3,130 for a 99-year lease on our adjustment.[^31]
+
+The District 15 projects also have primary schools and running stations nearby, and One Marina Gardens does not yet. So a District 15 yardstick gives S$2,855 for the same land cost, within a few dollars of S$2,800, and it does not change our figure.
 
 What would move the line: a confirmed opening date for Marina South MRT or a school in the precinct would make us revisit it upwards, and a launch next door below S$2,794 would pull it down. Until then we keep S$2,800.
 
@@ -395,3 +415,8 @@ If it helps, I can prepare a side-by-side of a specific unit against Marina Bay 
 24. Malay Mail, ["The story behind the Marina One and Duo joint venture"](https://www.malaymail.com/news/malaysia/2018/01/15/the-story-behind-the-marina-one-and-duo-joint-venture/1554545) (15 January 2018). The 2010 land swap; Khazanah 60% and Temasek 40%. It gives no land price.
 25. Malaysia Property News, ["All systems go for Marina One"](https://www.malaysiapropertynews.com/2012/07/all-systems-go-for-marina-one.html) (July 2012): recent developments around Marina South at S$2,000 to S$3,000 psf.
 26. PropertyNet, ["W Residences Marina View"](https://propertynet.sg/new-launch-condos/w-residences-marina-view/), as at 24 December 2026: land S$1,379 psf ppr (sole bid, September 2021), 99 years from 27 December 2021, 683 homes, public launch 25 October 2025, first phase from S$3,230 psf, current lowest S$2,900 psf, about 18 sold.
+27. Yahoo Finance Singapore, ["Marina One Residences to launch next weekend"](https://sg.finance.yahoo.com/news/marina-one-residences-launch-next-weekend-055218604--sector.html) (2 October 2014). First release on 11 October 2014, S$1,960 to S$3,100 psf; the developer said prices were on par with recent Marina Bay transactions.
+28. Lush Home Media, ["Marina One Residences launching tower at average S$2,700 to S$2,800 psf"](https://www.lushhomemedia.com/marina-one-residences-launching-tower-at-average-s2700-s2800-psf/) (2018). Median psf from caveats lodged January to June 2018: Marina Bay Residences S$2,182, Marina Bay Suites S$2,059.
+29. ReviewHomes, ["Tanjong Rhu Road GLS review"](https://reviewhomes.sg/reviews/tanjong-rhu-road-gls-review): 99-year site, CDL and Woh Hup, S$1,455 psf ppr, five bids, tender closed 5 February 2026. We use the land price only.
+30. EdgeProp, ["SingHaiyi sells 550 units at Grand Dunman on launch weekend"](https://www.edgeprop.sg/property-news/singhaiyi-sells-550-units-grand-dunman-best-selling-project-25-years) (16 July 2023): 550 of 1,008 homes sold at about S$2,500 psf, 99-year leasehold.
+31. UOL Group, ["Successful private launch of MEYER BLUE on 5 October 2024"](https://www.uol.com.sg/news/successful-private-launch-of-meyer-blue-on-5-october-2024/): 114 of 226 homes sold on day one at S$3,260 psf, a freehold waterfront development. The 99-year equivalent applies the 96% leasehold factor from the SLA table in source 13.
