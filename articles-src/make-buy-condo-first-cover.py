@@ -1,6 +1,13 @@
 from PIL import Image, ImageDraw, ImageFont
 W,H,S=1600,900,2
-im=Image.new("RGB",(W*S,H*S),"#2a1a1d"); d=ImageDraw.Draw(im)
+import os
+im=Image.new("RGB",(W*S,H*S),"#2a1a1d")
+BG="img/buy-condo-bg.jpg"  # optional photo of a residential area; darkened under the text
+if os.path.exists(BG):
+    ph=Image.open(BG).convert("RGB"); r=max(W*S/ph.width,H*S/ph.height); ph=ph.resize((int(ph.width*r),int(ph.height*r)),Image.LANCZOS)
+    ph=ph.crop(((ph.width-W*S)//2,(ph.height-H*S)//2,(ph.width-W*S)//2+W*S,(ph.height-H*S)//2+H*S))
+    im=Image.blend(ph,Image.new("RGB",im.size,"#2a1a1d"),0.72)
+d=ImageDraw.Draw(im)
 F=lambda n,w="Bold":ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf",n*S)
 d.text((90*S,95*S),"BUY THE CONDO FIRST?",font=F(30),fill="#FFA2B6")
 d.text((90*S,160*S),"S$400,000",font=F(150,"ExtraBold"),fill="#EFB11D")
