@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:13:52.270Z",
+ "updated": "2026-12-25T06:38:04.437Z",
  "posts": [
   {
    "title": "One Marina Gardens: a postcard address, 235 homes left, and no primary school within 2.5km",
@@ -12,7 +12,13 @@
    "readMins": 32,
    "slug": "one-marina-gardens",
    "project": "One Marina Gardens",
-   "kind": "RCR"
+   "kind": "RCR",
+   "estimate": {
+    "avgLow": 2953,
+    "avgHigh": 2953,
+    "walkAway": 3100,
+    "launched": true
+   }
   },
   {
    "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
@@ -25,7 +31,13 @@
    "readMins": 19,
    "slug": "lentor-gardens-residences",
    "project": "Lentor Gardens Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2350,
+    "walkAway": 2540,
+    "launched": true
+   }
   },
   {
    "title": "Seven new launches by March 2027, and the early birds see the fewest price lists",

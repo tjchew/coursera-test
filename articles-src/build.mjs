@@ -353,7 +353,7 @@ const SCORE_RUBRIC = [
   ["Price vs similar land", "Launch psf against launches that paid about the same for their land (condo, integrated or EC, like for like). 5: more than 5% below their range. 4: below it. 3: within it. 2: up to 5% above. 1: more than 5% above."],
   ["Price vs older homes nearby", "Condo: location premium over a rebuilt-equivalent of the nearest older condo. 5: below -5%. 4: -5% to +5%. 3: +5% to +10%. 2: +10% to +15%. 1: above +15%. EC: new-building premium for each year of the older EC's age, after harmonisation and lease top-up. 5: under S$25 psf. 4: S$25 to S$40. 3: S$40 to S$55. 2: S$55 to S$70. 1: above S$70."],
   ["MRT and transport", "Walk to the nearest MRT. 5: up to 400m. 4: up to 600m. 3: up to 900m. 2: up to 1.2km. 1: further. An LRT station counts one point lower. One point more, up to 5, for a bus interchange or MRT link on site."],
-  ["Schools", "Choice of primary schools within 1km, and their latest Phase 2C result. 5: three or more, at most one balloted for residents within 1km. 4: two, or three or more with two or more balloted. 3: two, both balloted. 2: only one. 1: none."],
+  ["Schools", "Choice of primary schools within 1km, plus any of MOE's 12 two-track schools within 2km, and their latest Phase 2C result. Only ballots among residents within 1km count, so a two-track school beyond 1km can raise the score but never lower it. 5: three or more, at most one balloted for residents within 1km. 4: two, or three or more with two or more balloted. 3: two, both balloted. 2: only one. 1: none."],
   ["Daily living", "Food, groceries and healthcare within a short walk, against noise sources near the blocks (expressway, air base, rail viaduct, bus interchange). 5: on site or within 300m, no major noise source. 4: close by, one manageable noise source. 3: within 1km, or a noise source that affects many stacks. 2 and 1: weaker on both."],
   ["Holding and exit", "Resale rules (MOP, privatisation), competing supply nearby and who you will sell to. 5: no restriction, little competing supply. 4: a short restriction or modest supply. 3: a long restriction or large supply, including new HDB flats. 2 and 1: both."],
 ];
@@ -804,18 +804,21 @@ function searchText(meta, body) {
 }
 // Feed for the homepage's "latest articles" row (read by the home-page Worker).
 // Price estimate for the homepage slider: read from the post's own `::: range` block (avg and walk lines). Posts without both get none.
-function estimateOf(body) {
+function estimateOf(body, meta = {}) {
+  // Launched projects: a real launch average (one number) plus a walk-away. Frontmatter launch_avg/walk_away works where the article has no range block.
+  if (meta.launch_avg && meta.walk_away) return { avgLow: Number(meta.launch_avg), avgHigh: Number(meta.launch_avg), walkAway: Number(meta.walk_away), launched: true };
   const m = body.match(/^::: range[^\n]*\n([\s\S]*?)^:::\s*$/m);
   if (!m) return null;
   const d = {};
   m[1].split("\n").filter(r => r.trim()).forEach(r => { const [k, v] = r.split("|").map(c => c.trim()); d[k] = v; });
   const avg = (d.avg || "").split("-").map(Number), walk = Number(d.walk);
+  if (avg.length === 1 && avg[0] && walk) return { avgLow: avg[0], avgHigh: avg[0], walkAway: walk, launched: true };
   if (avg.length !== 2 || avg.some(n => !n) || !walk) return null;
   return { avgLow: avg[0], avgHigh: avg[1], walkAway: walk };
 }
 function feed(posts) {
   return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => {
-    const f = facets(meta), est = estimateOf(body);
+    const f = facets(meta), est = estimateOf(body, meta);
     return {
       title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
       url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
