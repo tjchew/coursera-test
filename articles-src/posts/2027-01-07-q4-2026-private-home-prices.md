@@ -4,6 +4,7 @@ seo_title: "Singapore Private Home Prices 4Q2026: Flash Estimate and Sales"
 slug: q4-2026-private-home-prices
 date: 2027-01-07
 category: Market
+topic: market
 description: "Developers sold 7,441 new homes from January to November 2026 but launched only 6,825. What the fourth-quarter price figures and a thin November say about the launches coming in early 2027."
 seo_description: "Singapore private home prices in the fourth quarter of 2026: URA flash estimate, new sales and why developers sold more than they launched."
 keywords: Singapore private home prices Q4 2026, URA flash estimate, new home sales November 2026, developer sales 2026, Thomson Reserve, property outlook 2027
