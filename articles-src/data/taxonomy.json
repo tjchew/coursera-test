@@ -7,5 +7,6 @@
   "wynwood-grand-launch-prices": { "topic": "ec", "region": "OCR" },
   "chencharu-central-residences": { "topic": "new-launch", "region": "OCR" },
   "new-launch-premium": { "topic": "market" },
-  "new-launch-monthly-cost": { "topic": "guides" }
+  "new-launch-monthly-cost": { "topic": "guides" },
+  "lentor-gardens-residences": { "topic": "new-launch", "region": "OCR" }
 }

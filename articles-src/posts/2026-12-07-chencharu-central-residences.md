@@ -3,6 +3,7 @@ title: "Chencharu Central Residences: hawker centre downstairs, S$2,300 psf upst
 seo_title: "Chencharu Central Residences Review: Price, Land Cost, Schools"
 slug: chencharu-central-residences
 date: 2026-12-07
+updated: 2026-12-24
 category: New launch
 project: Chencharu Central Residences
 description: "875 homes on top of a bus interchange and a hawker centre, about 500m from Khatib MRT. Launches that paid the same for their land launched at S$2,200 to S$2,550 psf on average. Here is how to tell if that is fair for Yishun."
@@ -159,6 +160,34 @@ Land S$980 + S$1,400 (est.) | 2380 | about S$2,380 | hl
 
 The rebuilt price is a ceiling, not a valuation. No one tears down a 2019 building, so The Wisteria will not trade up to S$2,380. What the comparison shows is that the gap is almost entirely the price of new, not of land or lease.
 
+## What else does the same money buy?
+
+At our S$2,380 psf estimate, an 807 sq ft home at Chencharu Central Residences costs about **S$1.92 million**. The same S$1.92 million buys this much elsewhere:
+
+| Project | Price, psf | What S$1.92 million buys |
+|---|---|---|
+| Norwood Grand (launch average) | S$2,067[^8] | about 930 sq ft |
+| Lentor Central Residences (launch average) | S$2,200[^16] | about 875 sq ft |
+| Parktown Residence (integrated, launch average) | S$2,360[^11] | about 815 sq ft |
+| Hudson Place Residences (launch average) | S$2,458[^26] | about 780 sq ft |
+| Pinery Residences (integrated, launch average) | S$2,546[^18] | about 755 sq ft |
+| [One Chuan Grove](/articles/one-chuan-grove/) (our estimate) | S$2,755 | about 695 sq ft |
+
+Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
+
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,250 to S$2,500 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^25]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Lucerne Grand | D22 | 99 years | S$2,270 | 70.5% of 570 | Dec 2031 |
+| ELTA | D5 | 99 years | S$2,318 | 86.4% of 501 | Q1 2028 |
+| Lentor Gardens Residences | D26 | 99 years | S$2,326 | 65.9% of 499 | Q3 2029 |
+| Lentoria | D26 | 99 years | S$2,394 | 95.1% of 267 | Q2 2027 |
+| Pinery Residences | D16 | 99 years | S$2,426 | 94.1% of 588 | Q4 2029 |
+| Hudson Place Residences | D5 | 99 years | S$2,468 | 76.2% of 327 | Sep 2029 |
+
+A lowest listed price is the cheapest unit, so a project's average sits above it. Pinery Residences, the integrated launch in Tampines, now lists from S$2,426 psf with 94.1% sold. What Chencharu offers instead is a bus interchange, hawker centre and Khatib MRT within a short walk.[^3][^15]
+
 ## What you are actually paying for
 
 **The integration.** Bus interchange, hawker centre and shops below the homes, with Khatib MRT about 500m away.[^3][^15] Your weekday dinner plan may become a lift ride.
@@ -242,3 +271,5 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 22. sgschooling.com, "P1 Ballot History 2026": [sgschooling.com](https://sgschooling.com/year/2026/). Phase 2C vacancies, applicants and balloting by distance band, 2026 Primary One registration.
 23. PropertyGuru, "Yishun site attracts $185.09m top bid" (14 Jan 2015): [propertyguru.com.sg](https://www.propertyguru.com.sg/property-management-news/2015/1/79828/yishun-site-attracts-185-09m-top-bid). About S$6,773 psm of GFA, or about S$629 psf ppr.
 24. URA, "Release of 3rd Quarter 2026 real estate statistics" (23 Oct 2026), Annex A-1: [ura.gov.sg](https://www.ura.gov.sg/news/media/pr26-73/). Private residential price index 222.5 (1Q2009 = 100). The 1Q2015 index of 145.5 is from URA's time series.
+25. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
+26. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
