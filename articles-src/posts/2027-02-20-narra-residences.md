@@ -147,7 +147,7 @@ Sales are slow rather than stalled. 135 of 544 units, shops included, had sold b
 
 The plot next door is the first thing I checked, because I expected it to matter. It sold in January 2026 for less than Narra's land, and I thought its lower height limit would mean more towers or higher prices to earn the money back.
 
-The towers part does not hold. The plot is capped at four storeys along the canal and six elsewhere, with a plot ratio of 1.4 against Narra's 2.1, so it cannot add towers.[^6] It has 41,222 sqm of floor area and about 480 homes planned, fewer than Narra's 540.[^6]
+The towers part is partly right. The plot is capped at four storeys along the canal and six elsewhere, so it cannot have tall towers.[^6] But it has 41,222 sqm of floor area, about 90% of Narra's roughly 45,900 sqm, and about 480 homes planned against Narra's 540.[^6] Fitting that much floor area under six storeys most likely takes more blocks, or longer ones, spread across the site. The block count has not been published, so the layout is not confirmed.
 
 ::: bars The next plot's land tender, S$ psf ppr | It sold 5.7% below Narra's land, after five bids | Dairy Farm Walk (next plot), tender closed 22 January 2026. This site is separate from Narra's.[^6][^7][^19]
 Roxy-Pacific-led consortium, won (S$427.0m) | 962 | S$962 | c5
