@@ -4,6 +4,7 @@ seo_title: "Lentor Signature Review: Price, Land Cost, Schools, MRT"
 slug: lentor-signature
 date: 2027-01-11
 category: New launch
+region: OCR
 project: Lentor Signature
 description: "The GuocoLand consortium paid S$1,278 psf ppr for this Lentor plot, a record for the estate. Here is where the price is likely to land, how it compares with Lentor Modern next door, and what a 3-bedder from below S$2 million probably means."
 seo_description: "Lentor Signature (Lentor Central, D26): 553 three- and four-bedroom homes, about 250m from Lentor MRT at Lentor Modern. Land at S$1,278 psf ppr, likely launch psf, Lentor Modern comparison, schools."
