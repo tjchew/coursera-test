@@ -4,6 +4,8 @@ seo_title: "The Arcady at Boon Keng Review: Units Left, Price, Schools"
 slug: the-arcady-at-boon-keng
 date: 2027-01-09
 category: New launch
+topic: new-launch
+region: RCR
 project: The Arcady at Boon Keng
 description: "The Arcady at Boon Keng has 46 of its 172 freehold homes left, from S$1.986 million. Which plans are still here, what a rebuilt freehold condo nearby would cost, the schools within 1km, and the price where we would stop."
 seo_description: "The Arcady at Boon Keng (St Barnabas Lane, D12, RCR): 46 freehold homes left, from S$2,540 psf. Units by plan, Boon Keng MRT, schools, rebuilt-equivalent comparison, walk-away price."
