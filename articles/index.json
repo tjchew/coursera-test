@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:58:28.432Z",
+ "updated": "2026-12-25T06:07:33.164Z",
  "posts": [
   {
    "title": "One Marina Gardens: a postcard address, 235 homes left, and no primary school within 2.5km",
@@ -110,10 +110,15 @@
    "dateLabel": "7 December 2026",
    "url": "/articles/chencharu-central-residences/",
    "cover": "/articles/img/chencharu-cover.jpg",
-   "readMins": 18,
+   "readMins": 19,
    "slug": "chencharu-central-residences",
    "project": "Chencharu Central Residences",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2350,
+    "avgHigh": 2400,
+    "walkAway": 2500
+   }
   },
   {
    "title": "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it",
@@ -154,10 +159,15 @@
    "dateLabel": "30 November 2026",
    "url": "/articles/one-chuan-grove/",
    "cover": "/articles/img/one-chuan-grove-cover.jpg",
-   "readMins": 15,
+   "readMins": 16,
    "slug": "one-chuan-grove",
    "project": "One Chuan Grove",
-   "kind": "OCR"
+   "kind": "OCR",
+   "estimate": {
+    "avgLow": 2675,
+    "avgHigh": 2725,
+    "walkAway": 2800
+   }
   }
  ]
 }
