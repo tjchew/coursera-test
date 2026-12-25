@@ -4,6 +4,8 @@ seo_title: "Dunearn House Review: Price, Units Left, Turf City, Schools"
 slug: dunearn-house
 date: 2026-12-31
 category: New launch
+topic: new-launch
+region: CCR
 project: Dunearn House
 description: "Dunearn House has 105 of its 380 homes left: 50 two-bedders and 55 four-bedders, with nothing in between. What they cost against a finished condo at Sixth Avenue MRT, what Turf City means, and the price where we would stop."
 seo_description: "Dunearn House (Dunearn Road, D11, CCR): 105 homes left, from S$2,918 psf. 99-year lease, Sixth Avenue MRT, Turf City, schools, resale comparison, walk-away price."
