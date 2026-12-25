@@ -288,7 +288,7 @@ So tj's point is partly right: this is cheaper than the other new address in the
 
 **Against District 15.** District 15 is the other RCR address with the sea nearby, and it has more waterfront launches than the CBD. The closest like-for-like is the 99-year Tanjong Rhu Road site, bought by CDL and Woh Hup in February 2026 at S$1,455 psf ppr after five bids, 4% above this project's land.[^29] On our method that is S$1,455 plus S$1,400, or **S$2,855 psf**, within 2% of our line. Grand Dunman, also 99 years, launched in July 2023 at about S$2,500 psf.[^30] Meyer Blue, a freehold waterfront project, launched in October 2024 at S$3,260 psf, which is about S$3,130 for a 99-year lease on our adjustment.[^31]
 
-The District 15 projects also have primary schools and running stations nearby, and One Marina Gardens does not yet. So a District 15 yardstick gives S$2,855 for the same land cost, within a few dollars of S$2,800, and it does not change our figure.
+The District 15 projects also have primary schools and running stations nearby, and One Marina Gardens does not yet. So a District 15 yardstick gives S$2,855 for the same land cost, S$55 above S$2,800 and within 2%. That is a small gap for a project without a school or a running station, and we keep S$2,800.
 
 What would move the line: a confirmed opening date for Marina South MRT or a school in the precinct would make us revisit it upwards, and a launch next door below S$2,794 would pull it down. Until then we keep S$2,800.
 
