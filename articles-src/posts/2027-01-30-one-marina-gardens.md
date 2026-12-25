@@ -13,7 +13,7 @@ keywords: One Marina Gardens, One Marina Gardens review, Marina South condo, Mar
 cover: img/one-marina-gardens-cover.jpg
 cover_alt: Artist's impression of the two towers of One Marina Gardens rising above the trees and the water beside Gardens by the Bay, with the Supertrees on the left
 cover_credit: "Artist's impression from the developer, Kingsford Marina Development Pte. Ltd. For illustration only; the completed project may differ."
-status: draft
+status: published
 ---
 
 Marina One Residences is about 1.1km from One Marina Gardens.[^15] Of the 67 owners there who sold in 2025 and 2026, 65 sold for less than they paid.[^8]
