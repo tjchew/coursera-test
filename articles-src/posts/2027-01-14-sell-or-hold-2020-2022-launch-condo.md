@@ -4,6 +4,7 @@ seo_title: "Sell or Hold Your 2020 to 2022 Launch Condo in Singapore? SSD, MOP, 
 slug: sell-or-hold-2020-2022-launch-condo
 date: 2027-01-14
 category: Resale
+topic: resale
 description: "If you bought a new launch in 2020 to 2022, SSD is long gone and a private condo has no MOP. What is left is the price your buyer will pay, and a switching cost of about 6%. Here is how to weigh them."
 seo_description: "Own a condo bought at launch in 2020 to 2022? SSD and MOP no longer apply. What the new-launch premium means for your exit price, and the real cost of selling and buying again."
 keywords: sell or hold condo Singapore, SSD condo, seller's stamp duty 2025, MOP private condo, new launch premium, condo exit price, upgrade condo, sell condo 2027
