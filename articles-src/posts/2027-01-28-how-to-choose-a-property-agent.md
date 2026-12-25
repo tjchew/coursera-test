@@ -5,6 +5,7 @@ slug: how-to-choose-a-property-agent-singapore
 date: 2027-01-28
 category: Guide
 topic: guides
+topic: guides
 description: "Search for a property agent in Singapore and everyone is number one. Six free checks on the CEA public register and in the agreement tell you far more, in about five minutes."
 seo_description: "How to choose a property agent in Singapore: check the CEA public register, read the estate agency agreement, and know who may hold your money."
 keywords: how to choose a property agent Singapore, best property agent Singapore, property agent Singapore, CEA public register, check property agent CEA, estate agency agreement exclusive, property agent commission Singapore
