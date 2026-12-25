@@ -7,5 +7,6 @@
   "wynwood-grand-launch-prices": { "topic": "ec", "region": "OCR" },
   "chencharu-central-residences": { "topic": "new-launch", "region": "OCR" },
   "new-launch-premium": { "topic": "market" },
-  "lentor-gardens-residences": { "topic": "new-launch", "region": "OCR" }
+  "lentor-gardens-residences": { "topic": "new-launch", "region": "OCR" },
+  "one-marina-gardens": { "topic": "new-launch", "region": "RCR" }
 }
