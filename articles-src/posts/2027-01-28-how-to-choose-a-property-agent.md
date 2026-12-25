@@ -99,7 +99,7 @@ If an agent offers to "just hold" any of these for convenience, the answer is no
 
 A record shows activity. It does not show how the agent prices, how they answer a hard question, or whether they will tell you that your home is worth less than you hoped.
 
-Ask for evidence instead of confidence: the recent sales a price is based on, and what happens to the plan if the first month brings no offers. We use the same evidence on this site. In [New launch, 45% more](/articles/new-launch-premium/) we show what a launch costs against the resale next door, and the [HDB upgrader guide](/articles/hdb-upgrade-what-your-flat-buys/) and [sell or hold guide](/articles/sell-or-hold-2020-2022-launch-condo/) show the numbers behind a move before anyone signs anything.
+Ask for evidence instead of confidence: the recent sales a price is based on, and what happens to the plan if the first month brings no offers. I use the same evidence on this site. In [New launch, 45% more](/articles/new-launch-premium/) I show what a launch costs against the resale next door, and the [HDB upgrader guide](/articles/hdb-upgrade-what-your-flat-buys/) and [sell or hold guide](/articles/sell-or-hold-2020-2022-launch-condo/) show the numbers behind a move before anyone signs anything.
 
 An agent who shows you the working is easier to judge than one who shows you a trophy.
 
