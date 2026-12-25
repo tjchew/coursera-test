@@ -870,18 +870,21 @@ function searchText(meta, body) {
 }
 // Feed for the homepage's "latest articles" row (read by the home-page Worker).
 // Price estimate for the homepage slider: read from the post's own `::: range` block (avg and walk lines). Posts without both get none.
-function estimateOf(body) {
+function estimateOf(body, meta = {}) {
+  // Launched projects: a real launch average (one number) plus a walk-away. Frontmatter launch_avg/walk_away works where the article has no range block.
+  if (meta.launch_avg && meta.walk_away) return { avgLow: Number(meta.launch_avg), avgHigh: Number(meta.launch_avg), walkAway: Number(meta.walk_away), launched: true };
   const m = body.match(/^::: range[^\n]*\n([\s\S]*?)^:::\s*$/m);
   if (!m) return null;
   const d = {};
   m[1].split("\n").filter(r => r.trim()).forEach(r => { const [k, v] = r.split("|").map(c => c.trim()); d[k] = v; });
   const avg = (d.avg || "").split("-").map(Number), walk = Number(d.walk);
+  if (avg.length === 1 && avg[0] && walk) return { avgLow: avg[0], avgHigh: avg[0], walkAway: walk, launched: true };
   if (avg.length !== 2 || avg.some(n => !n) || !walk) return null;
   return { avgLow: avg[0], avgHigh: avg[1], walkAway: walk };
 }
 function feed(posts) {
   return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => {
-    const f = facets(meta), est = estimateOf(body);
+    const f = facets(meta), est = estimateOf(body, meta);
     return {
       title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
       url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
