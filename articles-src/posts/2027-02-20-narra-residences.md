@@ -147,7 +147,7 @@ Sales are slow rather than stalled. 135 of 544 units, shops included, had sold b
 
 The plot next door is the first thing I checked, because I expected it to matter. It sold in January 2026 for less than Narra's land, and I thought its lower height limit would mean more towers or higher prices to earn the money back.
 
-The towers part is partly right. The plot is capped at four storeys along the canal and six elsewhere, so it cannot have tall towers.[^6] But it has 41,222 sqm of floor area, about 90% of Narra's roughly 45,900 sqm, and about 480 homes planned against Narra's 540.[^6] Fitting that much floor area under six storeys most likely takes more blocks, or longer ones, spread across the site. The block count has not been published, so the layout is not confirmed.
+The plot is capped at four storeys along the canal and six elsewhere, so it cannot have tall towers.[^6] But it has 41,222 sqm of floor area, about 90% of Narra's roughly 45,900 sqm, and about 480 homes planned against Narra's 540.[^6] Fitting that much floor area under six storeys most likely takes more blocks, or longer ones, spread across the site. The block count has not been published, so the layout is not confirmed.
 
 ::: bars The next plot's land tender, S$ psf ppr | It sold 5.7% below Narra's land, after five bids | Dairy Farm Walk (next plot), tender closed 22 January 2026. This site is separate from Narra's.[^6][^7][^19]
 Roxy-Pacific-led consortium, won (S$427.0m) | 962 | S$962 | c5
@@ -252,7 +252,7 @@ A lowest listed price is the cheapest unit, so each project's average sits above
 
 **Schools.** Two primary schools are within 1km: CHIJ Our Lady Queen of Peace, about 790m, and Bukit Panjang Primary, about 830m.[^15] In 2026 Phase 2C, CHIJ Our Lady Queen of Peace had 80 applicants for 139 places, so there was no ballot. Bukit Panjang Primary had 77 applicants for 41 places.[^13] CHIJ Our Lady Queen of Peace is a girls' school. Neither is among the 12 schools that change their Phase 2C rules from 2027, so the 1km band still applies.[^14] The brochure also lists The Perse School and the German European School Singapore, both international schools, within 1km.[^1]
 
-**Nature.** The developer's brochure puts Dairy Farm Nature Park a 3-minute cycle away, the Rail Corridor 5 minutes and Chestnut Nature Park 7 minutes.[^1] About 66% of the site is landscaping, and blocks are up to 63m apart.[^1][^4]
+**Nature.** Dairy Farm Nature Park is about a 3-minute cycle away.[^1] About 66% of the site is landscaping, and blocks are up to 63m apart.[^1][^4]
 
 ## The facilities, by name
 
@@ -273,7 +273,7 @@ I rate the facilities highly. These are the ones in the brochure's site plan, in
 
 ![A pavilion looking onto the lawn. Artist's impression.[^1]](img/narra-residences-bbq.jpg)
 
-For a 540-home project it is a long list, and the 50m pool is the feature I would show a visitor first. Ask which facilities are open to everyone and which are booked. The block spacing of up to 63m is the better evidence of low density.
+For a 540-home project it is a long list, and the 50m pool is the feature I would show a visitor first.  The block spacing of up to 63m is the better evidence of low density.
 
 ![The developer's site plan. Dairy Farm Walk runs along the bottom and Petir Road along the right. Artist's impression.[^1]](img/narra-residences-site-plan.jpg)
 
@@ -281,17 +281,19 @@ For a 540-home project it is a long list, and the 50m pool is the feature I woul
 
 ## Is this a hard place to sell?
 
-My view going in was that the area has seen fewer transactions and less growth than other regions, so the exit may be harder. The evidence supports the first part, and not the second.
+My view going in was that the area has seen fewer transactions and less growth than other regions, so the exit may be harder.
 
-**Growth.** From 2020 to 2025, 99-year condos in District 23 rose 46.3% in price. Similar OCR condos rose 48.1% and condos islandwide 39.4%.[^8] District 23 grew about as fast as the OCR, and faster than Singapore as a whole. Prices at the newest condo are flatter: Dairy Farm Residences' typical resale price rose from S$1,628 in 2021 to S$1,801 in 2026, or 11%, and fell about 3% to 5% against 2025.[^9]
+**Growth.** From 2020 to 2025, 99-year condos in District 23 (Bukit Panjang) rose **46.3%** in price. Similar OCR condos rose **48.1%**.[^8] District 23 grew about as fast as the OCR. Prices at the newest condo are flatter: Dairy Farm Residences' typical resale price rose from S$1,628 in 2021 to S$1,801 in 2026, or **11%**, and fell about **3% to 5%** against 2025.[^9]
 
-**Transactions.** Dairy Farm Residences, the one condo of similar age, had 3 resales in 2023, 16 in 2024, 36 in 2025 and 20 in 2026 to mid-December.[^9] With 460 homes, that is at most about 8% of the project in a year. I could not find a comparable figure for other regions, so I cannot say it is lower than elsewhere. The owners who did sell did well: 71 of the 74 who resold from 2023 made a profit.[^9]
+**Transactions.** Dairy Farm Residences had 3 resales in 2023, 16 in 2024, 36 in 2025 and 20 in 2026 to mid-December.[^9] A fair comparison is Kingsford Hillview Peak: a 512-home, 99-year condo in the same district, completed in 2017 and only 350m from Hillview MRT. It had 45 resales in 2024, 25 in 2025 and 30 in 2026.[^20] As a share of homes, that is **8.8%, 4.9% and 5.9%** a year at Hillview Peak, against **3.5%, 7.8% and 4.3%** at Dairy Farm Residences. Resales are about as thin at Dairy Farm Residences as at a condo next to the station.
 
-**Rents.** District 23 rents averaged S$3.95 psf a month in 2025, against S$4.80 islandwide. Prices are lower here too, so I have not worked out yields, but renting out is not a strong case.[^8]
+Sellers did well at both. 71 of the 74 owners who resold at Dairy Farm Residences from 2023 made a profit, and 157 of 193 (**81%**) at Hillview Peak since 2017, although 6 of its 29 sellers in 2026 sold at a loss.[^9][^20] Hillview Peak is older, so it has had longer to build gains.
+
+**Rents.** District 23 rents averaged S$3.95 psf a month in 2025, against S$4.80 islandwide.[^8]
 
 **Supply.** The Dairy Farm area has about 2,500 completed condo homes and no HDB flats. In January 2026 The Botany and Narra were the only condos in the pipeline, before the plot next door was sold for about 480 more homes.[^6][^8]
 
-Putting it together: I would not buy here expecting a fast exit. I would buy here because I want to live here. That was my view before I started, and the numbers do not change it.
+Putting it together: I would not buy here expecting a fast exit. I would buy here because I want to live here.
 
 ## Who this may suit
 
@@ -302,7 +304,6 @@ Putting it together: I would not buy here expecting a fast exit. I would buy her
 ::: warn Check these before you commit
 - The current price list and stock, against the S$2,250 psf walk-away price above
 - The vacant possession date in the sale contract
-- Which facilities are open to all residents, and which are booked
 - What is built on the plot next door by 2031, and how it affects your view
 :::
 
@@ -310,7 +311,7 @@ Putting it together: I would not buy here expecting a fast exit. I would buy her
 
 **What I like**
 
-- **The setting.** Low-density, close to nature, quiet. There are no HDB flats in the Dairy Farm subzone, and the brochure has Dairy Farm Nature Park a 3-minute cycle away.[^1][^8]
+- **The setting.** Low-density, close to nature, quiet. There are no HDB flats in the Dairy Farm subzone, and Dairy Farm Nature Park is about a 3-minute cycle away.[^1][^8]
 - **The facilities.** A 50m pool, a tennis court, a gym, three function rooms and a forest playground.[^1]
 - **The shops.** Dairy Farm Mall is across the road and the project has 4 shops of its own.[^1][^4]
 - **The price against the cost.** S$2,180 is S$1,160 above the land and 7.7% below a rebuilt neighbour.[^3][^5][^6]
@@ -347,3 +348,4 @@ If it helps, I can compare a specific unit against Dairy Farm Residences' recent
 17. newlaunch.rsvp, [Lentor Gardens Residences](/articles/lentor-gardens-residences/). Land prices, launch averages and launch-day sales of the Lentor launches, with their sources.
 18. PropWise, ["Narra Residences review (6 months update)"](https://www.propwise.sg/narra-residences-new-launch-review/): Dairy Farm Mall opened in late 2024 with a supermarket, food court and clinic; distances to Hillview and Cashew MRT.
 19. Yahoo News Singapore (from The Edge Singapore), ["Dairy Farm Walk GLS site draws five bidders with 'measured' top bid of $962 psf ppr, 5.7% below Narra Residences site"](https://sg.finance.yahoo.com/news/dairy-farm-walk-gls-draws-022000411.html) (January 2026). Five bids; top bid 5.7% below Narra's land; The Botany at Dairy Farm land at S$980 psf ppr (March 2022, seven bidders).
+20. PropertyHowMuch, [Kingsford Hillview Peak](https://www.propertyhowmuch.sg/condo/kingsford-hillview-peak__52534), compiled from URA caveats, as viewed on 25 December 2026. 512 homes, 99-year lease from 2012, completed 2017, Hillview MRT 350m; resales per year (2024: 45, 2025: 25, 2026: 30); 157 of 193 resellers since 2017 made a profit, 6 of 29 sellers in 2026 sold at a loss.
