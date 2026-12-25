@@ -13,7 +13,7 @@ keywords: Narra Residences, Narra Residences review, Dairy Farm Walk condo, D23 
 cover: img/narra-residences-cover.jpg
 cover_alt: Artist's impression from above of the blocks of Narra Residences among trees, with the Dairy Farm streams beside the site, and a signpost reading nature park 3 minutes by bike, Hillview MRT about 1km, 296 homes left
 cover_credit: "Artist's impression from the developer, Dairy Farm Walk JV Development Pte. Ltd. For illustration only; the completed project may differ."
-status: draft
+status: published
 ---
 
 Narra Residences opened for sales on 31 January 2026, with a nature park nearby and a 50m lap pool in the grounds. Almost eleven months later, **296 of its 540 homes** are still available, or 55%.[^2][^4]
