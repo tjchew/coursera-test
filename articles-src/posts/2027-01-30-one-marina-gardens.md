@@ -167,9 +167,9 @@ Two things stand out.
 
 ### Marina was priced ahead of the rest, and the rest closed much of the gap
 
-In 2013, a typical Marina Bay Suites resale went for S$2,971 psf. Today, the median new-sale price is S$2,554 in the Core Central Region, S$2,716 in the Rest of Central Region and S$2,386 in the Outside Central Region (first quarter of 2025).[^8][^27] Thirteen years on, every region is still below what Marina Bay Suites sold for in 2013, and Marina Bay Suites itself now sells for a third less.
+In 2013, a typical Marina Bay Suites resale went for S$2,971 psf. Today, the median new-sale price is S$2,554 in the Core Central Region, S$2,716 in the Rest of Central Region and S$2,386 in the Outside Central Region (first quarter of 2025).[^8][^24] Thirteen years on, every region is still below what Marina Bay Suites sold for in 2013, and Marina Bay Suites itself now sells for a third less.
 
-::: bars Marina Bay against the regions | Today's regional medians are still below what Marina Bay Suites sold for in 2013 | The condo figures are yearly typical resale prices from URA caveats. The regional figures are median new-sale prices for 1Q 2025 (PropNex, via EdgeProp), so the two are indicative and not a like-for-like measure.[^8][^27]
+::: bars Marina Bay against the regions | Today's regional medians are still below what Marina Bay Suites sold for in 2013 | The condo figures are yearly typical resale prices from URA caveats. The regional figures are median new-sale prices for 1Q 2025 (PropNex, via EdgeProp), so the two are indicative and not a like-for-like measure.[^8][^24]
 --- Marina Bay Suites, typical price
 2013 | 2971 | S$2,971 | hl
 2026 | 1964 | S$1,964 | hl
@@ -179,7 +179,7 @@ Core Central Region | 2554 | S$2,554 | c2
 Outside Central Region | 2386 | S$2,386 | c4
 :::
 
-URA's price index for non-landed homes tells the same story. Taking the first quarter of 2009 as 100, the Core Central Region, where Marina Bay sits, stood at 162.0 in the third quarter of 2026. The Rest of Central Region stood at 226.2 and the Outside Central Region at 277.3.[^28] Early 2009 was a low point after the financial crisis, so the gaps look wider than they would from a later start. The direction is the same from any start: Marina Bay went flat while the rest of Singapore went up.
+URA's price index for non-landed homes tells the same story. Taking the first quarter of 2009 as 100, the Core Central Region, where Marina Bay sits, stood at 162.0 in the third quarter of 2026. The Rest of Central Region stood at 226.2 and the Outside Central Region at 277.3.[^25] Early 2009 was a low point after the financial crisis, so the gaps look wider than they would from a later start. The direction is the same from any start: Marina Bay went flat while the rest of Singapore went up.
 
 **Has it stabilised?** For three of the four projects, yes. Marina Bay Suites has sat between S$1,883 and S$1,964 psf every year since 2021. The Sail is up from S$1,862 in 2022 to S$2,100 in 2026, and Marina Bay Residences from S$2,120 to S$2,410.[^8] Marina One Residences has not stabilised: its typical price fell from S$2,433 in 2022 to S$1,858 in 2026.[^8]
 
@@ -216,6 +216,7 @@ Our view going in was that the older record should not be taken as an example. T
 
 **Different this time**
 
+- **The prices have already corrected.** The older Marina Bay condos now trade at S$1,887 to S$2,410 psf.[^8] The top of that range, Marina Bay Residences at S$2,410, is about the same as the Outside Central Region's median new-sale price of S$2,386, and the rest are below it.[^24] For one named example, new homes at Lentor Gardens Residences in the OCR start from S$2,326 psf.[^20] Older condos and new launches are not like-for-like, but the 2013 premium over the rest of Singapore is gone.
 - **Who bought.** 83% of the launch weekend buyers were Singaporeans.[^4] The older projects were sold when foreign buyers faced no ABSD at all (The Sail, Marina Bay Residences) or 15% (Marina One). There are no foreign buyers here to lose.
 - **Land is cheaper.** The site next door was bought 11% below this one in 2026, so its homes can be priced lower. That does not favour a buyer here.[^5]
 
@@ -257,52 +258,53 @@ Our usual test is to ask what an older condo would cost if it were rebuilt on to
 
 It is a ceiling, not a valuation. It assumes the next builder spends what Kingsford did, and a leaner builder would land lower.
 
-::: range One Marina Gardens price, psf | The cheapest homes are at our walk-away price. Nearly everything else is above it | Lowest and highest are the cheapest and dearest available units on the stock list as at 25 Dec 2026. The average is the launch average of 12 to 13 April 2025.[^2][^4]
+::: range One Marina Gardens price, psf | Nearly every home is under our walk-away price. Only the dearest few are above it | Lowest and highest are the cheapest and dearest available units on the stock list as at 25 Dec 2026. The average is the launch average of 12 to 13 April 2025.[^2][^4]
 scale | 2600 | 3300
 low | 2781 | Lowest listed now
 avg | 2953 | Launch average, Apr 2025
 high | 3134 | Highest listed now
-walk | 2800 | Walk-away price
+walk | 3100 | Walk-away price
 :::
 
-::: key Our walk-away price: S$2,800 psf
-Above S$2,800 psf, a home here costs more than building it today on next door's land. That is where we would walk away.
-- **Below S$2,800:** the 3-bedroom premium and 3-bedroom homes at the bottom of their ranges (from S$2,781 and S$2,792).
-- **Above S$2,800:** the dual-key from S$2,802, every 2-bedroom (from S$2,828) and every 4-bedroom (from S$2,898).
+::: key Our walk-away price: S$3,100 psf
+I would stop above about S$3,100 psf. This is a judgement, not a calculation. It rests on what buyers pay for similar traits at better addresses, with a discount for what this address lacks today.
+- **Below S$3,100:** almost every home on the list, from the cheapest at S$2,781.
+- **Above S$3,100:** only the dearest homes of three types: the top of the 2-bedroom range (to S$3,120), the 3-bedroom premium (to S$3,124) and the 4-bedroom (to S$3,134).
 ~ Our estimate. Floor and stack will move the psf unit by unit.
 :::
 
-In plain terms: at today's prices, only the cheapest units in two of the 3-bedroom types sit under our line. A home that does not pass it can still be right for you, for the view or the address. It would be a price you pay for those, and not a bargain.
+In plain terms: at today's prices, nearly everything on the list passes our test on price. That does not make each home a bargain. A home still needs the floor, the stack and the view to be right, and the line moves with the risks below.
 
-### Why S$2,800 and not higher?
+### How I got to S$3,100
 
-A fair challenge is that S$2,800 psf looks low for a postcard address in the centre. We set it three ways, and they land within about S$90 of each other:
+The land-cost test above puts a ceiling of about S$2,800 on a building like this one. I do not use it for the walk-away price, because it prices the building and ignores the address. The walk-away price is a judgement from what comparable launches ask:
 
-| Test | Result, psf |
-|---|---|
-| This project's own land, S$1,402, plus a standard S$1,400 build and margin | about S$2,802 |
-| The same building on next door's land (above) | about S$2,794 |
-| A typical Marina Bay Residences resale, adjusted for floor area and lease | about S$2,714 |
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| One Marina Gardens | D1 | 99 years | S$2,781 | 74.3% of 937 | Apr 2029 |
+| W Residences Marina View | D1 | 99 years | S$2,900 | 2.2% of 683 | Q1 2029 |
+| Dunearn House | D11 | 99 years | S$2,918 | 72.1% of 380 | Dec 2030 |
+| Zyon Grand | D3 | 99 years | S$3,065 | 90.9% of 706 | Sep 2032 |
+| River Modern | D9 | 99 years | S$3,374 | 95.4% of 455 | Q2 2030 |
+| River Green | D9 | 99 years | S$3,412 | 95.2% of 524 | Q1 2029 |
+| UPPERHOUSE at Orchard Boulevard | D10 | 99 years | S$3,314 | 83.1% of 301 | Q2 2028 |
 
-Then we checked it against the closest new launch at a similar land cost, W Residences Marina View in District 1. Its land cost S$1,379 psf ppr in 2021, a little below this project's. Its cheapest listed home is S$2,900 psf, its first phase started from S$3,230 psf, and only about 18 of 683 homes had sold as at 24 December 2026.[^23] One Marina Gardens' cheapest, at S$2,781, is 4% lower.
+Lowest listed prices as at 3 December 2026, from our [price guide](/articles/new-launch-prices/).[^20] A lowest listed price is the cheapest unit, so each project's average sits above it.
 
-So tj's point is partly right: this is cheaper than the other new address in the area. It is also not a discount to the market, and the evidence does not push us higher:
+River Valley's two launches list from S$3,374 and S$3,412 and are about 95% sold. River Valley is an established address with running stations nearby, and One Marina Gardens has no school and no running station yet. I take about 8% to 9% off the River Valley starting prices for that, which gives S$3,100. It is also above the District 1 launch average of S$2,982,[^22] which I think a waterfront address facing Gardens by the Bay can justify. The launch average of S$2,953 has already sold 75% of this project, so buyers have accepted prices near it.
 
-- **It is priced at the District 1 average, not below it.** The launch average of S$2,953 compares with S$2,982 for District 1 launches.[^22]
-- **A higher price is not being paid.** The higher-priced neighbour has sold about 3%, and this project sold 75% at its lower price.[^2][^23]
-- **Next door will be cheaper to build.** The land is 11% lower, and those homes are in the same market as yours.[^5]
-- **The buyers who can pay up are locals.** Foreigners pay 60% ABSD, so a future owner here sells to Singaporeans and permanent residents.
+**What pulls the line down**
+- The 390 homes next door were bought on land 11% cheaper (S$1,243 against S$1,402). Those homes will be priced to the same market as yours.[^5]
+- A buyer who resells here sells to a Singaporean or a permanent resident, because foreigners pay 60% ABSD.
+- At S$3,100 you pay about 11% more than the S$2,794 the same building would cost on next door's land.
 
-**Against District 15.** District 15 is the other RCR address with the sea nearby, and it has more waterfront launches than the CBD. The closest like-for-like is the 99-year Tanjong Rhu Road site, bought by CDL and Woh Hup in February 2026 at S$1,455 psf ppr after five bids, 4% above this project's land.[^24] On our method that is S$1,455 plus S$1,400, or **S$2,855 psf**, within 2% of our line. Grand Dunman, also 99 years, launched in July 2023 at about S$2,500 psf.[^25] Meyer Blue, a freehold waterfront project, launched in October 2024 at S$3,260 psf, which is about S$3,130 for a 99-year lease on our adjustment.[^26]
+**What pushes it up**
+- A confirmed opening date for Marina South MRT, or a school planned in the precinct, would make me move it higher.
 
-The District 15 projects also have primary schools and running stations nearby, and One Marina Gardens does not yet. So a District 15 yardstick gives S$2,855 for the same land cost, S$55 above S$2,800 and within 2%. That is a small gap for a project without a school or a running station, and we keep S$2,800.
-
-What would move the line: a confirmed opening date for Marina South MRT or a school in the precinct would make us revisit it upwards, and a launch next door below S$2,794 would pull it down. Until then we keep S$2,800.
-
-::: key What S$2,800 psf means for a 721 sq ft 2-bedroom
-At S$2,800 psf, a 721 sq ft home costs about **S$2.02 million**.
-- **Down payment, 25%:** about S$505,000, of which at least 5%, about S$101,000, must be cash. Stamp duty and legal fees come on top.
-- **Loan, 75%:** about S$1.51 million. At the 4% interest rate the banks test against, over 30 years, that needs household income of about S$13,100 a month under the 55% total debt servicing limit, with no other loans.
+::: key What S$3,100 psf means for a 721 sq ft 2-bedroom
+At S$3,100 psf, a 721 sq ft home costs about **S$2.24 million**.
+- **Down payment, 25%:** about S$559,000, of which at least 5%, about S$112,000, must be cash. Stamp duty and legal fees come on top.
+- **Loan, 75%:** about S$1.68 million. At the 4% interest rate the banks test against, over 30 years, that needs household income of about S$14,600 a month under the 55% total debt servicing limit, with no other loans.
 ~ Our arithmetic on the standard 75% loan-to-value limit for a first housing loan. Your own loan, CPF and stamp duty depend on your situation.
 :::
 
@@ -322,18 +324,19 @@ The cheapest 2-bedroom here is S$1.88 million. The same S$1.88 million buys this
 
 Launch averages are what the projects reached on their launch weekends, and prices have moved since. Our estimates are not developer pricing. The layouts are our estimates from unit sizes.
 
-The other way is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,700 to S$2,800 psf, as at 3 December 2026, from our [price guide](/articles/new-launch-prices/):[^20]
+The other way is to fix the psf and compare the address. These are the lowest listed prices per sq ft at nearby and similar launches around S$2,900 to S$3,400 psf, as at 3 December 2026, from our [price guide](/articles/new-launch-prices/):[^20]
 
 | Project | District | Tenure | Lowest listed psf | Sold | Completion |
 |---|---|---|---|---|---|
-| Vela Bay | D16 | 99 years | S$2,721 | 77.3% of 515 | Q4 2029 |
-| Union Square Residences | D1 | 99 years | S$2,739 | 80.9% of 366 | Mar 2031 |
-| The Collective at One Sophia | D9 | 99 years | S$2,766 | 27.3% of 367 | Dec 2029 |
-| Promenade Peak | D3 | 99 years | S$2,775 | 75.7% of 596 | Feb 2031 |
 | One Marina Gardens | D1 | 99 years | S$2,781 | 74.3% of 937 | Apr 2029 |
-| Nava Grove | D21 | 99 years | S$2,792 | 99.8% of 552 | Nov 2028 |
+| W Residences Marina View | D1 | 99 years | S$2,900 | 2.2% of 683 | Q1 2029 |
+| Dunearn House | D11 | 99 years | S$2,918 | 72.1% of 380 | Dec 2030 |
+| Zyon Grand | D3 | 99 years | S$3,065 | 90.9% of 706 | Sep 2032 |
+| UPPERHOUSE at Orchard Boulevard | D10 | 99 years | S$3,314 | 83.1% of 301 | Q2 2028 |
+| River Modern | D9 | 99 years | S$3,374 | 95.4% of 455 | Q2 2030 |
+| River Green | D9 | 99 years | S$3,412 | 95.2% of 524 | Q1 2029 |
 
-A lowest listed price is the cheapest unit, so a project's average sits above it. At this psf, One Marina Gardens completes two years before Union Square Residences and Promenade Peak, the two other launches near this price that are mostly sold.
+A lowest listed price is the cheapest unit, so a project's average sits above it. One Marina Gardens is the cheapest of these at its starting price, and completes in April 2029 at the latest.
 
 ## A station with no trains, and a school 2.6km away
 
@@ -368,7 +371,7 @@ A lowest listed price is the cheapest unit, so a project's average sits above it
 **Consider carefully if** you want a primary school within 1km, a station that runs today, shops and food within a short walk, or a 1-bedroom (sold out). A finished Marina Bay Residences home is ready now, and its typical resale price is S$543 psf below One Marina Gardens' launch average.
 
 ::: warn Check these before you commit
-- The current price list and stock, against the S$2,800 psf walk-away price above
+- The current price list and stock, against the S$3,100 psf walk-away price above
 - Which way the unit faces, and what the 390-home site next door will look like from it
 - The latest news on the Marina South MRT opening date
 - The vacant possession date, and how it fits the sale of your current home
@@ -388,9 +391,9 @@ A lowest listed price is the cheapest unit, so a project's average sits above it
 - **The older neighbours.** 65 of the last 67 sellers at Marina One Residences lost money, and the project is 1.1km away.[^8]
 - **No school, and a station with no date.** The nearest primary school is 2.6km away. Marina South MRT is built, and we expect it to open before you complete, but nobody has said when.[^14][^16]
 - **Land next door was 11% cheaper.** The next developer can price lower, and the site next door will be in the same market as you.[^5]
-- **The price.** Almost every home available is above our walk-away price of S$2,800 psf.[^2]
+- **The price.** The cheapest homes are well under my walk-away price of S$3,100 psf, but the next-door land was 11% cheaper and the buyers who resell here are local.[^2][^5]
 
-My view: the older record is a warning about price, and not about the address. The Sail's owners did well when they bought early, and Marina One's owners did badly when they bought high. At S$2,953 psf, One Marina Gardens is priced as if the area has already arrived, and Marina South has not yet. If you want the postcard and can wait, up to S$2,800 psf we think the price holds up. Above it, we would stop.
+My view: the older record is a warning about price, and not about the address. The Sail's owners did well when they bought early, and Marina One's owners did badly when they bought high. At S$2,953 psf, One Marina Gardens is priced as if the area has already arrived, and Marina South has not yet. If you want the postcard and can wait, I think the price holds up to about S$3,100 psf. Above it, I would stop.
 
 If it helps, I can prepare a side-by-side of a specific unit against Marina Bay Residences' recent sales, using the current price list.
 
@@ -419,8 +422,5 @@ If it helps, I can prepare a side-by-side of a specific unit against Marina Bay 
 21. URA, [Master Plan 2025, Central Area: Enhancing City Neighbourhoods](https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/regional-plans/central-area/enhancing-city-neighbourhoods/), as viewed on 25 December 2026. Marina South: 45 hectares, more than 10,000 new homes, MRT and daily needs within a 10-minute walk; One Marina Gardens is the first development; underground link and elevated bridge to Gardens by the Bay.
 22. EdgeProp, ["The transformation of Marina South begins with One Marina Gardens"](https://www.edgeprop.sg/property-news/transformation-marina-south-begins-one-marina-gardens) (29 October 2025). Marina South as a 10-minute neighbourhood; Berlayar Residences in the October 2025 BTO exercise; District 1 average new sale price S$2,982 psf against S$2,953 psf at One Marina Gardens.
 23. PropertyNet, ["W Residences Marina View"](https://propertynet.sg/new-launch-condos/w-residences-marina-view/), as at 24 December 2026: land S$1,379 psf ppr (sole bid, September 2021), 99 years from 27 December 2021, 683 homes, public launch 25 October 2025, first phase from S$3,230 psf, current lowest S$2,900 psf, about 18 sold.
-24. ReviewHomes, ["Tanjong Rhu Road GLS review"](https://reviewhomes.sg/reviews/tanjong-rhu-road-gls-review): 99-year site, CDL and Woh Hup, S$1,455 psf ppr, five bids, tender closed 5 February 2026. We use the land price only.
-25. EdgeProp, ["SingHaiyi sells 550 units at Grand Dunman on launch weekend"](https://www.edgeprop.sg/property-news/singhaiyi-sells-550-units-grand-dunman-best-selling-project-25-years) (16 July 2023): 550 of 1,008 homes sold at about S$2,500 psf, 99-year leasehold.
-26. UOL Group, ["Successful private launch of MEYER BLUE on 5 October 2024"](https://www.uol.com.sg/news/successful-private-launch-of-meyer-blue-on-5-october-2024/): 114 of 226 homes sold on day one at S$3,260 psf, a freehold waterfront development. The 99-year equivalent applies the 96% leasehold factor from the SLA table in source 13.
-27. EdgeProp, ["With prices converging, is it time to buy into the Core Central Region?"](https://www.edgeprop.sg/property-news/prices-converging-it-time-buy-core-central-region) (7 March 2025), with PropNex Research and URA Realis figures. Median new-sale prices, 1Q2025 (to 23 February): Core Central Region S$2,554 psf, Rest of Central Region S$2,716 psf, Outside Central Region S$2,386 psf. The Core Central Region figure is pulled down by discounted sales at one project.
-28. PropKaki, ["Singapore CCR vs RCR vs OCR tracker"](https://propkaki.sg/market/segments), URA non-landed price indices for Q3 2026, base 100 = Q1 2009: Core Central Region 162.0, Rest of Central Region 226.2, Outside Central Region 277.3.
+24. EdgeProp, ["With prices converging, is it time to buy into the Core Central Region?"](https://www.edgeprop.sg/property-news/prices-converging-it-time-buy-core-central-region) (7 March 2025), with PropNex Research and URA Realis figures. Median new-sale prices, 1Q2025 (to 23 February): Core Central Region S$2,554 psf, Rest of Central Region S$2,716 psf, Outside Central Region S$2,386 psf. The Core Central Region figure is pulled down by discounted sales at one project.
+25. PropKaki, ["Singapore CCR vs RCR vs OCR tracker"](https://propkaki.sg/market/segments), URA non-landed price indices for Q3 2026, base 100 = Q1 2009: Core Central Region 162.0, Rest of Central Region 226.2, Outside Central Region 277.3.
