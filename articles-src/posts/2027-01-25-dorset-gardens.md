@@ -188,18 +188,18 @@ At our S$2,925 psf estimate, a 950 sq ft 3-bedroom at Dorset Gardens costs about
 
 Launch averages are what the projects reached in their launch weekends. Prices have moved since, and our estimates are not developer pricing.
 
-The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,775 to S$3,075 psf, as at 2 November 2026, from our [new launch price guide](/articles/new-launch-prices/):[^13]
+The other way to look at it is to fix the psf and compare the address. These are the lowest listed prices per sq ft at projects near S$2,775 to S$3,075 psf, as at 3 December 2026, from our [new launch price guide](/articles/new-launch-prices/):[^13]
 
 | Project | District | Tenure | Lowest listed psf | Sold | Completion |
 |---|---|---|---|---|---|
 | Nava Grove | D21 | 99 years | S$2,792 | 99.8% of 552 | Nov 2028 |
-| The Orie | D12 | 99 years | S$2,838 | 95.8% of 777 | Q2 2028 |
-| Amberwood at Holland | D10 | 99 years | S$2,881 | 14.6% of 212 | Q2 2030 |
-| Dunearn House | D11 | 99 years | S$2,918 | 71.1% of 380 | Dec 2030 (expected vacant possession)[^15] |
-| Penrith | D3 | 99 years | S$2,928 | 99.1% of 462 | Apr 2031 |
-| Meyer Blue | D15 | Freehold | S$2,983 | 78.8% of 226 | Dec 2028 |
+| Amberwood at Holland | D10 | 99 years | S$2,891 | 17.0% of 212 | Q2 2030 |
+| Dunearn House | D11 | 99 years | S$2,918 | 72.1% of 380 | Dec 2030 (expected vacant possession)[^15] |
+| Penrith | D3 | 99 years | S$2,919 | 99.8% of 462 | Apr 2031 |
+| Meyer Blue | D15 | Freehold | S$2,983 | 81.9% of 226 | Dec 2028 |
+| Newport Residences | D2 | Freehold | S$3,053 | 83.7% of 246 | Q1 2029 |
 
-A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D15, a Bukit Timah address in D11, or a newer address in D12 or D21. What Dorset Gardens offers instead is Farrer Park MRT about 250m from the centre of the site.
+A lowest listed price is the cheapest unit, so a project's average sits above it. For the same psf you can get a freehold home in D2 or D15, a Bukit Timah address in D11, or a home that completes earlier in D21. What Dorset Gardens offers instead is Farrer Park MRT about 250m from the centre of the site.
 
 ## What you are actually paying for
 
@@ -259,6 +259,6 @@ If it helps, I can prepare a side-by-side of the unit type you are considering, 
 10. 99.co, Dorset Gardens project page: [99.co](https://www.99.co/singapore/condos-apartments/dorset-gardens). Listing details.
 11. OpenStreetMap (© OpenStreetMap contributors, ODbL): site and station locations.
 12. Developer's preliminary project information (27 Nov 2026; subject to change). Units, blocks, TOP, architect and builder, target preview, 2026 Central Region land prices and Thomson Reserve sales.
-13. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
+13. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 3 December 2026.
 14. EdgeProp, "Hudson Place Residences sells over 61% of units at average $2,458 psf on launch weekend" (May 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/hudson-place-residences-sells-over-61-units-average-2458-psf-launch-weekend). 201 of 327 homes sold on 16 and 17 May 2026 at S$2,458 psf.
 15. Dunearn House e-brochure, legal notes: 99-year leasehold from 30 September 2025; expected date of vacant possession 31 December 2030. Developer's brochure; subject to change.
