@@ -6,7 +6,7 @@ BG="img/buy-condo-bg.jpg"  # optional photo of a residential area; darkened unde
 if os.path.exists(BG):
     ph=Image.open(BG).convert("RGB"); r=max(W*S/ph.width,H*S/ph.height); ph=ph.resize((int(ph.width*r),int(ph.height*r)),Image.LANCZOS)
     ph=ph.crop(((ph.width-W*S)//2,(ph.height-H*S)//2,(ph.width-W*S)//2+W*S,(ph.height-H*S)//2+H*S))
-    im=Image.blend(ph,Image.new("RGB",im.size,"#2a1a1d"),0.72)
+    im=Image.blend(ph,Image.new("RGB",im.size,"#2a1a1d"),0.78)
 d=ImageDraw.Draw(im)
 F=lambda n,w="Bold":ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf",n*S)
 d.text((90*S,95*S),"BUY THE CONDO FIRST?",font=F(30),fill="#FFA2B6")
@@ -23,5 +23,5 @@ for x,a,b,c in pts:
     d.ellipse([(x-14)*S,(y-14)*S,(x+14)*S,(y+14)*S],fill=c)
     d.text((x*S,(y-90)*S),a,font=F(34),fill="#ffffff",anchor="ls" if x<1400 else "rs")
     d.text((x*S,(y+34)*S),b,font=F(26,"Medium"),fill="#e9cfd3",anchor="la" if x<1400 else "ra")
-d.text((90*S,820*S),"Illustration for a Singapore Citizen couple. TOP date assumed.",font=F(22,"Medium"),fill="#a88a90")
+d.text((90*S,820*S),"Illustration for a Singapore Citizen couple. TOP date assumed. Photo: Orderinchaos, CC BY-SA 4.0",font=F(22,"Medium"),fill="#a88a90")
 im=im.resize((W,H),Image.LANCZOS); im.save("img/buy-condo-before-selling-hdb-cover.jpg",quality=86)

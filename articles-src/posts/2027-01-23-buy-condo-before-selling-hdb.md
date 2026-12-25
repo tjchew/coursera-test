@@ -9,8 +9,8 @@ description: "A married couple can buy a condo, new or resale, while still ownin
 seo_description: "Can you buy a condo before selling your HDB? ABSD is 20% for a Singapore Citizen couple, refunded if the HDB is sold within 6 months. For a new launch, the clock starts at TOP."
 keywords: buy condo before selling HDB, ABSD refund, ABSD second property, sell HDB first or buy condo first, ABSD new launch TOP, HDB upgrader ABSD, ABSD remission married couple, resale condo ABSD
 cover: img/buy-condo-before-selling-hdb-cover.jpg
-cover_alt: Graphic showing S$400,000 ABSD on a S$2m condo and a timeline from booking in March 2027 to TOP and the six-month HDB sale deadline
-cover_credit: "Graphic: TJ Chew. Illustration only; TOP date assumed."
+cover_alt: Night view of HDB blocks and condos in Toa Payoh, with a graphic showing S$400,000 ABSD on a S$2m condo and a timeline from booking to TOP and the six-month HDB sale deadline
+cover_credit: "Photo: Orderinchaos, [Toa Payoh view over residential 1](https://commons.wikimedia.org/wiki/File:Toa_Payoh_view_over_residential_1.jpg), via Wikimedia Commons, CC BY-SA 4.0. Graphic overlay: TJ Chew. TOP date assumed."
 status: draft
 ---
 
