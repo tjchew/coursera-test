@@ -11,7 +11,7 @@ keywords: Wynwood Grand, Wynwood Grand EC, Woodlands Drive 17 EC, Woodlands Sout
 cover: img/wynwood-grand-cover.jpg
 cover_alt: Artist's impression of Wynwood Grand's eight-storey blocks around a long pool at dusk
 cover_credit: "Artist's impression: City Developments Limited."
-updated: 2026-12-13
+updated: 2026-12-24
 status: published
 ---
 
@@ -202,6 +202,31 @@ The lease explains very little of the gap. What remains, about S$415 to S$465 ps
 
 Bellewoods reaches full privatisation in about March 2027, and a resale EC does not come with the income ceiling.[^25] For a buyer who wants the old EC terms on a new home, though, Wynwood Grand is the option that still has them.
 
+## What else does the same money buy?
+
+At our S$1,885 psf estimate, an 829 sq ft 3-bedroom Deluxe at Wynwood Grand costs about **S$1.56 million**. ECs are for a different buyer from private condos, so we compare them with other ECs. The same S$1.56 million buys this much elsewhere:
+
+| Project | Price, psf | What S$1.56 million buys |
+|---|---|---|
+| Novo Place (launch average) | S$1,654[^15] | about 945 sq ft |
+| Otto Place (launch average) | S$1,700[^14] | about 920 sq ft |
+| Coastal Cabana (launch average) | S$1,734[^19] | about 900 sq ft |
+| Aurelle of Tampines (launch average) | S$1,766[^18] | about 885 sq ft |
+| [Solano Grand](/articles/solano-grand/) (our estimate) | S$1,855 | about 840 sq ft |
+| Rivelle Tampines (launch average) | S$1,893[^12] | about 825 sq ft |
+| Bellewoods (resale, 2017) | S$1,339 as transacted, S$1,445 after harmonisation and lease top-up[^13][^25][^26] | about 1,165 sq ft as transacted, about 1,080 sq ft like for like |
+
+Launch averages are what the ECs reached in their launch weekends. Our estimates are not developer pricing.
+
+Fixing the psf instead, these are the ECs the price guide shows with units left, with their lowest listed price per sq ft as at 2 November 2026:[^32]
+
+| Project | District | Tenure | Lowest listed psf | Sold | Completion |
+|---|---|---|---|---|---|
+| Coastal Cabana | D17 | 99 years | S$1,717 | 85.0% of 748 | Mar 2029 |
+| North Gaia | D27 | 99 years | S$1,579 | last few units | Completed |
+
+CDL's own starting price for Wynwood Grand, S$1,783 psf for the cheapest 3-bedroom, sits above both and below Rivelle's launch average.[^31] A lowest listed price is the cheapest unit, so a project's average sits above it. The guide shows only two ECs with units left, so the next rung up is private. Its cheapest launches list from about S$2,000 psf, but a private home has no income ceiling and no MOP, so we do not treat it as a like-for-like swap. See the [price guide](/articles/new-launch-prices/) for the full list.
+
 ## Deferred payment: a window for upgraders that is closing
 
 This is the part I would highlight to any HDB upgrader. Under the deferred payment scheme, you pay 20% upfront and the 80% balance only at TOP, usually for a 2% to 3% premium.[^9] CDL is offering it at Wynwood Grand.[^27]
@@ -349,3 +374,4 @@ If it helps, I can work out your maximum loan and cash requirement for the unit 
 29. CDL, Wynwood Grand location map (Dec 2026), base map from OneMap.
 30. HDB, tender results for Woodlands Drive 17 (Aug 2025), and "EC sites sold" (26 Sep 2025): [hdb.gov.sg](https://www.hdb.gov.sg/-/media/doc/PLG/EC-Sites-Sold-26-Sep-2025.pdf). All five bids and psf ppr; winning tenderer CDL Divine Pte Ltd, S$360,899,000.
 31. EdgeProp, "Wynwood Grand: Woodlands' first EC in a decade opens e-applications on Dec 11 from $1,783 psf" (9 Dec 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/wynwood-grand-woodlands-first-ec-decade-opens-e-applications-dec-11-1783-psf). Starting prices by unit type; Clovelle of Woodlands, 570 units, expected 2Q2027.
+32. TJ Chew, new launch price guide: [newlaunch.rsvp](/articles/new-launch-prices/). Lowest listed price per sq ft, units sold and completion, as at 2 November 2026.
