@@ -578,6 +578,9 @@ function topNav(onIndex) {
   return `<nav class="top-links" aria-label="Page"><a class="art-nav" href="/articles/"${current}>Articles</a> <a class="hide-sm" href="/#start">Start here</a> <a class="hide-sm" href="/#reviews">Reviews</a> <details class="soc" id="soc"> <summary aria-label="Social media links">Socials <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary> <div class="soc-menu"> <a href="https://instagram.com/asktjchew" target="_blank" rel="noopener"><span class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></span>Instagram<small>@asktjchew</small></a> <a href="https://tiktok.com/@asktjchew" target="_blank" rel="noopener"><span class="ic tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-3.1v12.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6 6 0 1 0 5.1 5.9V9.1a7.4 7.4 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4Z"></path></svg></span>TikTok<small>@asktjchew</small></a> <a href="https://facebook.com/asktjchew" target="_blank" rel="noopener"><span class="ic fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"></path></svg></span>Facebook<small>asktjchew</small></a> <a href="https://linkedin.com/in/tj-chew" target="_blank" rel="noopener"><span class="ic li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.8H3.6V20h3.3V8.8ZM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13.6c0-3-.6-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8h-.1V8.8H9.8V20h3.3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.6 1.8 3V20h3.4v-6.4Z"></path></svg></span>LinkedIn<small>tj-chew</small></a> </div> </details> <a class="wa-link" href="https://wa.me/6591805759" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.4Z"></path></svg><b>WhatsApp me</b></a> </nav>`;
 }
 
+const ANALYTICS = `<script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(localStorage.getItem("nl_notrack"))return}catch(e){}if(location.hostname!=="newlaunch.rsvp")return;var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "63c74e55ab7e44b38b3764dfec3eb5de"}');document.head.appendChild(s)})()</script>`;
+// Cloudflare Web Analytics (cookie-free, no personal data). Worker-served pages are not auto-injected, so we add it here.
+// Visiting any page with ?notrack=1 sets a flag in that browser so tj's own visits are not counted (?notrack=0 undoes it).
 function shell({ title, description, url, ogType = "website", body, robots, jsonld, ogImage, extraHead = "" }) {
   const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
@@ -600,6 +603,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ORIGIN_NOINDEX ? `<met
 <meta name="theme-color" content="#e9e6e0">
 ${extraHead}
 ${FONTS}
+${ANALYTICS}
 <style>${CSS}</style>
 ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>\n`).join("")}</head>
 <body>
@@ -822,7 +826,13 @@ function feed(posts) {
   }) }, null, 1);
 }
 // ---------- run ----------
-const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => ({ file: f, ...parseFile(readFileSync(join(SRC, f), "utf8"), f) }));
+const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => {
+  const raw = readFileSync(join(SRC, f), "utf8");
+  // Fail the build if a merge left conflict markers in a source file, so they can never go live.
+  const bad = raw.split("\n").findIndex(l => /^(<{7}( |$)|={7}$|>{7}( |$))/.test(l));
+  if (bad >= 0) { console.error(`Merge conflict marker in articles-src/posts/${f} line ${bad + 1}. Resolve it before building.`); process.exit(1); }
+  return { file: f, ...parseFile(raw, f) };
+});
 const pv = process.argv.indexOf("--preview");
 if (pv > -1) {
   const slug = process.argv[pv + 1]; const p = posts.find(p => p.meta.slug === slug);
