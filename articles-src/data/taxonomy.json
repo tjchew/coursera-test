@@ -7,5 +7,6 @@
   "wynwood-grand-launch-prices": { "topic": "ec", "region": "OCR" },
   "chencharu-central-residences": { "topic": "new-launch", "region": "OCR" },
   "new-launch-premium": { "topic": "market" },
-  "sell-or-hold-2020-2022-launch-condo": { "topic": "resale" }
+  "sell-or-hold-2020-2022-launch-condo": { "topic": "resale" },
+  "lentor-gardens-residences": { "topic": "new-launch", "region": "OCR" }
 }
