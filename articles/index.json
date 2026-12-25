@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-17T08:51:01.146Z",
+ "updated": "2026-12-24T23:56:36.027Z",
  "posts": [
+  {
+   "title": "Lentor Gardens Residences: the 3-bedders are nearly gone. What would make a 2-bedder worth it?",
+   "description": "Lentor Gardens Residences has 158 of its 499 homes left, and 100 of them are one type: the 732 sq ft 2-bedroom with a study. Here is what it costs against a completed Lentor Modern, and the price where we would stop.",
+   "category": "New launch",
+   "date": "2026-12-25",
+   "dateLabel": "25 December 2026",
+   "url": "/articles/lentor-gardens-residences/",
+   "cover": "/articles/img/lentor-gardens-residences-cover.jpg",
+   "readMins": 19
+  },
+  {
+   "title": "Seven new launches by March 2027, and the early birds see the fewest price lists",
+   "description": "Seven projects and about 3,900 homes go on sale between January and March 2027. Every early booking day comes before a rival's price list. Here are the dates, the land costs, our price estimates, and which launch to look at first.",
+   "category": "New launch",
+   "date": "2026-12-21",
+   "dateLabel": "21 December 2026",
+   "url": "/articles/upcoming-new-launches-2027/",
+   "cover": "/articles/img/new-launches-2027-cover.jpg",
+   "readMins": 14
+  },
   {
    "title": "4,760 more homes, and no discount in sight: what the 2027 land sales mean for 2028 condo prices",
    "description": "The government is selling about 50% more land than it did in 2021 to 2023. Developers keep paying more for it anyway. Here is when the ten 1H2027 sites are likely to reach buyers, and what we estimate they will cost.",
@@ -19,7 +39,7 @@
    "dateLabel": "14 December 2026",
    "url": "/articles/solano-grand/",
    "cover": "/articles/img/solano-grand-cover.jpg",
-   "readMins": 21
+   "readMins": 23
   },
   {
    "title": "Wynwood Grand starts at S$1,783 psf. Here is what 'starts at' leaves out",
@@ -49,7 +69,7 @@
    "dateLabel": "7 December 2026",
    "url": "/articles/chencharu-central-residences/",
    "cover": "/articles/img/chencharu-cover.jpg",
-   "readMins": 16
+   "readMins": 18
   },
   {
    "title": "Wynwood Grand: one of the last ECs with a 5-year MOP, and it knows it",
@@ -59,17 +79,17 @@
    "dateLabel": "3 December 2026",
    "url": "/articles/wynwood-grand/",
    "cover": "/articles/img/wynwood-grand-cover.jpg",
-   "readMins": 23
+   "readMins": 25
   },
   {
-   "title": "What a new condo costs right now: the new launch price guide, November 2026",
+   "title": "What a new condo costs right now: the new launch price guide, December 2026",
    "description": "Every new launch still selling, on one page: the cheapest unit left, its psf, how much is sold and when it completes. CCR, RCR, OCR and ECs. Updated every month.",
    "category": "Market",
    "date": "2026-12-02",
    "dateLabel": "2 December 2026",
    "url": "/articles/new-launch-prices/",
-   "cover": "/articles/img/new-launch-prices-2026-11.jpg",
-   "readMins": 8
+   "cover": "/articles/img/new-launch-prices-2026-12.jpg",
+   "readMins": 9
   },
   {
    "title": "One Chuan Grove: the developers came back for seconds. Should you?",
@@ -79,7 +99,7 @@
    "dateLabel": "30 November 2026",
    "url": "/articles/one-chuan-grove/",
    "cover": "/articles/img/one-chuan-grove-cover.jpg",
-   "readMins": 13
+   "readMins": 15
   }
  ]
 }

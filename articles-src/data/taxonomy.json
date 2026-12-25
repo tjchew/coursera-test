@@ -28,5 +28,9 @@
   },
   "q4-2026-private-home-prices": {
     "topic": "market"
+  },
+  "lentor-gardens-residences": {
+    "topic": "new-launch",
+    "region": "OCR"
   }
 }
