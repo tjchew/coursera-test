@@ -421,7 +421,7 @@ function scoreBlock(note, rows) {
   }
   const total = crit.reduce((a, c) => a + c.n, 0), max = crit.length * 5;
   const row = c => `<li class="sc-row"><div class="sc-h"><span class="sc-l">${inline(c.label)}</span><span class="sc-pips" role="img" aria-label="${c.n} out of 5">${[1, 2, 3, 4, 5].map(k => `<i${k <= c.n ? ' class="on"' : ""}></i>`).join("")}</span><b class="sc-n">${c.n}</b></div><p class="sc-why">${inline(c.why)}</p>${c.change ? `<p class="sc-if">${inline(c.change)}</p>` : ""}</li>`;
-  return `<section class="score" aria-label="TJ's scorecard"><div class="sc-top"><div><p class="eyebrow">TJ's scorecard</p>${note ? `<p class="sc-note">${inline(note)}</p>` : ""}</div><p class="sc-total"><b>${total}</b><span>/${max}</span></p></div>
+  return `<section class="score" aria-label="TJ's scorecard"><div class="sc-top"><div><p class="eyebrow">TJ's scorecard</p>${note ? `<p class="sc-note">${inline(note)}</p>` : ""}</div><p class="sc-total"><b>${total}</b><span>/${max}</span><em class="sc-pct" aria-label="${Math.round(total / max * 100)} percent">(${Math.round(total / max * 100)}%)</em></p></div>
 <ul class="sc-list">${crit.map(row).join("")}</ul>${verdict.length ? `<div class="sc-verdict">${verdict.map(v => `<p class="${v.good ? "sc-good" : "sc-pause"}"><b>${inline(v.label)}</b>${inline(v.text || "")}</p>`).join("")}</div>` : ""}
 <details class="sc-how"><summary>How the scores work</summary><ul>${SCORE_RUBRIC.map(([k, d]) => `<li><b>${esc(k)}.</b> ${esc(d)}</li>`).join("")}</ul><p>Every article uses the same thresholds. Scores before the price list are provisional and use my estimate; I re-score when prices are out.</p></details></section>`;
 }
@@ -624,7 +624,7 @@ a.card[hidden]{display:none}
 .score{position:relative;overflow:hidden;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px 18px 8px;margin:26px 0}.score:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--sunset)}
 .sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .sc-note{font-size:13px!important;color:var(--muted);margin:2px 0 0!important;line-height:1.4}
-.sc-total{margin:0!important;font-family:var(--head);line-height:1;white-space:nowrap}.sc-total b{font-size:40px;font-weight:800;letter-spacing:-.02em;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}.sc-total span{font-size:18px;font-weight:800;color:var(--muted)}
+.sc-total{margin:0!important;font-family:var(--head);line-height:1;white-space:nowrap}.sc-pct{font-style:normal;font-weight:700;font-size:17px;margin-left:8px;color:var(--ink-2);font-family:var(--body);letter-spacing:0}.sc-total b{font-size:40px;font-weight:800;letter-spacing:-.02em;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}.sc-total span{font-size:18px;font-weight:800;color:var(--muted)}
 .sc-list{list-style:none;margin:0!important;padding:0!important}
 .sc-row{margin:0!important;padding:12px 0;border-bottom:1px solid var(--line)}
 .sc-h{display:flex;align-items:center;gap:10px}.sc-l{flex:1;font-weight:700;font-size:15.5px;color:var(--ink)}
@@ -869,14 +869,34 @@ function searchText(meta, body) {
   return [meta.title, meta.description, meta.category, meta.project, plain].join(" ").toLowerCase().replace(/\s+/g, " ").slice(0, 20000);
 }
 // Feed for the homepage's "latest articles" row (read by the home-page Worker).
+// Price estimate for the homepage slider: read from the post's own `::: range` block (avg and walk lines). Posts without both get none.
+function estimateOf(body) {
+  const m = body.match(/^::: range[^\n]*\n([\s\S]*?)^:::\s*$/m);
+  if (!m) return null;
+  const d = {};
+  m[1].split("\n").filter(r => r.trim()).forEach(r => { const [k, v] = r.split("|").map(c => c.trim()); d[k] = v; });
+  const avg = (d.avg || "").split("-").map(Number), walk = Number(d.walk);
+  if (avg.length !== 2 || avg.some(n => !n) || !walk) return null;
+  return { avgLow: avg[0], avgHigh: avg[1], walkAway: walk };
+}
 function feed(posts) {
-  return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => ({
-    title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
-    url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
-  })) }, null, 1);
+  return JSON.stringify({ updated: new Date().toISOString(), posts: posts.map(({ meta, body }) => {
+    const f = facets(meta), est = estimateOf(body);
+    return {
+      title: meta.title, description: meta.description, category: meta.category || "Article", date: meta.date, dateLabel: fmtDate(meta.date),
+      url: `/articles/${meta.slug}/`, cover: meta.cover ? (meta.cover.startsWith("img/") ? `/articles/${meta.cover}` : meta.cover) : null, readMins: readMins(body),
+      slug: meta.slug, project: f.project || meta.project || "", kind: f.topic === "ec" ? "EC" : f.region, ...(est ? { estimate: est } : {}),
+    };
+  }) }, null, 1);
 }
 // ---------- run ----------
-const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => ({ file: f, ...parseFile(readFileSync(join(SRC, f), "utf8"), f) }));
+const posts = readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => {
+  const raw = readFileSync(join(SRC, f), "utf8");
+  // Fail the build if a merge left conflict markers in a source file, so they can never go live.
+  const bad = raw.split("\n").findIndex(l => /^(<{7}( |$)|={7}$|>{7}( |$))/.test(l));
+  if (bad >= 0) { console.error(`Merge conflict marker in articles-src/posts/${f} line ${bad + 1}. Resolve it before building.`); process.exit(1); }
+  return { file: f, ...parseFile(raw, f) };
+});
 const pv = process.argv.indexOf("--preview");
 if (pv > -1) {
   const slug = process.argv[pv + 1]; const p = posts.find(p => p.meta.slug === slug);
