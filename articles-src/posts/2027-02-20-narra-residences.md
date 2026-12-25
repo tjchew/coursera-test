@@ -147,7 +147,7 @@ Sales are slow rather than stalled. 135 of 544 units, shops included, had sold b
 
 The plot next door is the first thing I checked, because I expected it to matter. It sold in January 2026 for less than Narra's land, and I thought its lower height limit would mean more towers or higher prices to earn the money back.
 
-The plot is capped at four storeys along the canal and six elsewhere, so it cannot have tall towers.[^6] But it has 41,222 sqm of floor area, about 90% of Narra's roughly 45,900 sqm, and about 480 homes planned against Narra's 540.[^6] Fitting that much floor area under six storeys most likely takes more blocks, or longer ones, spread across the site. The block count has not been published, so the layout is not confirmed.
+Two separate limits apply to the plot. The height limit is four storeys along the canal and six elsewhere, so there are no tall towers.[^6] The plot ratio of 1.4 is a limit on total floor area, at 1.4 times the site area, or 41,222 sqm. It is not a number of storeys. That floor area is about 90% of Narra's roughly 45,900 sqm, and about 480 homes are planned against Narra's 540.[^6] Fitting that much floor area under a six-storey limit most likely takes more blocks, or longer ones, spread across the site. The block count has not been published, so the layout is not confirmed.
 
 ::: bars The next plot's land tender, S$ psf ppr | It sold 5.7% below Narra's land, after five bids | Dairy Farm Walk (next plot), tender closed 22 January 2026. This site is separate from Narra's.[^6][^7][^19]
 Roxy-Pacific-led consortium, won (S$427.0m) | 962 | S$962 | c5
@@ -273,7 +273,7 @@ I rate the facilities highly. These are the ones in the brochure's site plan, in
 
 ![A pavilion looking onto the lawn. Artist's impression.[^1]](img/narra-residences-bbq.jpg)
 
-For a 540-home project it is a long list, and the 50m pool is the feature I would show a visitor first.  The block spacing of up to 63m is the better evidence of low density.
+The pools also do a job in the layout. On the site plan, the Family Canyon Pool sits between the first row of blocks (50, 52 and 54) and the middle pair (56 and 58). The 50m lap pool sits between the middle pair and the last row (60 and 62). Each pool opens up the gap between rows of blocks, so the blocks do not face one another across a narrow gap. The block spacing of up to 63m is the better evidence of low density.
 
 ![The developer's site plan. Dairy Farm Walk runs along the bottom and Petir Road along the right. Artist's impression.[^1]](img/narra-residences-site-plan.jpg)
 
