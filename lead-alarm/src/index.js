@@ -6,6 +6,10 @@ const FAILS_BEFORE_WARNING = 3;
 const WARNING_INTERVAL = 6 * 3600;
 const HEARTBEAT_HOUR = 9; // Singapore time
 const SGT = 8 * 3600;
+// Cloudflare's free plan allows 50 requests and 50 database queries per run. The newest
+// forms are checked every minute; older ones take turns, and still lose no leads.
+const NEWEST_FORMS = 20;
+const OLDER_FORMS_PER_RUN = 8;
 
 export default {
   async scheduled(_event, env) {
@@ -25,13 +29,13 @@ export async function run(env, now = Math.floor(Date.now() / 1000)) {
     await setState(env, "started_at", start);
   }
 
-  let errors;
+  let result;
   try {
-    errors = await checkLeads(env, chat, Number(start), now);
+    result = await checkLeads(env, chat, Number(start), now);
   } catch (e) {
-    errors = [e.message];
+    result = { errors: [e.message] };
   }
-  await reportHealth(env, chat, errors.map((e) => redact(env, e)), now);
+  await reportHealth(env, chat, result.errors.map((e) => redact(env, e)), result.watching, now);
 }
 
 // --- Leads ---
@@ -41,26 +45,40 @@ async function checkLeads(env, chat, start, now) {
   const pages = await graphAll(env.META_TOKEN, "me/accounts", { fields: "id,name,access_token" });
   if (!pages.length) throw new Error("Meta token has no Facebook Page assigned to it");
 
+  const forms = [];
+  const watching = [];
   for (const page of pages) {
     try {
-      const forms = await graphAll(page.access_token, `${page.id}/leadgen_forms`, { fields: "id,name,status" });
-      for (const form of forms.filter((f) => f.status === "ACTIVE")) {
-        try {
-          await checkForm(env, chat, page, form, start, now);
-        } catch (e) {
-          errors.push(`Form "${form.name}": ${e.message}`);
-        }
-      }
+      const all = await graphAll(page.access_token, `${page.id}/leadgen_forms`, { fields: "id,name,status,created_time" });
+      const active = all.filter((f) => f.status === "ACTIVE");
+      forms.push(...active.map((form) => ({ page, form })));
+      watching.push(`${page.name}: ${active.length} active form${active.length === 1 ? "" : "s"}`);
     } catch (e) {
       errors.push(`Page "${page.name}": ${e.message}`);
     }
   }
-  return errors;
+
+  const saved = await env.DB.prepare("SELECT key, value FROM state WHERE key LIKE ?").bind("form:%").all();
+  const checked = new Map(saved.results.map((row) => [row.key, Number(row.value)]));
+  for (const { page, form } of pickForms(forms, now)) {
+    try {
+      await checkForm(env, chat, page, form, checked.get(`form:${form.id}`) ?? start, start, now);
+    } catch (e) {
+      errors.push(`Form "${form.name}": ${e.message}`);
+    }
+  }
+  return { errors, watching };
 }
 
-async function checkForm(env, chat, page, form, start, now) {
-  const key = `form:${form.id}`;
-  const checked = Number((await getState(env, key)) ?? start);
+export function pickForms(forms, now) {
+  const sorted = forms.toSorted((a, b) => Date.parse(b.form.created_time) - Date.parse(a.form.created_time));
+  const older = sorted.slice(NEWEST_FORMS);
+  const turns = Math.ceil(older.length / OLDER_FORMS_PER_RUN) || 1;
+  const from = (Math.floor(now / 60) % turns) * OLDER_FORMS_PER_RUN;
+  return [...sorted.slice(0, NEWEST_FORMS), ...older.slice(from, from + OLDER_FORMS_PER_RUN)];
+}
+
+async function checkForm(env, chat, page, form, checked, start, now) {
   const since = Math.max(start, checked - OVERLAP) - 1;
   const leads = await graphAll(page.access_token, `${form.id}/leads`, {
     fields: "id,created_time,field_data",
@@ -75,7 +93,7 @@ async function checkForm(env, chat, page, form, start, now) {
     await env.DB.prepare("INSERT OR IGNORE INTO seen VALUES (?, ?)").bind(lead.id, now).run();
   }
   // Only write when it matters, to stay well inside the free tier.
-  if (now - checked >= 600) await setState(env, key, String(now));
+  if (now - checked >= 600) await setState(env, `form:${form.id}`, String(now));
 }
 
 async function sendLead(env, chat, form, lead) {
@@ -112,7 +130,7 @@ export function whatsappNumber(phone) {
 
 // --- Health ---
 
-async function reportHealth(env, chat, errors, now) {
+async function reportHealth(env, chat, errors, watching, now) {
   const fails = Number((await getState(env, "fails")) ?? 0);
   const warnedAt = Number((await getState(env, "warned_at")) ?? 0);
 
@@ -141,7 +159,10 @@ async function reportHealth(env, chat, errors, now) {
   const today = local.toISOString().slice(0, 10);
   const last = await getState(env, "heartbeat");
   if (!last) {
-    await telegram(env, "sendMessage", { chat_id: chat, text: "✅ Connected to Meta. New leads will appear here." });
+    await telegram(env, "sendMessage", {
+      chat_id: chat,
+      text: `✅ Connected to Meta. New leads will appear here.\n\nWatching:\n${watching.join("\n")}`.slice(0, 4000),
+    });
     await setState(env, "heartbeat", today);
   } else if (last !== today && local.getUTCHours() >= HEARTBEAT_HOUR) {
     const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM seen WHERE alerted_at > ?").bind(now - 86400).first();

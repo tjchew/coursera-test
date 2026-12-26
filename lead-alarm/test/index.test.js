@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { run, whatsappNumber } from "../src/index.js";
+import { pickForms, run, whatsappNumber } from "../src/index.js";
 
 const T0 = Date.UTC(2026, 11, 26, 4) / 1000; // noon in Singapore
 
@@ -15,6 +15,7 @@ function setup(t) {
       bind: (...args) => ({
         first: async () => db.prepare(sql).get(...args) ?? null,
         run: async () => db.prepare(sql).run(...args),
+        all: async () => ({ results: db.prepare(sql).all(...args) }),
       }),
     }),
   };
@@ -63,6 +64,7 @@ test("alerts each new lead once, skipping leads from before setup", async (t) =>
   w.leads.push(lead("old", T0 - 500));
   await run(w.env, T0);
   assert.equal(alerts(w).length, 0);
+  assert.ok(w.sent.some((m) => m.text.includes("Page: 1 active form")));
   w.leads.push(lead("1", T0 + 10), lead("2", T0 + 20));
   await run(w.env, T0 + 60);
   await run(w.env, T0 + 120);
@@ -117,4 +119,17 @@ test("normalises phone numbers", () => {
   assert.equal(whatsappNumber("+60 12-345 6789"), "60123456789");
   assert.equal(whatsappNumber("123"), null);
   assert.equal(whatsappNumber(undefined), null);
+});
+
+test("checks newest forms every minute and all older forms in turn", () => {
+  const forms = Array.from({ length: 70 }, (_, i) => ({ form: { id: i, created_time: new Date(i * 1e9).toISOString() } }));
+  const seen = new Set();
+  for (let minute = 0; minute < 7; minute++) {
+    const ids = pickForms(forms, T0 + minute * 60).map((f) => f.form.id);
+    assert.ok(ids.length <= 28);
+    assert.ok(ids.includes(69) && ids.includes(50));
+    ids.forEach((id) => seen.add(id));
+  }
+  assert.equal(seen.size, 70);
+  assert.equal(pickForms(forms.slice(0, 3), T0).length, 3);
 });
