@@ -1,0 +1,17 @@
+name = "lead-alarm"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+account_id = "c984cb65f90a246dce919f7456c5ded9"
+workers_dev = false # no public URL: it only runs on the timer
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lead-alarm-db"
+database_id = "7f1296d2-0993-499b-98bd-34af352dec4a"
+
+[observability]
+enabled = true
