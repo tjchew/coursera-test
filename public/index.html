@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image copy finder</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main id="app" data-state="empty">
+    <section class="query">
+      <h1>Find where your image is used online</h1>
+
+      <label class="drop crop-marks" id="drop">
+        <input type="file" id="file" accept="image/*">
+        <img id="preview" alt="Your image" hidden>
+        <span class="drop-text"><strong id="drop-title">Choose an image</strong><span>or drop or paste one here</span></span>
+      </label>
+
+      <form id="url-form" novalidate>
+        <label for="url">Or use an image address</label>
+        <div class="row">
+          <input id="url" type="url" inputmode="url" placeholder="https://" autocomplete="off">
+          <button>Search</button>
+        </div>
+      </form>
+
+      <p class="note" id="note"></p>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <p class="demo" id="demo" hidden>These are made-up sample results. Your image was not searched. Add a Google API key to search for real.</p>
+      <p class="status" id="status" role="status"></p>
+      <div class="tools" id="tools" hidden>
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" data-kind="all" aria-pressed="true"></button>
+          <button type="button" data-kind="exact" aria-pressed="false"></button>
+          <button type="button" data-kind="partial" aria-pressed="false"></button>
+        </div>
+        <button type="button" id="csv">Download CSV</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <dialog id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title"></h2>
+    <div class="pair">
+      <figure><img id="compare-mine" alt="Your image"><figcaption>Your image</figcaption></figure>
+      <figure><img id="compare-found" alt="Image found on the page" referrerpolicy="no-referrer"><figcaption id="compare-site"></figcaption></figure>
+    </div>
+    <div class="dialog-actions">
+      <a id="compare-visit" target="_blank" rel="noopener noreferrer">Visit page</a>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

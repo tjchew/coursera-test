@@ -13,8 +13,8 @@
 - Provider reports an error inside an HTTP 200: shown as an error, not "no matches".
 - Server restarts mid-day: the cap still holds.
 
-- [ ] **Task 1, provider** `src/vision.ts`: `searchVision(input: ImageInput, key, fetchFn): Promise<Match[]>`,
+- [x] **Task 1, provider** `src/vision.ts`: `searchVision(input: ImageInput, key, fetchFn): Promise<Match[]>`,
   `normalise(webDetection): Match[]`; `Match = {pageUrl, title, site, kind: 'exact'|'partial', imageUrl: string|null}`
-- [ ] **Task 2, cap** `src/quota.ts`: `new Quota(file, limit)`, `take(now?): boolean`, `remaining(now?): number`
-- [ ] **Task 3, server** `src/app.ts`, `src/server.ts`, `src/demo.ts`: `GET /api/status`, `POST /api/search`, static files
-- [ ] **Task 4, page** `public/`: search, results, filter, compare, CSV; checked in a real browser
+- [x] **Task 2, cap** `src/quota.ts`: `new Quota(file, limit)`, `take(now?): boolean`, `remaining(now?): number`
+- [x] **Task 3, server** `src/app.ts`, `src/server.ts`, `src/demo.ts`: `GET /api/status`, `POST /api/search`, static files
+- [x] **Task 4, page** `public/`: search, results, filter, compare, CSV; checked in a real browser
