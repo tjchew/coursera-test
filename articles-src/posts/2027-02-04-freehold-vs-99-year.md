@@ -11,7 +11,7 @@ keywords: freehold vs 99-year, freehold condo premium, is freehold worth it, fre
 cover: img/freehold-vs-99-year-cover.jpg
 cover_alt: Bukit Timah Road with a condo tower behind, and a stacked bar splitting a S$233 psf price gap into S$39 for topping up the lease, S$110 for 99 years to freehold and S$84 for the word freehold
 cover_credit: "Photo: [Ethan Chan](https://unsplash.com/photos/nqooZaTHQLU) on Unsplash (Bukit Timah Road, near Beauty World). Illustrative only. Graphic: TJ Chew, from resale caveat records to November 2026."
-status: draft
+status: published
 ---
 
 Two condos, 360 metres apart on Bukit Timah. One is freehold. The other has a 99-year lease. The freehold one resold for **S$233 psf more**, or **8.9%**.[^1][^2]
