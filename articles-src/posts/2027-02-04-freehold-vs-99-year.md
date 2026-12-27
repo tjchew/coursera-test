@@ -128,20 +128,33 @@ Fifth Avenue Condominium, freehold, 1998 | 1986 | S$1,986 | c6
 
 The same table speaks to new launches too. Take a new 99-year launch at S$2.0 million. At the table's value, a freehold launch would cost about **S$2.083 million**, or S$83,000 more (4.2%).[^4]
 
-In practice, it rarely sells at that price. In my experience, a new freehold launch usually sells **10% to 15% above** a comparable 99-year one, which on S$2.0 million is **S$200,000 to S$300,000** more.
+Does a new freehold launch cost more than that? I checked recorded prices, and it depends on the address.
 
-In 5 years, the table says the 99-year home still has 94 years left, worth 95.4% instead of 96.0%. That is only **0.6%**, or about S$12,500, of lease value lost. In 10 years it is 1.8%.[^4] So over a 5-year hold, the lease itself returns very little of the premium. What decides it is whether the next buyer pays for freehold.
+| New freehold vs nearby new 99-year launch | Freehold psf | 99-year psf | Freehold vs 99-year |
+|---|---|---|---|
+| CCR, all new non-landed sales, Jan to 10 Oct 2026 | S$3,332 | S$3,254 | **+2.4%** |
+| The Serra Residences vs Dunearn House (both D11, 2026) | S$3,269 | S$3,107 | **+5.2%** |
+| Bagnall Haus (2025) vs Vela Bay (2026), both D16 | S$2,500 | S$2,861 | **−12.6%** |
+| The Arcady (2024) vs The Orie (2025), both D12 | S$2,575 | S$2,723 | **−5.4%** |
+
+~ Median psf of new sales in each project's launch year, to Nov 2026. The projects in each pair are in the same district, not next door, and launched up to 15 months apart. On launch-weekend averages, Serra's S$3,460 was 10.2% above Dunearn House's S$3,140.[^9][^10]
+
+So a new freehold launch does not always carry a big premium. It was **2% to 5%** in the central pairs, and **below** a 99-year launch in two others, where MRT access, size and timing mattered more than tenure. Prime central districts are where I would expect about 10%: Serra's launch weekend, and resale in D10 and D11, where freehold sold 11% to 13% above 99-year.[^9][^11]
+
+I use the table's 4.2% as the base case and 10% as the upper case.
+
+In 5 years, the table says a new 99-year home still has 94 years left, worth 95.4% instead of 96.0%. That is only **0.6%**, or about S$12,500, of lease value lost. In 10 years it is 1.8%.[^4] So over a 5-year hold, the lease itself returns very little of the premium. What decides it is whether the next buyer pays for freehold.
 
 ::: key Same land values, sold after 5 years: freehold vs 99-year
 - **Next buyer pays the same freehold premium:** the freehold owner breaks even on tenure, and ends **about S$12,500 ahead** of the 99-year owner
-- **Next buyer pays nothing for freehold:** the freehold owner ends **behind by the whole premium**: about S$83,000 at the table's price, **S$200,000 to S$300,000** at 10% to 15%
+- **Next buyer pays nothing for freehold:** the freehold owner ends **behind by the whole premium**: about S$83,000 at the table's price, or **S$200,000** at a 10% premium
 - **After 10 years:** about S$35,000 ahead if the premium holds, and still behind by the whole premium if it does not
-~ My calculation on a S$2.0 million new 99-year launch. The 10% to 15% range is my experience, not a published figure. Other price changes assumed equal for both homes.[^4]
+~ My calculation on a S$2.0 million new 99-year launch. Other price changes assumed equal for both homes.[^4]
 :::
 
 The premium is not automatically wasted over 5 years, and the outcome can land between the two cases. A next buyer may well pay it back. But the lease will not do much of the work, so you are relying on that buyer.
 
-If lease decay alone had to recover the premium, it would take about **16 years** at the table's 4.2%, and about **27 to 34 years** at 10% to 15%.[^4] The S$84 in the Bukit Timah pair is smaller, because it is only the part left after the lease top-up, which is why that one takes about 9 years.
+If lease decay alone had to recover the premium, it would take about **16 years** at the table's 4.2%, and about **27 years** at 10%.[^4] The S$84 in the Bukit Timah pair is smaller, because it is only the part left after the lease top-up, which is why that one takes about 9 years.
 
 ## TJ's take
 
@@ -163,8 +176,11 @@ If you are weighing a freehold against a 99-year condo, send me both names and y
 1. RealSmart, Royalgreen: [realsmart.sg](https://realsmart.sg/p/royalgreen). Freehold, completed 2021, 285 homes. Median S$2,843 psf from 5 resales, Dec 2025 to Nov 2026. Annual: 2025 S$2,835 (7 resales), 2026 S$2,843 (5). Condos within 1 km, with distances.
 2. RealSmart, Fourth Avenue Residences: [realsmart.sg](https://realsmart.sg/p/fourth-avenue-residences). 99-year lease from 7 March 2018, completed 2022, 476 homes. Median S$2,610 psf from 18 resales, Dec 2025 to Nov 2026. Annual: 2025 S$2,551 (27 resales), 2026 S$2,674 (15). Royalgreen is 356 m away; The Sixth Avenue Residences 569 m.
 3. Cashew, Fourth Avenue Residences (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/fourth-avenue-residences). Median S$2,610.5 psf from 18 non-bulk caveats in the 12 months to November 2026; 476 units.
-4. Singapore Land Authority, leasehold table (published 31 July 2000), reproduced in the Centre for Liveable Cities' "Bala's table": [gov.sg](https://isomer-user-content.by.gov.sg/50/ade6cd16-890b-4a1b-9d1d-d0e189daba03/balas-table.pdf). 100% freehold; 99 years 96.0%; 94 years 95.4%; 91 years 94.8%; 90 years 94.6%; 89 years 94.3%; 80 years 91.0%; 73 years 87.5%; 72 years 87.0%; 70 years 86.0%. Lease left from the 7 March 2018 start: about 90 years at end 2026, about 91 in 2025. Freehold-equivalent price = typical psf ÷ table %. Five-year and 10-year figures use 94 and 89 years left on a new 99-year lease; the 16-year figure is where the 99-year value falls to about 92% of freehold (about 83 years left); 27 and 34 years are where it falls to about 86.9% and 83.0% (about 72 and 65 years left), for premiums of 10% and 15% over a 99-year launch.
+4. Singapore Land Authority, leasehold table (published 31 July 2000), reproduced in the Centre for Liveable Cities' "Bala's table": [gov.sg](https://isomer-user-content.by.gov.sg/50/ade6cd16-890b-4a1b-9d1d-d0e189daba03/balas-table.pdf). 100% freehold; 99 years 96.0%; 94 years 95.4%; 91 years 94.8%; 90 years 94.6%; 89 years 94.3%; 80 years 91.0%; 73 years 87.5%; 72 years 87.0%; 70 years 86.0%. Lease left from the 7 March 2018 start: about 90 years at end 2026, about 91 in 2025. Freehold-equivalent price = typical psf ÷ table %. Five-year and 10-year figures use 94 and 89 years left on a new 99-year lease; the 16-year figure is where the 99-year value falls to about 92% of freehold (about 83 years left); the 27-year figure is where it falls to about 86.9% (about 72 years left), for a 10% premium over a 99-year launch.
 5. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
 6. 99.co, Royalgreen: [99.co](https://www.99.co/singapore/condos-apartments/royalgreen). 2 to 6B Anamalai Avenue; completed 2021; freehold. Map pins are address points from OpenStreetMap; map data © OpenStreetMap contributors (ODbL).
 7. RealSmart, [The Sixth Avenue Residences](https://realsmart.sg/p/the-sixth-avenue-residences) (freehold, 2009, S$2,188 psf, latest 12 sales to 24 Jul 2026), [Sixth Avenue Ville](https://realsmart.sg/p/sixth-avenue-ville) (freehold, 1999, S$2,008) and [Fifth Avenue Condominium](https://realsmart.sg/p/fifth-avenue-condominium) (freehold, 1998, S$1,986). Royalgreen's page puts Sixth Avenue Ville 403 m and Fifth Avenue Condominium 478 m away.
 8. RealSmart, [The Nexus](https://realsmart.sg/p/the-nexus) (freehold, completed 2006, 242 homes; 2019 S$1,668; median S$2,382 psf from 10 resales, Dec 2025 to Nov 2026; 2025 S$2,404 from 6; 2026 S$2,382 from 10) and [Gardenvista](https://realsmart.sg/p/gardenvista) (99-year lease from 9 September 1999, completed 2006, 318 homes; 2019 S$1,367; median S$2,011 psf from 11 resales; 2025 S$1,975 from 20; 2026 S$1,992 from 12). Gardenvista's page lists no Nexus within 1 km. About 72 years left on Gardenvista's lease (73 in 2025).
+9. EdgeProp, "The Serra Residences sells 18.8% at launch, with average price of $3,460 psf" (18 Oct 2026): [edgeprop.sg](https://www.edgeprop.sg/property-news/serra-residences-sells-188-launch-average-price-3460-psf). Freehold, Bassein Road, D11, 133 units; CCR new non-landed sales Jan to 10 Oct 2026 averaged S$3,332 psf for freehold and S$3,254 psf for 99-year leasehold. EdgeProp, "Dunearn House sells 56% of units on launch weekend at average of $3,140 psf": [edgeprop.sg](https://www.edgeprop.sg/property-news/dunearn-house-sells-56-units-launch-weekend-average-3140-psf).
+10. RealSmart, new-sale median psf in the launch year: [The Serra Residences](https://realsmart.sg/p/the-serra-residences) (freehold, 2026, S$3,269, 30 sales); [Dunearn House](https://realsmart.sg/p/dunearn-house) (99-year, 2026, S$3,107, 281); [Bagnall Haus](https://realsmart.sg/p/bagnall-haus) (freehold, 2025, S$2,500, 104); [Vela Bay](https://realsmart.sg/p/vela-bay) (99-year, 2026, S$2,861, 409); [The Arcady at Boon Keng](https://realsmart.sg/p/the-arcady-at-boon-keng) (freehold, 2024, S$2,575, 67); [The Orie](https://realsmart.sg/p/the-orie) (99-year, 2025, S$2,723, 746).
+11. PropertyNet, "Freehold vs 99-Year Condo Prices 2026": [propertynet.sg](https://propertynet.sg/freehold-vs-99-year-condo-prices-by-district-2026/). Resale median psf by district from URA caveats, Oct 2025 to Sep 2026, freehold and 999-year grouped: D10 +13% (654 vs 183 deals), D11 +11% (292 vs 49). Not matched for age.
