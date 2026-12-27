@@ -65,7 +65,22 @@ Last 12 months (5 vs 18 resales) | 84 | S$84 (3.0%) | hl
 2026 so far (5 vs 15 resales) | 16 | S$16 (0.6%) | c3
 :::
 
-The honest answer is **about 3%, give or take 2.5 points**, not a precise S$84.
+### The same test on an older pair
+
+I ran it on a second pair, completed in the same year. **The Nexus** is freehold, completed in 2006, with 242 homes. **Gardenvista** is a 99-year lease from 9 September 1999, also completed in 2006, with 318 homes. Both are in District 21, but not next door: more than 1 km apart.[^8]
+
+| Resales, Dec 2025 to Nov 2026 | The Nexus | Gardenvista |
+|---|---|---|
+| Tenure | Freehold | 99 years from 9 Sep 1999 |
+| Typical psf, last 12 months | **S$2,382** (10 resales) | **S$2,011** (11 resales) |
+| Typical psf, 2025 | S$2,404 (6 resales) | S$1,975 (20 resales) |
+| Typical psf, 2026 so far | S$2,382 (10 resales) | S$1,992 (12 resales) |
+
+The gap is S$371 psf, or **18.4%**. But Gardenvista has about 72 years left, which the table values at 87.0% of freehold.[^4] That makes its freehold-equivalent price S$2,311, so the lease explains **S$300** of the S$371. What is left for the word freehold is **S$71 psf, or 3.0%**. It was 6.5% in 2025 and 4.0% in 2026.[^4][^8]
+
+The headline gap is twice as big as the Bukit Timah pair's, because there are fewer years of lease left. The word freehold came out at the same 3.0%.
+
+Across both pairs and all three windows, the word freehold came out between about 1% and 6.5% of the price, and at **3.0%** on the 12-month figures in both. I would call it about **3%, with a range of a few points either way**, not a precise number.
 
 ## What the table says happens next
 
@@ -110,7 +125,7 @@ So over a 5-year hold, the lease itself returns little of the premium. What deci
 ~ My calculation on a S$2.0 million new 99-year launch. Freehold priced at the table's value (S$2.083 million). Other price changes assumed equal for both homes.[^4]
 :::
 
-The premium is not automatically wasted over 5 years, and the outcome can land between the two cases. A next buyer may well pay it back. But the lease will not do much of the work, so you are relying on that buyer. Over about **16 years**, lease decay alone is enough to recover a premium of this size.[^4]
+The premium is not automatically wasted over 5 years, and the outcome can land between the two cases. A next buyer may well pay it back. But the lease will not do much of the work, so you are relying on that buyer. Over about **16 years**, lease decay alone recovers the whole 4.2% that a freehold launch costs over a 99-year one.[^4] The S$84 in the Bukit Timah pair is smaller, because it is only the part above the table's value, which is why that one takes about 9 years.
 
 ## TJ's take
 
@@ -121,8 +136,8 @@ The premium is not automatically wasted over 5 years, and the outcome can land b
 
 **What I would watch**
 
-- **It is one pair in one pocket.** A suburban pair or an older lease will give a different number.
-- **Thin resale counts.** Royalgreen's 5 resales swing the answer by about S$100 psf between windows.[^1]
+- **It is two pairs in one district area.** A suburban pair will give a different number.
+- **Thin resale counts.** Royalgreen's 5 resales swing the answer by about S$100 psf between windows.[^1] The second pair is more than 1 km apart.
 - **The table is a valuation rule, not what buyers pay.**
 
 If you are weighing a freehold against a 99-year condo, send me both names and your holding period. I will run the same steps and show you what the word costs in your pair.
@@ -132,7 +147,8 @@ If you are weighing a freehold against a 99-year condo, send me both names and y
 1. RealSmart, Royalgreen: [realsmart.sg](https://realsmart.sg/p/royalgreen). Freehold, completed 2021, 285 homes. Median S$2,843 psf from 5 resales, Dec 2025 to Nov 2026. Annual: 2025 S$2,835 (7 resales), 2026 S$2,843 (5). Condos within 1 km, with distances.
 2. RealSmart, Fourth Avenue Residences: [realsmart.sg](https://realsmart.sg/p/fourth-avenue-residences). 99-year lease from 7 March 2018, completed 2022, 476 homes. Median S$2,610 psf from 18 resales, Dec 2025 to Nov 2026. Annual: 2025 S$2,551 (27 resales), 2026 S$2,674 (15). Royalgreen is 356 m away; The Sixth Avenue Residences 569 m.
 3. Cashew, Fourth Avenue Residences (URA caveats to Nov 2026): [cashew.sg](https://www.cashew.sg/property/fourth-avenue-residences). Median S$2,610.5 psf from 18 non-bulk caveats in the 12 months to November 2026; 476 units.
-4. Singapore Land Authority, leasehold table (published 31 July 2000), reproduced in the Centre for Liveable Cities' "Bala's table": [gov.sg](https://isomer-user-content.by.gov.sg/50/ade6cd16-890b-4a1b-9d1d-d0e189daba03/balas-table.pdf). 100% freehold; 99 years 96.0%; 94 years 95.4%; 91 years 94.8%; 90 years 94.6%; 89 years 94.3%; 80 years 91.0%; 70 years 86.0%. Lease left from the 7 March 2018 start: about 90 years at end 2026, about 91 in 2025. Freehold-equivalent price = typical psf ÷ table %. Five-year and 10-year figures use 94 and 89 years left on a new 99-year lease; the 16-year figure is where a 4.2% fall brings the value to about 92% (about 83 years left).
+4. Singapore Land Authority, leasehold table (published 31 July 2000), reproduced in the Centre for Liveable Cities' "Bala's table": [gov.sg](https://isomer-user-content.by.gov.sg/50/ade6cd16-890b-4a1b-9d1d-d0e189daba03/balas-table.pdf). 100% freehold; 99 years 96.0%; 94 years 95.4%; 91 years 94.8%; 90 years 94.6%; 89 years 94.3%; 80 years 91.0%; 73 years 87.5%; 72 years 87.0%; 70 years 86.0%. Lease left from the 7 March 2018 start: about 90 years at end 2026, about 91 in 2025. Freehold-equivalent price = typical psf ÷ table %. Five-year and 10-year figures use 94 and 89 years left on a new 99-year lease; the 16-year figure is where a 4.2% fall brings the value to about 92% (about 83 years left).
 5. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
 6. 99.co, Royalgreen: [99.co](https://www.99.co/singapore/condos-apartments/royalgreen). 2 to 6B Anamalai Avenue; completed 2021; freehold. Map pins are address points from OpenStreetMap; map data © OpenStreetMap contributors (ODbL).
 7. RealSmart, [The Sixth Avenue Residences](https://realsmart.sg/p/the-sixth-avenue-residences) (freehold, 2009, S$2,188 psf, latest 12 sales to 24 Jul 2026), [Sixth Avenue Ville](https://realsmart.sg/p/sixth-avenue-ville) (freehold, 1999, S$2,008) and [Fifth Avenue Condominium](https://realsmart.sg/p/fifth-avenue-condominium) (freehold, 1998, S$1,986). Royalgreen's page puts Sixth Avenue Ville 403 m and Fifth Avenue Condominium 478 m away.
+8. RealSmart, [The Nexus](https://realsmart.sg/p/the-nexus) (freehold, completed 2006, 242 homes; median S$2,382 psf from 10 resales, Dec 2025 to Nov 2026; 2025 S$2,404 from 6; 2026 S$2,382 from 10) and [Gardenvista](https://realsmart.sg/p/gardenvista) (99-year lease from 9 September 1999, completed 2006, 318 homes; median S$2,011 psf from 11 resales; 2025 S$1,975 from 20; 2026 S$1,992 from 12). Gardenvista's page lists no Nexus within 1 km. About 72 years left on Gardenvista's lease (73 in 2025).
