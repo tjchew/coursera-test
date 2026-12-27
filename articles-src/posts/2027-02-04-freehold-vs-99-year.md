@@ -5,18 +5,18 @@ slug: freehold-vs-99-year
 date: 2027-02-04
 category: Guide
 topic: guides
-description: "Two Bukit Timah condos, 360 m apart. The freehold one resold for S$233 psf more than the 99-year one. After topping up the lease, S$84 psf is left for the word freehold."
+description: "Two Bukit Timah condos, 360 m apart. The freehold one resold for S$233 psf more. After topping up the lease, only S$84 psf is left for the word freehold. How can that be?"
 seo_description: "Is freehold worth paying more for? Royalgreen (freehold) vs Fourth Avenue Residences (99-year), Bukit Timah: S$233 psf gap, S$84 psf for the word freehold itself."
 keywords: freehold vs 99-year, freehold condo premium, is freehold worth it, freehold vs leasehold Singapore, lease top-up, Bala's table, Royalgreen, Fourth Avenue Residences
 cover: img/freehold-vs-99-year-cover.jpg
-cover_alt: Stacked bar splitting a S$233 psf price gap into S$39 for topping up the lease, S$110 for 99 years to freehold and S$84 for the word freehold
-cover_credit: "Graphic: TJ Chew, from resale caveat records to November 2026."
+cover_alt: Bukit Timah Road with a condo tower behind, and a stacked bar splitting a S$233 psf price gap into S$39 for topping up the lease, S$110 for 99 years to freehold and S$84 for the word freehold
+cover_credit: "Photo: [Ethan Chan](https://unsplash.com/photos/nqooZaTHQLU) on Unsplash (Bukit Timah Road, near Beauty World). Illustrative only. Graphic: TJ Chew, from resale caveat records to November 2026."
 status: draft
 ---
 
 Two condos, 360 metres apart on Bukit Timah. One is freehold. The other has a 99-year lease. The freehold one resold for **S$233 psf more**, or **8.9%**.[^1][^2]
 
-Most of that is just the missing years of lease. What is left, the part you pay for the word "freehold", is **S$84 psf**.[^1][^2][^4] Here is how I get there, so you can run it on any pair before you pay a premium.
+So is freehold worth 9% more? Here is the twist. After you top up the lease, only **S$84 psf** is left for the word "freehold". That is **3.0% more**, not 8.9%.[^1][^2][^4] How can that be? Most of the gap is just the missing years of lease, and I will show where it goes, so you can run the same steps on any pair.
 
 ::: stats
 S$233 | Extra psf for the freehold condo (8.9%)
@@ -87,16 +87,30 @@ Across both pairs and all three windows, the word freehold came out between abou
 A freehold home does not run out of lease. A 99-year one does, and each year costs more than the last.[^4] If land values stayed level, the table would take S$99 off Fourth Avenue in 10 years and S$237 in 20.
 
 ::: line Same home, freehold vs 99-year, psf | The gap to freehold grows from S$149 today to S$386 in 20 years | Fourth Avenue's S$2,610 today (90 years left, then 80 and 70), with land values held level. This is the SLA table's valuation of a lease, not a forecast of resale prices.[^4]
-x | Now | Year 10 | Year 20
+x | Now | Year 10 | Year 20 |
 format | S${v}
 gap | Lease gap
-Freehold title | c2 | 2759 | 2759 | 2759
-99-year lease | hl | 2610 | 2511 | 2373
+Freehold title | c2 | 2759 | 2759 | 2759 |
+99-year lease | hl | 2610 | 2511 | 2373 |
 :::
 
 The S$84 you pay for the word freehold is about what the table takes off a 99-year home in **9 years**. After that, if buyers keep valuing lease the way SLA does, the freehold owner is ahead of what they paid for the title. But buyers do not have to follow the table. In 2026 so far, the premium was only S$16 psf.[^1][^2]
 
 ## Freehold is not always king
+
+A small gap between a freehold and a 99-year condo means one of two things: freehold prices have not grown much, or the 99-year condo has caught up fast. Which one it is usually comes down to the condo itself: its size, facilities, layout and which units resold that year.
+
+::: line Typical resale psf by year | In Bukit Timah, the 99-year condo caught up while the freehold barely moved | Typical psf of recorded sales each year in RealSmart's table. 2019 is the earliest year shown for both. 2026 is to November.[^1][^2]
+x | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
+format | S${v}
+gap | Gap
+Royalgreen, freehold | c2 | 2739 | 2700 | 2742 | 2831 | 2762 | 2780 | 2835 | 2843
+Fourth Avenue Residences, 99-year | hl | 2400 | 2260 | 2412 | 2500 | 2679 | 2400 | 2551 | 2674
+:::
+
+Royalgreen's price moved from S$2,739 to S$2,843, up **3.8%** in seven years. Fourth Avenue went from S$2,400 to S$2,674, up **11.4%**. The gap shrank from S$339 to S$169 psf mostly because the 99-year condo caught up. 2024 is a thin year for Fourth Avenue, with 6 sales.[^2]
+
+The older pair behaved differently. The Nexus went from S$1,668 to S$2,382 (up 43%) and Gardenvista from S$1,367 to S$1,992 (up 46%). Both grew at about the same rate, so their gap stayed.[^8]
 
 Tenure is one reason a price differs. Age, size, condition and what is around the building often matter more. In this same pocket of Bukit Timah, older freehold condos sell well below the newer 99-year one.[^1][^2][^7]
 
@@ -151,4 +165,4 @@ If you are weighing a freehold against a 99-year condo, send me both names and y
 5. Urban Redevelopment Authority, Circular URA/PB/2022/09-DCG, "Harmonisation of Floor Area Definitions": [ura.gov.sg](https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc22-09). Effective dates.
 6. 99.co, Royalgreen: [99.co](https://www.99.co/singapore/condos-apartments/royalgreen). 2 to 6B Anamalai Avenue; completed 2021; freehold. Map pins are address points from OpenStreetMap; map data © OpenStreetMap contributors (ODbL).
 7. RealSmart, [The Sixth Avenue Residences](https://realsmart.sg/p/the-sixth-avenue-residences) (freehold, 2009, S$2,188 psf, latest 12 sales to 24 Jul 2026), [Sixth Avenue Ville](https://realsmart.sg/p/sixth-avenue-ville) (freehold, 1999, S$2,008) and [Fifth Avenue Condominium](https://realsmart.sg/p/fifth-avenue-condominium) (freehold, 1998, S$1,986). Royalgreen's page puts Sixth Avenue Ville 403 m and Fifth Avenue Condominium 478 m away.
-8. RealSmart, [The Nexus](https://realsmart.sg/p/the-nexus) (freehold, completed 2006, 242 homes; median S$2,382 psf from 10 resales, Dec 2025 to Nov 2026; 2025 S$2,404 from 6; 2026 S$2,382 from 10) and [Gardenvista](https://realsmart.sg/p/gardenvista) (99-year lease from 9 September 1999, completed 2006, 318 homes; median S$2,011 psf from 11 resales; 2025 S$1,975 from 20; 2026 S$1,992 from 12). Gardenvista's page lists no Nexus within 1 km. About 72 years left on Gardenvista's lease (73 in 2025).
+8. RealSmart, [The Nexus](https://realsmart.sg/p/the-nexus) (freehold, completed 2006, 242 homes; 2019 S$1,668; median S$2,382 psf from 10 resales, Dec 2025 to Nov 2026; 2025 S$2,404 from 6; 2026 S$2,382 from 10) and [Gardenvista](https://realsmart.sg/p/gardenvista) (99-year lease from 9 September 1999, completed 2006, 318 homes; 2019 S$1,367; median S$2,011 psf from 11 resales; 2025 S$1,975 from 20; 2026 S$1,992 from 12). Gardenvista's page lists no Nexus within 1 km. About 72 years left on Gardenvista's lease (73 in 2025).
