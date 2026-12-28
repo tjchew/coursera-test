@@ -238,7 +238,10 @@ async function home() {
     return html.includes('id="freebook"') ? html : "";
   } catch { return ""; }
 }
-export default {
+// Cloudflare's own Web Analytics counter stays on (zone automatic setup). This small script only BLOCKS its report in browsers that opened a page once with ?notrack=1
+// (undo with ?notrack=0) and in automated browsers, so tj's own visits are not counted (25 Dec 2026).
+const ANALYTICS = `<script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(!(navigator.webdriver||localStorage.getItem("nl_notrack")))return;var rx=/cdn-cgi\\/rum/,sb=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator),of=window.fetch,xo=XMLHttpRequest.prototype.open;navigator.sendBeacon=function(u,d){return rx.test(String(u))||(sb?sb(u,d):false)};window.fetch=function(u){return rx.test(String(u&&u.url||u))?Promise.resolve(new Response("",{status:204})):of.apply(this,arguments)};XMLHttpRequest.prototype.open=function(m,u){if(rx.test(String(u)))this.send=function(){};return xo.apply(this,arguments)}}catch(e){}})()</script>`;
+const handler = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
@@ -287,5 +290,14 @@ export default {
     const headers = new Headers(out.headers);
     if (preview) { headers.set("x-robots-tag", "noindex"); headers.set("cache-control", "no-store"); }
     return new Response(out.body, { status: out.status, headers });
+  }
+};
+export default {
+  async fetch(request, env, ctx) {
+    const res = await handler.fetch(request, env, ctx);
+    const path = new URL(request.url).pathname;
+    if (request.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+    if (/^\/(classic\/?|home-preview)$/.test(path)) return res; // tj's preview copies are not counted
+    return new HTMLRewriter().on("head", { element(e) { e.append(ANALYTICS, { html: true }); } }).transform(res);
   }
 };
