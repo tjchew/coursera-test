@@ -1,5 +1,8 @@
 // Serves newlaunch.rsvp/articles and /articles/* from GitHub Pages (this repo, branch claude/interactive-game-link-m6mbl5, folder articles/).
 // Route: newlaunch.rsvp/articles*  (the homepage and /huathappens stay on their own Workers).
+// Cloudflare's own Web Analytics counter stays on (zone automatic setup). This small script only BLOCKS its report in browsers that opened a page once with ?notrack=1
+// (undo with ?notrack=0) and in automated browsers, so tj's own visits are not counted (25 Dec 2026).
+const ANALYTICS = `<script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("nl_notrack","1");if(q==="0")localStorage.removeItem("nl_notrack");if(!(navigator.webdriver||localStorage.getItem("nl_notrack")))return;var rx=/cdn-cgi\\/rum/,sb=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator),of=window.fetch,xo=XMLHttpRequest.prototype.open;navigator.sendBeacon=function(u,d){return rx.test(String(u))||(sb?sb(u,d):false)};window.fetch=function(u){return rx.test(String(u&&u.url||u))?Promise.resolve(new Response("",{status:204})):of.apply(this,arguments)};XMLHttpRequest.prototype.open=function(m,u){if(rx.test(String(u)))this.send=function(){};return xo.apply(this,arguments)}}catch(e){}})()</script>`;
 const ORIGIN = "https://tjchew.github.io/coursera-test";
 export default {
   async fetch(request) {
@@ -18,7 +21,7 @@ export default {
     // The github.io copy may carry <meta name="robots" content="noindex" data-origin-only> (ORIGIN_NOINDEX in build.mjs)
     // so Google does not index it as a duplicate. Strip it here so newlaunch.rsvp stays indexable.
     if (request.method === "GET" && headers.get("content-type").includes("text/html"))
-      return new HTMLRewriter().on("meta[data-origin-only]", { element(el) { el.remove(); } }).transform(res);
+      return new HTMLRewriter().on("meta[data-origin-only]", { element(el) { el.remove(); } }).on("head", { element(e) { e.append(ANALYTICS, { html: true }); } }).transform(res);
     return res;
   }
 };
