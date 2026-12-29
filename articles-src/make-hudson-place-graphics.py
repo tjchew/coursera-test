@@ -90,7 +90,7 @@ def tag(x, y, text, col, dx, dy, size=15, dark=False):
     f = F(size * K); fw = d.textlength(text, font=f)
     bx, by = x + dx * K, y + dy * K
     d.rounded_rectangle([bx - 7 * K, by - 3 * K, bx + fw + 7 * K, by + (size + 9) * K], radius=7 * K, fill=col if dark else (255, 255, 255, 238))
-    d.text((bx, by), text, font=f, fill="white" if dark else col)
+    d.text((bx, by), text, font=f, fill="white" if dark else "black")
 def dot(ll, col, r=9):
     x, y = P(*ll); d.ellipse([(x - r * K), (y - r * K), (x + r * K), (y + r * K)], fill=col, outline="white", width=3 * K); return x, y
 site = (LAT, LON)
@@ -142,23 +142,23 @@ FT = lambda n, w="Bold": ImageFont.truetype(f"/usr/share/fonts/opentype/inter/In
 xa, xb, yy = 90, 1350, 340
 ya, yb = 2025, 2030.4
 X = lambda yr: xa + (yr - ya) / (yb - ya) * (xb - xa)
-cd.text((60 * KT, 28 * KT), "HUDSON PLACE RESIDENCES: KEY DATES", font=FT(22), fill=RED)
+cd.text((60 * KT, 28 * KT), "HUDSON PLACE RESIDENCES: KEY DATES", font=FT(26), fill=RED)
 cd.rectangle([xa * KT, (yy - 5) * KT, xb * KT, (yy + 5) * KT], fill="#d9d2c6")
 for yr in range(2025, 2031):
     cd.rectangle([X(yr) * KT - KT, (yy - 12) * KT, X(yr) * KT + KT, (yy + 12) * KT], fill="#8f7f7a")
-    cd.text((X(yr) * KT - 22 * KT, (yy + 18) * KT), str(yr), font=FT(18, "Medium"), fill=WINE)
+    cd.text((X(yr) * KT - 22 * KT, (yy + 18) * KT), str(yr), font=FT(22, "Medium"), fill="black")
 def mark(yr, label, sub, up, lvl=0, col=RED, solid=True):
     xx = X(yr); rr = 13
     cd.ellipse([(xx - rr) * KT, (yy - rr) * KT, (xx + rr) * KT, (yy + rr) * KT], fill=col if solid else CREAM, outline=col, width=5 * KT // 2)
-    ty = (yy - 175 - 78 * lvl) if up else (yy + 62 + 78 * lvl)
-    cd.line([(xx * KT, (yy - rr if up else yy + rr) * KT), (xx * KT, (ty + (62 if up else 0)) * KT)], fill=col, width=2 * KT)
-    lw = max(cd.textlength(label, font=FT(21)), cd.textlength(sub, font=FT(16, "Medium"))) / KT
+    ty = (yy - 185 - 90 * lvl) if up else (yy + 70 + 90 * lvl)
+    cd.line([(xx * KT, (yy - rr if up else yy + rr) * KT), (xx * KT, (ty + (68 if up else 0)) * KT)], fill=col, width=2 * KT)
+    lw = max(cd.textlength(label, font=FT(28)), cd.textlength(sub, font=FT(20, "Medium"))) / KT
     lx = min(max(xx - lw / 2, 20), Wt - lw - 20)
-    cd.text((lx * KT, ty * KT), label, font=FT(21), fill=col); cd.text((lx * KT, (ty + 28) * KT), sub, font=FT(16, "Medium"), fill="#333")
-mark(2025.17, "4 Mar 2025", "3 bids, top S$1,037 psf ppr", True, 1)
+    cd.text((lx * KT, ty * KT), label, font=FT(28), fill="black"); cd.text((lx * KT, (ty + 36) * KT), sub, font=FT(20, "Medium"), fill="black")
+mark(2025.17, "4 Mar 2025", "3 bids, top S$1,037 psf ppr", True, 0)
 mark(2026.37, "16 to 17 May 2026", "Launch: 201 of 327 sold, S$2,458 psf", False, 0)
 mark(2026.99, "29 Dec 2026", "264 homes sold, 63 available", True, 0, "#9a6a00")
 mark(2029.75, "Q3 2029 (expected)", "TOP; legal completion to be confirmed", False, 0, WINE, False)
-cd.text((60 * KT, 600 * KT), "Sources: URA tender result and EdgeProp; EdgeProp launch report; developer's stock screen; expected TOP from EdgeProp.", font=FT(15, "Medium"), fill="#555")
+cd.text((60 * KT, 600 * KT), "Sources: URA tender result and EdgeProp; EdgeProp launch report; developer's stock screen; expected TOP from EdgeProp.", font=FT(18, "Medium"), fill="black")
 c.resize((Wt, Ht), Image.LANCZOS).save(f"{out}/{SLUG}-timeline.jpg", quality=86)
 print("ok")
