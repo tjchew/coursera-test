@@ -39,7 +39,7 @@ S$2,458 | Launch average psf on 16 to 17 May 2026
 
 ::: score Stock and prices as at 29 December 2026. Scored on the S$2,458 psf launch average.
 Price vs similar land | 3 | Three launches on land of S$920 to S$1,191 psf ppr opened at S$2,200 to S$2,474. S$2,458 is inside that range, 0.6% below the top.
-Price vs older homes nearby | 4 | A rebuilt One-North Eden would launch at about S$2,437 psf on Hudson Place's own land cost. S$2,458 is about 1% above that.
+Price vs older homes nearby | 4 | One-North Eden, finished and a short walk from the MRT, is about S$2,540 psf after harmonised floor areas and a lease top-up. The S$2,458 launch average is about 3% below that.
 MRT and transport | 2 | one-north MRT (Circle Line) is about 1.1km away in a straight line.
 Schools | 2 | One primary school within 1km: New Town Primary, about 0.9km. Fairfield Methodist (Primary) is about 1.4km away.
 Daily living | 3 | The 4,306 sq ft of shops on site and Bloomsbury Shoppes next door are both still being built. The nearest finished shops are at one-north MRT, about 1.1km away.
@@ -159,27 +159,6 @@ In the 12 months to November 2026, One-North Eden's typical resale price was **S
 
 At S$2,458, Hudson Place's launch average sat about **3% below** that. Across the 249 sales recorded since launch, the typical price is S$2,495 psf, about 2% below it.[^8] Where a particular home lands depends on its floor and stack.
 
-## What if One-North Eden were rebuilt today?
-
-My standard test for a new launch is to ask what a nearby older condo would cost if it were rebuilt on today's land. The two land prices are already close, as shown above: S$1,001 psf ppr for One-North Eden in 2019 and S$1,037 for Hudson Place in 2025. So I use Hudson Place's own land price as today's land. Add about S$1,400 psf for construction, financing, fees and the developer's margin, and a rebuilt One-North Eden would launch at about **S$2,437 psf**.
-
-::: bars Rebuilt today, psf | Hudson Place launched about 1% above a rebuilt One-North Eden | Land plus about S$1,400 psf of development cost.[^2][^9]
---- One-North Eden (2025)
-Resale today, typical (pre-harmonised) | 2394 | S$2,394 | muted
-Rebuilt today (est.) | 2437 | about S$2,437 | c1
---- Hudson Place Residences
-Launch average, May 2026 | 2458 | S$2,458 | hl
-:::
-
-| | One-North Eden, rebuilt today | Hudson Place Residences |
-|---|---|---|
-| Land, S$ psf ppr (99-year) | S$1,037 (Hudson Place's land, March 2025) | S$1,037 (March 2025) |
-| + Development cost | S$1,400 | S$1,421 (launch average minus land) |
-| = Price, S$ psf | **S$2,437** (my estimate) | **S$2,458** (launch average) |
-| Location premium | | **about +1%** |
-
-So Hudson Place launched at about the price of a rebuilt One-North Eden, but One-North Eden sits much closer to the MRT. A rebuilt price is a ceiling, not a valuation. The latest one-north land sale is dearer: Dover Drive at S$1,556 psf ppr in March 2026, which would put a rebuilt One-North Eden at about S$2,956 psf.[^12] I do not use it, because the developers paid S$519 psf more for that plot a year later and it would count the land gap twice.
-
 ## Where I would stop
 
 ::: key My walk-away price: S$2,540 psf
@@ -264,7 +243,7 @@ The shops are still to come. The 4,306 sq ft of shops on site is held under the 
 
 - **The land was cheap, and the first price held.** Hudson Place opened at S$2,458, almost level with Bloomsbury, on land that cost 13% less, and sold 61.5% of its homes on launch weekend.[^2][^3][^15][^16]
 - **The 2-, 3- and 1,152 sq ft 4-bedders sold through.** 264 of 327 are gone.[^6]
-- **The price against a rebuilt neighbour.** A rebuilt One-North Eden on Hudson Place's land cost would launch at about S$2,437 psf, about 1% below Hudson Place's average.[^2][^9]
+- **The price against a finished neighbour.** One-North Eden, after harmonised floor areas and a lease top-up, is about S$2,540 psf. Hudson Place's launch average is about 3% below that.[^9][^13][^14]
 
 **What I would watch**
 
