@@ -11,8 +11,8 @@ description: "Nine developers bid for the Dorset Road site and the top three lan
 seo_description: "Dorset Gardens (Farrer Park, D8): 425 homes by UOL, Singapore Land Group and Kheng Leong. Land at S$1,338 psf ppr, estimated launch prices, comparison with Piccadilly Grand, schools within 1km."
 keywords: Dorset Gardens, Dorset Road, Farrer Park condo, D8 new launch, UOL new launch, RCR new launch, Piccadilly Grand
 cover: img/dorset-gardens-cover.jpg
-cover_alt: Map of Farrer Park showing the Dorset Road site, Farrer Park MRT and Piccadilly Grand
-cover_credit: "Map data © OpenStreetMap contributors (ODbL). Cover photo to be supplied."
+cover_alt: Dusk over Farrer Park and Little India in Singapore, with the city skyline behind
+cover_credit: "Photo: Robert Sim, [Skyscape over Bugis, Little India, Farer Park, and Lavender in Singapore](https://commons.wikimedia.org/wiki/File:Skyscape_over_Bugis,_Little_India,_Farer_Park,_and_Lavender_in_Singapore_-_20250628_-_RSKY.jpg), via Wikimedia Commons, CC BY-SA 4.0. Cropped, with text added. The Farrer Park area, not the project site."
 status: published
 ---
 
