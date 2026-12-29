@@ -15,7 +15,7 @@ keywords: Hudson Place Residences, Hudson Place Residences review, one-north con
 cover: img/hudson-place-residences-cover.jpg
 cover_alt: Artist's impression of the top of a Hudson Place Residences tower at dusk, looking over one-north, with a signpost reading 63 of 327 homes left, 37 are one 4-bedroom, 5 of those 42 sold
 cover_credit: "Artist's impression from the developer, Qingjian Realty and Forsea Holdings. For illustration only; the completed project may differ."
-status: draft
+status: published
 ---
 
 Hudson Place Residences launched on 16 May 2026 with no MRT station at the door, and 201 buyers found it in one weekend. Since then, **264 of its 327 homes** have sold. That leaves **63**, about 19%.[^3][^6]
