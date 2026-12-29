@@ -161,6 +161,14 @@ At S$2,458, Hudson Place's launch average sat about **3% below** that. Across th
 
 ## Where I would stop
 
+::: range Hudson Place Residences price, psf | Only the cheapest 1,432 sq ft 4-bedders sit below my walk-away price | Lowest and highest are the cheapest and dearest available units on the stock list as at 29 Dec 2026. The average is the launch average of 16 to 17 May 2026.[^3][^6]
+scale | 2400 | 2800
+low | 2468 | Lowest listed now
+avg | 2458 | Launch average, May 2026
+high | 2759 | Highest listed now
+walk | 2540 | Walk-away price
+:::
+
 ::: key My walk-away price: S$2,540 psf
 Above S$2,540 psf, a home that is not built until 2029 costs more than a finished, harmonised, fresh-lease One-North Eden, which is a short walk from the MRT. That is where I would walk away.
 - **Below S$2,540:** the cheapest 1,432 sq ft 4-bedders (from S$2,468).
