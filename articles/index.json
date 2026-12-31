@@ -1,6 +1,25 @@
 {
- "updated": "2026-12-29T00:26:33.562Z",
+ "updated": "2026-12-31T09:01:23.585Z",
  "posts": [
+  {
+   "title": "Dunearn House: no 3-bedders left, so the choice is S$1.5 million or S$4 million",
+   "description": "Dunearn House has 105 of its 380 homes left: 50 two-bedders and 55 four-bedders, with nothing in between. What they cost against a finished condo at Sixth Avenue MRT, what Turf City means, and the price where we would stop.",
+   "category": "New launch",
+   "date": "2026-12-31",
+   "dateLabel": "31 December 2026",
+   "url": "/articles/dunearn-house/",
+   "cover": "/articles/img/dunearn-house-cover.jpg",
+   "readMins": 24,
+   "slug": "dunearn-house",
+   "project": "Dunearn House",
+   "kind": "CCR",
+   "estimate": {
+    "avgLow": 3140,
+    "avgHigh": 3140,
+    "walkAway": 3350,
+    "launched": true
+   }
+  },
   {
    "title": "2026: prices up, buyers away. 2027: 14,800 new homes want a word",
    "description": "Private home prices rose about 2.8% in the first nine months of 2026 while few new homes were on sale. 2027 brings the biggest launch year since 2013. What buyers should expect.",
