@@ -227,10 +227,12 @@ function rangeBlock(head, rows) {
   rows.filter(r => r.trim()).forEach(r => { const [k, v, l] = r.split("|").map(c => c.trim()); d[k] = { v, l }; });
   const [min, max] = [Number(d.scale.v), Number(d.scale.l)];
   const pos = v => ((Number(v) - min) / (max - min) * 100).toFixed(2);
-  const [alo, ahi] = d.avg.v.split("-").map(Number);
+  // `avg | 3140` (one number, e.g. a real launch average) draws a thin marker instead of a band
+  const [alo0, ahi0] = d.avg.v.split("-").map(Number); const single = !Number.isFinite(ahi0);
+  const [alo, ahi] = single ? [alo0 - (max - min) * 0.004, alo0 + (max - min) * 0.004] : [alo0, ahi0];
   const fmt = v => "S$" + Number(v).toLocaleString("en-SG");
   const core = d.core ? d.core.v.split("-").map(Number) : null;
-  const legend = [["lo", "low", fmt(d.low.v)], ["av", "avg", `${fmt(alo)} to ${fmt(ahi)}`], ...(core ? [["co", "core", `${fmt(core[0])} to ${fmt(core[1])}`]] : []), ["hi", "high", fmt(d.high.v)], ["wk", "walk", fmt(d.walk.v)]]
+  const legend = [["lo", "low", fmt(d.low.v)], ["av", "avg", single ? fmt(alo0) : `${fmt(alo)} to ${fmt(ahi)}`], ...(core ? [["co", "core", `${fmt(core[0])} to ${fmt(core[1])}`]] : []), ["hi", "high", fmt(d.high.v)], ["wk", "walk", fmt(d.walk.v)]]
     .map(([c, k, val]) => `<div class="rg-i ${c}"><i></i><span>${inline(d[k].l)}</span><b>${val}</b></div>`).join("");
   return `<figure class="chart rg"><p class="eyebrow">${inline(eyebrow)}</p>${caption ? `<p class="chart-c">${inline(caption)}</p>` : ""}<div class="rg-t"><span class="rg-span" style="left:${pos(d.low.v)}%;width:${(pos(d.high.v) - pos(d.low.v)).toFixed(2)}%"></span><span class="rg-avg" style="left:${pos(alo)}%;width:${(pos(ahi) - pos(alo)).toFixed(2)}%"></span>${core ? `<span class="rg-core" style="left:${pos(core[0])}%;width:${(pos(core[1]) - pos(core[0])).toFixed(2)}%"></span>` : ""}<span class="rg-dot lo" style="left:${pos(d.low.v)}%"></span><span class="rg-dot hi" style="left:${pos(d.high.v)}%"></span><span class="rg-walk" style="left:${pos(d.walk.v)}%"><em>${fmt(d.walk.v)}</em></span></div><div class="rg-ax"><span>${fmt(min)}</span><span>psf</span><span>${fmt(max)}</span></div><div class="rg-l">${legend}</div>${note ? `<figcaption>${inline(note)}</figcaption>` : ""}</figure>`;
 }
@@ -367,7 +369,7 @@ function scoreBlock(note, rows) {
   const row = c => `<li class="sc-row"><div class="sc-h"><span class="sc-l">${inline(c.label)}</span><span class="sc-pips" role="img" aria-label="${c.n} out of 5">${[1, 2, 3, 4, 5].map(k => `<i${k <= c.n ? ' class="on"' : ""}></i>`).join("")}</span><b class="sc-n">${c.n}</b></div><p class="sc-why">${inline(c.why)}</p>${c.change ? `<p class="sc-if">${inline(c.change)}</p>` : ""}</li>`;
   return `<section class="score" aria-label="TJ's scorecard"><div class="sc-top"><div><p class="eyebrow">TJ's scorecard</p>${note ? `<p class="sc-note">${inline(note)}</p>` : ""}</div><p class="sc-total"><b>${total}</b><span>/${max}</span><em class="sc-pct" aria-label="${Math.round(total / max * 100)} percent">(${Math.round(total / max * 100)}%)</em></p></div>
 <ul class="sc-list">${crit.map(row).join("")}</ul>${verdict.length ? `<div class="sc-verdict">${verdict.map(v => `<p class="${v.good ? "sc-good" : "sc-pause"}"><b>${inline(v.label)}</b>${inline(v.text || "")}</p>`).join("")}</div>` : ""}
-<details class="sc-how"><summary>How the scores work</summary><ul>${SCORE_RUBRIC.map(([k, d]) => `<li><b>${esc(k)}.</b> ${esc(d)}</li>`).join("")}</ul><p>Every article uses the same thresholds. Scores before the price list are provisional and use my estimate; I re-score when prices are out.</p></details></section>`;
+<details class="sc-how"><summary>How the scores work</summary><ul>${SCORE_RUBRIC.filter(([k]) => crit.some(c => c.label === k)).map(([k, d]) => `<li><b>${esc(k)}.</b> ${esc(d)}</li>`).join("")}</ul><p>Every article uses the same thresholds. Scores before the price list are provisional and use my estimate; I re-score when prices are out.</p></details></section>`;
 }
 // Sources: a final "## Sources" section whose list items become numbered, anchorable references.
 function sourcesIds(html) {
