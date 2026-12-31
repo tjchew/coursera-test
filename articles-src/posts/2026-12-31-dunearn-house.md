@@ -13,7 +13,7 @@ keywords: Dunearn House, Dunearn Road condo, Turf City, Bukit Timah new launch, 
 cover: img/dunearn-house-cover.jpg
 cover_alt: Artist's impression of the 19-storey tower and three shorter blocks of Dunearn House at dusk, with Bukit Timah Hill behind
 cover_credit: "Artist's impression from the developer's e-brochure (Frasers Property, CSC Land Group and Sekisui House). For illustration only; the completed project may differ."
-status: draft
+status: published
 ---
 
 Dunearn House has sold all 96 of its 3-bedders. What is left is 50 two-bedders and 55 four-bedders, and nothing in between.[^4]
