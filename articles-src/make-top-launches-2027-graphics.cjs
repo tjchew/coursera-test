@@ -3,22 +3,19 @@
 const { chromium } = require("playwright");
 const path = require("path");
 const font = 'Inter,"Helvetica Neue",Arial,sans-serif';
-const picks = [["Dorset Gardens","RCR"],["One Chuan Grove","OCR"],["Solano Grand","EC"]];
+const fs=require("fs");
+const bg="data:image/jpeg;base64,"+fs.readFileSync(path.join(__dirname,"img/singapore-skyline-dusk.jpg")).toString("base64");
 const cover = `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:1600px;height:900px;font-family:${font};background:linear-gradient(135deg,#3a2025,#512b31);color:#fff;position:relative}
-.k{position:absolute;left:90px;top:80px;margin:0;font-size:26px;font-weight:800;letter-spacing:.16em;color:#F2A8A0}
-h1{position:absolute;left:90px;top:135px;margin:0;font-size:104px;line-height:1.02;font-weight:800;letter-spacing:-.03em}
+*{box-sizing:border-box}body{margin:0;width:1600px;height:900px;font-family:${font};background:#2a1a1d url(${bg}) center/cover;color:#fff;position:relative;overflow:hidden}
+.sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,26,29,.88) 0%,rgba(42,26,29,.6) 50%,rgba(42,26,29,.1) 100%),linear-gradient(0deg,rgba(42,26,29,.7) 0%,rgba(42,26,29,0) 30%)}
+.k{position:absolute;left:90px;top:96px;margin:0;font-size:26px;font-weight:800;letter-spacing:.16em;color:#F2A8A0}
+h1{position:absolute;left:90px;top:150px;margin:0;font-size:118px;line-height:1.03;font-weight:800;letter-spacing:-.03em}
 h1 span{color:#F2A8A0}
-.s{position:absolute;left:90px;top:400px;margin:0;font-size:36px;color:#f3e6e4}
-.row{position:absolute;left:90px;top:500px;display:flex;gap:22px}
-.p{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border-radius:40px;padding:16px 30px;font-size:34px;font-weight:700}
-.p i{width:26px;height:26px;border-radius:50%;background:#E43D12;display:block}
-.p em{font-style:normal;font-weight:400;font-size:28px;color:#f3c9c4}
+.s{position:absolute;left:90px;top:520px;margin:0;font-size:36px;color:#f3e6e4;width:900px;line-height:1.3}
 .u{position:absolute;left:90px;bottom:56px;font-size:28px;font-weight:700;color:#F2A8A0}
-</style></head><body><p class="k">2027 · TEN LAUNCHES · ABOUT 5,500 HOMES</p>
-<h1>Ten launches.<br><span>Three I would look at first.</span></h1>
-<p class="s">None has a full price list yet, so each pick comes with a walk-away price.</p>
-<div class="row">${picks.map(p=>`<div class="p"><i></i>${p[0]} <em>${p[1]}</em></div>`).join("")}</div>
+</style></head><body><div class="sh"></div><p class="k">NEW LAUNCHES · 2027</p>
+<h1>More than 30 launches.<br><span>Three I would look at first.</span></h1>
+<p class="s">Chosen for the location you keep and the buyer you will sell to, not for the price list.</p>
 <div class="u">newlaunch.rsvp</div></body></html>`;
 
 // timeline: day-of-year 1..181 (Jan 1 - Jun 30)
