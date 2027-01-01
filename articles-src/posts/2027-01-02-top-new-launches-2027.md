@@ -7,7 +7,7 @@ category: New launch
 topic: new-launch
 description: "More than 30 projects are expected to launch in 2027. I ranked 31 of them on MRT, schools, daily living and resale. Here are the three I would look at first, what should sell well and why."
 seo_description: "Best new launch condos and ECs in Singapore in 2027: my top 3 picks and a ranking of all 31 launches on MRT, schools, daily living and resale, with land prices and what should sell well."
-keywords: best new launch 2027, top new launch condo 2027, new launch Singapore 2027, Dorset Gardens, One Chuan Grove, Solano Grand, Wynwood Grand, Hougang Central, New Upper Changi Road, new EC 2027
+keywords: best new launch 2027, top new launch condo 2027, new launch Singapore 2027, Hougang Central, One Chuan Grove, Bedok Rise, Tan Boon Liat Building, Dorset Gardens, Solano Grand, new EC 2027
 cover: img/top-new-launches-2027-cover.jpg
 cover_alt: Singapore's city skyline at dusk, from the Marina Bay Sands towers to the Central Business District, with the headline "More than 30 launches. Three I would look at first."
 cover_credit: "Photo: chenisyuan, [Singapore city skyline dusk panorama 2011](https://commons.wikimedia.org/wiki/File:1_singapore_city_skyline_dusk_panorama_2011.jpg), via Wikimedia Commons, CC BY-SA 4.0. Cropped and darkened, with text added."
@@ -22,48 +22,50 @@ So I picked on that. By the end, you will know the three launches I would look a
 
 ::: stats
 30+ | Projects expected to launch in 2027
-31 | Launches ranked, 15 measured and 16 first-pass
+31 | Launches ranked
 3 | My first picks
-16 | First-pass ranks that will move
+1 | To watch: Tan Boon Liat Building
 :::
 
 ## How I ranked them
 
-I ranked the launches on what stays with the home, not the price: the walk to the MRT, the primary schools within reach, daily living, and how easy the home should be to sell later. These are the same four tests I use in each project article.[^1]
+I ranked the launches on what stays with the home, not the price: the walk to the MRT, the primary schools within reach, daily living and amenities, and how easy the home should be to sell later. These are the same four tests I use in each project article.[^1] Land price is shown beside every launch, but it does not decide the ranking. Where I am unsure of a figure, I write approx. or est.
 
-For the ten launches with their own article, the ranking follows that article. For the other five, I used the official tender documents and measured the distance to the nearest MRT stations and primary schools on the map from where each site sits. The site boundaries are not published, so each distance could move by about 200m, and those five places are provisional until the developers release the addresses and brochures. Land price is shown beside every launch, but it does not decide the ranking.
+## My top three
 
-| # | Launch | What puts it here |
-|---|---|---|
-| 1 | One Chuan Grove | Lorong Chuan MRT about 250m away, four primary schools within 1km, NTP+ next door |
-| 2 | Dorset Gardens | Farrer Park MRT about 250m away, three primary schools within 1km, hospital and food centre close by |
-| 3 | Solano Grand (EC) | Old EC rules, three primary schools within 1km, and the only new EC in Bukit Panjang since 2011 |
-| 4 | Wynwood Grand (EC) | Woodlands South MRT about 310m away and three schools, but a second EC next door |
-| 5 | Hougang Central | MRT, bus interchange, supermarket and food court on site, four schools within about 1km |
-| 6 | The River Opus | 999 years, shops on site, two schools; MRT about 610m away |
-| 7 | Lentor Signature | Lentor MRT about 250m away through the mall, but one school at the 1km line and heavy supply |
-| 8 | New Upper Changi Road | Bedok MRT about 430m away, one school within 1km; position provisional |
-| 9 | Fablewoode Residences (EC) | Old EC rules and two schools, but Canberra MRT about 800m away |
-| 10 | Chencharu Central Residences | Everything downstairs, but one school and aircraft noise |
-| 11 | Langdon Heights | one-north MRT about 423m away, one school, about 2,000 other new homes |
-| 12 | Berlayar Drive | Telok Blangah MRT about 356m away, one school, supermarket about 890m away; provisional |
-| 13 | Upper Thomson Parcel A | Springleaf MRT next to the site, no primary school within 1km |
-| 14 | Telok Blangah Road | One school, about 740 homes beside Berlayar Drive's 415; provisional |
-| 15 | Tanjong Rhu Road | No primary school within about 1.3km, about 750m to the MRT; provisional |
+### 1. Hougang Central: the all-in-one pick
 
-Where two launches were close, I put the one with the stronger exit first. The first two are very close. One Chuan Grove goes ahead of Dorset Gardens because it has one more primary school within 1km, while Dorset Gardens has the edge on rarity, as the only city-fringe site on the 2025 list. Solano Grand goes ahead of Wynwood Grand because a second EC of 570 homes is due on Wynwood Grand's own road, which makes its exit crowded, and Bukit Panjang has had no new EC since 2011.[^2][^3]
+**Why you would buy.** The tender conditions require a mixed-use development integrated with a bus interchange and a town plaza, with at least 1,000 sqm net for a supermarket and 500 sqm net for a food court. It must also link to Hougang MRT and the future Cross Island Line station.[^17] Four primary schools sit within approx. 1km of the interchange: Holy Innocents', Montfort Junior, CHIJ Our Lady of the Nativity and Punggol Primary.[^16][^18] You can do most of your daily life without leaving the block.
 
-## My three
+**How you would exit.** Homes with a station, a bus interchange and a supermarket under one roof are hard to replicate in an established town, and the next buyer will see the same convenience you do. The land price of S$1,179 psf ppr covers the whole mixed-use site, including the commercial floor area.[^17] The challenge is scale: approx. 800 homes in one development is a large number to sell into, so pick your stack carefully.
 
-### One Chuan Grove: the family pick
+**Check.** The final home count, which stacks face the interchange and which face the plaza, and two of the four schools balloted in 2026.[^18]
 
-**Why you would buy.** Lorong Chuan MRT on the Circle Line is about 250m away, a 3-minute walk, with Bishan and Serangoon one stop either way. Four primary schools sit within 1km: CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian, St Gabriel's and Yangzheng. NTP+ is next door.[^4] That covers most of what a family asks me about on the first call.
+### 2. One Chuan Grove: the family pick
 
-**How you would exit.** Chuan Park, about 200m away, sold about 76% of its homes at launch, so buyers have already queued for this street once.[^4] The same school and MRT pull will be there for your buyer. The challenge is volume: One Chuan Grove has 1,056 homes, and Chuan Park has 916 next door. Choose a stack and floor that stand out, because you will not be the only 2-bedder for sale in 2037.
+**Why you would buy.** Lorong Chuan MRT on the Circle Line is approx. 250m away, a 3-minute walk, with Bishan and Serangoon one stop either way. Four primary schools sit within 1km: CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian, St Gabriel's and Yangzheng. NTP+ is next door.[^4] That covers most of what a family asks me about on the first call.
+
+**How you would exit.** Chuan Park, approx. 200m away, sold about 76% of its homes at launch, so buyers have already queued for this street once.[^4] The same school and MRT pull will be there for your buyer. The challenge is volume: One Chuan Grove has 1,056 homes, and Chuan Park has 916 next door. Choose a stack and floor that stand out, because you will not be the only 2-bedder for sale in 2037.
 
 **Check.** The final maintenance fee, which large facilities push up, and which stacks face main roads.
 
-### Dorset Gardens: the city-fringe pick
+### 3. Bedok Rise: the station-next-door pick
+
+**Why you would buy.** The site is next to Tanah Merah MRT, an interchange on the East-West Line where the Changi Airport branch begins, so you have two directions from one station. It is a 99-year site of approx. 380 homes, awarded at S$1,330 psf ppr to Bellis Residential.[^19] A small project beside a station is easier to keep full than a 1,000-home one.
+
+**How you would exit.** Your buyer will be someone who wants the East-West Line and the airport branch without a long walk. Supply nearby is the thing to watch: New Upper Changi Road, approx. 1,010 homes, is also expected to launch in Bedok in 2027.[^14] Primary schools within reach are to be confirmed, so I would treat this as a pick for the commute first.
+
+**Check.** The final address and the schools within 1km, which stacks face the MRT line, and the noise from the viaduct and the road.
+
+## One to watch: Tan Boon Liat Building
+
+This is the one I expect to push the top three. It is a private site on Outram Road, with approx. 1,160 homes on freehold tenure, and it is expected to launch in November.[^12] Freehold, central and large is a combination few launches have this year. I have not ranked it higher because the address details, nearest stations, schools and pricing are all still to be confirmed. If they come out well, I would expect it to move into the top three.
+
+## Why Dorset Gardens and Solano Grand are not in my three
+
+Both are strong, and both are close behind. Dorset Gardens is the rarer site, and Solano Grand is the better fit for an upgrader who qualifies for an EC.
+
+### Dorset Gardens: the city-fringe alternative
 
 **Why you would buy.** Farrer Park MRT is about 250m from the centre of the site, with Little India, Boon Keng and Jalan Besar stations within about 1.1km. Three primary schools fall within 1km: Farrer Park Primary at about 0.3km, and St. Joseph's Institution Junior and Hong Wen School at about 0.9km. Farrer Park Hospital is about 280m away, Pek Kio Market and Food Centre about 340m and City Square Mall about 560m.[^5]
 
@@ -71,7 +73,7 @@ Where two launches were close, I put the one with the stronger exit first. The f
 
 **Check.** Which stacks face the other tower, Dorset Road or the MRT line. Two blocks of 28 storeys mean low floors in the shadow of the other tower are not equal to high floors.
 
-### Solano Grand: the upgrader pick
+### Solano Grand: the upgrader alternative
 
 **Why you would buy.** It is one of the last ECs on the old rules: a 5-year minimum occupation period, full privatisation after 10 years and deferred payment, which newer ECs will not have.[^3] Jelapang LRT is about 365m away, two stops from the Downtown Line at Bukit Panjang. Sheng Siong is about 166m away, Senja Hawker Centre a couple of minutes' walk, and Senja Woods is next door. Three primary schools are within 1km, and none needed a ballot in 2026.[^3]
 
@@ -79,101 +81,43 @@ Where two launches were close, I put the one with the stronger exit first. The f
 
 **Check.** Your household income against the S$16,000 ceiling, and which stacks face the temple planned next door.
 
-## Four to ten
-
-**4. Wynwood Grand (EC).** Woodlands South MRT is about 310m away, two stops from the RTS Link to Johor Bahru, and three primary schools sit within 1km. The trade-offs are a second EC of 570 homes on the same road and a block about 52m from the Seletar Expressway.[^2]
-
-**5. Hougang Central.** The tender conditions require a mixed-use development integrated with a bus interchange and a town plaza, with at least 1,000 sqm net for a supermarket and 500 sqm net for a food court, and links to Hougang MRT and the future Cross Island Line station.[^17] Four primary schools sit within about 1km of the interchange: Holy Innocents', Montfort Junior, CHIJ Our Lady of the Nativity and Punggol Primary, and two of them balloted in 2026.[^16][^18] It is the strongest of the five I ranked from the tender documents. About 800 homes in one block is a large number to sell into, and the exact count is to be confirmed.[^16]
-
-**6. The River Opus.** The only 999-year project of the ten, in the core central region, on the river. A supermarket and about 25 shops are on site, and two primary schools sit within 1km. The MRT is the weak point, about 610m to Great World, and about 3,100 homes in six other projects will compete around River Valley.[^6]
-
-**7. Lentor Signature.** Lentor MRT is about 250m away through Lentor Modern mall next door. But only Anderson Primary is near, at about 1.0km, and about 4,000 new homes across eight Lentor projects will complete by about 2031.[^7]
-
-**8. New Upper Changi Road.** The site sits at the junction of New Upper Changi Road and Bedok South Road, wrapping around part of Opera Estate, with 1,010 homes.[^14] Bedok MRT is about 430m away on the portal listing. Opera Estate Primary is about 480m away, and Tanjong Katong Primary, one of the 12 two-track schools, is about 1.3km away.[^16][^18] Fengshan Primary is right at the 1km line, so I ranked it conservatively.
-
-**9. Fablewoode Residences (EC).** Low-rise, with two primary schools within 1km and the old EC rules. Canberra MRT is about 800m on foot.[^8]
-
-**10. Chencharu Central Residences.** A hawker centre, supermarket and bus interchange downstairs, and Khatib MRT under 500m away. But only one primary school sits within 1km, and aircraft noise from Sembawang Air Base is the main trade-off.[^9]
-
-## The five at the bottom
-
-None is a poor project. Each has one weakness you cannot fix after you buy.
-
-| # | Project | The weakness |
-|---|---|---|
-| 11 | [Langdon Heights](/articles/langdon-heights/) | One primary school within 1km, and about 2,000 other new homes in one-north[^10] |
-| 12 | Berlayar Drive | One primary school within 1km (Blangah Rise), the nearest supermarket about 890m away, and 415 homes beside Telok Blangah Road's 740[^14][^16] |
-| 13 | [Upper Thomson Parcel A](/articles/upper-thomson-parcel-a/) | No primary school within 1km, and 1,537 new homes side by side[^11] |
-| 14 | Telok Blangah Road | One primary school within about 1km (Blangah Rise), and about 740 homes beside Berlayar Drive's 415[^14][^16] |
-| 15 | Tanjong Rhu Road | No primary school within about 1.3km on my measure, and about 750m to the nearest MRT stations[^14][^16] |
-
-If you have no children, the schools column matters less to you, and the waterfront sites on this list look better than their ranking. The ranking is for the buyer who has to sell to a family later.
-
 ## All 31, in order
 
-The 15 above are measured launch by launch. The other 16 are ranked first-pass, from the URA and HDB tender notices and what the developers have shown so far: the site, the nearest MRT, the homes and the land price. Where I could not confirm a school or an MRT distance, I say so, and the rank will move once I do. The numbers below place all 31 together, so the launches above shift down where a new one sits ahead of them.
+| # | Launch | Homes (approx.) | Land price (psf ppr) | Key pointers |
+|---|---|---|---|---|
+| 1 | Hougang Central | 800 | S$1,179, whole mixed-use site | Bus interchange, supermarket and food court on site, links to Hougang MRT and the future Cross Island Line station, four primary schools within approx. 1km[^17] |
+| 2 | One Chuan Grove | 1,056 | S$1,355 | Lorong Chuan MRT approx. 250m, four primary schools within 1km, NTP+ next door[^4] |
+| 3 | Bedok Rise | 380 | S$1,330 | Next to Tanah Merah MRT interchange, 99-year, small project[^19] |
+| 4 | Tan Boon Liat Building, Outram Road | 1,160 | Private site, no tender | Freehold and central; address, MRT and schools to be confirmed |
+| 5 | Dorset Gardens | 425 | S$1,338 | Farrer Park MRT approx. 250m, three primary schools within 1km, hospital and food centre nearby[^5] |
+| 6 | Solano Grand (EC) | 302 | S$771 | Old EC rules, Jelapang LRT approx. 365m, three primary schools within 1km[^3] |
+| 7 | Wynwood Grand (EC) | 430 | S$782 | Woodlands South MRT approx. 310m, three schools, a second EC next door[^2] |
+| 8 | The River Opus | 407 | No tender | 999 years, shops on site, two schools, MRT approx. 610m[^6] |
+| 9 | Peck Hay Road | 315 | S$1,865 | Near Newton MRT[^19][^20] |
+| 10 | River Valley Green (Parcel C) | 470 | S$1,730 | Next to Great World MRT[^19][^20] |
+| 11 | Lentor Signature | 553 | S$1,278 | Lentor MRT approx. 250m through the mall, about 4,000 other new homes nearby[^7] |
+| 12 | New Upper Changi Road | 1,010 | S$1,537 | Bedok MRT approx. 430m, Opera Estate Primary approx. 480m[^14][^16] |
+| 13 | Bayshore Drive | 1,280 | S$1,323, whole mixed-use site | Integrated with the MRT, the biggest launch of the year[^19] |
+| 14 | Fablewoode Residences (EC) | 265 | S$692 | Old EC rules, two schools within 1km, Canberra MRT approx. 800m[^8] |
+| 15 | Clovelle of Woodlands (EC) | 570 | S$794 | Old EC rules, next to Wynwood Grand[^15] |
+| 16 | Miltonia Close (EC) | 450 | S$732 | Last old-rules EC, in Yishun[^15] |
+| 17 | Chencharu Central Residences | 875 | S$980 | Hawker centre, supermarket and bus interchange downstairs, one school, aircraft noise[^9] |
+| 18 | Langdon Heights | 626 | S$1,556 | One school within 1km, about 2,000 other new homes in one-north[^10] |
+| 19 | Holland Plain | 280 | S$1,491, one bid | Schools and MRT distance to be confirmed[^19] |
+| 20 | Berlayar Drive | 415 | S$1,515 | Telok Blangah MRT approx. 356m, one school (Blangah Rise)[^14][^16] |
+| 21 | Upper Thomson Parcel A | 596 | S$1,062 | No primary school within 1km, 1,537 new homes side by side[^11] |
+| 22 | Telok Blangah Road | 740 | S$1,326 | One school (Blangah Rise) within approx. 1km[^14][^16] |
+| 23 | Tanjong Rhu Road | 520 | S$1,455 | No primary school within approx. 1.3km[^14][^16] |
+| 24 | Marina Square residential tower | 200 | Private site, no tender | The only one of its kind in the Marina area; details to be confirmed |
+| 25 | 8 Thomson Lane | 780 | Private site, no tender | MRT and schools to be confirmed |
+| 26 | Dunearn Road | 330 | To be confirmed | MRT and schools to be confirmed |
+| 27 | Kallang Close | 470 | S$1,415 | Kallang River waterfront, site position to be confirmed[^14] |
+| 28 | Yishun 10 | 110 | Private site, no tender | Next to Yishun MRT, tenure and schools to be confirmed[^16] |
+| 29 | Bukit Timah Road | 250 | S$1,820 | MRT and schools to be confirmed[^19] |
+| 30 | Dairy Farm Walk | 480 | S$962 | Lowest land price of the private sites, MRT and schools to be confirmed[^19] |
+| 31 | Sin Ming Avenue | 140 | To be confirmed | Smallest launch of the year, MRT and schools to be confirmed |
 
-| # | Launch | Land price (psf ppr) | How far I have checked it |
-|---|---|---|---|
-| 1 | One Chuan Grove | S$1,355 | Measured |
-| 2 | Dorset Gardens | S$1,338 | Measured |
-| 3 | Solano Grand (EC) | S$771 | Measured |
-| 4 | Wynwood Grand (EC) | S$782 | Measured |
-| 5 | Hougang Central | S$1,179 | Measured, position provisional |
-| 6 | The River Opus | No tender | Measured |
-| 7 | Peck Hay Road | S$1,865 | First-pass: about 315 homes near Newton MRT[^19][^20] |
-| 8 | River Valley Green (Parcel C) | S$1,730 | First-pass: about 470 homes next to Great World MRT[^19][^20] |
-| 9 | Lentor Signature | S$1,278 | Measured |
-| 10 | Bedok Rise | S$1,330 | First-pass: next to Tanah Merah MRT, about 380 homes[^19] |
-| 11 | New Upper Changi Road | S$1,537 | Measured, position provisional |
-| 12 | Bayshore Drive | S$1,323, whole mixed-use site | First-pass: integrated with the MRT, about 1,280 homes, the biggest launch of the year[^19] |
-| 13 | Fablewoode Residences (EC) | S$692 | Measured |
-| 14 | Clovelle of Woodlands (EC) | S$794 | First-pass: old-rules EC, but about 570 homes next to Wynwood Grand[^15] |
-| 15 | Miltonia Close (EC) | S$732 | First-pass: last old-rules EC, in Yishun[^15] |
-| 16 | Chencharu Central Residences | S$980 | Measured |
-| 17 | Langdon Heights | S$1,556 | Measured |
-| 18 | Holland Plain | S$1,491, one bid | First-pass: schools and MRT distance to be confirmed[^19] |
-| 19 | Berlayar Drive | S$1,515 | Measured, position provisional |
-| 20 | Upper Thomson Parcel A | S$1,062 | Measured |
-| 21 | Telok Blangah Road | S$1,326 | Measured, position provisional |
-| 22 | Tanjong Rhu Road | S$1,455 | Measured, position provisional |
-| 23 | Marina Square residential tower | Private site, no tender | First-pass: about 200 homes, the only one of its kind in the Marina area; details to be confirmed |
-| 24 | Tan Boon Liat Building, Outram Road | Private site, no tender | First-pass: freehold, about 1,160 homes; MRT and schools to be confirmed |
-| 25 | 8 Thomson Lane | Private site, no tender | First-pass: about 780 homes; MRT and schools to be confirmed |
-| 26 | Dunearn Road | To be confirmed | First-pass: about 330 homes; MRT and schools to be confirmed |
-| 27 | Kallang Close | S$1,415 | First-pass: about 470 homes; site position to be confirmed[^14] |
-| 28 | Yishun 10 | Private site, no tender | First-pass: about 110 homes next to Yishun MRT;[^16] tenure and schools to be confirmed |
-| 29 | Bukit Timah Road | S$1,820 | First-pass: about 250 homes; MRT and schools to be confirmed[^19] |
-| 30 | Dairy Farm Walk | S$962 | First-pass: about 480 homes, the cheapest land on the list among the private sites; MRT and schools to be confirmed[^19] |
-| 31 | Sin Ming Avenue | To be confirmed | First-pass: about 140 homes, the smallest launch of the year; MRT and schools to be confirmed |
-
-Three things I would not read into the bottom of this table. A first-pass rank is where I would start looking, not a judgement on the home. Bukit Timah Road, Dairy Farm Walk and Marina Square could move up sharply once I have their MRT and school distances. And Loyang Valley looks like a 2028 launch, so I have left it out.
-
-## All fifteen, side by side
-
-Land price is the awarded tender price per sq ft of maximum floor area (psf ppr), worked out from the URA and HDB award notices.[^14][^15] The River Opus sits on its developers' own site, so it has no tender price.
-
-| Project | Region | Homes | Land price (psf ppr) | Rank | Timing |
-|---|---|---|---|---|---|
-| [One Chuan Grove](/articles/one-chuan-grove/) | OCR | 1,056 | S$1,355 | 1 | Booking 27 Feb |
-| [Dorset Gardens](/articles/dorset-gardens/) | RCR | 425 | S$1,338 | 2 | March target preview |
-| [Solano Grand](/articles/solano-grand/) (EC) | OCR | 302 | S$771 | 3 | Booking 13 Feb |
-| [Wynwood Grand](/articles/wynwood-grand/) (EC) | OCR | 430 | S$782 | 4 | Booking 16 Jan |
-| Hougang Central | OCR | About 800 | S$1,179 | 5 | To be confirmed |
-| [The River Opus](/articles/the-river-opus/) | CCR | 407 | No tender | 6 | Preview 19 Feb target |
-| [Lentor Signature](/articles/lentor-signature/) | OCR | 553 | S$1,278 | 7 | Feb, to be confirmed |
-| New Upper Changi Road | OCR | 1,010 | S$1,537 | 8 | To be confirmed |
-| [Fablewoode Residences](/articles/fablewoode-residences/) (EC) | OCR | About 265 | S$692 | 9 | March, to be confirmed |
-| [Chencharu Central Residences](/articles/chencharu-central-residences/) | OCR | 875 | S$980 | 10 | Booking 30 Jan |
-| [Langdon Heights](/articles/langdon-heights/) | RCR | 626 | S$1,556 | 11 | April or May target preview |
-| Berlayar Drive | RCR | 415 | S$1,515 | 12 | To be confirmed |
-| [Upper Thomson Parcel A](/articles/upper-thomson-parcel-a/) | OCR | 596 | S$1,062 | 13 | 1H 2027, to be confirmed |
-| Telok Blangah Road | RCR | About 740 | S$1,326 | 14 | To be confirmed |
-| Tanjong Rhu Road | RCR | About 520 | S$1,455 | 15 | To be confirmed |
-
-Hougang Central's land price covers the whole mixed-use site, including its commercial floor area. Home counts for the five provisional projects are from the URA release or portal listings and may change. Dates are the developers' schedules and listings as at early January and may change.[^12]
-
-![The ten launches with known or target dates, across 2027. Booking days are fixed for four projects; the rest are the developers' target months and may move.[^12]](img/top-new-launches-2027-timeline.jpg)
+Lower ranks are where I would start looking, not a verdict on the home: Bukit Timah Road, Dairy Farm Walk and Marina Square could move up once I have their MRT and school distances. Loyang Valley looks like a 2028 launch, so I have left it out. Homes are approx. counts from the URA release and developer schedules and may change. Launch dates are the developers' schedules and may move.[^12]
 
 ## What I think will sell well, and why
 
@@ -196,10 +140,10 @@ Hougang Central's land price covers the whole mixed-use site, including its comm
 **4. Dates moving.** Five of the ten with dates have only a month, or half a year, attached. A February launch that slips to March changes which launch you see first.
 
 ::: warn Check these before you commit
-- My ranking of the five provisional launches will change when the developers release the addresses and brochures, because I measured from estimated site positions.
+- My ranking will change when the developers release addresses and brochures, because some distances are estimated from the site description.
 - For an EC, check your household income against the ceiling and the timeline for selling your HDB flat.
 - Compare on a harmonised basis. New launches are harmonised; older condos nearby are not, so their psf looks lower than it is.
-- Sixteen of the 31 ranks are first-pass and will move once I have each MRT and school distance.
+- The lower ranks will move once I have each site's MRT and school distances.
 :::
 
 ## TJ's take
@@ -207,16 +151,16 @@ Hougang Central's land price covers the whole mixed-use site, including its comm
 **What I like**
 
 - **I picked for what lasts.** The MRT, the schools, and the next buyer's reasons to want the home do not change with the launch.
-- **Three picks, three kinds of buyer.** One for the family that wants schools, one for the buyer who wants the city fringe, one for the upgrader who qualifies for an EC.
-- **I say which ranks are first-pass.** More than 30 launches are expected, and I would rather mark the ones I have not measured than rank them on a brochure.
+- **Three picks, three kinds of buyer.** One for the buyer who wants everything downstairs, one for the family that wants schools, one for the commuter who wants a station next door.
+- **I say where I am unsure.** More than 30 launches are expected, and I would rather write est. or to be confirmed than rank a launch on a brochure.
 
 **What I would watch**
 
 - **Volume at exit.** One Chuan Grove has the strongest family location, but 1,056 homes beside Chuan Park's 916 means choosing your stack carefully.
-- **Overlap between picks.** Solano Grand and Wynwood Grand compete for the same upgraders.
+- **Supply next door.** Bedok Rise shares Bedok with New Upper Changi Road, and Hougang Central is one large block to sell into.
 - **My own ranking.** It moves as brochures and addresses arrive, and I will update this page.
 
-My view: if I could only visit three showflats this year, they would be One Chuan Grove, Dorset Gardens and Solano Grand, in no strict order.
+My view: if I could only visit three showflats this year, they would be Hougang Central, One Chuan Grove and Bedok Rise, and I would keep a fourth visit free for Tan Boon Liat Building once its details are out.
 
 If it helps, send me your budget and the two launches you are torn between. I will put them side by side, with the booking order, before the first booking day.
 
