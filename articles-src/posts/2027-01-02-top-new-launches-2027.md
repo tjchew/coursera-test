@@ -11,7 +11,7 @@ keywords: best new launch 2027, top new launch condo 2027, new launch Singapore 
 cover: img/top-new-launches-2027-cover.jpg
 cover_alt: Singapore's city skyline at dusk, from the Marina Bay Sands towers to the Central Business District, with the headline "More than 30 launches. Three I would look at first."
 cover_credit: "Photo: chenisyuan, [Singapore city skyline dusk panorama 2011](https://commons.wikimedia.org/wiki/File:1_singapore_city_skyline_dusk_panorama_2011.jpg), via Wikimedia Commons, CC BY-SA 4.0. Cropped and darkened, with text added."
-status: draft
+status: published
 ---
 
 More than 30 projects are expected to launch in 2027.
@@ -170,13 +170,13 @@ If it helps, send me your budget and the two launches you are torn between. I wi
 2. [Wynwood Grand](/articles/wynwood-grand/) and [Wynwood Grand launch prices](/articles/wynwood-grand-launch-prices/) articles: MRT, schools, the second EC on the same road, expressway distance.
 3. [Solano Grand](/articles/solano-grand/) article: EC rules, Jelapang LRT, schools, amenities, Downtown Line link, first Bukit Panjang EC since 2011.
 4. [One Chuan Grove](/articles/one-chuan-grove/) article: MRT, schools and ballots, Chuan Park launch sales, unit counts.
-5. [Dorset Gardens](/articles/dorset-gardens/) article: MRT, schools and ballots, hospital and food centre, Confirmed List, Piccadilly Grand launch sales, Mount Pleasant station.
-6. [The River Opus](/articles/the-river-opus/) article: 999-year tenure, on-site shops, schools, MRT, River Valley supply.
-7. [Lentor Signature](/articles/lentor-signature/) article: Lentor MRT, Anderson Primary, Lentor supply.
-8. [Fablewoode Residences](/articles/fablewoode-residences/) article: schools, Canberra MRT, old EC rules.
+5. Dorset Gardens article: MRT, schools and ballots, hospital and food centre, Confirmed List, Piccadilly Grand launch sales, Mount Pleasant station.
+6. The River Opus article: 999-year tenure, on-site shops, schools, MRT, River Valley supply.
+7. Lentor Signature article: Lentor MRT, Anderson Primary, Lentor supply.
+8. Fablewoode Residences article: schools, Canberra MRT, old EC rules.
 9. [Chencharu Central Residences](/articles/chencharu-central-residences/) article: schools, aircraft noise, transport.
-10. [Langdon Heights](/articles/langdon-heights/) article: one-north MRT, school, one-north supply.
-11. [Upper Thomson Parcel A](/articles/upper-thomson-parcel-a/) article: schools, Springleaf MRT and supply.
+10. Langdon Heights article: one-north MRT, school, one-north supply.
+11. Upper Thomson Parcel A article: schools, Springleaf MRT and supply.
 12. Developers' launch schedules, preliminary information and launch listings (Nov 2026 to Jan 2027; subject to change). Preview, price display and booking dates, unit counts.
 13. [4,760 more homes, and no discount in sight](/articles/gls-1h2027-land-sales/): 1H2027 Government Land Sales programme.
 14. Urban Redevelopment Authority tender award notices: [Tanjong Rhu Road](https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr26-09) (10 Feb 2026), [Kallang Close](https://www.ura.gov.sg/corporate/media-room/media-releases/pr26-29) (10 Apr 2026), [Telok Blangah Road](https://www.ura.gov.sg/news/media/pr25-59/) (20 Nov 2025), [Berlayar Drive](https://www.ura.gov.sg/news/media/pr26-61/) (Aug 2026), [New Upper Changi Road](https://www.ura.gov.sg/news/media/pr26-64/) (Sep 2026), and the [Berlayar Drive and New Upper Changi Road release](https://www.ura.gov.sg/news/media/pr26-38/) (415 and 1,010 homes). Price, site area and maximum floor area; psf ppr is the price divided by the maximum floor area in sq ft.
