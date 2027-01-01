@@ -208,7 +208,7 @@ Hougang Central's land price covers the whole mixed-use site, including its comm
 
 - **I picked for what lasts.** The MRT, the schools, and the next buyer's reasons to want the home do not change with the launch.
 - **Three picks, three kinds of buyer.** One for the family that wants schools, one for the buyer who wants the city fringe, one for the upgrader who qualifies for an EC.
-- **I say what I could not rank.** More than 30 launches are expected, and I would rather list the ones I have not ranked than rank them on a brochure.
+- **I say which ranks are first-pass.** More than 30 launches are expected, and I would rather mark the ones I have not measured than rank them on a brochure.
 
 **What I would watch**
 
