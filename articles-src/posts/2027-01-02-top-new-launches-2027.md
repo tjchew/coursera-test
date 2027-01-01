@@ -5,8 +5,8 @@ slug: top-new-launches-2027
 date: 2027-01-02
 category: New launch
 topic: new-launch
-description: "More than 30 projects are expected to launch in 2027. I ranked 15 of them on MRT, schools, daily living and resale. Here are the three I would look at first, what should sell well and why."
-seo_description: "Best new launch condos and ECs in Singapore in 2027: my top 3 picks and a ranking of 15 launches on MRT, schools, daily living and resale, with land prices and what should sell well."
+description: "More than 30 projects are expected to launch in 2027. I ranked 31 of them on MRT, schools, daily living and resale. Here are the three I would look at first, what should sell well and why."
+seo_description: "Best new launch condos and ECs in Singapore in 2027: my top 3 picks and a ranking of all 31 launches on MRT, schools, daily living and resale, with land prices and what should sell well."
 keywords: best new launch 2027, top new launch condo 2027, new launch Singapore 2027, Dorset Gardens, One Chuan Grove, Solano Grand, Wynwood Grand, Hougang Central, New Upper Changi Road, new EC 2027
 cover: img/top-new-launches-2027-cover.jpg
 cover_alt: Singapore's city skyline at dusk, from the Marina Bay Sands towers to the Central Business District, with the headline "More than 30 launches. Three I would look at first."
@@ -18,13 +18,13 @@ More than 30 projects are expected to launch in 2027.
 
 With that much choice, you will not run short of showflats. What you cannot change after you buy is where the home sits: how far it is from the MRT, which schools you can reach, what is downstairs, and who will want to buy it from you in ten years.
 
-So I picked on that. By the end, you will know the three launches I would look at first, why I would buy each, how I would expect to sell it later, and how the other launches I have ranked compare.
+So I picked on that. By the end, you will know the three launches I would look at first, why I would buy each, how I would expect to sell it later, and where all 31 launches sit.
 
 ::: stats
 30+ | Projects expected to launch in 2027
-15 | Ranked so far, about 9,000 homes
+31 | Launches ranked, 15 measured and 16 first-pass
 3 | My first picks
-8 | Named launches still to confirm
+16 | First-pass ranks that will move
 :::
 
 ## How I ranked them
@@ -109,20 +109,45 @@ None is a poor project. Each has one weakness you cannot fix after you buy.
 
 If you have no children, the schools column matters less to you, and the waterfront sites on this list look better than their ranking. The ranking is for the buyer who has to sell to a family later.
 
-## Named launches still to confirm
+## All 31, in order
 
-Eight more are named in the market, and I have not been able to confirm enough to rank them yet. Homes, tenure and dates are to be confirmed against official sources before I rank them.
+The 15 above are measured launch by launch. The other 16 are ranked first-pass, from the URA and HDB tender notices and what the developers have shown so far: the site, the nearest MRT, the homes and the land price. Where I could not confirm a school or an MRT distance, I say so, and the rank will move once I do. The numbers below place all 31 together, so the launches above shift down where a new one sits ahead of them.
 
-| Project | Where | Land price | Status |
+| # | Launch | Land price (psf ppr) | How far I have checked it |
 |---|---|---|---|
-| Yishun 10 | Yishun Central | Privately held site, no tender | About 110 homes next to Yishun MRT, linked to Northpoint City;[^16] schools and tenure to be confirmed |
-| Clovelle of Woodlands (EC) | Woodlands Drive 17 | S$794 psf ppr (Sim Lian, awarded 20 Jan 2026)[^15] | About 570 homes next to Wynwood Grand;[^2] timing to be confirmed |
-| Miltonia Close (EC) | Yishun | S$732 psf ppr (Hoi Hup, awarded 21 Apr 2026)[^15] | Last of the five old-rules ECs; timing to be confirmed |
-| Kallang Close | Kallang River waterfront | S$1,415 psf ppr (Frasers Property and MJR Investment, awarded 10 Apr 2026)[^14] | About 470 homes; the site position is to be confirmed, so schools and MRT distance are to be confirmed |
-| Loyang Valley | Loyang | En bloc site, price to be confirmed | Future Cross Island Line station to be confirmed |
-| Newton | Peck Hay Road | To be confirmed | To be confirmed |
-| Bukit Timah Road project | Bukit Timah | To be confirmed | To be confirmed |
-| Bedok Rise | Bedok | To be confirmed | To be confirmed |
+| 1 | One Chuan Grove | S$1,355 | Measured |
+| 2 | Dorset Gardens | S$1,338 | Measured |
+| 3 | Solano Grand (EC) | S$771 | Measured |
+| 4 | Wynwood Grand (EC) | S$782 | Measured |
+| 5 | Hougang Central | S$1,179 | Measured, position provisional |
+| 6 | The River Opus | No tender | Measured |
+| 7 | Peck Hay Road | S$1,865 | First-pass: about 315 homes near Newton MRT[^19][^20] |
+| 8 | River Valley Green (Parcel C) | S$1,730 | First-pass: about 470 homes next to Great World MRT[^19][^20] |
+| 9 | Lentor Signature | S$1,278 | Measured |
+| 10 | Bedok Rise | S$1,330 | First-pass: next to Tanah Merah MRT, about 380 homes[^19] |
+| 11 | New Upper Changi Road | S$1,537 | Measured, position provisional |
+| 12 | Bayshore Drive | S$1,323, whole mixed-use site | First-pass: integrated with the MRT, about 1,280 homes, the biggest launch of the year[^19] |
+| 13 | Fablewoode Residences (EC) | S$692 | Measured |
+| 14 | Clovelle of Woodlands (EC) | S$794 | First-pass: old-rules EC, but about 570 homes next to Wynwood Grand[^15] |
+| 15 | Miltonia Close (EC) | S$732 | First-pass: last old-rules EC, in Yishun[^15] |
+| 16 | Chencharu Central Residences | S$980 | Measured |
+| 17 | Langdon Heights | S$1,556 | Measured |
+| 18 | Holland Plain | S$1,491, one bid | First-pass: schools and MRT distance to be confirmed[^19] |
+| 19 | Berlayar Drive | S$1,515 | Measured, position provisional |
+| 20 | Upper Thomson Parcel A | S$1,062 | Measured |
+| 21 | Telok Blangah Road | S$1,326 | Measured, position provisional |
+| 22 | Tanjong Rhu Road | S$1,455 | Measured, position provisional |
+| 23 | Marina Square residential tower | Private site, no tender | First-pass: about 200 homes, the only one of its kind in the Marina area; details to be confirmed |
+| 24 | Tan Boon Liat Building, Outram Road | Private site, no tender | First-pass: freehold, about 1,160 homes; MRT and schools to be confirmed |
+| 25 | 8 Thomson Lane | Private site, no tender | First-pass: about 780 homes; MRT and schools to be confirmed |
+| 26 | Dunearn Road | To be confirmed | First-pass: about 330 homes; MRT and schools to be confirmed |
+| 27 | Kallang Close | S$1,415 | First-pass: about 470 homes; site position to be confirmed[^14] |
+| 28 | Yishun 10 | Private site, no tender | First-pass: about 110 homes next to Yishun MRT;[^16] tenure and schools to be confirmed |
+| 29 | Bukit Timah Road | S$1,820 | First-pass: about 250 homes; MRT and schools to be confirmed[^19] |
+| 30 | Dairy Farm Walk | S$962 | First-pass: about 480 homes, the cheapest land on the list among the private sites; MRT and schools to be confirmed[^19] |
+| 31 | Sin Ming Avenue | To be confirmed | First-pass: about 140 homes, the smallest launch of the year; MRT and schools to be confirmed |
+
+Three things I would not read into the bottom of this table. A first-pass rank is where I would start looking, not a judgement on the home. Bukit Timah Road, Dairy Farm Walk and Marina Square could move up sharply once I have their MRT and school distances. And Loyang Valley looks like a 2028 launch, so I have left it out.
 
 ## All fifteen, side by side
 
@@ -174,7 +199,7 @@ Hougang Central's land price covers the whole mixed-use site, including its comm
 - My ranking of the five provisional launches will change when the developers release the addresses and brochures, because I measured from estimated site positions.
 - For an EC, check your household income against the ceiling and the timeline for selling your HDB flat.
 - Compare on a harmonised basis. New launches are harmonised; older condos nearby are not, so their psf looks lower than it is.
-- Eight more named launches are still to confirm, and more than 30 projects are expected in all. The ranking will move.
+- Sixteen of the 31 ranks are first-pass and will move once I have each MRT and school distance.
 :::
 
 ## TJ's take
@@ -215,3 +240,5 @@ If it helps, send me your budget and the two launches you are torn between. I wi
 16. School and station distances measured on the map from each site's estimated position (site boundaries are not published; about 200m either way), using OpenStreetMap-based school and MRT station coordinates. Supermarkets, home counts and the sites' described locations from the 99.co pages for [Hougang Central](https://www.99.co/singapore/condos-apartments/hougang-central-gls), [New Upper Changi Road](https://www.99.co/singapore/condos-apartments/new-upper-changi-road-gls), [Kallang Close](https://www.99.co/singapore/condos-apartments/kallang-close-gls), [Tanjong Rhu Road](https://www.99.co/singapore/condos-apartments/tanjong-rhu-road-gls), [Telok Blangah Road](https://www.99.co/singapore/condos-apartments/telok-blangah-road-gls) and [Berlayar Drive](https://www.99.co/singapore/condos-apartments/berlayar-drive-gls); to be confirmed against the developers' addresses. Yishun 10 details from the developer's plans as reported by the property press.
 17. HDB, [Additional Conditions of Tender, Hougang Avenue 10 / Hougang Central](https://www.hdb.gov.sg/-/media/doc/PLG/Additional-Conditions-of-Tender-Hougang-Avenue-10-Hougang-Central.pdf): mixed-use with a bus interchange, town plaza, supermarket and food court, and links to Hougang MRT and the future Cross Island Line station.
 18. sgschooling.com, 2026 Primary 1 registration Phase 2C results for the [Hougang](https://sgschooling.com/year/2026/hougang), [Bedok](https://sgschooling.com/year/2026/bedok) and [Bukit Merah](https://sgschooling.com/year/2026/bukit-merah) schools. Ballot status inferred from applicants against vacancies.
+19. URA tender award notices (pr25-60 Bukit Timah Road, pr25-66 Bedok Rise, pr26-07 Dairy Farm Walk, pr26-37 Holland Plain, pr26-45 Peck Hay Road, pr26-48 River Valley Green Parcel C, pr26-55 Bayshore Drive). Land prices converted from per square metre of GFA to psf ppr at 10.7639 sq ft a square metre. Bayshore Drive covers the whole mixed-use site.
+20. URA, "URA releases two sale sites at Peck Hay Road and River Valley Green (Parcel C)", pr26-28: Peck Hay Road is near Newton MRT and River Valley Green (Parcel C) is next to Great World MRT.
