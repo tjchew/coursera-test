@@ -11,6 +11,7 @@ keywords: upcoming new launch 2027, new launch condo 2027, new EC 2027, Singapor
 cover: img/new-launches-2027-cover.jpg
 cover_alt: Graphic listing seven new launches from January to March 2027 with their booking dates
 cover_credit: "Graphic: TJ Chew, from developers' launch schedules (Nov 2026; subject to change)."
+updated: 2027-01-02
 status: published
 ---
 
@@ -153,6 +154,8 @@ train | c5 | Want the Circle Line, closer to town | One Chuan Grove | About 250m
 leaf | c6 | Want a brand-new estate | Lentor Signature | About 500m from Lentor MRT on the Thomson-East Coast Line, in a new estate of recent launches.[^2][^12]
 river | c2 | Love river living | The River Opus | Riverfront homes by the Singapore River. The only 999-year project of the seven.[^6]
 :::
+
+This page covers the first seven. For all 31 launches expected in 2027, ranked by what stays with the home, see my [top new launches for 2027](/articles/top-new-launches-2027/).
 
 If you are weighing a new launch against an older condo nearby, our [new-launch premium](/articles/new-launch-premium/) article shows what the extra 45% psf has bought buyers in the past.
 
