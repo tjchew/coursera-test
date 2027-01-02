@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:01:30.264Z",
+ "updated": "2027-01-02T09:57:00.690Z",
  "posts": [
   {
    "title": "One Marina Gardens: a postcard address, 235 homes left, and no primary school within 2.5km",
@@ -19,6 +19,19 @@
     "walkAway": 3100,
     "launched": true
    }
+  },
+  {
+   "title": "More than 30 launches are coming in 2027. These are the three I would look at first",
+   "description": "More than 30 projects are expected to launch in 2027. I ranked 31 of them on MRT, schools, daily living and resale. Here are the three I would look at first, what should sell well and why.",
+   "category": "New launch",
+   "date": "2027-01-02",
+   "dateLabel": "2 January 2027",
+   "url": "/articles/top-new-launches-2027/",
+   "cover": "/articles/img/top-new-launches-2027-cover.jpg",
+   "readMins": 15,
+   "slug": "top-new-launches-2027",
+   "project": "",
+   "kind": ""
   },
   {
    "title": "Dunearn House: no 3-bedders left, so the choice is S$1.5 million or S$4 million",
